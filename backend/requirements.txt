@@ -5,3 +5,4 @@ httpx
 python-dotenv
 pytest
 psycopg[binary]
+pypdf

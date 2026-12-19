@@ -112,3 +112,35 @@ def test_interview_proctoring_graded_and_shown():
     c = client.get(f"/api/recruiter/candidate/{lid}", headers=rh).json()
     assert c["proctor"]["risk"] == g["risk"]
     assert interview.proctor_grade({}) is None
+
+
+def test_resume_claims_project_check_and_defense(monkeypatch):
+    from app import claims
+    fake = {
+        "/repos/ravi-k/shop-billing": {"fork": False, "homepage": None, "default_branch": "main", "stargazers_count": 2, "created_at": "2026-08-01T00:00:00Z"},
+        "/repos/ravi-k/shop-billing/contributors?per_page=100": [{"login": "ravi-k", "contributions": 41}],
+        "/repos/ravi-k/shop-billing/commits?author=ravi-k&per_page=100": [{"commit": {"author": {"date": f"2026-08-{d:02d}T10:00:00Z"}}} for d in range(1, 15)],
+        "/repos/ravi-k/shop-billing/languages": {"Python": 9000, "HTML": 1000},
+        "/repos/ravi-k/shop-billing/readme": {"content": __import__("base64").b64encode(("Shop billing app for small stores. " * 20).encode()).decode()},
+        "/repos/ravi-k/shop-billing/git/trees/main?recursive=1": {"tree": [{"type": "blob", "path": "billing.py", "size": 900}]},
+    }
+    monkeypatch.setattr(claims, "_gh", lambda path: fake.get(path))
+    monkeypatch.setattr(claims, "_files", lambda o, r, b: [{"path": "billing.py", "code": "def total_with_gst(items):\n    return sum(items) * 1.18\n"}])
+    monkeypatch.setattr(claims.config, "llm_ready", lambda: False)
+    h, u = _login("imran")
+    lid = u["learner_id"]
+    cv = "Imran, Dharwad. github.com/ravi-k\nSkills: Python, SQL, Git\nBuilt a shop billing app: github.com/ravi-k/shop-billing"
+    r = client.post(f"/api/learners/{lid}/resume", json={"text": cv}, headers=h).json()
+    assert {"Python", "SQL"} <= {c["skill"] for c in r["claims"]}
+    p = r["projects"][0]
+    assert p["report"]["score"] >= 70 and p["report"]["band"] == "verified"
+    q = client.post(f"/api/projects/{p['id']}/defense/start", headers=h).json()["questions"]
+    assert "total_with_gst" in q[0]["q"]
+    ans = ["total_with_gst adds the item prices and multiplies by 1.18 because GST is 18 percent, otherwise the bill would be short."] * len(q)
+    d = client.post(f"/api/projects/{p['id']}/defense/answer", json={"answers": ans}, headers=h).json()
+    assert d["status"] == "defended"
+    rh, _ = _login("rao")
+    c = client.get(f"/api/recruiter/candidate/{lid}", headers=rh).json()
+    assert c["projects"][0]["band"] == "verified" and "ravi-k" not in str(c["projects"])
+    other, _ = _login("asha")
+    assert client.post(f"/api/projects/{p['id']}/defense/start", headers=other).status_code == 403

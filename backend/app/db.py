@@ -33,6 +33,9 @@ TABLES = [
     ("progress", """id {AUTO}, learner_id TEXT, kind TEXT, ref TEXT, skill_id TEXT, minutes INT, created_at TEXT"""),
     ("pipeline", """id {AUTO}, recruiter_id TEXT, learner_id TEXT, stage TEXT, query TEXT, updated_at TEXT"""),
     ("saved_searches", """id {AUTO}, recruiter_id TEXT, need_text TEXT, created_at TEXT"""),
+    ("resumes", """id {AUTO}, learner_id TEXT, text TEXT, claims_json TEXT, created_at TEXT"""),
+    ("projects", """id {AUTO}, learner_id TEXT, url TEXT, owner TEXT, repo TEXT, report_json TEXT, defense_json TEXT, status TEXT, created_at TEXT"""),
+    ("gh_cache", """key TEXT PRIMARY KEY, body TEXT, fetched_at REAL"""),
 ]
 INDEXES = ["CREATE INDEX IF NOT EXISTS ev_learner ON evidence(learner_id)",
            "CREATE INDEX IF NOT EXISTS cr_learner ON credentials(learner_id)",

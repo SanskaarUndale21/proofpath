@@ -9,7 +9,7 @@ from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import (assess, auth, config, credential, data, db, fairness, feedback, gap, interview, items, journey, labs,
+from . import (assess, auth, claims, config, credential, data, db, fairness, feedback, gap, interview, items, journey, labs,
                llm, profile, recruiter, scorer)
 from .schemas import (Answer, AnswerResp, Gap, LearnerSummary, Meta, NewLearner, Profile, Roadmap, Search,
                       SearchResp, StartReq, StartResp, Task, TaskAnswer, TaskScore, VerifyReq, VerifyResp)
@@ -276,14 +276,37 @@ class Speak(BaseModel):
     persona: str = "meera"
 
 
+_TTS_CACHE: dict = {}
+
+
 @app.post("/api/tts")
 def tts(b: Speak):
-    """Avatar voice. 204 = no cloud voice configured; the browser speaks instead."""
-    out = llm.tts(b.text, b.lang, b.persona)
+    """Avatar voice. 204 = no cloud voice configured; the browser speaks instead.
+    Cached: greetings and reactions repeat across interviews."""
+    key = (b.text.strip(), b.lang, b.persona)
+    out = _TTS_CACHE.get(key) or llm.tts(b.text, b.lang, b.persona)
     if not out:
         return Response(status_code=204)
+    if len(_TTS_CACHE) > 300:
+        _TTS_CACHE.pop(next(iter(_TTS_CACHE)))
+    _TTS_CACHE[key] = out
     audio, mime = out
-    return Response(content=audio, media_type=mime)
+    return Response(content=audio, media_type=mime, headers={"Cache-Control": "public, max-age=86400"})
+
+
+class Listen(BaseModel):
+    audio_b64: str = Field(min_length=10, max_length=6_000_000)
+    mime: str = "audio/webm"
+    lang: str = "en"
+
+
+@app.post("/api/stt")
+def stt(b: Listen):
+    """Speech to text for browsers without built-in recognition (Firefox, some Android webviews)."""
+    text = llm.stt(b.audio_b64, b.mime, b.lang)
+    if text is None:
+        raise HTTPException(503, "speech service unavailable")
+    return {"text": text}
 
 
 # ---------- visual learning labs ----------
@@ -322,6 +345,76 @@ def get_roadmap(lid: str, role: str | None = None):
 def _owner(lid, u):
     if u["role"] != "learner" or u["learner_id"] != lid:
         raise HTTPException(403, "not your profile")
+
+
+class ResumeIn(BaseModel):
+    text: str | None = Field(None, max_length=40000)
+    pdf_b64: str | None = Field(None, max_length=4_000_000)
+
+
+class ProjectIn(BaseModel):
+    url: str = Field(min_length=3, max_length=300)
+    github_user: str | None = None
+
+
+class DefenseIn(BaseModel):
+    answers: list[str] = Field(min_length=1, max_length=5)
+
+
+def _run(fn, *a):
+    try:
+        return fn(*a)
+    except KeyError as e:
+        raise HTTPException(404, str(e))
+    except (ValueError, RuntimeError) as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/learners/{lid}/resume")
+def post_resume(lid: str, b: ResumeIn, u=Depends(auth.current_user)):
+    """Read a resume (PDF or pasted text): claimed skills, GitHub repos and links. Found repos are checked right away."""
+    _owner(lid, u)
+    import base64
+    text = b.text or ""
+    if b.pdf_b64:
+        try:
+            text = claims.pdf_text(base64.b64decode(b.pdf_b64))
+        except Exception:
+            raise HTTPException(400, "Could not read that PDF. Try another file or paste the text.")
+    if len(text.strip()) < 30:
+        raise HTTPException(400, "The resume looks empty. Scanned image PDFs have no text: paste the text instead.")
+    cl = claims.save_resume(lid, text)
+    projects, errors = [], []
+    for r in cl["repos"][:4]:
+        try:
+            projects.append(claims.add_project(lid, "https://github.com/" + r, cl.get("github_user")))
+        except Exception as e:
+            errors.append(f"{r}: {e}")
+    return {**cl, "status": claims.claims_status(lid), "projects": projects, "errors": errors}
+
+
+@app.get("/api/learners/{lid}/claims")
+def get_claims(lid: str, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    return {"resume": claims.latest_resume(lid), "status": claims.claims_status(lid), "projects": claims.list_projects(lid)}
+
+
+@app.post("/api/learners/{lid}/projects")
+def post_project(lid: str, b: ProjectIn, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    return _run(claims.add_project, lid, b.url, b.github_user)
+
+
+@app.post("/api/projects/{pid}/defense/start")
+def defense_start(pid: int, u=Depends(auth.current_user)):
+    p = _run(claims.get_project, pid); _owner(p["learner_id"], u)
+    return _run(claims.defense_start, pid)
+
+
+@app.post("/api/projects/{pid}/defense/answer")
+def defense_answer(pid: int, b: DefenseIn, u=Depends(auth.current_user)):
+    p = _run(claims.get_project, pid); _owner(p["learner_id"], u)
+    return _run(claims.defense_answer, pid, b.answers)
 
 
 @app.get("/api/learners/{lid}/home")

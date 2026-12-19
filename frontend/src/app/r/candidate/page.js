@@ -55,6 +55,21 @@ export default function Candidate() {
         </details>
       ))}
 
+      {c.claims?.length > 0 && <><div className="sec"><h3>Resume claims vs proof</h3><span className="muted">{c.claims.filter(x => x.status === 'proven').length} of {c.claims.length} proven</span></div>
+        <div className="card" style={{ padding: '4px 16px' }}>{c.claims.map(x => (
+          <div key={x.skill} className="claim"><span style={{ flex: 1 }}>{x.skill}</span>
+            <span className="muted" style={{ fontSize: 13 }}>claims {x.claimed_level}, proven {x.proven_level ?? 'none'}</span>
+            <span className={'tag ' + (x.status === 'proven' ? 'ok' : x.status === 'below_claim' ? 'bad' : '')}>{x.status === 'proven' ? 'Proven' : x.status === 'below_claim' ? 'Overclaimed' : 'Unproven'}</span></div>))}
+        </div></>}
+
+      {c.projects?.length > 0 && <><div className="sec"><h3>Verified projects</h3><span className="muted">names hidden while blind</span></div>
+        {c.projects.map((p, k) => (
+          <div key={k} className="card">
+            <div className="spread"><b>Project {k + 1}</b><span className={'tag ' + (p.band === 'verified' ? 'ok' : p.band === 'unverified' ? 'bad' : 'ac')}>{p.band?.replace('_', ' ')} {p.score}/100</span></div>
+            <div className="muted" style={{ fontSize: 14, margin: '4px 0' }}>{p.languages.join(', ')}. {p.commits} commits by the candidate over {p.days} days.{p.defense != null ? ` Defended ${p.defense}/4.` : ' Not defended yet.'}</div>
+            <div className="row">{p.checks.map(ch => <span key={ch.name} className={'tag ' + (ch.ok ? 'ok' : ch.ok === null ? '' : 'bad')}><Icon n={ch.ok ? 'tick' : 'x'} size={12} /> {ch.name}</span>)}</div>
+          </div>))}</>}
+
       {c.interview && <><div className="sec"><h3>AI interview</h3></div>
         {c.proctor ? <div className="card"><h3>Interview integrity</h3><IntegrityGrid g={c.proctor} /></div>
           : <div className="note">This interview ran before proctoring, so it has no integrity record.</div>}

@@ -26,6 +26,11 @@ export default function Prove() {
         <span style={{ flex: 1 }}><b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>{t('interview')}</b><div className="muted">{t('interviewD')}</div><div className="note">5 to 15 {t('min')}</div></span>
         <Icon n="arrow" />
       </Link>
+      <Link href="/l/resume" className="card" style={{ display: 'flex', gap: 14, alignItems: 'center', color: 'inherit', textDecoration: 'none' }}>
+        <span style={{ width: 56, height: 56, borderRadius: 16, display: 'grid', placeItems: 'center', background: 'var(--okbg)', color: 'var(--ok)', flex: 'none' }}><Icon n="book" size={28} /></span>
+        <span style={{ flex: 1 }}><b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>Back up your resume</b><div className="muted">Upload your resume and GitHub projects. We check each claim and project, then you prove them.</div></span>
+        <Icon n="arrow" />
+      </Link>
       <div className="sec"><h3>{t('quickCheck')}</h3><span className="note">{t('quickCheckD')}</span></div>
       {!h ? <SkelCard /> : <div className="card" style={{ padding: '4px 16px' }}>
         {h.skills.map(s => (
