@@ -1,7 +1,10 @@
 'use client'
 // Visual playground: learn by watching and poking, not by reading MCQs.
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
+import { useAuth } from '@/lib/auth'
+import { Icon, Sheet, useUI } from '@/components/ui'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 
@@ -16,13 +19,21 @@ export default function Learn() {
   const t = useT()
   const q = useSearchParams()
   const [lab, setLab] = useState(q.get('lab') || 'loop_sum')
+  const skill = q.get('skill')
+  const { user } = useAuth()
+  const { toast } = useUI()
+  const [offer, setOffer] = useState(false)
+  async function finish() {
+    await api.progress(user.learner_id, { kind: 'lab', ref: lab, skill_id: skill, minutes: 10 })
+    toast('✓'); setOffer(true)
+  }
   return (
     <>
-      <div className="kicker">The playground</div>
+      <div className="closebar"><Link href={skill ? `/l/path?skill=${skill}` : '/l'} aria-label="Close"><Icon n="x" /></Link><span className="kicker">The playground</span></div>
       <h1>See it run. Change it. Watch what moves.</h1>
       <p className="muted">Each lab is tiny and works on slow data. Drag the sliders and step through the code line by line.</p>
       <div style={{ margin: '10px 0' }}>
-        {LABS.map(([id, name, s]) => <button key={id} className={'chip' + (lab === id ? ' on' : '')} onClick={() => setLab(id)}>{name} <span className="note" style={{ fontSize: 10 }}>{s}</span></button>)}
+        {LABS.map(([id, name, s]) => <button key={id} className={'chip' + (lab === id ? ' on' : '')} onClick={() => setLab(id)}>{name}</button>)}
       </div>
       <div className="card hot">
         {['loop_sum', 'odd_sum', 'find_max', 'count_words'].includes(lab) && <Tracer id={lab} key={lab} />}
@@ -30,6 +41,15 @@ export default function Learn() {
         {lab === 'dns' && <DnsTrip />}
         {lab === 'git' && <GitGraph />}
       </div>
+      <button className="btn block" style={{ minHeight: 52 }} onClick={finish}><Icon n="check" size={20} /> I finished this lab</button>
+      <Sheet open={offer} onClose={() => setOffer(false)} title="Prove it now?">
+        <h2 style={{ marginTop: 0 }}>Prove it now?</h2>
+        <p className="muted">A 3 minute check can raise your level while it is fresh.</p>
+        <div className="sheet-actions">
+          <Link className="btn" href={`/l/challenge?skill=${skill || ({ loop_sum: 'S01', odd_sum: 'S01', find_max: 'S06', count_words: 'S06', index: 'S05', dns: 'S20', git: 'S04' })[lab]}`}><Icon n="bolt" size={18} /> Prove it now</Link>
+          <Link className="btn ghost" href="/l">Later</Link>
+        </div>
+      </Sheet>
     </>
   )
 }

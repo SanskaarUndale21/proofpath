@@ -61,6 +61,13 @@ export const api = {
   shortlist: () => req('GET', '/recruiter/shortlist'),
   shortlistAdd: id => req('POST', `/recruiter/shortlist/${id}`),
   fairness: () => req('GET', '/fairness/report'),
+  home: id => req('GET', `/learners/${id}/home`),
+  skill: (id, sid) => req('GET', `/learners/${id}/skills/${sid}`),
+  progress: (id, b) => req('POST', `/learners/${id}/progress`, b),
+  pipeline: () => req('GET', '/recruiter/pipeline'),
+  moveStage: b => req('POST', '/recruiter/pipeline', b),
+  searches: () => req('GET', '/recruiter/searches'),
+  saveSearch: need_text => req('POST', '/recruiter/searches', { need_text }),
 }
 
 // cached meta (skills, roles)

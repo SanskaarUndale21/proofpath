@@ -1,57 +1,90 @@
 'use client'
-// Recruiter search: describe the job, see blind candidates ranked by proven ability.
+// Recruiter Search: describe the job, saved searches, blind ranked candidates, compare, one-tap shortlist.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { api, getMeta, skillName } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import { Lvl } from '@/components/Viz'
+import { Spark } from '@/components/Viz'
+import { Empty, Icon, LevelDots, Sheet, SkelCard, useUI } from '@/components/ui'
 
 export default function Recruiter() {
   const t = useT()
   const { user } = useAuth()
-  const [qs, setQs] = useState([]), [need, setNeed] = useState(''), [res, setRes] = useState(null), [meta, setMeta] = useState(null)
-  const [busy, setBusy] = useState(false), [sl, setSl] = useState([])
-  useEffect(() => { api.queries().then(setQs); getMeta().then(setMeta); api.shortlist().then(setSl) }, [])
+  const { toast } = useUI()
+  const [qs, setQs] = useState([]), [saved, setSaved] = useState([]), [need, setNeed] = useState(''), [res, setRes] = useState(null)
+  const [meta, setMeta] = useState(null), [busy, setBusy] = useState(false), [pipe, setPipe] = useState({}), [cmp, setCmp] = useState([]), [showCmp, setShowCmp] = useState(false)
+  const loadPipe = () => api.pipeline().then(p => setPipe(Object.fromEntries(p.map(x => [x.learner_id, x.stage]))))
+  useEffect(() => { api.queries().then(setQs); getMeta().then(setMeta); api.searches().then(setSaved); loadPipe() }, [])
   async function go(text = need) {
-    setNeed(text); setBusy(true)
+    setNeed(text); setBusy(true); setCmp([])
     try { setRes(await api.search({ need_text: text, blind: true, limit: 20 })) } finally { setBusy(false) }
   }
+  async function save() { await api.saveSearch(need); setSaved(await api.searches()); toast(t('saved')) }
+  async function shortlist(c) { await api.moveStage({ learner_id: c.learner_id, stage: 'shortlisted', query: need }); loadPipe(); toast(`${c.alias} → ${t('shortlist')}`) }
+  const pick = c => setCmp(cmp.find(x => x.learner_id === c.learner_id) ? cmp.filter(x => x.learner_id !== c.learner_id) : [...cmp, c].slice(-3))
+
   return (
     <>
-      <div className="kicker">{user.org || 'Recruiter'}</div>
+      <div className="kicker">{user.org}</div>
       <h1>Who can actually do the job?</h1>
       <div className="card hot">
-        <textarea style={{ minHeight: 80 }} value={need} onChange={e => setNeed(e.target.value)} placeholder="e.g. Junior developer, Python and SQL, can explain in Kannada" />
-        <button className="btn block" disabled={!need.trim() || busy} onClick={() => go()}>{busy ? t('loading') : t('search')}</button>
-        <div style={{ marginTop: 8 }}>{qs.map(q => <button key={q.query_id} className="chip" onClick={() => go(q.need)} title={q.need}>{q.query_id} · {q.need.slice(0, 34)}…</button>)}</div>
+        <textarea style={{ minHeight: 76 }} value={need} onChange={e => setNeed(e.target.value)} placeholder="e.g. Support associate, calm with customers, Kannada" />
+        <div className="row">
+          <button className="btn" style={{ flex: 1 }} disabled={!need.trim() || busy} onClick={() => go()}><Icon n="search" size={18} /> {busy ? t('loading') : t('search')}</button>
+          {res && need.trim().length > 2 && <button className="btn ghost" onClick={save}>{t('save')}</button>}
+        </div>
       </div>
-      {sl.length > 0 && <div className="note">shortlisted: {sl.map(id => <Link key={id} href={`/r/candidate?id=${id}`} style={{ marginRight: 8 }}>{id}</Link>)}</div>}
+      {saved.length > 0 && <div className="hscroll">{saved.map(s => <button key={s.id} className="chip on" onClick={() => go(s.need_text)}>★ {s.need_text.slice(0, 40)}</button>)}</div>}
+      {!res && <><div className="sec"><h3>Start from a template</h3></div>
+        {qs.map(q => <button key={q.query_id} className="linkrow" onClick={() => go(q.need)}><span>{q.need}</span><Icon n="arrow" size={16} /></button>)}</>}
 
+      {busy && !res && <SkelCard />}
       {res && <>
-        <div className="row" style={{ margin: '14px 0' }}>
-          <span className="muted">We read this as:</span>
+        <div className="row" style={{ margin: '14px 0 4px' }}>
+          <span className="muted">Read as:</span>
           {res.parsed.skills.map(s => <span key={s.skill_id} className="tag ac">{skillName(meta, s.skill_id)} ≥ {s.min_level}</span>)}
           {res.parsed.languages.map(l => <span key={l} className="tag">{l}</span>)}
         </div>
-        {res.no_proof_yet_for?.length > 0 && <div className="note">no one has proof yet for: {res.no_proof_yet_for.map(s => skillName(meta, s)).join(', ')}. listed candidates may still be fine, ask in interview</div>}
-        <div className="note">blind by default: no names, colleges, marks or gender. ranked only by proven level and language</div>
-        {res.results.length === 0 && <div className="card">No one has proven these skills yet.</div>}
-        <div className="grid">
-          {res.results.map(c => (
-            <Link key={c.learner_id} href={`/r/candidate?id=${c.learner_id}`} className="card" style={{ color: 'inherit', textDecoration: 'none' }}>
-              <div className="spread"><b>{c.alias}</b><span className="big" style={{ fontSize: 26, color: 'var(--ac)' }}>{Math.round(c.match * 100)}%</span></div>
-              {c.skills.map(s => <div key={s.skill_id} className="spread" style={{ padding: '4px 0' }}>
-                <span className={s.met ? '' : 'muted'}>{s.met ? '✓' : '·'} {skillName(meta, s.skill_id)}</span><span><Lvl v={s.level} /> <span className="note">/{s.min_level}</span></span></div>)}
-              <div className="row" style={{ marginTop: 6 }}>
-                {c.languages.map(l => <span key={l} className="tag">{l}</span>)}
-                {c.growth > 0 && <span className="tag ok">↑ +{c.growth} {t('growth')}</span>}
-                {c.credential_id && <span className="tag ac">signed</span>}
-              </div>
-            </Link>
-          ))}
-        </div>
+        {res.no_proof_yet_for?.length > 0 && <div className="note">no one has proof yet for: {res.no_proof_yet_for.map(s => skillName(meta, s)).join(', ')}. ask in interview</div>}
+        <div className="note">blind by default: ranked only by proven level and language. no names, colleges, marks or gender</div>
+        {res.results.length === 0 && <Empty title="No proven match yet" body="Try fewer skills or a lower level." />}
+        {res.results.map(c => (
+          <div key={c.learner_id} className="card">
+            <div className="spread">
+              <Link href={`/r/candidate?id=${c.learner_id}&q=${encodeURIComponent(need)}`} style={{ color: 'inherit', textDecoration: 'none', flex: 1 }}>
+                <b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>{c.alias}</b>
+                <div className="row" style={{ gap: 4, marginTop: 2 }}>{c.languages.map(l => <span key={l} className="tag">{l}</span>)}
+                  {c.credential_id && <span className="tag ok">signed</span>}{c.growth > 0 && <span className="tag ok">↑ +{c.growth}</span>}
+                  {pipe[c.learner_id] && <span className="tag ac">{pipe[c.learner_id].replace('_', ' ')}</span>}</div>
+              </Link>
+              <span className="big" style={{ fontSize: 30, color: 'var(--ac)' }}>{Math.round(c.match * 100)}%</span>
+            </div>
+            <div style={{ marginTop: 8 }}>{c.skills.map(s => <div key={s.skill_id} className="spread" style={{ padding: '3px 0' }}>
+              <span className={s.met ? '' : 'muted'}>{skillName(meta, s.skill_id)}</span><LevelDots level={s.level} need={s.min_level} /></div>)}</div>
+            <div className="row" style={{ marginTop: 10 }}>
+              <Link className="btn sm" href={`/r/candidate?id=${c.learner_id}&q=${encodeURIComponent(need)}`}>{t('open')}</Link>
+              {!pipe[c.learner_id] && <button className="btn ghost sm" onClick={() => shortlist(c)}>+ {t('shortlist')}</button>}
+              <label className="row" style={{ marginLeft: 'auto', gap: 6, cursor: 'pointer' }}>
+                <input type="checkbox" style={{ width: 18, height: 18, margin: 0 }} checked={!!cmp.find(x => x.learner_id === c.learner_id)} onChange={() => pick(c)} />compare</label>
+            </div>
+          </div>
+        ))}
       </>}
+      {cmp.length >= 2 && <button className="btn" style={{ position: 'fixed', right: 16, bottom: 'calc(84px + env(safe-area-inset-bottom))', zIndex: 25 }} onClick={() => setShowCmp(true)}>Compare {cmp.length}</button>}
+      <Sheet open={showCmp} onClose={() => setShowCmp(false)} title="Compare">
+        <h2 style={{ marginTop: 0 }}>Compare</h2>
+        <div style={{ overflowX: 'auto' }}><table>
+          <thead><tr><th>Skill</th>{cmp.map(c => <th key={c.learner_id}>{c.alias}</th>)}</tr></thead>
+          <tbody>
+            {res?.parsed.skills.map(s => <tr key={s.skill_id}><td>{skillName(meta, s.skill_id)} <span className="note">≥{s.min_level}</span></td>
+              {cmp.map(c => { const x = c.skills.find(y => y.skill_id === s.skill_id); return <td key={c.learner_id}><LevelDots level={x?.level || 0} need={s.min_level} /></td> })}</tr>)}
+            <tr><td>Match</td>{cmp.map(c => <td key={c.learner_id}><b>{Math.round(c.match * 100)}%</b></td>)}</tr>
+            <tr><td>Growth</td>{cmp.map(c => <td key={c.learner_id}>{c.growth ? `+${c.growth}` : '·'}</td>)}</tr>
+            <tr><td>Signed</td>{cmp.map(c => <td key={c.learner_id}>{c.credential_id ? '✓' : '·'}</td>)}</tr>
+          </tbody></table></div>
+        <div className="sheet-actions">{cmp.map(c => <button key={c.learner_id} className="btn ghost sm" onClick={() => { shortlist(c); setShowCmp(false) }}>{t('shortlist')} {c.alias}</button>)}</div>
+      </Sheet>
     </>
   )
 }

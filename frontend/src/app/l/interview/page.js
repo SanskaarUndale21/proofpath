@@ -7,6 +7,8 @@ import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import Avatar, { PERSONAS } from '@/components/Avatar'
 import { useListener, useSpeaker } from '@/components/voice'
+import Delta from '@/components/Delta'
+import { Icon } from '@/components/ui'
 
 const MOVE = { harder: 'Harder follow-up', 'probe:example': 'Asked for an example', 'probe:reasoning': 'Asked for reasoning',
   'probe:tradeoff_or_check': 'Asked about risks', easier: 'Rephrased simpler', next: 'Next topic' }
@@ -21,10 +23,11 @@ export default function Interview() {
   const [phase, setPhase] = useState('lobby')
   const [cfg, setCfg] = useState({ persona: 'meera', style: 'standard', length: 'standard', voice: true, cam: false })
   const [log, setLog] = useState([])
+  const [delta, setDelta] = useState(null)
   const [elapsed, setElapsed] = useState(0)
   if (phase === 'lobby') return <Lobby cfg={cfg} setCfg={setCfg} onEnter={() => setPhase('room')} />
-  if (phase === 'room') return <Room cfg={cfg} onDone={(l, secs) => { setLog(l); setElapsed(secs); setPhase('debrief') }} onLeave={() => setPhase('lobby')} />
-  return <Debrief log={log} elapsed={elapsed} persona={cfg.persona} onAgain={() => { setLog([]); setPhase('lobby') }} />
+  if (phase === 'room') return <Room cfg={cfg} onDone={(l, secs, d) => { setLog(l); setElapsed(secs); setDelta(d); setPhase('debrief') }} onLeave={() => setPhase('lobby')} />
+  return <Debrief log={log} elapsed={elapsed} persona={cfg.persona} delta={delta} onAgain={() => { setLog([]); setPhase('lobby') }} />
 }
 
 function Lobby({ cfg, setCfg, onEnter }) {
@@ -33,7 +36,7 @@ function Lobby({ cfg, setCfg, onEnter }) {
   const Opt = ({ k, v, label }) => <button className={'chip' + (cfg[k] === v ? ' on' : '')} onClick={() => set(k, v)}>{label}</button>
   return (
     <>
-      <div className="kicker">{t('interview')}</div>
+      <div className="closebar"><Link href="/l" aria-label="Close"><Icon n="x" /></Link><span className="kicker">{t('interview')}</span></div>
       <h1>Pick your interviewer.</h1>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
         {Object.values(PERSONAS).map(p => (
@@ -124,10 +127,11 @@ function Room({ cfg, onDone, onLeave }) {
         talkMs: Math.max(1, sentAt - startAt), fillers: (text.match(FILLERS) || []).length, hedges: (text.match(HEDGES) || []).length, ...r.last })
       setTurn(r.turn); mic.reset(); setQ(r.question)
       if (r.done) {
-        await api.ivFinish(iv.interview_id)
+        const fin = await api.ivFinish(iv.interview_id)
+        api.progress(user.learner_id, { kind: 'interview', ref: iv.interview_id, minutes: Math.round((Date.now() - t0.current) / 60000) }).catch(() => {})
         setBusy(false)
         await voice.say(r.say)
-        return onDone(log.current, Math.round((Date.now() - t0.current) / 1000))
+        return onDone(log.current, Math.round((Date.now() - t0.current) / 1000), fin.delta)
       }
       setBusy(false)
       await speakThen(r.say)
@@ -137,7 +141,7 @@ function Room({ cfg, onDone, onLeave }) {
   async function endEarly() {
     if (ending) return
     setEnding(true); voice.stop(); mic.stop()
-    if (log.current.length && iv) { await api.ivFinish(iv.interview_id).catch(() => {}); onDone(log.current, secs) }
+    if (log.current.length && iv) { const fin = await api.ivFinish(iv.interview_id).catch(() => ({})); onDone(log.current, secs, fin.delta) }
     else onLeave()
   }
 
@@ -195,7 +199,7 @@ function Room({ cfg, onDone, onLeave }) {
   )
 }
 
-function Debrief({ log, elapsed, persona, onAgain }) {
+function Debrief({ log, elapsed, persona, onAgain, delta }) {
   const t = useT()
   const P = PERSONAS[persona]
   if (!log.length) return <div className="narrow"><h1>No answers recorded.</h1><button className="btn" onClick={onAgain}>Try again</button></div>
@@ -217,7 +221,7 @@ function Debrief({ log, elapsed, persona, onAgain }) {
 
   return (
     <>
-      <div className="kicker">Debrief · with {P.name}</div>
+      <div className="closebar"><Link href="/l" aria-label="Close"><Icon n="x" /></Link><span className="kicker">Debrief · with {P.name}</span></div>
       <div className="grid2">
         <div className="card hot">
           <div className="spread"><div><div className="score100">{score}</div><div className="muted">practice score / 100</div></div>
@@ -247,6 +251,7 @@ function Debrief({ log, elapsed, persona, onAgain }) {
           {!missing(rework).length && <div style={{ marginTop: 6 }}>→ Go one level deeper: add a check or a trade-off.</div>}</div>
       </div>
 
+      {delta && <div className="card" style={{ marginTop: 12 }}><Delta d={delta} /></div>}
       <h2>Answer by answer</h2>
       {log.map((x, i) => (
         <details key={i} className="card" open={i === 0}>
@@ -260,7 +265,7 @@ function Debrief({ log, elapsed, persona, onAgain }) {
         </details>
       ))}
       <div className="row" style={{ marginTop: 12 }}>
-        <Link className="btn" href="/l/results">{t('results')} →</Link>
+        <Link className="btn" href="/l">{t('tHome')} →</Link>
         <button className="btn ghost" onClick={onAgain}>Practice again</button>
       </div>
     </>

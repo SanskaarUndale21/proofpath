@@ -49,13 +49,13 @@ export function SkillGraph({ graph, showAll, onPick, picked }) {
   Object.values(cols).forEach(c => c.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name)))
   const ncol = Math.max(...Object.keys(cols).map(Number)) + 1
   const maxRows = Math.max(...Object.values(cols).map(c => c.length))
-  const W = 760, colW = W / ncol, rowH = 56, H = Math.max(200, maxRows * rowH + 40)
+  const colW = 150, W = Math.max(330, ncol * colW), rowH = 64, H = Math.max(160, maxRows * rowH + 30)
   const pos = {}
   Object.entries(cols).forEach(([d, c]) => c.forEach((n, i) => {
-    pos[n.id] = [colW * d + colW / 2, 30 + i * rowH + (maxRows - c.length) * rowH / 2]
+    pos[n.id] = [(W / ncol) * d + (W / ncol) / 2, 30 + i * rowH + (maxRows - c.length) * rowH / 2]
   }))
   return (
-    <svg className="graph" viewBox={`0 0 ${W} ${H}`}>
+    <svg className="graph" viewBox={`0 0 ${W} ${H}`} style={{ minWidth: W > 520 ? W * .8 : undefined }}>
       {graph.edges.filter(e => ids.has(e.from) && ids.has(e.to)).map((e, i) => {
         const [x1, y1] = pos[e.from], [x2, y2] = pos[e.to]
         return <path key={i} d={`M${x1 + 14} ${y1} C${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2 - 14} ${y2}`}
@@ -65,12 +65,12 @@ export function SkillGraph({ graph, showAll, onPick, picked }) {
         const [x, y] = pos[n.id]
         return (
           <g key={n.id} transform={`translate(${x},${y})`} style={{ cursor: 'pointer' }} onClick={() => onPick?.(n)}>
-            <circle r={picked === n.id ? 17 : 14} fill="#141210" stroke={COL[n.status]} strokeWidth={n.required ? 3 : 1.5}
+            <circle r={picked === n.id ? 19 : 16} fill="#141210" stroke={COL[n.status]} strokeWidth={n.required ? 3 : 1.5}
               strokeDasharray={n.status === 'unassessed' ? '4 3' : undefined} />
             <text textAnchor="middle" y="4" fontSize="11" fontWeight="700" style={{ fill: COL[n.status] }}>{n.have}</text>
             {order[n.id] && <g transform="translate(12,-14)"><circle r="8" fill="#ff6a2b" />
               <text textAnchor="middle" y="3.5" fontSize="9" fontWeight="700" style={{ fill: '#160700' }}>{order[n.id]}</text></g>}
-            <text textAnchor="middle" y="28" fontSize="10.5">{n.name.length > 18 ? n.name.slice(0, 17) + '…' : n.name}</text>
+            <text textAnchor="middle" y="32" fontSize="12">{n.name.length > 20 ? n.name.slice(0, 19) + '…' : n.name}</text>
           </g>
         )
       })}

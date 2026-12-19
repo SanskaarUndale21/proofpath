@@ -162,8 +162,12 @@ def home(lid):
         nxt["skill"] = data.skills()[nxt["skill_id"]]["name"]
     req = [r for r in g["rows"] if not r["prereq_of"]]
     pri = priority_skills(lid)
+    rows = {}
+    for r in g["rows"]:  # a skill can appear as a prerequisite and as required: keep the required row
+        if r["skill_id"] not in rows or not r["prereq_of"]:
+            rows[r["skill_id"]] = r
     skills = sorted(({"skill_id": r["skill_id"], "skill": r["skill"], "level": r["have"], "need": r["need"],
-                      "status": r["status"], "priority": r["skill_id"] in pri} for r in g["rows"]),
+                      "status": r["status"], "priority": r["skill_id"] in pri} for r in rows.values()),
                     key=lambda x: (x["status"] == "met", not x["priority"], x["skill"]))
     sk = data.skills()
     recent = [{"skill_id": e["skill_id"], "skill": sk[e["skill_id"]]["name"], "source": e["source"],
