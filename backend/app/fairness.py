@@ -45,6 +45,59 @@ def agreement(use_llm=False):
             "rows": rows}
 
 
+def dif(reference=("Tier 1", "Tier 2"), focal=("Tier 3",), bands=3, min_n=20, min_group=10, flag_at=0.64):
+    """Mantel-Haenszel DIF per item: does a focal-tier learner of the SAME ability do worse?
+
+    Ability = share correct on all OTHER items, cut into `bands` strata. Per stratum we build a 2x2
+    table (group x correct); the common odds ratio is sum(A*D/N) / sum(B*C/N). log OR near 0 means
+    no bias. Flag |log OR| > flag_at only when the item has min_n answers and min_group in EACH group
+    (Tier 1 alone has 14 learners, so Tier 1+2 are pooled against Tier 3). Smaller items are listed
+    as reliable=false and never flagged. Positive log OR = reference group does better at equal ability.
+    """
+    learners = data.learners()
+    tier = {k: v["college_tier"] for k, v in learners.items()}
+    by_learner = defaultdict(dict)
+    for r in data.past_attempts():
+        by_learner[r["learner_id"]][r["item_id"]] = r["correct"]
+    per_item = defaultdict(list)  # item -> [(group, correct, ability)]
+    for lid, items in by_learner.items():
+        if tier.get(lid) not in reference + focal:
+            continue
+        total, n = sum(items.values()), len(items)
+        for item, ok in items.items():
+            if n > 1:
+                per_item[item].append(("ref" if tier[lid] in reference else "foc", ok, (total - ok) / (n - 1)))
+    out = []
+    for item, rows in sorted(per_item.items()):
+        if len(rows) < min_n:
+            continue
+        ranked = sorted(r[2] for r in rows)
+        cuts = [ranked[len(ranked) * i // bands] for i in range(1, bands)]
+        strata = defaultdict(lambda: [0, 0, 0, 0])  # A ref right, B ref wrong, C focal right, D focal wrong
+        for g, ok, ab in rows:
+            k = sum(ab >= c for c in cuts)
+            cell = (0 if ok else 1) + (0 if g == "ref" else 2)
+            strata[k][cell] += 1
+        num = den = 0.0
+        for A, B, C, D in strata.values():
+            N = A + B + C + D
+            if N:
+                num += A * D / N
+                den += B * C / N
+        if num == 0 or den == 0:
+            continue  # not enough overlap to estimate
+        import math
+        lor = round(math.log(num / den), 2)
+        n_ref = sum(1 for r in rows if r[0] == "ref")
+        out.append({"item_id": item, "skill_id": data.item_bank()[item]["skill_id"],
+                    "n": len(rows), "n_reference": n_ref, "n_focal": len(rows) - n_ref,
+                    "log_odds_ratio": lor,
+                    "reliable": min(n_ref, len(rows) - n_ref) >= min_group,
+                    "flagged": min(n_ref, len(rows) - n_ref) >= min_group and abs(lor) > flag_at})
+    out.sort(key=lambda r: -abs(r["log_odds_ratio"]))
+    return out
+
+
 def _abilities():
     """Ability per mock learner from ALL their past attempts (Rasch EAP)."""
     from . import irt
@@ -53,40 +106,6 @@ def _abilities():
     for a in data.past_attempts():
         per[a["learner_id"]].append((bank[a["item_id"]]["b"], a["correct"]))
     return {lid: irt.eap(r)[0] for lid, r in per.items()}
-
-
-def dif():
-    """Item bias check (Mantel-Haenszel). Group: Tier 1 vs Tier 3 college.
-    Strata: ability band. ETS delta = -2.35 ln(OR_MH); |delta| >= 1.5 with n >= 20 is flagged.
-    Small samples (~40 answers per item) => treat as a screen, not a verdict."""
-    import math
-    L = data.learners()
-    th = _abilities()
-    band = lambda t: 0 if t < -0.5 else 1 if t < 0.5 else 2
-    cells = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0]))  # item -> band -> [ref1, ref0, foc1, foc0]
-    for a in data.past_attempts():
-        tier = L[a["learner_id"]]["college_tier"]
-        if tier not in ("Tier 1", "Tier 3"):
-            continue
-        c = cells[a["item_id"]][band(th[a["learner_id"]])]
-        idx = (0 if a["correct"] else 1) + (0 if tier == "Tier 1" else 2)
-        c[idx] += 1
-    out = []
-    for iid, bands in sorted(cells.items()):
-        num = den = n = 0
-        for r1, r0, f1, f0 in bands.values():
-            t = r1 + r0 + f1 + f0
-            n += t
-            if t:
-                num += r1 * f0 / t
-                den += r0 * f1 / t
-        if num and den:
-            delta = round(-2.35 * math.log(num / den), 2)
-        else:
-            delta = None
-        out.append({"item_id": iid, "skill_id": data.item_bank()[iid]["skill_id"], "n": n, "delta": delta,
-                    "flag": bool(delta is not None and abs(delta) >= 1.5 and n >= 20)})
-    return out
 
 
 def claimed_vs_proven():

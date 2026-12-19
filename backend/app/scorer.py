@@ -19,18 +19,83 @@ RUBRIC = """0 No attempt or no relevant content.
 4 Correct, clear, shows trade-offs or own checking, and could teach someone else.
 Score the thinking, not the language, accent or length. A short correct answer in Kannada can score 3."""
 
-# Criteria word lists. TODO(P2): extend per task, tune on answers/sample_answers.csv
-NO_ATTEMPT = ["i do not know", "don't know", "not built anything", "पता नहीं", "ಗೊತ್ತಿಲ್ಲ"]
-EXAMPLE = ["like", "for example", "e.g", "such as", "say ", "जैसा", "जैसे", "ಇದ್ದಂತೆ", "ಉದಾಹರಣೆ"]
-REASON = ["because", "so ", "then", "since", "first", "क्योंकि", "इसलिए", "फिर", "पहले",
-          "ಏಕೆಂದರೆ", "ಆದ್ದರಿಂದ", "ನಂತರ", "ಮೊದಲು", "ಅದರಿಂದ"]
-TRADEOFF = ["cost", "but ", "however", "slower", "trade", "tested", "checked", "found it", "fixed",
-            "लेकिन", "पर ", "ठीक किया", "जाँच", "ಆದರೆ", "ಸರಿಪಡಿಸಿದೆ", "ಪರಿಶೀಲ"]
+# ---------------------------------------------------------------------------
+# Offline rubric scorer. Principle: score evidence of THINKING, never language or length.
+# Every word list has EN + HI + KN entries. English words match on word boundaries,
+# Hindi/Kannada match as substrings (no spaces-based stemming exists for them).
+# ---------------------------------------------------------------------------
+NO_ATTEMPT = ["i do not know", "i don't know", "dont know", "not built anything", "have not built",
+              "haven't built", "nothing", "पता नहीं", "नहीं पता", "ಗೊತ್ತಿಲ್ಲ", "ತಿಳಿದಿಲ್ಲ"]
+
+# generic thinking signals
+EXAMPLE = ["like", "for example", "e.g", "such as", "think of", "imagine", "जैसा", "जैसे", "उदाहरण",
+           "ಇದ್ದಂತೆ", "ಹಾಗೆ", "ಉದಾಹರಣೆ", "ಹೋಲಿಕೆ"]
+REASON = ["because", "so that", "so ", "then", "since", "first", "before", "otherwise", "instead",
+          "क्योंकि", "इसलिए", "फिर", "पहले", "सबसे पहले", "ताकि", "ಏಕೆಂದರೆ", "ಆದ್ದರಿಂದ", "ನಂತರ",
+          "ಮೊದಲು", "ಅದರಿಂದ", "ಇದರಿಂದ"]
+TRADEOFF = ["cost", "but ", "however", "slower", "trade", "tested", "testing", "checked", "found it",
+            "fixed", "next", "would add", "instead of", "लेकिन", "पर ", "मगर", "ठीक किया", "जाँच",
+            "जांच", "ज़्यादा जगह", "ज्यादा जगह", "ಆದರೆ", "ಸರಿಪಡಿಸಿದೆ", "ಪರಿಶೀಲ", "ಹೆಚ್ಚು ಜಾಗ"]
+OWNERSHIP = ["i wrote", "i built", "i made", "i created", "i did", "my part", "my role", "was mine",
+             "i handled", "i added", "i found", "i fixed", "मैंने", "मेरा हिस्सा", "मेरा काम", "मेरा",
+             "ನಾನು", "ನನ್ನದು", "ನನ್ನ ಭಾಗ", "ನನ್ನ ಪಾತ್ರ"]
+FAILURE = ["crash", "error", "bug", "wrong", "failed", "problem", "issue", "twice", "same ", "duplicate",
+           "went wrong", "गलत", "दिक्कत", "समस्या", "दो बार", "ग़लती", "ತಪ್ಪು", "ಸಮಸ್ಯೆ", "ಎರಡು ಬಾರಿ"]
+FIX = ["fixed", "changed", "solved", "added a check", "unique", "ठीक किया", "ठीक", "जोड़कर", "सुधार",
+       "ಸರಿಪಡಿಸಿದೆ", "ಸರಿ ಮಾಡಿದೆ", "ಸೇರಿಸಿ", "ಬದಲಾಯಿಸಿ"]
+JARGON = ["data structure", "optimise", "optimize", "time complexity", "o(log", "b-tree", "btree",
+          "algorithm", "indexing mechanism", "query performance"]
+SPECIFIC = re.compile(r"\d")  # a number = a concrete detail (50 fake entries, 20%)
+
+# per task: what the answer must be ABOUT (topic), and what shows real understanding (core)
+TASK_RULES = {
+    "P1": {"needs_example": True,
+           "tradeoff": ["cost", "slower writes", "only what", "we index only", "trade", "लागत", "ಖರ್ಚು"],
+           "topic": ["index", "database", "search", "find", "rows", "page", "book", "इंडेक्स", "डेटाबेस",
+                     "ಇಂಡೆಕ್ಸ್", "ಡೇಟಾಬೇಸ್", "ಹುಡುಕ", "ढूँढ", "खोज"],
+           "core": ["faster", "fast", "quick", "jump", "directly", "without reading", "shortcut",
+                    "find rows", "तेज़", "तेज", "सीधे", "ವೇಗ", "ನೇರವಾಗಿ", "ಬೇಗ"]},
+    "P2": {"tradeoff": ["because", "cheap", "narrow", "whether", "confirm", "before i guess",
+                        "क्योंकि", "ताकि", "ಏಕೆಂದರೆ", "ಖಚಿತ"],
+           "topic": ["sales", "drop", "week", "product", "ads", "price", "website", "stock", "city",
+                     "channel", "बिक्री", "हफ़्ते", "हफ्ते", "सामान", "वेबसाइट", "स्टॉक", "ಮಾರಾಟ", "ವಾರ",
+                     "ವಸ್ತು", "ಜಾಹೀರಾತು", "ಬೆಲೆ"],
+           "core": ["check", "look", "compare", "see where", "split", "देखूँगा", "देखूंगा", "जाँच",
+                    "जांच", "ನೋಡುತ್ತೇನೆ", "ಪರಿಶೀಲಿಸುತ್ತೇನೆ"]},
+    "P3": {"tradeoff": ["tested", "testing", "would add", "next", "found it by", "learned", "learnt",
+                        "टेस्ट", "आगे", "सीखा", "ಪರೀಕ್ಷ", "ಮುಂದೆ", "ಕಲಿತ"],
+           "topic": ["built", "made", "project", "app", "website", "tracker", "system", "database",
+                     "बनाया", "प्रोजेक्ट", "फ़ॉर्म", "ಮಾಡಿದೆ", "ಪ್ರಾಜೆಕ್ಟ್", "ಪಟ್ಟಿ"],
+           "core": OWNERSHIP},
+    "P4": {"topic": ["pay", "button", "phone", "android", "ios", "version", "steps", "expected", "actual",
+                     "screenshot", "बटन", "फ़ोन", "ಬಟನ್", "ಫೋನ್"],
+           "core": ["steps", "expected", "actual", "reproduce", "model", "version", "चरण", "ಹಂತ"]},
+    "P5": {"topic": ["sorry", "internet", "meeting", "apologi", "help", "fix", "check", "router",
+                     "माफ़", "माफ", "इंटरनेट", "क्षमा", "ಕ್ಷಮಿ", "ಇಂಟರ್ನೆಟ್"],
+           "core": ["sorry", "apolog", "understand", "will", "update", "माफ़", "समझ", "ಕ್ಷಮಿ", "ಅರ್ಥ"]},
+    "P6": {"topic": ["crash", "error", "none", "null", "index", "zero", "empty", "check", "try",
+                     "क्रैश", "एरर", "ಕ್ರ್ಯಾಶ್", "ದೋಷ"],
+           "core": ["because", "if ", "check", "try", "except", "validate", "क्योंकि", "ಏಕೆಂದರೆ"]},
+    "P7": {"topic": ["order", "customer", "measure", "price", "deadline", "who", "what", "how many",
+                     "ऑर्डर", "ग्राहक", "माप", "ಆರ್ಡರ್", "ಗ್ರಾಹಕ", "ಅಳತೆ"],
+           "core": ["?", "who", "what", "how many", "which", "why", "कौन", "क्या", "कितने", "ಯಾರು", "ಏನು"]},
+}
 
 
 def _hits(text, words):
+    """English entries match whole words/phrases; Hindi/Kannada entries match as substrings."""
     t = text.lower()
-    return [w.strip() for w in words if w in t]
+    out = []
+    for w in words:
+        w = w.strip()
+        if not w:
+            continue
+        if w.isascii():
+            if re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", t) or (len(w) >= 5 and w in t):
+                out.append(w)
+        elif w in t:
+            out.append(w)
+    return out
 
 
 def _sentences(text):
@@ -38,22 +103,59 @@ def _sentences(text):
 
 
 def offline_score(task_id: str, text: str, lang: str = "en") -> dict:
-    """Baseline rule scorer. TODO(P2): per-task relevance keywords, jargon-only penalty,
-    P3 ownership ("I wrote", "मैंने", "ನಾನು") + failure/fix detection. Target within-1 >= 0.9."""
+    """Deterministic rubric scorer, 0..4. Language is never an input to the score: Hindi, Kannada
+    and English answers go through the same criteria, only the word lists differ."""
     t = text.strip()
-    if len(t) < 8 or _hits(t, NO_ATTEMPT):
+    rules = TASK_RULES.get(task_id, TASK_RULES["P1"])
+    topic = _hits(t, rules["topic"])
+    jargon = _hits(t, JARGON)
+    if len(t) < 8 or _hits(t, NO_ATTEMPT) or not (topic or jargon) or (
+            len(topic) < 2 and not jargon and not _hits(t, rules["core"])):
         return {"score": 0, "criteria": {"attempt": False}, "quotes": [],
                 "reason": "No attempt or no relevant content.", "scorer": "offline"}
+
+    sents = _sentences(t)
     c = {"attempt": True,
+         "on_topic": True,
+         "understands": bool(_hits(t, rules["core"])),
          "example": bool(_hits(t, EXAMPLE)),
          "reasoning": bool(_hits(t, REASON)),
-         "tradeoff_or_check": bool(_hits(t, TRADEOFF))}
-    score = 1 + c["example"] + c["reasoning"] + c["tradeoff_or_check"]
-    sents = _sentences(t)
-    quotes = [s for s in sents if _hits(s, EXAMPLE + REASON + TRADEOFF)][:2] or sents[:1]
-    reasons = [k for k, v in c.items() if v and k != "attempt"]
-    return {"score": min(score, 4), "criteria": c, "quotes": quotes,
-            "reason": "Shows: " + (", ".join(reasons) or "basic attempt only"), "scorer": "offline"}
+         "tradeoff_or_check": bool(_hits(t, rules.get("tradeoff", TRADEOFF))),
+         "specific": bool(SPECIFIC.search(t)) or len(topic) >= 2}
+    if task_id == "P3":
+        c["ownership"] = bool(_hits(t, OWNERSHIP))
+        c["failure_and_fix"] = bool(_hits(t, FAILURE)) and bool(_hits(t, FIX))
+    jargon_only = bool(jargon) and not c["example"]
+
+    # points: understands the task -> reason or example -> trade-off / own checking
+    needs_ex = rules.get("needs_example", False)
+    support = c["example"] if needs_ex else (c["example"] or c["reasoning"])
+    pts = 1
+    if c["understands"]:
+        pts += 1
+        if support:
+            pts += 1
+            if c["tradeoff_or_check"]:
+                pts += 1
+    if task_id == "P3":
+        # project: ownership of own part + a real failure you fixed is the evidence
+        pts = 1 + c["ownership"] + c["failure_and_fix"] + (c["tradeoff_or_check"] and c["specific"])
+        if not c["ownership"]:
+            pts = min(pts, 1)
+    if jargon_only:
+        pts = min(pts, 1)  # memorised wording with no example or own words
+    # a bare list of nouns with no sentence structure cannot reach 3
+    if len(sents) <= 1 and len(t.split()) <= 8:
+        pts = min(pts, 2)
+
+    key = ["understands", "example", "reasoning", "tradeoff_or_check", "ownership", "failure_and_fix"]
+    reasons = [k for k in key if c.get(k)]
+    quotes = [x for x in sents if _hits(x, EXAMPLE + REASON + TRADEOFF + OWNERSHIP + rules["core"])][:2] \
+        or sents[:1]
+    return {"score": max(1, min(pts, 4)), "criteria": c, "quotes": quotes,
+            "reason": "Shows: " + (", ".join(reasons) or "basic attempt only")
+                      + (" (memorised wording, no own example)" if jargon_only else ""),
+            "scorer": "offline"}
 
 
 SYSTEM = f"""You are an assessor. Score the learner's answer on this rubric:
