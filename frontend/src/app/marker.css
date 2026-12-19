@@ -157,7 +157,7 @@ tr.pick td { background: var(--mkbg); }
 /* ===== Motion: centred hero, fanning card deck, animated walkthrough (all gated for reduced motion) ===== */
 main:has(.herocenter) { max-width: 1180px; }
 .herocenter { display: grid; justify-items: center; text-align: center; padding-top: 44px; }
-.herocenter .display { max-width: none; margin: 0 auto 6px; font: 900 clamp(38px, 9vw, 104px)/1.06 var(--display); letter-spacing: -.04em; word-spacing: .05em; }
+.herocenter .display { max-width: none; margin: 0 auto 6px; font: 300 clamp(38px, 9vw, 104px)/1.08 var(--display); letter-spacing: -.035em; word-spacing: .05em; }
 .herocenter .display .ln { display: block; }
 .herocenter .display .ac { display: inline-block; }
 .herocenter .lede { margin: 14px auto 0; text-align: center; }
@@ -270,3 +270,7 @@ pre.mini { margin: 4px 0; font-size: 15px; line-height: 1.9; } .mini .ln { displ
   .display .ac, .dc .who, .wave i, .spark polyline, .ppath line, .node.now i { animation: none !important; } .spark polyline, .ppath line { stroke-dashoffset: 0; }
   .dc { transition: none; } .bar { display: none; }
 }
+
+/* hero headline is light weight; the lime phrase keeps its highlight */
+.herocenter .display .ac { font-weight: 400; padding: 0 .12em; }
+html[lang="hi"] .herocenter .display, html[lang="kn"] .herocenter .display { font-weight: 500; letter-spacing: 0; }
