@@ -6,7 +6,7 @@ Rules (from skills/levels.md: a level needs observed work):
 - Combined: max of (item level, task level) when both agree within 1,
   else the lower one + flag for review (conservative, explainable).
 """
-from . import data, db, irt
+from . import data, db, irt, items
 
 RECALL_CAP = 2
 
@@ -19,8 +19,8 @@ def evidence_from_session(learner_id, state):
             continue
         n_ok = sum(c for _, c in v["resp"])
         lvl = irt.theta_to_level(v["theta"], n_ok)
-        kinds = {data.item_bank()[i]["type"] for i in state["used"]
-                 if data.item_bank()[i]["skill_id"] == s}
+        bank = items.all_items()
+        kinds = {bank[i]["type"] for i in state["used"] if bank[i]["skill_id"] == s}
         capped = kinds == {"mcq"} and lvl > RECALL_CAP
         if capped:
             lvl = RECALL_CAP

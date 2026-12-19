@@ -46,9 +46,11 @@ def info(theta, b):
     return p * (1 - p)
 
 
-def pick_item(theta, candidates):
-    """candidates: list of item dicts with 'b'. Max Fisher info at theta."""
-    return max(candidates, key=lambda it: info(theta, it["b"])) if candidates else None
+def pick_item(theta, candidates, weight=None):
+    """candidates: item dicts with 'b' (and 'type'). Max Fisher info at theta,
+    optionally weighted by item kind so doing-items beat recall-items on near ties."""
+    w = weight or {}
+    return max(candidates, key=lambda it: info(theta, it["b"]) * w.get(it.get("type"), 1.0)) if candidates else None
 
 
 def theta_to_level(theta, n_correct):

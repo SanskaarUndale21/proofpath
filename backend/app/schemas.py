@@ -1,6 +1,6 @@
 """API contract. Source of truth for request/response shapes (see docs/API.md).
 Change here + docs/API.md in the same PR."""
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -91,12 +91,19 @@ class StartReq(BaseModel):
 
 
 class Item(BaseModel):
+    """predict_output: code -> type output | mcq: options | parsons: lines[{id,text}] -> answer "id,id,.."
+    spot: columns + rows -> answer row index | bugline: lines[str] + expected/actual -> answer line index"""
     item_id: str
     skill_id: str
-    kind: Literal["predict_output", "mcq"]
+    kind: Literal["predict_output", "mcq", "parsons", "spot", "bugline"]
     head: str
     code: Optional[str] = None
     options: Optional[list[str]] = None
+    lines: Optional[list[Any]] = None
+    columns: Optional[list[str]] = None
+    rows: Optional[list[list[str]]] = None
+    expected: Optional[str] = None
+    actual: Optional[str] = None
 
 
 class SkillProgress(BaseModel):

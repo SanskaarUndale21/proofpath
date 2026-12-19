@@ -6,7 +6,9 @@ import io
 import random
 import re
 
-from . import data
+from functools import lru_cache
+
+from . import data, labs
 
 LANGS = ["en", "hi", "kn"]
 
@@ -93,9 +95,21 @@ def make_variant(item, rng):
     return code, run_snippet(code)
 
 
+@lru_cache
+def all_items():
+    """Kit item bank + interactive performance items (parsons, spot, bugline)."""
+    return {**data.item_bank(), **labs.bank()}
+
+
+# Applied (doing) items are preferred over recall MCQ when information is close.
+KIND_WEIGHT = {"mcq": 0.7, "predict_output": 1.0, "parsons": 1.1, "spot": 1.1, "bugline": 1.15}
+
+
 def present(item, lang, rng):
     """Returns (public payload, secret answer). Answer never leaves the server."""
     lang = lang if lang in LANGS else "en"
+    if item["type"] in ("parsons", "spot", "bugline"):
+        return labs.present(item, lang, rng)
     if item["type"] == "predict_output":
         code, answer = make_variant(item, rng)
         return {"item_id": item["id"], "skill_id": item["skill_id"], "kind": "predict_output",

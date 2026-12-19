@@ -63,7 +63,7 @@ def issue(prof: dict, issued_at: str | None = None) -> dict:
     """prof: output of profile.build. Stores and returns signed credential."""
     lid = prof["learner_id"]
     with db.conn() as c:
-        prev = c.execute("SELECT hash FROM credentials WHERE learner_id=? ORDER BY created_at DESC, rowid DESC LIMIT 1",
+        prev = c.execute("SELECT hash FROM credentials WHERE learner_id=? ORDER BY created_at DESC LIMIT 1",
                          (lid,)).fetchone()
     role = data.roles().get(prof["target_role"])
     lv = {s["skill_id"]: s["level"] for s in prof["skills"]}
@@ -92,7 +92,7 @@ def issue(prof: dict, issued_at: str | None = None) -> dict:
                      "publicKey": iss["public_key_b64"], "proofValue": b64u(sig)}
     h = _hash(cred)
     with db.conn() as c:
-        c.execute("INSERT INTO credentials VALUES(?,?,?,?,?,?)",
+        c.execute("INSERT INTO credentials(id,learner_id,hash,prev_hash,json,created_at) VALUES(?,?,?,?,?,?)",
                   (cred["id"], lid, h, cred["previousCredential"], db.dumps(cred), cred["validFrom"]))
     return cred
 
@@ -127,7 +127,7 @@ def get(cid):
 
 def list_for(lid):
     with db.conn() as c:
-        rows = c.execute("SELECT json FROM credentials WHERE learner_id=? ORDER BY created_at, rowid", (lid,)).fetchall()
+        rows = c.execute("SELECT json FROM credentials WHERE learner_id=? ORDER BY created_at", (lid,)).fetchall()
     return [json.loads(r["json"]) for r in rows]
 
 
