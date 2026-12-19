@@ -327,3 +327,6 @@ html[lang="hi"] .herocenter .display, html[lang="kn"] .herocenter .display { fon
 .lp-gl .lp-node[data-p] { background: var(--mk); color: var(--onmk); border-color: var(--tx); }
 .lp-gl .lp-node[data-p] svg { color: var(--onmk); }
 .lp-stage-cap { font-weight: 600; color: var(--mut); }
+
+/* shared: stroke draw-in (used by the path line, field scenes) */
+@keyframes draw { to { stroke-dashoffset: 0; } }
