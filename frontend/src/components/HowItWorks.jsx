@@ -69,7 +69,10 @@ function Verified() {
 const SCREENS = [Prove, Talk, Why, Grow, Verified]
 
 export default function HowItWorks() {
-  const reduce = useReducedMotion()
+  const rm = useReducedMotion()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const reduce = mounted && rm  // server and first client render must match
   const [a, setA] = useState(0), [hold, setHold] = useState(false), [tick, setTick] = useState(0)
   const root = useRef(null), seen = useRef(false)
   useEffect(() => {

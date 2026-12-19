@@ -7,7 +7,9 @@ import { useAuth } from '@/lib/auth'
 import HeroSeal from '@/components/landing/HeroSeal'
 import CardDeck from '@/components/CardDeck'
 import HowItWorks from '@/components/HowItWorks'
-import { HireSequence, FieldList, InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
+import { InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
+import HireFunnel from '@/components/landing/HireFunnel'
+import FieldStage from '@/components/landing/FieldStage'
 
 export default function Landing() {
   const t = useT()
@@ -48,7 +50,7 @@ export default function Landing() {
       <section className="lp-sec">
         <h2 className="lp-h2">How a hire happens</h2>
         <p className="lp-intro">A keyword match tells you someone wrote a word. ProofPath checks whether they can do the work.</p>
-        <HireSequence />
+        <HireFunnel />
         {s && <p className="lp-note">The demo holds {s.learners} candidates, {s.credentials} signed credentials and {s.items} adaptive tasks.</p>}
       </section>
 
@@ -58,7 +60,7 @@ export default function Landing() {
           Prove one skill in 10 minutes, in English, Hindi or Kannada, on a basic phone. You get a gap map, a week by week path,
           and a signed credential any employer can check offline with a QR code. Not only software:
         </p>
-        <FieldList />
+        <FieldStage />
         <div className="lp-cta left"><Link className="lp-pill fill" href={learnHref}>Prove a skill</Link></div>
       </section>
 
