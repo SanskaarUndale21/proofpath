@@ -2,13 +2,11 @@
 // Hero deck: the credential sits on top of four more cards (interview, evidence, growth, verify).
 // Hover (mouse) or tap (touch) fans them out. CSS 3D only, no WebGL, so it is light on a basic phone.
 // The "cheat" button changes one level and the seal flips to INVALID: the core promise, live in the hero.
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import QRCode from 'qrcode'
 import { LazyMotion, m, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react'
 
 const loadFeatures = () => import('./motionFeatures').then(r => r.default)
-
-// Deterministic pseudo-QR so the card looks real without shipping an image.
-const QR = Array.from({ length: 81 }, (_, i) => { const x = i % 9, y = (i / 9) | 0; const eye = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5); return eye || ((x * 7 + y * 13 + x * y) % 3 === 0) })
 
 function Credential({ cheat }) {
   const rows = [['Python', 3], ['Bug reports', 3], ['Debugging', 2]]
@@ -33,38 +31,49 @@ function Credential({ cheat }) {
 const Interview = () => (
   <>
     <div className="dh"><b>AI interview</b><span>Kannada · voice</span></div>
-    <div className="bub them">Why did you add a retry there?</div>
-    <div className="bub me">Network drops on 2G, so the first call can fail.</div>
-    <div className="bub them">What if the server never answers?</div>
-    <div className="wave" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 7) * 90}ms` }} />)}</div>
+    <ol className="tr">
+      <li><time>00:08</time><span><i>Meera</i>Why did you add a retry there?</span></li>
+      <li className="me"><time>00:21</time><span><i>Asha</i>Network drops on 2G, so <mark>the first call can fail</mark>.</span></li>
+      <li><time>00:34</time><span><i>Meera</i>And if the server never answers?</span></li>
+    </ol>
+    <div className="wave" aria-hidden="true">{Array.from({ length: 30 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 8) * 90}ms` }} />)}</div>
   </>
 )
 const Evidence = () => (
   <>
     <div className="dh"><b>Evidence</b><span>Bug reports · L3</span></div>
-    <div className="muted" style={{ fontSize: 13 }}>Lines from her answer that earned the level</div>
-    <div className="quote">Steps 1 to 4 reproduce it on Android 9 with the 2G profile.</div>
-    <div className="quote">Expected: order saved. Actual: spinner never stops.</div>
+    <ol className="ev">
+      <li><span>Title: Order not saved on 2G</span></li>
+      <li className="hit"><span>Steps 1 to 4 reproduce it on Android 9.</span></li>
+      <li className="hit"><span>Expected: order saved. Actual: spinner never stops.</span></li>
+      <li><span>Attached: screen recording, logcat</span></li>
+    </ol>
+    <div className="why">Lines 2 and 3 earned level 3</div>
     <div className="tags"><span className="tag">task 4 · hard</span><span className="tag ok">2 scorers agree</span></div>
   </>
 )
 const Growth = () => (
   <>
-    <div className="dh"><b>Growth</b><span>chained</span></div>
-    <svg viewBox="0 0 220 96" className="spark" aria-hidden="true">
-      <polyline points="8,80 52,70 96,56 140,40 184,20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" pathLength="1" />
-      {[[8, 80], [52, 70], [96, 56], [140, 40], [184, 20]].map(([x, y], i) => <rect key={i} x={x - 5} y={y - 5} width="10" height="10" className={i === 4 ? 'now' : ''} />)}
-    </svg>
-    <div className="muted" style={{ fontSize: 13 }}>Level 1 to 3 in 6 weeks. Each credential links to the last, so history can't be edited.</div>
+    <div className="dh"><b>Growth</b><span>hash-chained</span></div>
+    <ol className="chain">
+      {[['L1', 'Week 0', 'a3f9c2', ''], ['L2', 'Week 3', '7c21e0', 'prev a3f9c2'], ['L3', 'Week 6', 'e08b44', 'prev 7c21e0']].map(([l, w, h, pv], i) => (
+        <li key={h} className={i === 2 ? 'now' : ''}><b>{l}</b><span>{w}<em>#{h}</em></span>{pv && <small>{pv}</small>}</li>
+      ))}
+    </ol>
+    <div className="why">Edit one past level and every link after it breaks.</div>
   </>
 )
-const Verify = () => (
-  <>
-    <div className="dh"><b>Employer check</b><span>2 seconds</span></div>
-    <div className="qr" aria-hidden="true">{QR.map((on, i) => <i key={i} className={on ? 'on' : ''} />)}</div>
-    <div className="vok">Signature valid</div>
-  </>
-)
+function Verify() {
+  const [svg, setSvg] = useState('')
+  useEffect(() => { QRCode.toString('https://proofpath.example/v/PP-0042', { type: 'svg', margin: 0, color: { dark: '#121211', light: '#ffffff' } }).then(setSvg).catch(() => {}) }, [])
+  return (
+    <>
+      <div className="dh"><b>Employer check</b><span>2 seconds</span></div>
+      <div className="qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
+      <div className="vok">Signature valid</div>
+    </>
+  )
+}
 const CARDS = [[-2, Interview], [-1, Evidence], [0, Credential], [1, Growth], [2, Verify]]
 
 export default function CardDeck() {
@@ -89,14 +98,16 @@ export default function CardDeck() {
           <div className={'deck' + (open ? ' open' : '')} onClick={() => setPinned(p => !p)}>
             {CARDS.map(([i, Body]) => (
               <div key={i} className={'dc' + (i === 0 ? ' front' : '')} style={{ '--i': i, '--a': Math.abs(i) }}>
-                <div className="pad"><Body cheat={cheat} /></div>
-                {i === 0 && (
-                  <m.div key={cheat ? 'bad' : 'ok'} className={'seal3' + (cheat ? ' bad' : '')}
-                    initial={reduce ? false : { scale: 2.8, rotate: -34, opacity: 0 }} animate={{ scale: 1, rotate: -10, opacity: 1 }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 17, delay: cheat ? 0 : .6 }}>
-                    <span>{cheat ? 'INVALID' : 'VERIFIED'}</span><small>{cheat ? 'signature broken' : 'Ed25519 ✓'}</small>
-                  </m.div>
-                )}
+                <div className="dcin">
+                  <div className="pad"><Body cheat={cheat} /><div className="dfoot">PP-0042 · Ed25519</div></div>
+                  {i === 0 && (
+                    <m.div key={cheat ? 'bad' : 'ok'} className={'seal3' + (cheat ? ' bad' : '')}
+                      initial={reduce ? false : { scale: 2.8, rotate: -34, opacity: 0 }} animate={{ scale: 1, rotate: -10, opacity: 1 }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 17, delay: cheat ? 0 : .6 }}>
+                      <span>{cheat ? 'INVALID' : 'VERIFIED'}</span><small>{cheat ? 'signature broken' : 'Ed25519 ✓'}</small>
+                    </m.div>
+                  )}
+                </div>
               </div>
             ))}
           </div>
