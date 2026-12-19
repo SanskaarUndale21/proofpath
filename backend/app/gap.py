@@ -1,91 +1,221 @@
-"""Gap map + week by week roadmap. Owner: P3."""
+"""Gap map + week by week roadmap. Owner: P3.
+
+Gap: role requirements plus every unmet prerequisite up the taxonomy chain, in topological
+order (a skill always comes after the skills it needs). Status:
+  met         have >= need
+  gap         assessed (evidence exists, even level 0) but below need
+  unassessed  no evidence at all, so we do not pretend it is level 0
+
+Roadmap: greedy packer over the ordered gap. Recruiter asks (priority) are planned first and
+steps the learner already finished (done) are ticked.
+  1. Unassessed skill -> first step is "take the check" (skip learning if you already have it).
+  2. Climb from have to need with resources that teach past the current level.
+     Pick order: low data first if connectivity is not stable, then preferred language,
+     then English (never a third language), then smallest step up, then shortest.
+  3. No resource left -> ProofPath practice task for that level.
+  4. Pack steps into weeks by the learner's weekly minutes; each week ends with a checkpoint
+     that names how to prove every skill finished that week.
+Every pick carries a plain `why`, plus the resource url, provider and kind when the catalogue has them.
+"""
 from . import data
 
 LANG_NAME = {"en": "English", "hi": "Hindi", "kn": "Kannada"}
+PREREQ_LEVEL = 1          # a prerequisite counts as covered at level 1 (Beginner)
+CHECK_MINUTES = 20
+PRACTICE_MINUTES = 60
 
 
+# ---------------------------------------------------------------- graph helpers
+def _ancestors(sid: str) -> list[str]:
+    """All prerequisites of sid, transitively (no duplicates)."""
+    out, queue = [], list(data.skills()[sid]["prereqs"])
+    while queue:
+        p = queue.pop(0)
+        if p not in out:
+            out.append(p)
+            queue.extend(data.skills()[p]["prereqs"])
+    return out
+
+
+def _topo(sids: list[str]) -> list[str]:
+    """Order sids so prerequisites come first. Ties keep the given order (stable Kahn)."""
+    pos = {s: i for i, s in enumerate(sids)}
+    deps = {s: {p for p in _ancestors(s) if p in pos} for s in sids}
+    out, done = [], set()
+    while len(out) < len(sids):
+        ready = [s for s in sids if s not in done and deps[s] <= done]
+        if not ready:  # cycle in taxonomy: keep given order for the rest
+            ready = [s for s in sids if s not in done]
+        s = min(ready, key=pos.get)
+        out.append(s)
+        done.add(s)
+    return out
+
+
+# ---------------------------------------------------------------- gap
 def compute(levels: dict, role_id: str) -> dict:
-    """levels: {skill_id: level}. Rows for role skills + unmet prerequisites.
-    TODO(P3): status 'unassessed' when no evidence at all (vs assessed low)."""
+    """levels: {skill_id: level} for skills WITH evidence (absent key = unassessed)."""
     role = data.roles()[role_id]
-    rows, seen = [], set()
-    for req in role["required_skills"]:
-        sid, need = req["skill_id"], req["min_level"]
-        for p in data.skills()[sid]["prereqs"]:  # prerequisites first
-            if p not in seen and levels.get(p, 0) < 1:
-                seen.add(p)
-                rows.append(_row(p, levels.get(p, 0), 1, prereq_of=[sid], levels=levels))
-        seen.add(sid)
-        rows.append(_row(sid, levels.get(sid, 0), need, levels=levels))
-    req_rows = [r for r in rows if not r["prereq_of"]]
+    need = {r["skill_id"]: r["min_level"] for r in role["required_skills"]}
+    order: list[str] = []        # each prerequisite placed just before the first skill needing it
+    prereq_of: dict[str, list[str]] = {}
+    for sid in need:
+        for p in reversed(_ancestors(sid)):
+            if p in need or levels.get(p, 0) >= PREREQ_LEVEL:
+                continue
+            prereq_of.setdefault(p, [])
+            if sid not in prereq_of[p]:
+                prereq_of[p].append(sid)
+            if p not in order:
+                order.append(p)
+        if sid not in order:
+            order.append(sid)
+    rows = [_row(s, levels, need.get(s, PREREQ_LEVEL), prereq_of.get(s, [])) for s in _topo(order)]
+    req_rows = [r for r in rows if r["skill_id"] in need]
     met = sum(r["status"] == "met" for r in req_rows)
     return {"role_id": role_id, "ready_pct": round(100 * met / max(len(req_rows), 1)), "rows": rows}
 
 
-def _row(sid, have, need, prereq_of=None, levels=None):
-    status = "met" if have >= need else ("unassessed" if sid not in (levels or {}) else "gap")
+def _row(sid, levels, need, prereq_of):
+    have = levels.get(sid, 0)
+    status = "met" if have >= need else ("gap" if sid in levels else "unassessed")
     return {"skill_id": sid, "skill": data.skills()[sid]["name"], "have": have, "need": need,
-            "status": status, "prereq_of": prereq_of or []}
+            "status": status, "prereq_of": prereq_of}
 
 
+# ---------------------------------------------------------------- how a skill is proven
+def how_to_prove(sid: str) -> str:
+    """Plain text naming the ProofPath checks that measure sid, or '' if none exist."""
+    from .items import TASKS, all_items
+    parts = []
+    if any(it.get("skill_id") == sid for it in all_items().values()):
+        parts.append("adaptive questions")
+    parts += [f"task {t} ({v['kind'].replace('_', ' ')})" for t, v in TASKS.items() if sid in v["skills"]][:2]
+    return " or ".join(parts)
+
+
+# ---------------------------------------------------------------- roadmap
 def roadmap(gap: dict, lang="en", weekly_hours=6, connectivity="patchy", priority=None, done=None) -> dict:
-    """Greedy packer. TODO(P3): topological sort, multi-level steps, smarter fallbacks."""
+    """priority: {skill_id: org} asked by recruiters, planned first (a met skill is stretched one
+    level). done: resource ids the learner already finished, ticked as done."""
     pref = LANG_NAME.get(lang, "English")
     low_data = connectivity != "stable"
-    budget = weekly_hours * 60
-    queue = []
-    sk = data.skills()
-    depth = {}
-
-    def dep(s):
-        if s not in depth:
-            depth[s] = 1 + max((dep(p) for p in sk[s]["prereqs"]), default=-1)
-        return depth[s]
-
-    priority = priority or {}  # {skill_id: org} asked by recruiters
+    budget = max(int(weekly_hours or 6), 1) * 60
+    priority = priority or {}
     done = done or set()
     rows = {r["skill_id"]: r for r in gap["rows"]}
-    for sid, org in priority.items():  # recruiter asks first; stretch one level if already met
-        r = rows.get(sid)
-        have = r["have"] if r else 0
-        top = max(r["need"] if r else 1, min(4, have + 1)) if not r or r["status"] == "met" else r["need"]
-        for lvl in range(have + 1, top + 1):
-            queue.append((sid, lvl))
-    for r in sorted(gap["rows"], key=lambda r: dep(r["skill_id"])):  # prerequisites first
-        if r["status"] == "met" or r["skill_id"] in priority:
+    steps = []
+    for sid, org in priority.items():  # recruiter asks first
+        if sid not in data.skills():
             continue
-        for lvl in range(r["have"] + 1, r["need"] + 1):
-            queue.append((r["skill_id"], lvl))
-    weeks, cur, used = [], {"week": 1, "minutes": 0, "items": [], "checkpoint": ""}, set()
-    for sid, lvl in queue:
-        cands = [x for x in data.resources() if x["skill_id"] == sid and x["resource_id"] not in used]
-        cands.sort(key=lambda x: (x["teaches_up_to_level"] < lvl, x["language"] != pref,
-                                  x["language"] != "English", low_data and x["data_use"] != "low",
-                                  x["minutes"]))
-        if cands:
-            x = cands[0]
-            used.add(x["resource_id"])
-            item = {"resource_id": x["resource_id"], "title": x["title"], "skill_id": sid,
-                    "minutes": x["minutes"], "language": x["language"], "data_use": x["data_use"],
-                    "why": f"{x['language']}, {x['data_use']} data, teaches up to level {x['teaches_up_to_level']}"}
+        r = rows.get(sid)
+        if r and r["status"] != "met":
+            pr = r
+        else:  # met or outside this role: stretch one level past what the learner has
+            have = r["have"] if r else 0
+            pr = {"skill_id": sid, "skill": data.skills()[sid]["name"], "have": have,
+                  "need": max(r["need"] if r else 1, min(4, have + 1)), "status": "gap"}
+        if pr["have"] < pr["need"] or pr["status"] == "unassessed":
+            steps += [dict(st, requested_by=org) for st in _steps_for(pr, pref, low_data)]
+    for r in gap["rows"]:  # already in topological order
+        if r["status"] != "met" and r["skill_id"] not in priority:
+            steps += _steps_for(r, pref, low_data)
+    for st in steps:
+        st["done"] = st["resource_id"] in done
+    return {"role_id": gap["role_id"], "weeks": _pack(steps, budget)}
+
+
+def _steps_for(row, pref, low_data):
+    sid, name, need = row["skill_id"], row["skill"], row["need"]
+    proof = how_to_prove(sid)
+    out = []
+    if row["status"] == "unassessed":
+        if proof:
+            out.append(_item(f"check:{sid}", f"Take the {name} check", sid, CHECK_MINUTES, pref, "low",
+                             f"Not assessed yet. Prove it first with {proof}; skip the steps below if you "
+                             f"already reach level {need}"))
         else:
-            item = {"resource_id": "practice", "title": f"Practice task: {data.skills()[sid]['name']} level {lvl}",
-                    "skill_id": sid, "minutes": 60, "language": pref, "data_use": "low",
-                    "why": "No free resource in kit, use ProofPath practice task"}
-        item["done"] = item["resource_id"] in done
-        if sid in priority:
-            item["requested_by"] = priority[sid]
-        if cur["items"] and cur["minutes"] + item["minutes"] > budget:
+            out.append(_item(f"check:{sid}", f"Show {name} with a small project", sid, CHECK_MINUTES, pref, "low",
+                             "Not assessed yet and ProofPath has no check for this skill: add a project "
+                             "link or ask a mentor to review it"))
+    cur, used = row["have"], set()
+    while cur < need:
+        x = _pick(sid, cur, pref, low_data, used)
+        if x:
+            used.add(x["resource_id"])
+            reached = min(x["teaches_up_to_level"], need)
+            it = _item(x["resource_id"], x["title"], sid, x["minutes"], x["language"], x["data_use"],
+                       _why(x, pref, low_data, cur, need))
+            it.update(url=x.get("url") or "", provider=x.get("provider") or "",
+                      kind=x.get("kind") or x.get("type") or "")
+            out.append(it)
+            cur = reached
+        else:
+            cur += 1
+            out.append(_item(f"practice:{sid}:{cur}", f"Practice task: {name} level {cur}", sid, PRACTICE_MINUTES,
+                             pref, "low", f"No free {pref} or English resource reaches level {cur} for {name}; "
+                             f"ProofPath practice task in {pref}, works offline"))
+    if out:
+        out[-1].update(_last=True, _need=need, _proof=proof)
+    return out
+
+
+def _pick(sid, cur, pref, low_data, used):
+    langs = [pref] if pref == "English" else [pref, "English"]
+    cands = [x for x in data.resources() if x["skill_id"] == sid and x["resource_id"] not in used
+             and x["language"] in langs and x["teaches_up_to_level"] > cur]
+    if not cands:
+        return None
+    return min(cands, key=lambda x: (low_data and x["data_use"] != "low", langs.index(x["language"]),
+                                     x["teaches_up_to_level"], x["minutes"], x["resource_id"]))
+
+
+def _why(x, pref, low_data, cur, need):
+    lang = f"{x['language']} (your language)" if x["language"] == pref else f"English (no {pref} option for this step)"
+    if x["data_use"] == "low":
+        data_txt = "low data"
+    elif low_data:
+        data_txt = f"{x['data_use']} data: no low data option, download on Wi-Fi"
+    else:
+        data_txt = f"{x['data_use']} data"
+    return f"{lang}, {data_txt}, takes you from level {cur} to {min(x['teaches_up_to_level'], need)} (need {need})"
+
+
+def _item(rid, title, sid, minutes, language, data_use, why):
+    return {"resource_id": rid, "title": title, "skill_id": sid, "minutes": int(minutes),
+            "language": language, "data_use": data_use, "why": why, "url": "", "provider": "", "kind": "",
+            "_last": False}
+
+
+def _pack(steps, budget):
+    weeks, cur = [], None
+    for st in steps:
+        if cur is None or (cur["items"] and cur["minutes"] + st["minutes"] > budget):
+            cur = {"week": len(weeks) + 1, "minutes": 0, "items": [], "_done": [], "_touch": []}
             weeks.append(cur)
-            cur = {"week": len(weeks) + 1, "minutes": 0, "items": [], "checkpoint": ""}
-        cur["items"].append(item)
-        cur["minutes"] += item["minutes"]
-        cur["checkpoint"] = f"Retake {data.skills()[sid]['name']} check"
-    if cur["items"]:
-        weeks.append(cur)
-    return {"role_id": gap["role_id"], "weeks": weeks}
+        if st["minutes"] > budget:
+            st["why"] += f"; longer than your {budget // 60} h week, spread it over {-(-st['minutes'] // budget)} weeks"
+        cur["items"].append(st)
+        cur["minutes"] += st["minutes"]
+        name = data.skills()[st["skill_id"]]["name"]
+        if st["_last"]:
+            cur["_done"].append((name, st["_need"], st["_proof"]))
+        elif name not in cur["_touch"]:
+            cur["_touch"].append(name)
+    for w in weeks:
+        done_names = {n for n, _, _ in w["_done"]}
+        parts = [f"Prove {n} level {lvl} with {p}" if p else f"Show {n} level {lvl} with a project"
+                 for n, lvl, p in w["_done"]]
+        cont = [n for n in w["_touch"] if n not in done_names]
+        if cont:
+            parts.append("Keep going: " + ", ".join(cont))
+        w["checkpoint"] = ". ".join(parts)
+        w["items"] = [{k: v for k, v in it.items() if not k.startswith("_")} for it in w["items"]]
+        del w["_done"], w["_touch"]
+    return weeks
 
 
+# ---------------------------------------------------------------- skill map
 def graph(levels: dict, role_id: str) -> dict:
     """Skill knowledge graph for the map view: the skills of the role's career field (all 32 kit
     skills for Software and IT) plus the role's own skills and their prerequisites, prerequisite edges,

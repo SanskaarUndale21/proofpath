@@ -37,7 +37,7 @@ export default function PathPage() {
             <div className="spread"><h3 style={{ margin: 0, fontFamily: 'var(--serif)', fontSize: 20 }}>{t('week')} {w.week}</h3>
               <span className="note">{doneN}/{w.items.length}, {Math.round(w.minutes / 6) / 10} h</span></div>
             {w.items.map((i, k) => (
-              <Link key={k} href={`/l/lesson?ref=${i.resource_id}&skill=${i.skill_id}`} className="linkrow" style={{ textDecoration: 'none' }}>
+              <Link key={k} href={i.resource_id.startsWith('check:') ? `/l/challenge?skill=${i.skill_id}` : `/l/lesson?ref=${encodeURIComponent(i.resource_id)}&skill=${i.skill_id}`} className="linkrow" style={{ textDecoration: 'none' }}>
                 <span style={{ flex: 1 }}>
                   <span style={{ opacity: i.done ? .55 : 1 }}>{i.title}</span>
                   {i.requested_by && <span className="tag ac" style={{ marginLeft: 6 }}>{t('askedBy', { org: i.requested_by })}</span>}

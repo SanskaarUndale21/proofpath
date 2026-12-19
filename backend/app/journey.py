@@ -78,7 +78,7 @@ def streak(lid):
 def _lesson_for(sid, rm):
     for w in rm["weeks"]:
         for it in w["items"]:
-            if it["skill_id"] == sid and not it.get("done"):
+            if it["skill_id"] == sid and not it.get("done") and not it["resource_id"].startswith("check:"):
                 return {"ref": it["resource_id"], "title": it["title"], "minutes": min(it["minutes"], 60),
                         "week": w["week"], "language": it["language"]}
     return {"ref": "practice", "title": f"Practice: {data.skills()[sid]['name']}", "minutes": LESSON_MIN, "week": None}

@@ -204,6 +204,9 @@ class RoadmapItem(BaseModel):
     language: str
     data_use: str
     why: str
+    url: str = ""
+    provider: str = ""
+    kind: str = ""
     done: bool = False
     requested_by: str | None = None
 

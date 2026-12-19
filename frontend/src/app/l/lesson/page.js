@@ -17,7 +17,7 @@ export default function Lesson() {
   useEffect(() => { api.skill(user.learner_id, sid).then(setS) }, [sid])
   useEffect(() => { const h = setInterval(() => setSecs(x => x + 1), 1000); return () => clearInterval(h) }, [])
   if (!s) return <SkelCard />
-  const l = s.lessons.find(x => x.ref === ref) || { ref: 'practice', title: `Practice: ${s.skill}`, minutes: 15, language: '', data_use: 'low', type: 'practice' }
+  const l = s.lessons.find(x => x.ref === ref) || { ref, title: `Practice: ${s.skill}`, minutes: 15, language: '', data_use: 'low', type: 'practice' }
   async function finish() {
     setBusy(true)
     await api.progress(user.learner_id, { kind: 'lesson', ref: l.ref, skill_id: sid, minutes: Math.max(l.minutes, Math.round(secs / 60)) })
