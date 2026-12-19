@@ -8,3 +8,5 @@ backend/keys/
 *.db
 .claude/
 .Codex/
+.next/
+next-env.d.ts

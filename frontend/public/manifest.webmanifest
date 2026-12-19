@@ -1,15 +1,9 @@
 {
   "name": "ProofPath",
   "short_name": "ProofPath",
-  "description": "Proof of what you can do, verified in seconds.",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#FEFAE0",
-  "theme_color": "#FEFAE0",
-  "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
-  ]
+  "background_color": "#ffffff",
+  "theme_color": "#0f5132",
+  "icons": []
 }

@@ -8,13 +8,13 @@ import uuid
 
 from . import config, data, db, irt, items
 
-PER_SKILL_MAX = {"S01": 8}  # Python has 25 items; others have 1 to 3
+PER_SKILL_MAX = {"S01": 5}  # Python has 28 items; others have 1 to 5
 DEFAULT_PER_SKILL = 3
 
 
 def _role_item_skills(role_id):
     need = [s["skill_id"] for s in data.roles()[role_id]["required_skills"]]
-    have = {it["skill_id"] for it in data.item_bank().values()}
+    have = {it["skill_id"] for it in items.all_items().values()}
     return [s for s in need if s in have]
 
 
@@ -29,14 +29,14 @@ def _next_item(state, rng):
     open_skills = []
     for s, v in state["skills"].items():
         cap = PER_SKILL_MAX.get(s, DEFAULT_PER_SKILL)
-        pool = [it for it in data.item_bank().values()
+        pool = [it for it in items.all_items().values()
                 if it["skill_id"] == s and it["id"] not in state["used"]]
         if pool and len(v["resp"]) < cap and v["se"] > config.TARGET_SE:
             open_skills.append((v["se"], s, pool))
     if not open_skills or state["answered"] >= state["max"]:
         return None
     _, s, pool = max(open_skills, key=lambda x: x[0])
-    it = irt.pick_item(state["skills"][s]["theta"], pool)
+    it = irt.pick_item(state["skills"][s]["theta"], pool, items.KIND_WEIGHT)
     public, secret = items.present(it, state["lang"], rng)
     state["used"].append(it["id"])
     state["current"] = {"item_id": it["id"], "skill_id": s, "b": it["b"], "answer": secret}

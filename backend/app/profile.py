@@ -6,7 +6,7 @@ Rules (from skills/levels.md: a level needs observed work):
 - Combined: max of (item level, task level) when both agree within 1,
   else the lower one + flag for review (conservative, explainable).
 """
-from . import data, db, irt
+from . import data, db, irt, items
 
 RECALL_CAP = 2
 
@@ -19,8 +19,8 @@ def evidence_from_session(learner_id, state):
             continue
         n_ok = sum(c for _, c in v["resp"])
         lvl = irt.theta_to_level(v["theta"], n_ok)
-        kinds = {data.item_bank()[i]["type"] for i in state["used"]
-                 if data.item_bank()[i]["skill_id"] == s}
+        bank = items.all_items()
+        kinds = {bank[i]["type"] for i in state["used"] if bank[i]["skill_id"] == s}
         capped = kinds == {"mcq"} and lvl > RECALL_CAP
         if capped:
             lvl = RECALL_CAP
@@ -35,7 +35,8 @@ def evidence_from_session(learner_id, state):
         for s in TASKS[tid]["skills"]:
             rows.append({"skill_id": s, "source": "task", "level": sc["score"],
                          "detail": {"text": f"Task {tid}: rubric {sc['score']}/4. {sc.get('reason', '')}",
-                                    "quotes": sc.get("quotes", []), "scorer": sc.get("scorer")}})
+                                    "quotes": sc.get("quotes", []), "scorer": sc.get("scorer"),
+                                    "criteria": sc.get("criteria", {})}})
     with db.conn() as c:
         for r in rows:
             c.execute("INSERT INTO evidence(learner_id,skill_id,source,level,detail_json,created_at)"
@@ -77,8 +78,16 @@ def build(learner_id):
                        "confidence": conf, "summary": why[0]["detail"] if why else "", "why": why})
     from . import credential
     history = credential.history(learner_id)
+    with db.conn() as c:
+        fl = [db.loads(r["flags_json"]) for r in c.execute(
+            "SELECT r.flags_json FROM responses r JOIN sessions s ON s.id=r.session_id WHERE s.learner_id=?", (learner_id,))]
+    integrity = {"answers": len(fl), "fast_correct": sum(bool(f.get("fast")) for f in fl),
+                 "pasted": sum(bool(f.get("paste")) for f in fl),
+                 "tab_switches": sum(int(f.get("tab_switches", 0)) for f in fl),
+                 "note": "Flags inform, they never auto-fail. Slow phones and patchy data are not penalised."}
     return {"learner_id": learner_id, "display_name": L["display_name"],
-            "target_role": L["target_role"], "skills": skills, "history": history}
+            "target_role": L["target_role"], "skills": skills, "history": history,
+            "integrity": integrity}
 
 
 def levels(learner_id):

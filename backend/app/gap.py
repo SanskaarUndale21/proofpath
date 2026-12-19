@@ -34,7 +34,15 @@ def roadmap(gap: dict, lang="en", weekly_hours=6, connectivity="patchy") -> dict
     low_data = connectivity != "stable"
     budget = weekly_hours * 60
     queue = []
-    for r in gap["rows"]:
+    sk = data.skills()
+    depth = {}
+
+    def dep(s):
+        if s not in depth:
+            depth[s] = 1 + max((dep(p) for p in sk[s]["prereqs"]), default=-1)
+        return depth[s]
+
+    for r in sorted(gap["rows"], key=lambda r: dep(r["skill_id"])):  # prerequisites first
         if r["status"] == "met":
             continue
         for lvl in range(r["have"] + 1, r["need"] + 1):
@@ -64,3 +72,41 @@ def roadmap(gap: dict, lang="en", weekly_hours=6, connectivity="patchy") -> dict
     if cur["items"]:
         weeks.append(cur)
     return {"role_id": gap["role_id"], "weeks": weeks}
+
+
+def graph(levels: dict, role_id: str) -> dict:
+    """Skill knowledge graph for the map view: all 32 skills, prerequisite edges,
+    depth (longest prerequisite chain) for layout, status vs the chosen role,
+    and the learning order (topological) for this learner's gaps."""
+    sk = data.skills()
+    depth = {}
+
+    def d(s):
+        if s not in depth:
+            depth[s] = 1 + max((d(p) for p in sk[s]["prereqs"]), default=-1)
+        return depth[s]
+
+    need = {r["skill_id"]: r["min_level"] for r in data.roles()[role_id]["required_skills"]}
+    needed_prereqs = set()
+    stack = list(need)
+    while stack:
+        for p in sk[stack.pop()]["prereqs"]:
+            if p not in needed_prereqs:
+                needed_prereqs.add(p)
+                stack.append(p)
+    nodes = []
+    for s, v in sk.items():
+        have = levels.get(s)
+        n = need.get(s) or (1 if s in needed_prereqs else None)
+        if n is None:
+            status = "other"
+        elif have is None:
+            status = "unassessed"
+        else:
+            status = "met" if have >= n else "gap"
+        nodes.append({"id": s, "name": v["name"], "category": v["category"], "depth": d(s),
+                      "have": have or 0, "need": n, "status": status, "required": s in need})
+    edges = [{"from": p, "to": s} for s, v in sk.items() for p in v["prereqs"]]
+    path = sorted([n for n in nodes if n["status"] in ("gap", "unassessed")],
+                  key=lambda n: (n["depth"], -(n["need"] or 0) + n["have"]))
+    return {"role_id": role_id, "nodes": nodes, "edges": edges, "path": [n["id"] for n in path]}

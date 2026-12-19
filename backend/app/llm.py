@@ -49,3 +49,40 @@ def _openai(system, user):
     )
     r.raise_for_status()
     return json.loads(r.json()["choices"][0]["message"]["content"])
+
+
+# ---------------- text to speech (avatar voice) ----------------
+import base64
+import struct
+
+VOICE = {"openai": "nova"}
+
+
+def tts(text: str, lang: str) -> tuple[bytes, str] | None:
+    """Returns (audio bytes, mime) or None (frontend then uses the browser's own voice)."""
+    try:
+        if config.OPENAI_API_KEY and config.LLM_PROVIDER == "openai":
+            r = httpx.post("https://api.openai.com/v1/audio/speech",
+                           headers={"Authorization": f"Bearer {config.OPENAI_API_KEY}"},
+                           json={"model": config.OPENAI_TTS_MODEL, "voice": VOICE["openai"], "input": text[:1500],
+                                 "instructions": "Warm, calm, encouraging Indian interviewer. Speak clearly and a little slowly."},
+                           timeout=TIMEOUT)
+            r.raise_for_status()
+            return r.content, "audio/mpeg"
+        if config.GEMINI_API_KEY:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_TTS_MODEL}:generateContent"
+            body = {"contents": [{"parts": [{"text": "Say warmly and clearly, like a friendly interviewer: " + text[:1500]}]}],
+                    "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                        "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": config.GEMINI_VOICE}}}}}
+            r = httpx.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=TIMEOUT)
+            r.raise_for_status()
+            pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            return _wav(pcm), "audio/wav"
+    except Exception:
+        return None
+    return None
+
+
+def _wav(pcm: bytes, rate=24000) -> bytes:
+    hdr = b"RIFF" + struct.pack("<I", 36 + len(pcm)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
+    return hdr + b"data" + struct.pack("<I", len(pcm)) + pcm

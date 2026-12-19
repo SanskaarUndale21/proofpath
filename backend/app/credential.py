@@ -8,6 +8,7 @@ import base64
 import hashlib
 import json
 import uuid
+from datetime import datetime, timedelta
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
@@ -63,7 +64,7 @@ def issue(prof: dict, issued_at: str | None = None) -> dict:
     """prof: output of profile.build. Stores and returns signed credential."""
     lid = prof["learner_id"]
     with db.conn() as c:
-        prev = c.execute("SELECT hash FROM credentials WHERE learner_id=? ORDER BY created_at DESC, rowid DESC LIMIT 1",
+        prev = c.execute("SELECT hash FROM credentials WHERE learner_id=? ORDER BY created_at DESC LIMIT 1",
                          (lid,)).fetchone()
     role = data.roles().get(prof["target_role"])
     lv = {s["skill_id"]: s["level"] for s in prof["skills"]}
@@ -75,6 +76,7 @@ def issue(prof: dict, issued_at: str | None = None) -> dict:
         "id": "urn:proofpath:cred:" + uuid.uuid4().hex,
         "issuer": {"id": iss["id"], "name": iss["name"]},
         "validFrom": issued_at or db.now(),
+        "validUntil": _plus_year(issued_at or db.now()),
         "credentialSubject": {
             "id": "urn:proofpath:learner:" + hashlib.sha256(lid.encode()).hexdigest()[:16],
             "displayName": prof["display_name"],
@@ -91,10 +93,16 @@ def issue(prof: dict, issued_at: str | None = None) -> dict:
     cred["proof"] = {"type": "Ed25519Signature2020", "verificationMethod": iss["id"],
                      "publicKey": iss["public_key_b64"], "proofValue": b64u(sig)}
     h = _hash(cred)
+    snapshot = {s["skill_id"]: s["why"] for s in prof["skills"] if s["level"] > 0}
     with db.conn() as c:
-        c.execute("INSERT INTO credentials VALUES(?,?,?,?,?,?)",
-                  (cred["id"], lid, h, cred["previousCredential"], db.dumps(cred), cred["validFrom"]))
+        c.execute("INSERT INTO credentials(id,learner_id,hash,prev_hash,json,created_at,evidence_json) VALUES(?,?,?,?,?,?,?)",
+                  (cred["id"], lid, h, cred["previousCredential"], db.dumps(cred), cred["validFrom"], db.dumps(snapshot)))
     return cred
+
+
+def _plus_year(ts):
+    d = datetime.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S") + timedelta(days=365)
+    return d.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def verify(cred: dict) -> dict:
@@ -110,6 +118,22 @@ def verify(cred: dict) -> dict:
         checks.append({"name": "signature", "ok": True, "detail": "Content unchanged since signing"})
     except (InvalidSignature, KeyError, ValueError):
         checks.append({"name": "signature", "ok": False, "detail": "Content was changed or signature is broken"})
+    until = cred.get("validUntil")
+    if until:
+        live = until >= db.now()
+        checks.append({"name": "expiry", "ok": live, "detail": f"Valid until {until[:10]}" if live else f"Expired on {until[:10]}"})
+    with db.conn() as c:
+        row = c.execute("SELECT revoked, evidence_json FROM credentials WHERE id=?", (cred.get("id"),)).fetchone()
+    if row:
+        checks.append({"name": "status", "ok": not row["revoked"],
+                       "detail": "Not revoked" if not row["revoked"] else "Revoked by the holder or issuer"})
+        snap = db.loads(row["evidence_json"])
+        if snap:
+            bad = [s["skill"] for s in cred.get("credentialSubject", {}).get("skills", [])
+                   if "sha256:" + hashlib.sha256(canonical(snap.get(s["skill_id"], []))).hexdigest() != s.get("evidence_hash")]
+            checks.append({"name": "evidence", "ok": not bad,
+                           "detail": "Evidence behind every level matches its fingerprint" if not bad
+                           else "Evidence changed for: " + ", ".join(bad)})
     prev = cred.get("previousCredential")
     if prev:
         with db.conn() as c:
@@ -127,10 +151,47 @@ def get(cid):
 
 def list_for(lid):
     with db.conn() as c:
-        rows = c.execute("SELECT json FROM credentials WHERE learner_id=? ORDER BY created_at, rowid", (lid,)).fetchall()
+        rows = c.execute("SELECT json FROM credentials WHERE learner_id=? ORDER BY created_at", (lid,)).fetchall()
     return [json.loads(r["json"]) for r in rows]
 
 
 def history(lid):
     return [{"at": c["validFrom"], "levels": {s["skill_id"]: s["level"] for s in c["credentialSubject"]["skills"]}}
             for c in list_for(lid)]
+
+
+def evidence(cid):
+    with db.conn() as c:
+        r = c.execute("SELECT evidence_json FROM credentials WHERE id=?", (cid,)).fetchone()
+    return db.loads(r["evidence_json"]) if r else None
+
+
+def chain(cid):
+    """Walk previousCredential links back: the learner's growth, oldest first."""
+    out, cur = [], get(cid)
+    while cur:
+        out.append({"id": cur["id"], "at": cur["validFrom"],
+                    "levels": {s["skill_id"]: s["level"] for s in cur["credentialSubject"]["skills"]}})
+        prev = cur.get("previousCredential")
+        if not prev:
+            break
+        with db.conn() as c:
+            r = c.execute("SELECT json FROM credentials WHERE hash=?", (prev,)).fetchone()
+        cur = json.loads(r["json"]) if r else None
+    return out[::-1]
+
+
+def revoke(cid, learner_id):
+    with db.conn() as c:
+        r = c.execute("SELECT learner_id FROM credentials WHERE id=?", (cid,)).fetchone()
+        if not r or r["learner_id"] != learner_id:
+            raise PermissionError("not your credential")
+        c.execute("UPDATE credentials SET revoked=1 WHERE id=?", (cid,))
+    return {"ok": True}
+
+
+def latest_id(lid):
+    with db.conn() as c:
+        r = c.execute("SELECT id FROM credentials WHERE learner_id=? AND revoked=0 ORDER BY created_at DESC LIMIT 1",
+                      (lid,)).fetchone()
+    return r["id"] if r else None
