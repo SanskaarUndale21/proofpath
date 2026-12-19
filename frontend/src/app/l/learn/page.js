@@ -148,16 +148,16 @@ function GitGraph() {
     <>
       <h2 style={{ marginTop: 0 }}>Branches are parallel timelines</h2>
       <svg viewBox={`0 0 ${Math.max(300, commits.length * 56 + 40)} ${branches.length * 44 + 20}`} className="graph">
-        {branches.map((b, i) => <text key={b} x="4" y={i * 44 + 30} fontSize="10" style={{ fill: '#6c645c' }}>{b}</text>)}
+        {branches.map((b, i) => <text key={b} x="4" y={i * 44 + 30} fontSize="10" style={{ fill: 'var(--dim)' }}>{b}</text>)}
         {commits.map((c, i) => {
           const x = 70 + i * 56, y = lane(c.br) * 44 + 26
           const p = commits.slice(0, i).reverse().find(d => d.br === c.br) || commits[i - 1]
           const pi = commits.indexOf(p)
           const m = c.merge && commits.slice(0, i).reverse().find(d => d.br === c.merge)
           return <g key={c.id}>
-            {p && <line x1={70 + pi * 56} y1={lane(p.br) * 44 + 26} x2={x} y2={y} stroke="#3a332d" strokeWidth="2" />}
-            {m && <line x1={70 + commits.indexOf(m) * 56} y1={lane(m.br) * 44 + 26} x2={x} y2={y} stroke="#ff6a2b" strokeWidth="2" strokeDasharray="4 3" />}
-            <circle cx={x} cy={y} r="9" fill={c.br === 'main' ? '#ff6a2b' : '#6ec3ff'} />
+            {p && <line x1={70 + pi * 56} y1={lane(p.br) * 44 + 26} x2={x} y2={y} stroke="var(--line2)" strokeWidth="2" />}
+            {m && <line x1={70 + commits.indexOf(m) * 56} y1={lane(m.br) * 44 + 26} x2={x} y2={y} stroke="var(--gold)" strokeWidth="2" strokeDasharray="4 3" />}
+            <circle cx={x} cy={y} r="9" fill={c.br === 'main' ? 'var(--ac)' : 'var(--gold)'} />
           </g>
         })}
       </svg>

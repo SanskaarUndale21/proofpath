@@ -14,12 +14,12 @@ export default function Avatar({ open = 0, state = 'idle', size = 220 }) {
             <stop offset="0" stopColor="#d9a17a" /><stop offset="1" stopColor="#b47652" />
           </radialGradient>
           <linearGradient id="kurta" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#1f6f6b" /><stop offset="1" stopColor="#144a47" />
+            <stop offset="0" stopColor="#14625F" /><stop offset="1" stopColor="#0E4442" />
           </linearGradient>
           <clipPath id="circle"><circle cx="100" cy="100" r="98" /></clipPath>
         </defs>
         <g clipPath="url(#circle)">
-          <circle cx="100" cy="100" r="98" fill="#1c1916" />
+          <circle cx="100" cy="100" r="98" fill="var(--s3)" />
           {/* hair back + bun */}
           <circle cx="100" cy="40" r="17" fill="#1b1210" />
           <ellipse cx="100" cy="88" rx="50" ry="56" fill="#1b1210" />
@@ -47,7 +47,7 @@ export default function Avatar({ open = 0, state = 'idle', size = 220 }) {
             <circle cx="87.4" cy="91" r=".9" fill="#fff" /><circle cx="115.4" cy="91" r=".9" fill="#fff" />
           </g>
           {/* bindi + nose */}
-          <circle cx="100" cy="76" r="2.2" fill="#ff6a2b" />
+          <circle cx="100" cy="76" r="2.4" fill="#C0392B" />
           <path d="M100 96 q-3 10 -1 13 q2 1 5 0" stroke="#9b5f3f" strokeWidth="1.6" fill="none" strokeLinecap="round" />
           {/* cheeks */}
           <ellipse cx="78" cy="108" rx="6" ry="3.5" fill="#e0866a" opacity=".35" />
