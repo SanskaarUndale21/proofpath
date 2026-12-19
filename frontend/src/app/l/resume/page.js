@@ -15,7 +15,7 @@ export default function Resume() {
   const { toast } = useUI()
   const lid = user.learner_id
   const [data, setData] = useState(null), [busy, setBusy] = useState(false), [err, setErr] = useState('')
-  const [paste, setPaste] = useState(false), [text, setText] = useState(''), [url, setUrl] = useState(''), [defend, setDefend] = useState(null)
+  const [certs, setCerts] = useState([]), [paste, setPaste] = useState(false), [text, setText] = useState(''), [url, setUrl] = useState(''), [defend, setDefend] = useState(null)
   const load = () => api.claims(lid).then(setData).catch(e => setErr(e.message))
   useEffect(() => { load() }, [])
 
@@ -24,13 +24,13 @@ export default function Resume() {
     try {
       if (file.size > 3e6) throw new Error('That file is over 3 MB. Export a smaller PDF or paste the text.')
       const r = await api.resume(lid, file.type === 'application/pdf' || file.name.endsWith('.pdf') ? { pdf_b64: await toB64(file) } : { text: await file.text() })
-      toast(`Found ${r.claims.length} skills and ${r.projects.length} projects`); await load()
+      toast(`Found ${r.claims.length} skills and ${r.projects.length} projects`); setCerts(r.certificates_claimed || []); await load()
       if (r.errors?.length) setErr(r.errors.join(' '))
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function sendText() {
     setBusy(true); setErr('')
-    try { const r = await api.resume(lid, { text }); toast(`Found ${r.claims.length} skills`); setPaste(false); await load() }
+    try { const r = await api.resume(lid, { text }); toast(`Found ${r.claims.length} skills`); setCerts(r.certificates_claimed || []); setPaste(false); await load() }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function addDoc(file) {
@@ -66,6 +66,9 @@ export default function Resume() {
         {paste && <><textarea style={{ marginTop: 10 }} value={text} onChange={e => setText(e.target.value)} placeholder="Paste your resume here" />
           <button className="btn block" disabled={busy || text.trim().length < 30} onClick={sendText}>Check my resume</button></>}
         {err && <p className="bad-t" style={{ marginBottom: 0 }}>{err}</p>}
+        {certs.length > 0 && <div className="note" style={{ marginTop: 10 }}>
+          <b>Certificates written in your resume without proof:</b> {certs.join('; ')}. A line of text cannot be checked.
+          Paste the issuer's verify link (Coursera, NPTEL, Credly and so on) below, or upload the certificate file, and we check it with the issuer.</div>}
       </div>
 
       {st.length > 0 && <>

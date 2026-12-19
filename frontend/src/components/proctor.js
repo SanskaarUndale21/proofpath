@@ -1,14 +1,16 @@
 'use client'
 // Interview proctoring. Everything runs on the device: video never leaves it, only counters are sent.
 // Signals are graded on the server and shown to the recruiter for review. Nothing auto-fails.
+// Anti-proxy: if the learner verified their identity (/l/verify-me), the live face is compared with the
+// enrolled template on the device every 60 s; a mismatch adds to face_mismatch.
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { MP_WASM } from './identity/face'
+import { useIdentityCheck } from './identity/useIdentityCheck'
 
-const MP_VER = '1.5.0'
-const MP_WASM = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/wasm`
 const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'
 
 const ZERO = { tab_hidden: 0, hidden_s: 0, blur: 0, blur_s: 0, fs_exits: 0, paste_blocked: 0, copy_blocked: 0, bulk_insert: 0, robotic_typing: 0,
-  devtools: 0, split_screen: 0, multi_screen: 0, no_face_s: 0, multi_face: 0, look_away_s: 0, camera_off: 0 }
+  devtools: 0, split_screen: 0, multi_screen: 0, no_face_s: 0, multi_face: 0, look_away_s: 0, camera_off: 0, face_mismatch: 0 }
 
 const MSG = {
   tab_hidden: 'You left the interview tab. This is recorded.',
@@ -23,6 +25,7 @@ const MSG = {
   multi_face: 'More than one face is visible.',
   no_face: 'We cannot see your face. Look at the camera.',
   look_away: 'Please look at the screen.',
+  face_mismatch: 'Your face did not match the one you verified. This is noted for review.',
 }
 
 // Face detector: the browser's own (Chrome on Android, light) or MediaPipe from the CDN.
@@ -56,7 +59,7 @@ function lookingAway(f) {
   return Math.abs(yaw) > 0.42 || pitch > 0.95 || pitch < 0.2
 }
 
-export function useProctor({ active, videoRef, camera }) {
+export function useProctor({ active, videoRef, camera, identityContext = 'interview', identityRef = null }) {
   const c = useRef({ ...ZERO })
   const [counts, setCounts] = useState({ ...ZERO })
   const [alert, setAlert] = useState(null)
@@ -170,7 +173,12 @@ export function useProctor({ active, videoRef, camera }) {
     },
   }
 
+  // Anti-proxy check against the enrolled face template (skipped when not enrolled or no camera).
+  const ident = useIdentityCheck({ active: active && camera, videoRef, context: identityContext, sessionRef: identityRef,
+    onResult: r => { if (r.result === 'flag') bump('face_mismatch') } })
+
   const enterFullscreen = () => document.documentElement.requestFullscreen?.().then(() => setLocked(l => l === 'fullscreen' ? null : l)).catch(() => {})
   const resume = () => { setLocked(null); if (document.fullscreenEnabled && !document.fullscreenElement) enterFullscreen() }
-  return { counts, report: () => Object.fromEntries(Object.entries(c.current).map(([k, v]) => [k, Math.round(v)])), alert, locked, resume, enterFullscreen, face, inputProps }
+  return { counts, report: () => Object.fromEntries(Object.entries(c.current).map(([k, v]) => [k, Math.round(v)])), alert, locked, resume, enterFullscreen, face, inputProps,
+    identity: ident.status, identityLast: ident.last }
 }

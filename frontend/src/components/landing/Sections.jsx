@@ -40,11 +40,11 @@ export function FieldList() {
 }
 
 const TALK = [
-  ['Meera', 'Your resume says you sized the wiring for a workshop. How long was the cable run?'],
+  ['Anna', 'Your resume says you sized the wiring for a workshop. How long was the cable run?'],
   ['You', 'About 40 metres, single phase, for a 3 kW motor.'],
-  ['Meera', 'Then what happens to the voltage drop, and what did you do about it?'],
+  ['Anna', 'Then what happens to the voltage drop, and what did you do about it?'],
   ['You', 'It grows with length, so I went one size up, to 4 square millimetres.'],
-  ['Meera', 'Good. Why not two sizes up?'],
+  ['Anna', 'Good. Why not two sizes up?'],
 ]
 
 export function InterviewDemo() {
@@ -60,7 +60,7 @@ export function InterviewDemo() {
         <span className="lp-face" aria-hidden="true">
           <svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" fill="var(--line2)" /><path d="M6 38c1.5-8 7-12 14-12s12.5 4 14 12" fill="var(--line2)" /></svg>
         </span>
-        <div><b>Meera</b><span className="lp-live">Speaking, follows up on your answer</span></div>
+        <div><b>Anna</b><span className="lp-live">Speaking, follows up on your answer</span></div>
         <span className="lp-bars" aria-hidden="true"><i /><i /><i /><i /><i /></span>
       </div>
       <div className="lp-lines" aria-live="off">

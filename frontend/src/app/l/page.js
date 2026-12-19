@@ -1,80 +1,121 @@
 'use client'
-// Learner Home: one next step, progress toward the job, skills, recent proof, recruiter signals, credential.
+// Learner Home: what to do now. Greeting, one next action, readiness for the job, invites and applications, recent proof.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import NextStep from '@/components/NextStep'
+import { FeedbackSummary } from '@/components/feedback/Feedback'
 import { Ring } from '@/components/Viz'
-import { Empty, Icon, SkelCard, SkillChip, useUI } from '@/components/ui'
+import { Empty, Icon, SkelCard, useUI } from '@/components/ui'
+import '@/components/path/path.css'
 
-const SRC = { items: 'bolt', task: 'book', interview: 'mic' }
+const SRC = { items: 'bolt', task: 'book', interview: 'mic', project: 'brief' }
+const SRC_NAME = { items: 'quick check', task: 'work task', interview: 'interview', project: 'project' }
+const STAGE = { applied: 'Applied', shortlisted: 'Shortlisted', interview: 'Interview', offer: 'Offer', hired: 'Hired', not_now: 'Not now' }
 
 export default function Home() {
   const t = useT()
   const { user } = useAuth()
   const { openSkill } = useUI()
-  const [h, setH] = useState(null), [err, setErr] = useState(false)
-  const load = () => { setErr(false); api.home(user.learner_id).then(setH).catch(() => setErr(true)) }
+  const [h, setH] = useState(null), [err, setErr] = useState(false), [apps, setApps] = useState([])
+  const load = () => {
+    setErr(false)
+    api.home(user.learner_id).then(setH).catch(() => setErr(true))
+    api.myApplications().then(setApps).catch(() => setApps([]))
+  }
   useEffect(load, [user.learner_id])
   if (err) return <Empty title="Can't reach ProofPath" body="Check your connection." action={<button className="btn" onClick={load}>Retry</button>} />
   if (!h) return <><SkelCard /><SkelCard /><SkelCard /></>
-  const s = h.streak
+  const s = h.streak, p = h.plan || {}
+  const invites = apps.filter(a => a.stage === 'interview')
+  const others = apps.filter(a => a.stage !== 'interview').slice(0, 3)
   return (
     <>
       <div className="hello">
-        <div style={{ flex: 1 }}><div className="kicker">{h.learner.role}</div><h1>{h.learner.name}</h1></div>
+        <div style={{ flex: 1 }}><div className="kicker">{h.learner.role}</div><h1>Hi {h.learner.name}</h1></div>
         {s.days > 0 && <span className="streakpill"><Icon n="flame" size={16} />{t('streak', { n: s.days })}</span>}
       </div>
 
+      {invites.map(a => (
+        <div key={a.id} className="hm-invite">
+          <b>{a.job.org} invited you to interview for {a.job.title}</b>
+          <span style={{ fontSize: 14 }}>Your proof score: {a.report?.proof_score ?? '-'}. The interview uses your own projects and resume.</span>
+          <Link className="btn" href={`/l/interview?app=${a.id}`}><Icon n="mic" size={18} /> Start the interview</Link>
+        </div>
+      ))}
+
       <NextStep n={h.next} alt={h.next.kind !== 'challenge' && <Link className="alt" href="/l/prove">{t('or')} {t('proveTitle').toLowerCase()}</Link>} />
 
-      <div className="card progress">
-        <Ring pct={h.ready_pct} size={92} />
-        <div style={{ flex: 1 }}>
-          <b>{t('skillsMet', { met: h.met, total: h.total })}</b>
-          <div className="muted" style={{ fontSize: 13 }}>{t('readyFor')} {h.learner.role}</div>
-          <div className="row" style={{ marginTop: 8, gap: 8 }}>
+      <div className="sec"><h3>Ready for the job</h3><span className="row" style={{ gap: 12 }}><Link href="/l/rank">Leaderboard</Link><Link href="/l/path">See your road</Link></span></div>
+      <Link href="/l/path" className="card hm-ready">
+        <Ring pct={h.ready_pct} size={84} />
+        <span className="b">
+          <b>{h.met} of {h.total} skills ready</b>
+          <span className="muted">
+            {h.total - h.met === 0 ? 'You meet every skill this job asks for.'
+              : `${h.total - h.met} to go${p.weeks ? `, about ${p.weeks} ${p.weeks === 1 ? 'week' : 'weeks'} at ${p.hours} h a week` : ''}.`}
+          </span>
+          {p.gaps?.length > 0 && <span className="hm-gaps"><span className="note">Next to learn:</span>{p.gaps.map(g => <span key={g} className="tag">{g}</span>)}</span>}
+          <span className="hm-week">
             <span className="wdots">{s.active_days.map((d, i) => <i key={i} className={d ? 'on' : ''} />)}</span>
-            <span className="note" style={{ fontSize: 11 }}>{s.week_minutes}/{s.goal_minutes} {t('min')} {t('thisWeek')}</span>
-          </div>
-        </div>
-      </div>
+            {s.week_minutes} of {s.goal_minutes} {t('min')} this week
+          </span>
+        </span>
+        <Icon n="arrow" size={18} />
+      </Link>
 
-      <div className="sec"><h3>{t('yourSkills')}</h3><Link href="/l/path">{t('tPath')}</Link></div>
-      <div className="hscroll">{h.skills.map(x => <SkillChip key={x.skill_id} s={x} onOpen={openSkill} />)}</div>
+      {/* slot: feedback summary (wired separately) */}
+      <div id="home-feedback-slot"><FeedbackSummary lid={user.learner_id} /></div>
+
+      {others.length > 0 && <>
+        <div className="sec"><h3>Your applications</h3><Link href="/l/jobs">All jobs</Link></div>
+        <div className="card hm-list">
+          {others.map(a => (
+            <Link key={a.id} href="/l/jobs">
+              <Icon n="brief" size={18} />
+              <span className="grow"><b>{a.job.title}</b><small>{a.job.org}, proof score {a.report?.proof_score ?? '-'}</small></span>
+              <span className={'tag ' + (a.stage === 'not_now' ? 'bad' : ['shortlisted', 'offer', 'hired'].includes(a.stage) ? 'ac' : '')}>{STAGE[a.stage] || a.stage}</span>
+            </Link>
+          ))}
+        </div>
+      </>}
 
       {h.signals.length > 0 && <>
         <div className="sec"><h3>{t('signals')}</h3></div>
-        {h.signals.map((g, i) => (
-          <div key={i} className="card" style={{ margin: '8px 0' }}>
-            <div className="spread"><b>{g.org}</b><span className={'tag ' + (g.decision === 'not_now' ? 'bad' : 'ok')}>{g.decision.replace('_', ' ')}</span></div>
-            {g.note && <div className="quote">{g.note}</div>}
-            {g.reasons.map((r, ri) => <button key={r.skill_id + ri} className="linkrow" onClick={() => openSkill(r.skill_id)}>
-              <span>{r.skill} <span className="tag ac">{t('addedToPlan')}</span></span><Icon n="arrow" size={16} /></button>)}
-          </div>
-        ))}
+        <div className="card hm-list">
+          {h.signals.map((g, i) => (
+            <div key={i}>
+              <span className="grow"><b>{g.org}</b><small>{g.note || (g.reasons.length ? `Asked you to improve ${g.reasons.map(r => r.skill).join(', ')}` : '')}</small></span>
+              <span className={'tag ' + (g.decision === 'not_now' ? 'bad' : 'ok')}>{g.decision.replace('_', ' ')}</span>
+            </div>
+          ))}
+        </div>
       </>}
 
       {h.recent.length > 0 && <>
         <div className="sec"><h3>{t('recentProof')}</h3><Link href="/l/proof">{t('tProof')}</Link></div>
-        {h.recent.map((e, i) => (
-          <button key={i} className="event" onClick={() => openSkill(e.skill_id)}>
-            <span className="ic"><Icon n={SRC[e.source] || 'check'} size={18} /></span>
-            <span style={{ flex: 1 }}>{e.skill} <span className="lvl" style={{ marginLeft: 6 }}>{e.level}</span><div className="sub">{e.source}, {e.at.slice(0, 10)}</div></span>
-          </button>
-        ))}
+        <div className="card hm-list">
+          {h.recent.slice(0, 3).map((e, i) => (
+            <button key={i} className="linkrow" style={{ padding: '12px 14px' }} onClick={() => openSkill(e.skill_id)}>
+              <Icon n={SRC[e.source] || 'check'} size={18} />
+              <span className="grow" style={{ textAlign: 'left' }}><b>{e.skill}, level {e.level}</b><small>{SRC_NAME[e.source] || e.source}, {e.at.slice(0, 10)}</small></span>
+              <Icon n="arrow" size={16} />
+            </button>
+          ))}
+        </div>
       </>}
 
-      <div className="sec"><h3>{t('credential')}</h3></div>
-      <Link href="/l/proof" className="card" style={{ display: 'flex', gap: 12, alignItems: 'center', color: 'inherit', textDecoration: 'none' }}>
-        <span className="ic" style={{ color: h.credential ? 'var(--ok)' : 'var(--dim)' }}><Icon n="shield" size={28} /></span>
-        <span style={{ flex: 1 }}>
-          <b>{h.credential ? t('credSigned', { date: h.credential.issued_at.slice(0, 10) }) : t('credNone')}</b>
-          {h.credential?.stale && <div className="ac-t" style={{ fontSize: 13 }}>{t('improvedSince', { n: h.credential.improved.length })}</div>}
-        </span>
-        <Icon n="arrow" size={18} />
+      <Link href="/l/proof" className="card hm-list" style={{ marginTop: 14, display: 'block' }}>
+        <div>
+          <span style={{ color: h.credential ? 'var(--ok)' : 'var(--dim)', display: 'inline-flex' }}><Icon n="shield" size={22} /></span>
+          <span className="grow">
+            <b>{h.credential ? t('credSigned', { date: h.credential.issued_at.slice(0, 10) }) : t('credNone')}</b>
+            {h.credential?.stale && <small>{t('improvedSince', { n: h.credential.improved.length })}</small>}
+          </span>
+          <Icon n="arrow" size={18} />
+        </div>
       </Link>
     </>
   )

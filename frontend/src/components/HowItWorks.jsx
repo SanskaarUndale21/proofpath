@@ -7,7 +7,7 @@ import { LazyMotion, m, AnimatePresence, useReducedMotion } from 'motion/react'
 const loadFeatures = () => import('./motionFeatures').then(r => r.default)
 const STEPS = [
   ['Prove', 'Adaptive challenges: build code from blocks, find the bug, spot the wrong row. Questions get harder or easier with every answer. Fresh numbers each time, so answers cannot be copied.', 'Rasch adaptive engine picks the most informative next task'],
-  ['Talk', 'Meera, an AI interviewer, asks you questions out loud in English, Hindi or Kannada and follows up on what you said. Answer by voice or typing.', 'Follow-ups follow a visible rule: probe the missing reason, example or trade-off'],
+  ['Talk', 'Anna, an AI interviewer, asks you questions out loud in English, Hindi or Kannada and follows up on what you said. Answer by voice or typing.', 'Follow-ups follow a visible rule: probe the missing reason, example or trade-off'],
   ['See why', 'Every skill level shows the exact evidence: which tasks, how hard, and the lines from your answer that earned it.', 'Scored on a public 0 to 4 rubric, cross-checked by two scorers'],
   ['Grow', 'A skill map shows your gaps against a real job, and a week-by-week plan of free resources in your language, sized to your data plan.', 'Prerequisite graph first, then the shortest path'],
   ['Get verified', 'A signed credential with a QR. Any employer checks it in seconds. Change one level and it turns red.', 'Ed25519 signature, evidence fingerprints, hash-chained history'],
@@ -26,7 +26,7 @@ function Prove() {
 function Talk() {
   return (
     <div className="scr">
-      <div className="scr-h"><b>Meera</b><span className="tag ok">listening</span></div>
+      <div className="scr-h"><b>Anna</b><span className="tag ok">listening</span></div>
       <div className="bub them" style={{ animationDelay: '0ms' }}>Why did you add a retry there?</div>
       <div className="bub me" style={{ animationDelay: '900ms' }}>Network drops on 2G, so the first call can fail.</div>
       <div className="bub them" style={{ animationDelay: '1900ms' }}>And if the server never answers?</div>

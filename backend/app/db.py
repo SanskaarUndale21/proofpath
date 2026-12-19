@@ -38,6 +38,8 @@ TABLES = [
     ("gh_cache", """key TEXT PRIMARY KEY, body TEXT, fetched_at REAL"""),
     ("jobs", """id TEXT PRIMARY KEY, recruiter_id TEXT, org TEXT, title TEXT, role_id TEXT, location TEXT, description TEXT,
       skills_json TEXT, keywords_json TEXT, status TEXT, created_at TEXT"""),
+    ("cred_codes", """code TEXT PRIMARY KEY, cred_id TEXT, created_at TEXT"""),
+    ("app_interviews", """app_id TEXT, interview_id TEXT, created_at TEXT"""),
     ("posts", """id TEXT PRIMARY KEY, author_id TEXT, org TEXT, kind TEXT, title TEXT, body TEXT, location TEXT, pay TEXT,
       deadline TEXT, job_id TEXT, created_at TEXT"""),
     ("post_likes", """post_id TEXT, user_id TEXT, created_at TEXT"""),

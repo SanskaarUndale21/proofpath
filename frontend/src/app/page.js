@@ -84,7 +84,7 @@ export default function Landing() {
       <section className="lp-sec lp-two">
         <div>
           <h2 className="lp-h2 sm">An interviewer that listens</h2>
-          <p className="lp-intro">Meera talks with you face to face, reads your resume and asks about the work you claim. Each follow-up comes from what you just said.</p>
+          <p className="lp-intro">Anna talks with you face to face, reads your resume and asks about the work you claim. Each follow-up comes from what you just said.</p>
           <InterviewDemo />
           <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/feed">See open jobs and internships</Link></p>
         </div>
@@ -113,7 +113,7 @@ export default function Landing() {
 
       <footer className="lp-foot">
         <span>ProofPath, fictional data only</span>
-        <span className="lp-foot-links"><Link href="/fairness">{t('fairness')}</Link><Link href="/verify">{t('verifyCred')}</Link></span>
+        <span className="lp-foot-links"><Link href="/how">How it works</Link><Link href="/fairness">{t('fairness')}</Link><Link href="/verify">{t('verifyCred')}</Link></span>
       </footer>
     </div>
   )

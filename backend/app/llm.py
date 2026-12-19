@@ -69,6 +69,16 @@ NEURAL = {  # (female, male) natural voices per language
 }
 
 
+# English: one US voice per interviewer, matching the face. Hindi and Kannada: the Indian voice of the same gender.
+PERSONA_EN = {"meera": "en-US-AvaNeural", "kavya": "en-US-EmmaNeural", "arjun": "en-US-AndrewNeural"}
+
+
+def persona_voice(lang: str, persona: str) -> str:
+    if lang == "en" and persona in PERSONA_EN:
+        return PERSONA_EN[persona]
+    return NEURAL.get(lang, NEURAL["en"])[1 if persona == "arjun" else 0]
+
+
 def _neural(text: str, lang: str, persona: str) -> tuple[bytes, str] | None:
     """Microsoft neural voices through edge-tts: no key, real Hindi and Kannada voices, about 1 to 2 s.
     Returns mp3 or None (then Gemini or OpenAI voice, then the device voice)."""
@@ -77,7 +87,7 @@ def _neural(text: str, lang: str, persona: str) -> tuple[bytes, str] | None:
     try:
         import asyncio
         import edge_tts
-        voice = NEURAL.get(lang, NEURAL["en"])[1 if persona == "arjun" else 0]
+        voice = persona_voice(lang, persona)
 
         async def go():
             buf = b""
@@ -163,5 +173,32 @@ def read_document(b64: str, mime: str, prompt: str) -> dict | None:
         r = httpx.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=40)
         r.raise_for_status()
         return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+    except Exception:
+        return None
+
+
+def complete_json_timed(system: str, user: str, timeout: float = 6.0, temperature: float = 0.4) -> dict | None:
+    """Like complete_json but with a hard time cap and some variety, for the live interviewer agent.
+    None on no key, timeout or bad JSON (the caller then uses its rule-based fallback)."""
+    if not config.llm_ready():
+        return None
+    try:
+        if config.LLM_PROVIDER == "openai":
+            r = httpx.post("https://api.openai.com/v1/chat/completions",
+                           headers={"Authorization": f"Bearer {config.OPENAI_API_KEY}"},
+                           json={"model": config.OPENAI_MODEL, "temperature": temperature,
+                                 "response_format": {"type": "json_object"},
+                                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
+                           timeout=timeout)
+            r.raise_for_status()
+            return json.loads(r.json()["choices"][0]["message"]["content"])
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODEL}:generateContent"
+        body = {"systemInstruction": {"parts": [{"text": system}]},
+                "contents": [{"role": "user", "parts": [{"text": user}]}],
+                "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"}}
+        r = httpx.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=timeout)
+        r.raise_for_status()
+        out = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+        return out if isinstance(out, dict) else None
     except Exception:
         return None

@@ -187,3 +187,42 @@ def score(task_id: str, text: str, lang: str = "en") -> dict:
     return {"score": s, "criteria": out.get("criteria", {}), "quotes": quotes,
             "reason": out.get("reason", ""), "scorer": f"llm:{config.LLM_PROVIDER}",
             "offline_score": off["score"], "needs_review": abs(s - off["score"]) >= 2}
+
+
+def offline_open(text: str, keys=()) -> dict:
+    """Deterministic rubric for open questions built from the candidate's own resume, projects and job.
+    Same criteria in every language: a real example, a reason, a check or trade-off, specific detail."""
+    t = text or ""
+    words = len(t.split())
+    low = t.lower()
+    if words < 8 or (words < 15 and any(x in low for x in NO_ATTEMPT)):
+        return {"score": 0 if words < 3 else min(1, words // 8), "criteria": {"example": False, "reasoning": False, "tradeoff_or_check": False, "specific": False},
+                "quotes": [], "reason": "Too short or no attempt yet (offline rubric).", "scorer": "offline"}
+    crit = {
+        "example": bool(re.search(r"\b(when|once|for example|in my|at my|i built|i made|i used|i fixed|i wrote|i handled|project|shop|college|internship|last (year|month|week))\b|जब|उदाहरण|मैंने|ನಾನು|ಉದಾಹರಣೆ", t, re.I)),
+        "reasoning": bool(re.search(r"because|so that|since|otherwise|reason|that is why|क्योंकि|ताकि|इसलिए|ಏಕೆಂದರೆ|ಆದ್ದರಿಂದ", t, re.I)),
+        "tradeoff_or_check": bool(re.search(r"check|test|verify|confirm|measur|instead|\bbut\b|however|trade|जाँच|जांच|टेस्ट|लेकिन|ಪರಿಶೀಲ|ಆದರೆ", t, re.I)),
+        "specific": bool(SPECIFIC.search(t)) or words >= 35 or any(k and k.lower() in low for k in keys),
+    }
+    sents = _sentences(t)
+    quotes = [x for x in sents if re.search(r"because|for example|i built|i used|i fixed|check|test|क्योंकि|ಏಕೆಂದರೆ", x, re.I)][:2] or sents[:1]
+    return {"score": max(1, min(4, sum(crit.values()))), "criteria": crit, "quotes": quotes,
+            "reason": "Shows: " + (", ".join(k.replace("_", " ") for k, v in crit.items() if v) or "basic attempt only") + " (offline rubric).",
+            "scorer": "offline"}
+
+
+def score_open(prompt: str, text: str, lang: str = "en", keys=(), context: str = "") -> dict:
+    """Scores an open question built from the candidate's own application (claims, projects, job).
+    Same 0-4 rubric and output shape as score(). LLM when available, offline rubric otherwise.
+    context: facts the question is about (job, resume line, project), never the learner's identity."""
+    t = text or ""
+    res = offline_open(t, keys)
+    off = res["score"]
+    out = llm.complete_json(SYSTEM, f"Task: {prompt}\n" + (f"Facts the question refers to: {context[:900]}\n" if context else "") + f"\nAnswer:\n{t}")
+    if out and isinstance(out.get("score"), int):
+        s = max(0, min(4, out["score"]))
+        from . import config
+        crit = out.get("criteria") if isinstance(out.get("criteria"), dict) else res["criteria"]
+        res = {"score": s, "criteria": crit, "quotes": [q for q in out.get("quotes", []) if isinstance(q, str) and q and q in t][:2],
+               "reason": out.get("reason", ""), "scorer": f"llm:{config.LLM_PROVIDER}", "offline_score": off, "needs_review": abs(s - off) >= 2}
+    return res

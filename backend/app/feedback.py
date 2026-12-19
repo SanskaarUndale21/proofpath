@@ -48,7 +48,8 @@ def learner_feedback(lid):
                 + (f"Focus next on {', '.join(r['skill'] for r in missing[:2])}." if missing else "You are job ready for this role."))
     return {"headline": headline, "ready_pct": g["ready_pct"], "skills": out,
             "from_recruiters": [{"org": r["org"], "decision": r["decision"], "reasons": db.loads(r["reasons_json"]) or [],
-                                 "note": r["note"], "at": r["created_at"]} for r in recs]}
+                                 "note": r["note"], "at": r["created_at"]} for r in recs],
+            "coach": "/l/feedback"}
 
 
 def give(learner_id, user, decision, reasons, note):
@@ -59,3 +60,9 @@ def give(learner_id, user, decision, reasons, note):
         c.execute("INSERT INTO feedback(learner_id,from_user,org,decision,reasons_json,note,created_at) VALUES(?,?,?,?,?,?,?)",
                   (learner_id, user["id"], user.get("org") or "Recruiter", decision, db.dumps(reasons), note[:500], db.now()))
     return {"ok": True}
+
+
+def coach_summary(lid, lang=None):
+    """Compact AI coach summary (headline + top action) for Home. Full report: coach.feedback / GET /api/learners/{lid}/coach."""
+    from . import coach
+    return coach.feedback(lid, lang=lang)["summary"]

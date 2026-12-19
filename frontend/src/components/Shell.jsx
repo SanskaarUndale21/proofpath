@@ -43,7 +43,7 @@ function PublicNav() {
 function TabBar({ tabs }) {
   const t = useT()
   const path = usePathname()
-  const active = href => href === '/l' || href === '/r' ? path === href : path.startsWith(href)
+  const active = href => href === '/l' || href === '/r' ? path === href : (path === href || path.startsWith(href + '/'))
   return (
     <nav className="tabbar" aria-label="Main">
       <Link href="/" className="rail-logo" aria-label="ProofPath"><Mark size={30} /></Link>

@@ -144,3 +144,29 @@ def test_resume_claims_project_check_and_defense(monkeypatch):
     assert c["projects"][0]["band"] == "verified" and "ravi-k" not in str(c["projects"])
     other, _ = _login("asha")
     assert client.post(f"/api/projects/{p['id']}/defense/start", headers=other).status_code == 403
+
+
+def test_road_path_tab():
+    h, u = _login("asha")
+    lid = u["learner_id"]
+    r = client.get(f"/api/learners/{lid}/road", headers=h)
+    assert r.status_code == 200
+    d = r.json()
+    s = d["summary"]
+    assert s["total"] == len([x for x in d["skills"] if x["required"]]) and s["ready"] + s["to_go"] == s["total"]
+    assert all(x["status"] in ("ready", "almost", "gap", "untested") for x in d["skills"])
+    if d["weeks"]:
+        assert d["next"] and d["next"]["resource"]["title"] and d["next"]["reason"]
+        assert sum(w["state"] == "now" for w in d["weeks"]) <= 1
+        # every skill still to learn gets exactly one checkpoint, in the week its last lesson sits
+        cps = [c["skill_id"] for w in d["weeks"] for c in w["checkpoints"]]
+        assert len(cps) == len(set(cps))
+    assert client.get(f"/api/learners/{lid}/road").status_code == 401
+    home = client.get(f"/api/learners/{lid}/home", headers=h).json()
+    assert home["plan"]["weeks"] == len(d["weeks"])
+
+
+def test_plain_why():
+    from app import journey
+    assert journey.plain_why("2 of 5 items correct, ability +0.21 (+/- 0.73), simulated history") == "2 of 5 questions right in earlier practice"
+    assert journey.plain_why("Task P5: rubric 3/4. Clear steps.").startswith("Work task scored 3 of 4")

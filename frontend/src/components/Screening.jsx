@@ -2,6 +2,7 @@
 // One application's verification report: the same view for the learner (what to fix) and the recruiter (why this rank).
 import Link from 'next/link'
 import { Icon, LevelDots } from '@/components/ui'
+import Trust from '@/components/recruit/Trust'
 
 export const REC = { shortlist: ['ok', 'Shortlist'], review: ['ac', 'Review'], not_yet: ['', 'Not yet'] }
 const BAND = { verified: ['ok', 'Verified'], needs_defense: ['ac', 'Needs defense'], unverified: ['bad', 'Not verified'] }
@@ -32,6 +33,9 @@ export default function Screening({ r, learner }) {
       <ul className="why">{r.why.map((w, i) => <li key={i}>{w}</li>)}</ul>
       {learner && r.next_steps?.length > 0 && <><div className="sec"><h3>Raise your score</h3></div>
         <ul className="why">{r.next_steps.map((w, i) => <li key={i}>{w}</li>)}</ul></>}
+
+      {r.trust && <><div className="sec"><h3>Trust</h3><span className="muted">{learner ? 'what a recruiter sees' : 'is the evidence honest'}</span></div>
+        <Trust t={r.trust} learner={learner} /></>}
 
       <div className="sec"><h3>Score breakdown</h3><span className="muted">weights 50, 25, 10, 15</span></div>
       <Bar label="Skills proven" value={r.skills.score} />

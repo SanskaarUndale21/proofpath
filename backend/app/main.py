@@ -1,6 +1,8 @@
 """FastAPI app: the API contract (docs/API.md). Owner: P1.
 Run from repo root: .venv/Scripts/uvicorn app.main:app --reload --app-dir backend
 """
+import re
+
 import httpx
 import uuid
 from contextlib import asynccontextmanager
@@ -187,6 +189,39 @@ def get_feedback(lid: str):
     return feedback.learner_feedback(lid)
 
 
+@app.get("/api/learners/{lid}/coach")
+def get_coach(lid: str, refresh: int = 0, lang: str | None = None, u=Depends(auth.current_user)):
+    """AI feedback report from all evidence (owner only). Cached by a hash of the facts; ?refresh=1 rewrites."""
+    _owner(lid, u)
+    from . import coach
+    return _404(coach.feedback, lid, bool(refresh), lang)
+
+
+@app.get("/api/reports/interview/{iid}")
+def get_interview_report(iid: str, lang: str | None = None, u=Depends(auth.current_user)):
+    """Printable interview report: the learner who took it, or the recruiter whose application it belongs to."""
+    from . import report
+    return _404(report.interview_report, iid, u, lang)
+
+
+@app.get("/api/leaderboard")
+def get_leaderboard(role: str | None = None, field: str | None = None, u=Depends(auth.require("learner"))):
+    """Proof-ranked leaderboard (blind codes, opt-out respected). Never uses college, marks or gender."""
+    from . import rank
+    return _404(rank.leaderboard, u["learner_id"], role, field)
+
+
+class RankVisibility(BaseModel):
+    hidden: bool
+
+
+@app.post("/api/learners/{lid}/rank-visibility")
+def post_rank_visibility(lid: str, b: RankVisibility, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    from . import rank
+    return _404(rank.set_hidden, lid, b.hidden)
+
+
 @app.get("/api/learners/{lid}/graph")
 def get_graph(lid: str, role: str | None = None):
     L = _learner(lid)
@@ -224,13 +259,43 @@ def assess_task(sid: str, b: TaskAnswer):
     return s
 
 
+# Interactive challenge (default, not multiple choice): build, flow, order, predict, fix, explain.
+from . import interactive  # noqa: E402
+from .schemas import InteractiveAnswer, InteractiveRun  # noqa: E402
+
+
+@app.post("/api/assess/i/start")
+def interactive_start(b: StartReq):
+    _learner(b.learner_id)
+    before = profile.levels(b.learner_id) if b.skills else None
+    return _404(interactive.start, b.learner_id, b.role_id, b.lang, b.skills, before)
+
+
+@app.post("/api/assess/i/{sid}/run")
+def interactive_run(sid: str, b: InteractiveRun):
+    return _404(interactive.run, sid, b.task_id)
+
+
+@app.post("/api/assess/i/{sid}/submit")
+def interactive_submit(sid: str, b: InteractiveAnswer):
+    return _404(interactive.submit, sid, b.model_dump())
+
+
+@app.get("/api/assess/i/bank")
+def interactive_bank():
+    return {"counts": interactive.bank_counts(), "total": len(interactive.BANK)}
+
+
 @app.post("/api/assess/{sid}/finish", response_model=Profile)
 def assess_finish(sid: str):
     row, state = _404(assess.session, sid)
     lid = row["learner_id"]
     if row["status"] != "done":
         snap = journey.snapshot(lid)
-        profile.evidence_from_session(lid, state)
+        if state.get("kind") == "interactive":
+            interactive.evidence(lid, state)
+        else:
+            profile.evidence_from_session(lid, state)
         state["current"] = None
         state["delta"] = journey.delta(lid, snap)
         assess._save(sid, state, status="done")
@@ -247,6 +312,7 @@ class IvStart(BaseModel):
     persona: str = "meera"
     length: str = "standard"
     style: str = "standard"
+    app_id: str | None = None
 
 
 class IvAnswer(BaseModel):
@@ -260,6 +326,9 @@ class IvAnswer(BaseModel):
 def interview_start(b: IvStart):
     L = _learner(b.learner_id)
     role = b.role_id or L["target_role"]
+    if b.app_id:
+        return _run(interview.start, b.learner_id, role, b.lang if b.lang in items.LANGS else "en", L["display_name"],
+                    b.persona, b.length, b.style, b.app_id)
     return _404(interview.start, b.learner_id, role, b.lang if b.lang in items.LANGS else "en", L["display_name"],
                 b.persona, b.length, b.style)
 
@@ -306,7 +375,13 @@ def tts(b: Speak):
         _TTS_CACHE.pop(next(iter(_TTS_CACHE)))
     _TTS_CACHE[key] = out
     audio, mime = out
-    return Response(content=audio, media_type=mime, headers={"Cache-Control": "public, max-age=86400"})
+    # no-store: this is a POST keyed by its body; a shared CDN cache keyed by URL served one clip for every sentence
+    return Response(content=audio, media_type=mime, headers={"Cache-Control": "no-store", "X-Voice": llm.persona_voice(b.lang, b.persona)})
+
+
+@app.get("/api/avatar/status")
+def avatar_status():
+    return {"enabled": bool(config.SIMLI_API_KEY)}
 
 
 class AvatarReq(BaseModel):
@@ -438,7 +513,16 @@ def post_resume(lid: str, b: ResumeIn, u=Depends(auth.current_user)):
             projects.append(claims.add_project(lid, "https://github.com/" + r, cl.get("github_user")))
         except Exception as e:
             errors.append(f"{r}: {e}")
-    return {**cl, "status": claims.claims_status(lid), "projects": projects, "errors": errors}
+    from . import proof
+    skip = re.compile(r"linkedin\.com/in/|github\.com/[^/]+/?$|twitter\.com|x\.com|instagram\.com|facebook\.com|mailto:", re.I)
+    for link in [l for l in cl.get("links", []) if not skip.search(l)][:4]:   # certificate verify links and project links in the resume
+        try:
+            projects.append(claims.add_project(lid, link))
+        except Exception as e:
+            errors.append(f"{link}: {e}")
+    unlinked = proof.cert_mentions(text)
+    return {**cl, "status": claims.claims_status(lid), "projects": projects, "errors": errors,
+            "certificates_claimed": unlinked}
 
 
 @app.get("/api/learners/{lid}/claims")
@@ -486,6 +570,13 @@ def defense_answer(pid: int, b: DefenseIn, u=Depends(auth.current_user)):
 def get_home(lid: str, u=Depends(auth.current_user)):
     _owner(lid, u)
     return _404(journey.home, lid)
+
+
+@app.get("/api/learners/{lid}/road")
+def get_road(lid: str, u=Depends(auth.current_user)):
+    """Path tab: gap vs the target job, the one next skill + resource, and the weekly plan."""
+    _owner(lid, u)
+    return _404(journey.road, lid)
 
 
 @app.get("/api/learners/{lid}/skills/{sid}")
@@ -550,6 +641,16 @@ def get_chain(cid: str):
 @app.post("/api/credentials/{cid}/revoke")
 def revoke(cid: str, u=Depends(auth.require("learner"))):
     return _404(credential.revoke, cid, u["learner_id"])
+
+
+@app.get("/api/credentials/{cid}/code")
+def credential_code(cid: str):
+    return {"code": _404(credential.code_for, cid)}
+
+
+@app.get("/api/verify/code/{code}")
+def credential_by_code(code: str):
+    return _404(credential.by_code, code)
 
 
 @app.post("/api/verify", response_model=VerifyResp)
@@ -694,6 +795,7 @@ def my_apps(u=Depends(auth.require("learner"))):
 @app.get("/api/jobs/{jid}/applicants")
 def job_applicants(jid: str, sort: str = "proof", u=Depends(auth.require("recruiter"))):
     j = _run(jobs.get_job, jid)
+    _404(jobs.check_owner, jid, u)   # only the recruiter who posted the job
     return {"job": j, "applicants": jobs.applicants(jid, sort)}
 
 
@@ -703,7 +805,41 @@ class AppStage(BaseModel):
 
 @app.post("/api/applications/{aid}/stage")
 def app_stage(aid: str, b: AppStage, u=Depends(auth.require("recruiter"))):
-    return _run(jobs.move, aid, b.stage)
+    _404(jobs.check_access, aid, u)
+    return _run(jobs.move, aid, b.stage, u["id"])
+
+
+@app.get("/api/applications/{aid}")
+def app_dossier(aid: str, u=Depends(auth.current_user)):
+    """Full dossier: trust, resume (redacted while blind), skill evidence, projects, interview transcript, timeline.
+    The recruiter who owns the job, or the learner who applied."""
+    return _404(jobs.dossier, aid, u)
+
+
+class DiscoverIn(BaseModel):
+    skills: list[RoleReq]
+    languages: list[str] = []
+    field: str | None = None
+    verified_only: bool = False
+    min_growth: int | None = None
+    limit: int = Field(default=30, ge=1, le=100)
+
+
+@app.post("/api/recruiter/discover")
+def recruiter_discover(b: DiscoverIn, u=Depends(auth.require("recruiter"))):
+    """Discover learners by proven skill level filters. Blind, ranked by proof only."""
+    return recruiter.discover([s.model_dump() for s in b.skills], b.languages or None, b.field, b.verified_only, b.min_growth, b.limit)
+
+
+@app.get("/api/recruiter/cohort")
+def recruiter_cohort(u=Depends(auth.require("recruiter"))):
+    """Institution view for a placement cell: readiness, missing skills, growth, who is ready for which open job."""
+    return recruiter.cohort()
+
+
+@app.get("/api/recruiter/growth/{lid}")
+def recruiter_growth(lid: str, u=Depends(auth.require("recruiter"))):
+    return _404(recruiter.growth, lid)
 
 
 @app.get("/api/recruiter/pipeline")
@@ -761,3 +897,49 @@ def fairness_report():
     return fairness.report()
 
 
+
+
+# ---------- identity check (on device; server keeps only a numeric template and check results) ----------
+from . import identity  # noqa: E402
+
+
+class IdEnroll(BaseModel):
+    template: str = Field(min_length=10, max_length=4000)
+    liveness: dict = {}
+    consent: bool = False
+
+
+class IdCheck(BaseModel):
+    context: str = Field(pattern="^(interview|assess|challenge)$")
+    ref: str | None = Field(None, max_length=64)
+    similarity: float | None = Field(None, ge=0, le=1)
+    digest: str = Field(min_length=64, max_length=64)
+
+
+@app.get("/api/identity/me")
+def identity_me(u=Depends(auth.require("learner"))):
+    """Status plus the template, for the learner's own device to compare against."""
+    t = identity.template(u["learner_id"])
+    return {**identity.status(u["learner_id"]), "template": t["template"] if t else None}
+
+
+@app.post("/api/identity/enroll")
+def identity_enroll(b: IdEnroll, u=Depends(auth.require("learner"))):
+    return _404(identity.enroll, u["learner_id"], b.template, b.liveness, b.consent)
+
+
+@app.post("/api/identity/check")
+def identity_check(b: IdCheck, u=Depends(auth.require("learner"))):
+    return _404(identity.check, u["learner_id"], b.context, b.similarity, b.digest, b.ref)
+
+
+@app.delete("/api/identity/me")
+def identity_delete(u=Depends(auth.require("learner"))):
+    return identity.delete(u["learner_id"])
+
+
+@app.get("/api/identity/status/{lid}")
+def identity_status(lid: str):
+    """Public integrity signal: checked or not, dates and counts. No template, no face data."""
+    _learner(lid)
+    return identity.summary(lid)

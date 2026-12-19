@@ -67,11 +67,15 @@ def roadmap(gap: dict, lang="en", weekly_hours=6, connectivity="patchy", priorit
             used.add(x["resource_id"])
             item = {"resource_id": x["resource_id"], "title": x["title"], "skill_id": sid,
                     "minutes": x["minutes"], "language": x["language"], "data_use": x["data_use"],
-                    "why": f"{x['language']}, {x['data_use']} data, teaches up to level {x['teaches_up_to_level']}"}
+                    "why": (f"{x['why']}. " if x.get("why") else "")
+                           + f"{x['language']}, {x['data_use']} data, teaches up to level {x['teaches_up_to_level']}",
+                    "url": x.get("url", ""), "provider": x.get("provider", ""),
+                    "kind": x.get("kind", "") or x.get("type", ""), "note": x.get("why", ""), "level": lvl}
         else:
             item = {"resource_id": "practice", "title": f"Practice task: {data.skills()[sid]['name']} level {lvl}",
                     "skill_id": sid, "minutes": 60, "language": pref, "data_use": "low",
-                    "why": "No free resource in kit, use ProofPath practice task"}
+                    "why": "No free resource in kit, use ProofPath practice task",
+                    "url": "", "provider": "ProofPath", "kind": "practice", "note": "", "level": lvl}
         item["done"] = item["resource_id"] in done
         if sid in priority:
             item["requested_by"] = priority[sid]

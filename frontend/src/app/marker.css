@@ -295,3 +295,9 @@ pre.mini { margin: 4px 0; font-size: 15px; line-height: 1.9; } .mini .ln { displ
 .spin { border-top-color: var(--tx); }
 .cv-node, .cv-part, .cv-search, .cv-select, .cv-root .react-flow__controls { border-radius: 4px; border-color: var(--tx); }
 .cv-node { border-width: 1.5px; }
+
+/* 9 digit verify code */
+.vcode { font-family: var(--display); font-size: clamp(30px, 8vw, 44px); letter-spacing: .08em; font-weight: 800;
+  display: inline-block; margin: 4px auto 8px; padding: 6px 14px; background: var(--mk); color: var(--onmk); border: 1.5px solid var(--tx); border-radius: var(--r); }
+.codebox { display: flex; gap: 8px; margin: 14px 0 6px; }
+.codebox input { flex: 1; font-family: var(--display); font-size: 26px; letter-spacing: .12em; text-align: center; padding: 10px; }

@@ -8,6 +8,7 @@ import { useT } from '@/lib/i18n'
 import { Spark } from '@/components/Viz'
 import IntegrityGrid from '@/components/Integrity'
 import { Icon, LevelDots, Sheet, SkelCard, useUI } from '@/components/ui'
+import Growth from '@/components/recruit/Growth'
 
 const STAGES = [['shortlisted', 'shortlist'], ['interview', 'invite'], ['hired', 'Hired'], ['not_now', 'notNow']]
 
@@ -45,7 +46,8 @@ export default function Candidate() {
       {v && <details style={{ margin: '6px 0' }}><summary className="note" style={{ cursor: 'pointer' }}>{v.checks.length} checks</summary>
         {v.checks.map(x => <div key={x.name} className={'check ' + (x.ok ? 'ok' : 'bad')}><span className="dot"><Icon n={x.ok ? 'tick' : 'x'} size={14} /></span><div><b>{x.name}</b><div className="muted">{x.detail}</div></div></div>)}</details>}
 
-      {totals.length > 1 && <div className="card spread"><div><div className="cap">{t('growth')}</div><b>{totals[0]} {totals[totals.length - 1]}</b> <span className="note">total level</span></div><Spark points={totals} /></div>}
+      {c.growth ? <div style={{ marginTop: 12 }}><Growth g={c.growth} title={t('growth')} /></div>
+        : totals.length > 1 && <div className="card spread"><div><div className="cap">{t('growth')}</div><b>{totals[0]} {totals[totals.length - 1]}</b> <span className="note">total level</span></div><Spark points={totals} /></div>}
 
       <div className="sec"><h3>Proven skills</h3></div>
       {c.skills.map(s => (

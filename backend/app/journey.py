@@ -1,6 +1,7 @@
 """The learner journey: one call for Home, one for the Skill sheet, progress + streaks.
 Ties profile, gap, roadmap, feedback and credential into a single next-best-step.
 Rules are explicit and ordered (see docs/PRODUCT_PLAN.md), so "why this step" is always explainable."""
+import re
 from datetime import datetime, timedelta, timezone
 
 from . import credential, data, db, feedback, gap, items, labs, profile
@@ -54,6 +55,9 @@ def plan(lid, L=None, levels=None):
     L = L or _learner(lid)
     levels = profile.levels(lid) if levels is None else levels
     g = gap.compute(levels, L["target_role"])
+    required = {r["skill_id"] for r in g["rows"] if not r["prereq_of"]}
+    # a skill that is both a prerequisite and required is planned once, at the required level
+    g["rows"] = [r for r in g["rows"] if not r["prereq_of"] or r["skill_id"] not in required]
     done = {p["ref"] for p in _progress(lid) if p["kind"] == "lesson"}
     return g, gap.roadmap(g, L["lang"], L["weekly_hours"] or 6, L["connectivity"] or "patchy",
                           priority=priority_skills(lid), done=done)
@@ -80,7 +84,8 @@ def _lesson_for(sid, rm):
         for it in w["items"]:
             if it["skill_id"] == sid and not it.get("done"):
                 return {"ref": it["resource_id"], "title": it["title"], "minutes": min(it["minutes"], 60),
-                        "week": w["week"], "language": it["language"]}
+                        "week": w["week"], "language": it["language"], "url": it.get("url", ""),
+                        "provider": it.get("provider", ""), "res_kind": it.get("kind", "")}
     return {"ref": "practice", "title": f"Practice: {data.skills()[sid]['name']}", "minutes": LESSON_MIN, "week": None}
 
 
@@ -179,6 +184,8 @@ def home(lid):
                         "role": data.roles()[L["target_role"]]["title"]},
             "next": nxt, "ready_pct": g["ready_pct"], "met": sum(r["status"] == "met" for r in req), "total": len(req),
             "streak": st, "skills": skills, "recent": recent, "signals": _signals(lid)[:3], "credential": cred,
+            "plan": {"weeks": len(rm["weeks"]), "hours": L["weekly_hours"] or 6,
+                     "gaps": _learn_order(g, rm)[:3], "untested": sum(r["status"] == "unassessed" for r in req)},
             "week": {"week": w["week"], "done": sum(i.get("done", False) for i in w["items"]), "total": len(w["items"])} if w else None}
 
 
@@ -204,7 +211,8 @@ def skill(lid, sid):
     res = sorted((r for r in data.resources() if r["skill_id"] == sid),
                  key=lambda x: (x["language"] != pref, x["language"] != "English", x["data_use"] != "low", x["minutes"]))
     lessons = [{"ref": r["resource_id"], "title": r["title"], "minutes": r["minutes"], "language": r["language"],
-                "data_use": r["data_use"], "type": r["type"], "up_to": r["teaches_up_to_level"], "done": r["resource_id"] in done}
+                "data_use": r["data_use"], "type": r["type"], "up_to": r["teaches_up_to_level"], "done": r["resource_id"] in done,
+                "url": r.get("url", ""), "provider": r.get("provider", ""), "kind": r.get("kind", ""), "why": r.get("why", "")}
                for r in res[:5]]
     week = next((w["week"] for w in rm["weeks"] for it in w["items"] if it["skill_id"] == sid), None)
     tips = [feedback.TIP[s["level"] if s else 0]]
@@ -246,3 +254,142 @@ def delta(lid, before):
     changed.sort(key=lambda x: x["from"] - x["to"])
     h = home(lid)
     return {"changed": changed, "ready_pct": {"from": before["ready"], "to": after["ready"]}, "next": h["next"]}
+
+
+# ---------- Path tab: "your road to the job" in one call ----------
+_RE_ITEMS = re.compile(r"(\d+) of (\d+) (?:adaptive )?items correct")
+_RE_RUBRIC = re.compile(r"^(Interview task|Task) [A-Z]?\d+: rubric (\d)/4[^.]*\.\s*")
+
+
+def plain_why(text):
+    """Evidence detail -> one plain line a learner understands (no theta, no task codes)."""
+    t = (text or "").strip()
+    if not t:
+        return ""
+    m = _RE_ITEMS.search(t)
+    if m:
+        extra = t.split(")", 1)[1].strip() if ")" in t else ""
+        line = f"{m.group(1)} of {m.group(2)} questions right"
+        if "field practice" in t or "simulated" in t:
+            line += " in earlier practice"
+        return line + (f". {extra}" if extra and "simulated" not in extra else "")
+    m = _RE_RUBRIC.match(t)
+    if m:
+        who = "Interview answer" if m.group(1).startswith("Interview") else "Work task"
+        rest = t[m.end():].strip()
+        rest = rest.replace("Shows: ", "")
+        return f"{who} scored {m.group(2)} of 4" + (f": {rest[0].lower() + rest[1:]}" if rest else "")
+    if t.startswith("level ") and "simulated" in t:
+        return "Earlier practice checks put you at " + t.split(" from")[0]
+    return t.replace(", simulated history", "")
+
+
+CAN_DO = {1: "follow a guided example with help",
+          2: "finish a normal task alone, with a few slips",
+          3: "handle new variations, explain your choices and fix your own mistakes",
+          4: "design, teach others and handle hard cases"}
+
+
+def _status(have, need, tested):
+    if not tested:
+        return "untested"
+    if have >= need:
+        return "ready"
+    return "almost" if have == need - 1 and have > 0 else "gap"
+
+
+def _learn_order(g, rm):
+    """Skill names still to learn, in the order the plan teaches them (prerequisites first)."""
+    sk = data.skills()
+    seen = []
+    for w in rm["weeks"]:
+        for it in w["items"]:
+            if it["skill_id"] not in seen:
+                seen.append(it["skill_id"])
+    rest = [r["skill_id"] for r in g["rows"] if r["status"] != "met" and r["skill_id"] not in seen]
+    return [sk[s]["name"] for s in seen + list(dict.fromkeys(rest))]
+
+
+def road(lid):
+    """Everything the Path tab needs: where I am vs the job, the one next thing, and the weekly plan."""
+    L = _learner(lid)
+    prof = profile.build(lid)
+    levels = {s["skill_id"]: s["level"] for s in prof["skills"]}
+    why = {s["skill_id"]: s["why"] for s in prof["skills"]}
+    g, rm = plan(lid, L, levels)
+    sk = data.skills()
+    role = data.roles()[L["target_role"]]
+    fld = data.field_of_role(L["target_role"])
+    pri = priority_skills(lid)
+
+    rows = {}
+    for r in g["rows"]:  # keep the required row when a skill is both prerequisite and required
+        if r["skill_id"] not in rows or not r["prereq_of"]:
+            rows[r["skill_id"]] = r
+    order = {}
+    week_of, last_week = {}, {}
+    for w in rm["weeks"]:
+        for it in w["items"]:
+            order.setdefault(it["skill_id"], len(order))
+            week_of.setdefault(it["skill_id"], w["week"])
+            last_week[it["skill_id"]] = w["week"]
+    skills = []
+    for sid, r in rows.items():
+        ev = [x for x in why.get(sid, [])]
+        real = [x for x in ev if x["source"] != "seed"]
+        line = plain_why((real or ev)[0]["detail"]) if ev else ""
+        st = _status(r["have"], r["need"], sid in levels)
+        skills.append({"skill_id": sid, "skill": r["skill"], "have": r["have"], "need": r["need"], "status": st,
+                       "why": line, "sources": len(ev), "required": not r["prereq_of"],
+                       "prereq_of": [sk[p]["name"] for p in r["prereq_of"]],
+                       "week": week_of.get(sid), "asked_by": pri.get(sid)})
+    skills.sort(key=lambda x: (x["status"] == "ready", order.get(x["skill_id"], 99), x["skill"]))
+    req = [x for x in skills if x["required"]]
+    ready = sum(x["status"] == "ready" for x in req)
+
+    # weeks: mark past / current, add checkpoints where a skill's last lesson sits
+    cur = next((w["week"] for w in rm["weeks"] if not all(i.get("done") for i in w["items"])), None)
+    weeks = []
+    for w in rm["weeks"]:
+        ends = [s for s in dict.fromkeys(i["skill_id"] for i in w["items"]) if last_week.get(s) == w["week"]]
+        top = {}
+        for i in w["items"]:
+            top[i["skill_id"]] = max(top.get(i["skill_id"], 0), i.get("level") or 1)
+        weeks.append({"week": w["week"], "minutes": w["minutes"],
+                      "after": [{"skill_id": s, "skill": sk[s]["name"], "level": lv, "can": CAN_DO.get(lv, "")} for s, lv in top.items()],
+                      "state": "done" if cur is None or w["week"] < cur else ("now" if w["week"] == cur else "later"),
+                      "skills": [{"skill_id": s, "skill": sk[s]["name"]} for s in dict.fromkeys(i["skill_id"] for i in w["items"])],
+                      "items": w["items"],
+                      "checkpoints": [{"skill_id": s, "skill": sk[s]["name"]} for s in ends]})
+
+    nxt = None
+    item = next((i for w in rm["weeks"] for i in w["items"] if not i.get("done")), None)
+    if item:
+        sid = item["skill_id"]
+        row = rows.get(sid) or {"have": levels.get(sid, 0), "need": 1, "prereq_of": []}
+        deps = [x["skill"] for x in skills if x["status"] != "ready" and sid in [p for p in sk[x["skill_id"]]["prereqs"]]]
+        if pri.get(sid):
+            reason = f"{pri[sid]} asked for this skill when they reviewed your proof."
+        elif deps:
+            reason = f"Learn this first: {', '.join(deps[:2])} builds on it."
+        elif sid not in levels:
+            reason = f"Not tested yet and the job needs level {row['need']}. Learn it, or take the 3 minute check if you already know it."
+        else:
+            reason = f"You are at level {row['have']}, the job needs {row['need']}. It is the first gap in your learning order."
+        others = [{k: r.get(k) for k in ("resource_id", "title", "url", "provider", "kind", "minutes", "language", "data_use", "why")}
+                  for r in data.resources() if r["skill_id"] == sid and r["resource_id"] != item["resource_id"] and r.get("url")][:2]
+        nxt = {"skill_id": sid, "skill": sk[sid]["name"], "have": row["have"], "need": row["need"],
+               "tested": sid in levels, "reason": reason, "week": week_of.get(sid), "resource": item, "more": others,
+               "after": CAN_DO.get(item.get("level") or 1, "")}
+
+    hrs = L["weekly_hours"] or 6
+    return {"learner": {"id": lid, "name": L["display_name"], "role_id": L["target_role"], "role": role["title"],
+                        "field": fld["id"] if fld else None, "field_name": fld["name"] if fld else None,
+                        "weekly_hours": hrs, "lang": L["lang"]},
+            "summary": {"ready": ready, "total": len(req), "to_go": len(req) - ready,
+                        "untested": sum(x["status"] == "untested" for x in req),
+                        "weeks": len(rm["weeks"]), "hours": hrs,
+                        "minutes": sum(w["minutes"] for w in rm["weeks"]),
+                        "done_items": sum(i.get("done", False) for w in rm["weeks"] for i in w["items"]),
+                        "items": sum(len(w["items"]) for w in rm["weeks"])},
+            "skills": skills, "next": nxt, "weeks": weeks, "current_week": cur}

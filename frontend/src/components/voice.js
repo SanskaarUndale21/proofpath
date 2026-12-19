@@ -10,13 +10,40 @@ import { api } from '@/lib/api'
 import { SPEECH_LANG } from '@/lib/i18n'
 
 let ctx = null
-const audioCtx = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)())
-let cloudOffUntil = 0
+export const audioCtx = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)())
 
-// The real-time avatar registers a sink here: (AudioBuffer) => Promise that resolves when the face has said it.
-let sink = null
-export const setAvatarSink = fn => { sink = fn }
+// The real-time avatar registers a sink: (AudioBuffer, AudioContext) => Promise resolved when the face has said it,
+// and a clear function that stops what the face is saying (barge-in). The sink owns the one audible path:
+// the avatar's own WebRTC audio, or (if that cannot play) the same clip played here with the face's audio muted.
+let sink = null, sinkClear = null
+export const setAvatarSink = (fn, clear = null) => { sink = fn; sinkClear = fn ? clear : null }
 export const hasAvatarSink = () => !!sink
+
+// Which path made each sound: 'simli' | 'local' | 'local+lips' | 'device' | 'none'. For debugging and tests.
+export function voiceLog(path, extra = {}) {
+  const e = { path, at: Date.now(), ...extra }
+  try { (window.__voiceLog ||= []).push(e); console.info('[voice]', path, JSON.stringify(extra)) } catch { }
+}
+
+// Neural clips are cached by (text, lang, persona): fillers and repeats play instantly.
+const clipCache = new Map()
+async function fetchClip(text, lang, persona, ms = 9000) {
+  const key = lang + '|' + persona + '|' + text
+  if (clipCache.has(key)) return clipCache.get(key)
+  const p = (async () => {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), ms)
+    try {
+      const r = await api.tts({ text, lang, persona }, ctl.signal)
+      if (r.status !== 200) throw new Error('no cloud voice ' + r.status)
+      return await audioCtx().decodeAudioData(await r.arrayBuffer())
+    } finally { clearTimeout(to) }
+  })()
+  clipCache.set(key, p)
+  p.catch(() => clipCache.delete(key))
+  if (clipCache.size > 80) clipCache.delete(clipCache.keys().next().value)
+  return p
+}
+export const prefetchVoice = (text, lang, persona) => sentences(text).forEach(s => fetchClip(s, lang, persona).catch(() => {}))
 
 // Call from a click handler (a user gesture) before the room opens, or the first question plays silently.
 export function unlockAudio() {
@@ -63,25 +90,17 @@ export async function pickVoice(lang, gender) {
 
 export function useSpeaker(lang, persona = 'meera') {
   const [open, setOpen] = useState(0), [wide, setWide] = useState(.5), [speaking, setSpeaking] = useState(false)
-  const [noVoice, setNoVoice] = useState(false)
+  const [noVoice, setNoVoice] = useState(false), [deviceVoice, setDeviceVoice] = useState(false)
   const raf = useRef(0), src = useRef(null), stopped = useRef(false)
   const gender = persona === 'arjun' ? 'm' : 'f'
   useEffect(() => () => { cancelAnimationFrame(raf.current); window.speechSynthesis?.cancel(); try { src.current?.stop() } catch { } }, [])
 
   async function cloud(parts) {
-    if (Date.now() < cloudOffUntil) return false
     const ac = audioCtx(); await ac.resume()
-    const fetchOne = async t => {
-      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 7000)
-      try {
-        const r = await api.tts({ text: t, lang, persona }, ctl.signal)
-        if (r.status !== 200) throw new Error('no cloud voice')
-        return await ac.decodeAudioData(await r.arrayBuffer())
-      } finally { clearTimeout(to) }
-    }
-    const jobs = parts.map(fetchOne)   // fetch all sentences at once, play in order
-    let first
-    try { first = await jobs[0] } catch { cloudOffUntil = Date.now() + 120000; jobs.forEach(j => j.catch(() => {})); return false }
+    const get = async t => { try { return await fetchClip(t, lang, persona) } catch { return await fetchClip(t, lang, persona, 12000) } }  // one retry
+    const jobs = parts.map(get)   // fetch all sentences at once, play in order
+    jobs.forEach(j => j.catch(() => {}))
+    try { await jobs[0] } catch (e) { voiceLog('tts-failed', { err: String(e?.message || e) }); return false }
     const an = ac.createAnalyser(); an.fftSize = 1024; an.connect(ac.destination)
     const td = new Uint8Array(an.fftSize), fd = new Uint8Array(an.frequencyBinCount)
     let sm = 0
@@ -96,8 +115,12 @@ export function useSpeaker(lang, persona = 'meera') {
     tick()
     for (let i = 0; i < jobs.length && !stopped.current; i++) {
       let buf
-      try { buf = i === 0 ? first : await jobs[i] } catch { cloudOffUntil = Date.now() + 120000; await device(parts.slice(i)); break }
-      if (sink) { try { await sink(buf); continue } catch { /* avatar dropped: play locally */ } }
+      try { buf = await jobs[i] } catch { voiceLog('tts-failed', { sentence: i }); continue }   // skip a sentence, never switch voices mid-question
+      if (stopped.current) break
+      if (sink) {
+        try { await sink(buf, ac, i === jobs.length - 1); continue } catch (e) { voiceLog('sink-failed', { err: String(e?.message || e) }) }
+      }
+      voiceLog('local', { secs: +buf.duration.toFixed(2) })
       await new Promise(res => { const s = ac.createBufferSource(); s.buffer = buf; s.connect(an); s.onended = res; src.current = s; s.start() })
     }
     return true
@@ -105,6 +128,7 @@ export function useSpeaker(lang, persona = 'meera') {
 
   async function device(parts) {
     const ss = window.speechSynthesis
+    setDeviceVoice(true); voiceLog('device', { n: parts.length })
     const v = await pickVoice(lang, gender)
     if (!ss || (!v && lang !== 'en')) { setNoVoice(true); await new Promise(r => setTimeout(r, Math.min(9000, parts.join(' ').length * 60))); return }
     let wordAt = 0, t0 = performance.now()
@@ -133,12 +157,23 @@ export function useSpeaker(lang, persona = 'meera') {
     stopped.current = false; setSpeaking(true)
     window.speechSynthesis?.cancel()
     const parts = sentences(text)
-    try { if (!(await cloud(parts))) await device(parts) }
+    try {
+      if (!(await cloud(parts)) && !stopped.current) {
+        // The avatar is live: never put a second, robotic voice over its face. Captions carry the question instead.
+        if (sink) { setNoVoice(true); voiceLog('none', { why: 'tts failed while avatar live' }); await new Promise(r => setTimeout(r, Math.min(6000, text.length * 45))) }
+        else await device(parts)
+      }
+    }
     catch { /* never block the interview on audio */ }
     finally { cancelAnimationFrame(raf.current); setOpen(0); setSpeaking(false) }
   }, [lang, persona])
-  const stop = () => { stopped.current = true; window.speechSynthesis?.cancel(); try { src.current?.stop() } catch { } cancelAnimationFrame(raf.current); setOpen(0); setSpeaking(false) }
-  return { say, stop, open, wide, speaking, noVoice }
+  const stop = () => {
+    stopped.current = true; window.speechSynthesis?.cancel(); try { src.current?.stop() } catch { }
+    try { sinkClear?.() } catch { }
+    cancelAnimationFrame(raf.current); setOpen(0); setSpeaking(false)
+  }
+  const prefetch = useCallback(text => prefetchVoice(text, lang, persona), [lang, persona])
+  return { say, stop, prefetch, open, wide, speaking, noVoice, deviceVoice }
 }
 
 const blobToB64 = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(b) })
@@ -241,4 +276,32 @@ export const MIC_ERR = {
   blocked: 'Microphone is blocked. Tap the lock icon in the address bar, allow the microphone, then tap the mic button again. Or type your answer.',
   nomic: 'No microphone found. Plug one in or type your answer.',
   server: 'Could not turn speech into text just now. Try again or type your answer.',
+}
+
+// Barge-in: while the interviewer speaks, listen with echo cancellation; sustained speech from the candidate
+// (louder than the echo floor for ~350 ms) stops the interviewer so they can answer. Off unless active.
+export function useBargeIn(active, onSpeech) {
+  const cb = useRef(onSpeech); cb.current = onSpeech
+  useEffect(() => {
+    if (!active || !navigator.mediaDevices?.getUserMedia) return
+    let stream, raf = 0, dead = false, loudSince = 0, floor = 0, n = 0
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } }).then(s => {
+      if (dead) { s.getTracks().forEach(t => t.stop()); return }
+      stream = s
+      const ac = audioCtx(), srcN = ac.createMediaStreamSource(s), an = ac.createAnalyser(); an.fftSize = 512; srcN.connect(an)
+      const td = new Uint8Array(an.fftSize)
+      const loop = () => {
+        if (dead) return
+        an.getByteTimeDomainData(td); let e = 0; for (const v of td) e += ((v - 128) / 128) ** 2
+        const lvl = Math.sqrt(e / td.length)
+        if (n < 20) { floor = Math.max(floor, lvl); n++ }          // first ~300 ms: learn the room and echo floor
+        const now = performance.now()
+        if (n >= 20 && lvl > Math.max(.06, floor * 2.5)) { loudSince ||= now; if (now - loudSince > 350) { loudSince = 0; voiceLog('barge-in', { lvl: +lvl.toFixed(3) }); cb.current?.(); return } }
+        else loudSince = 0
+        raf = requestAnimationFrame(loop)
+      }
+      loop()
+    }).catch(() => { })
+    return () => { dead = true; cancelAnimationFrame(raf); stream?.getTracks().forEach(t => t.stop()) }
+  }, [active])
 }

@@ -64,7 +64,7 @@ class LearnerSummary(BaseModel):
 
 
 class Evidence(BaseModel):
-    source: Literal["items", "task", "seed", "interview"]
+    source: Literal["items", "task", "seed", "interview", "interactive"]
     detail: str
     level: int
     quotes: list[str] = []
@@ -145,6 +145,22 @@ class Answer(BaseModel):
     tab_switches: int = 0
 
 
+class InteractiveRun(BaseModel):
+    task_id: str
+
+
+class InteractiveAnswer(BaseModel):
+    """What the learner built: a graph, an order, flow links, a number, a tapped line and fix, or a written answer.
+    The server grades it; the client never sends a verdict."""
+    task_id: str
+    answer: dict = {}
+    ms: int = 0
+    paste: bool = False
+    tab_switches: int = 0
+    runs: int = 0
+    offline: bool = False
+
+
 class AnswerResp(BaseModel):
     correct: bool
     item: Optional[Item]
@@ -204,6 +220,8 @@ class RoadmapItem(BaseModel):
     language: str
     data_use: str
     why: str
+    url: str = ""
+    provider: str = ""
     done: bool = False
     requested_by: str | None = None
 

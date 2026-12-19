@@ -198,3 +198,32 @@ def latest_id(lid):
         r = c.execute("SELECT id FROM credentials WHERE learner_id=? AND revoked=0 ORDER BY created_at DESC LIMIT 1",
                       (lid,)).fetchone()
     return r["id"] if r else None
+
+
+
+def code_for(cred_id: str) -> str:
+    """Short 9 digit verify code for a credential (one per credential, created on first ask).
+    The code only points to the stored, signed credential: the checks still run on the signature."""
+    import secrets
+    with db.conn() as c:
+        r = c.execute("SELECT code FROM cred_codes WHERE cred_id=?", (cred_id,)).fetchone()
+        if r:
+            return r["code"]
+        if not c.execute("SELECT 1 FROM credentials WHERE id=?", (cred_id,)).fetchone():
+            raise KeyError("credential not found")
+        while True:
+            code = str(secrets.randbelow(900_000_000) + 100_000_000)
+            if not c.execute("SELECT 1 FROM cred_codes WHERE code=?", (code,)).fetchone():
+                break
+        c.execute("INSERT INTO cred_codes(code,cred_id,created_at) VALUES(?,?,?)", (code, cred_id, db.now()))
+    return code
+
+
+def by_code(code: str) -> dict:
+    code = "".join(ch for ch in str(code) if ch.isdigit())
+    with db.conn() as c:
+        r = c.execute("SELECT k.cred_id, c.json FROM cred_codes k JOIN credentials c ON c.id=k.cred_id WHERE k.code=?",
+                      (code,)).fetchone()
+    if not r:
+        raise KeyError("No credential has this code. Check the digits.")
+    return db.loads(r["json"])

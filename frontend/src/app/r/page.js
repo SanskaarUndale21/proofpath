@@ -7,13 +7,14 @@ import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { Spark } from '@/components/Viz'
 import { Empty, Icon, LevelDots, Sheet, SkelCard, useUI } from '@/components/ui'
+import Discover from '@/components/recruit/Discover'
 
 export default function Recruiter() {
   const t = useT()
   const { user } = useAuth()
   const { toast } = useUI()
   const [qs, setQs] = useState([]), [saved, setSaved] = useState([]), [need, setNeed] = useState(''), [res, setRes] = useState(null)
-  const [meta, setMeta] = useState(null), [busy, setBusy] = useState(false), [pipe, setPipe] = useState({}), [cmp, setCmp] = useState([]), [showCmp, setShowCmp] = useState(false)
+  const [mode, setMode] = useState('text'), [meta, setMeta] = useState(null), [busy, setBusy] = useState(false), [pipe, setPipe] = useState({}), [cmp, setCmp] = useState([]), [showCmp, setShowCmp] = useState(false)
   const loadPipe = () => api.pipeline().then(p => setPipe(Object.fromEntries(p.map(x => [x.learner_id, x.stage]))))
   useEffect(() => { api.queries().then(setQs); getMeta().then(setMeta); api.searches().then(setSaved); loadPipe() }, [])
   async function go(text = need) {
@@ -27,14 +28,19 @@ export default function Recruiter() {
   return (
     <>
       <div className="kicker">{user.org}</div>
-      <h1>Who can actually do the job?</h1>
-      <div className="card hot">
+      <div className="spread" style={{ alignItems: 'flex-start' }}><h1>Who can actually do the job?</h1><Link href="/r/cohort" className="btn ghost sm"><Icon n="people" size={16} /> Cohort</Link></div>
+      <div className="seg">
+        <button className={mode === 'text' ? 'on' : ''} onClick={() => setMode('text')}>Describe the job</button>
+        <button className={mode === 'filter' ? 'on' : ''} onClick={() => setMode('filter')}>Filter by proven level</button>
+      </div>
+      {mode === 'filter' && <Discover meta={meta} onResults={(r, label) => { setNeed(label); setCmp([]); setRes(r) }} />}
+      {mode === 'text' && <div className="card hot">
         <textarea style={{ minHeight: 76 }} value={need} onChange={e => setNeed(e.target.value)} placeholder="e.g. Support associate, calm with customers, Kannada" />
         <div className="row">
           <button className="btn" style={{ flex: 1 }} disabled={!need.trim() || busy} onClick={() => go()}><Icon n="search" size={18} /> {busy ? t('loading') : t('search')}</button>
           {res && need.trim().length > 2 && <button className="btn ghost" onClick={save}>{t('save')}</button>}
         </div>
-      </div>
+      </div>}
       {saved.length > 0 && <div className="hscroll">{saved.map(s => <button key={s.id} className="chip on" onClick={() => go(s.need_text)}><Icon n="star" size={14} /> {s.need_text.slice(0, 40)}</button>)}</div>}
       {!res && <><div className="sec"><h3>Start from a template</h3></div>
         {qs.map(q => <button key={q.query_id} className="linkrow" onClick={() => go(q.need)}><span>{q.need}</span><Icon n="arrow" size={16} /></button>)}</>}
@@ -48,6 +54,7 @@ export default function Recruiter() {
         </div>
         {res.no_proof_yet_for?.length > 0 && <div className="note">no one has proof yet for: {res.no_proof_yet_for.map(s => skillName(meta, s)).join(', ')}. ask in interview</div>}
         <div className="note">blind by default: ranked only by proven level and language. no names, colleges, marks or gender</div>
+        {res.how && <div className="note">{res.total} learner{res.total === 1 ? '' : 's'} match. {res.how}</div>}
         {res.results.length === 0 && <Empty title="No proven match yet" body="Try fewer skills or a lower level." />}
         {res.results.map(c => (
           <div key={c.learner_id} className="card">

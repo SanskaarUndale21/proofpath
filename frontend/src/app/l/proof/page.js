@@ -6,7 +6,6 @@ import { useSearchParams } from 'next/navigation'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import { packCredential } from '@/lib/verify'
 import { Spark } from '@/components/Viz'
 import { Icon, LevelDots, SkelCard, useUI } from '@/components/ui'
 
@@ -17,12 +16,13 @@ export default function Proof() {
   const { toast, openSkill } = useUI()
   const lid = user.learner_id
   const [list, setList] = useState(null), [cred, setCred] = useState(null), [qr, setQr] = useState(''), [link, setLink] = useState('')
-  const [prof, setProf] = useState(null), [busy, setBusy] = useState(false), [diff, setDiff] = useState(null)
+  const [code, setCode] = useState(''), [prof, setProf] = useState(null), [busy, setBusy] = useState(false), [diff, setDiff] = useState(null)
 
   async function show(c) {
-    setCred(c)
-    const packed = await packCredential(c)
-    const url = packed.length < 1700 ? `${location.origin}/verify?c=${packed}` : `${location.origin}/verify?id=${encodeURIComponent(c.id)}`
+    setCred(c); setCode('')
+    const { code: k } = await api.credCode(c.id)
+    setCode(k)
+    const url = `${location.origin}/verify?code=${k}`
     setLink(url); setQr(await QRCode.toDataURL(url, { margin: 1, width: 260, color: { dark: '#121211', light: '#F9F6EE' } }))
   }
   async function load() { const l = await api.credentials(lid); setList(l); if (l.length) show(l[l.length - 1]); return l }
@@ -66,9 +66,11 @@ export default function Proof() {
           <div className="spread" style={{ textAlign: 'left' }}><div><div className="kicker">{t('credSigned', { date: cred.validFrom.slice(0, 10) })}</div>
             <h2 style={{ margin: '2px 0' }}>{cred.credentialSubject.displayName}</h2></div><span className="tag ok">Ed25519</span></div>
           {qr && <img src={qr} alt="QR code to verify this credential" width="220" height="220" style={{ borderRadius: 12, margin: '10px auto', display: 'block' }} />}
-          <div className="note">{link.includes('?c=') ? 'QR holds the whole signed credential: verifies even offline' : 'QR links to the verify page'}</div>
+          {code && <div className="vcode" aria-label="Verify code">{code.slice(0, 3)} {code.slice(3, 6)} {code.slice(6)}</div>}
+          <div className="note">An employer scans the QR, or types this 9 digit code at {typeof location !== 'undefined' ? location.host : ''}/verify. The code only finds your signed credential; the signature and evidence checks still run every time.</div>
           <div className="row" style={{ justifyContent: 'center', marginTop: 10 }}>
             <button className="btn" onClick={share}><Icon n="share" size={18} /> {t('ns_share_b')}</button>
+            {code && <button className="btn ghost" onClick={() => { navigator.clipboard?.writeText(code); toast('Code copied') }}>Copy code</button>}
             <a className="btn ghost" href={link} target="_blank">{t('tVerify')}</a>
             <button className="btn ghost" disabled={busy} onClick={issue}>{busy ? '…' : t('ns_credential_b')}</button>
           </div>
@@ -99,7 +101,6 @@ export default function Proof() {
       </>}
       {cred && <details className="card"><summary className="muted" style={{ cursor: 'pointer' }}>More</summary>
         <div className="row" style={{ marginTop: 10 }}>
-          <button className="btn ghost sm" onClick={download}>Download JSON</button>
           <button className="btn ghost sm" onClick={async () => { await api.revoke(cred.id); toast('Revoked') }}>Revoke this credential</button></div></details>}
     </>
   )

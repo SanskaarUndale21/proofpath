@@ -254,6 +254,8 @@ def add_project(lid: str, url: str, github_user: str | None = None) -> dict:
         rep["method"] = "github"
     else:
         from . import proof
+        if proof.is_cert_link(url):
+            return add_cert_link(lid, url)
         if not re.search(r"[a-z0-9-]+\.[a-z]{2,}", url or "", re.I):
             raise ValueError("Paste a project link: GitHub, Kaggle, a live site, Behance, Play Store and so on")
         rep = proof.check_link(lid, url, claimed)
@@ -289,6 +291,21 @@ def add_proof(lid: str, b64: str, mime: str, filename: str, note: str = "") -> d
             c.execute("INSERT INTO projects(learner_id,url,owner,repo,report_json,defense_json,status,created_at) VALUES(?,?,?,?,?,?,?,?)",
                       (lid, key, "proof", (rep["title"] or filename)[:80], db.dumps(rep), db.dumps(None), rep["band"], db.now()))
             pid = c.execute("SELECT id FROM projects WHERE learner_id=? AND url=?", (lid, key)).fetchone()["id"]
+    return get_project(pid)
+
+
+def add_cert_link(lid: str, url: str) -> dict:
+    from . import proof
+    rep = proof.check_cert_link(lid, url)
+    with db.conn() as c:
+        old = c.execute("SELECT id FROM projects WHERE learner_id=? AND url=?", (lid, url)).fetchone()
+        if old:
+            c.execute("UPDATE projects SET report_json=? WHERE id=?", (db.dumps(rep), old["id"]))
+            pid = old["id"]
+        else:
+            c.execute("INSERT INTO projects(learner_id,url,owner,repo,report_json,defense_json,status,created_at) VALUES(?,?,?,?,?,?,?,?)",
+                      (lid, url, "proof", (rep["title"] or url)[:80], db.dumps(rep), db.dumps(None), rep["band"], db.now()))
+            pid = c.execute("SELECT id FROM projects WHERE learner_id=? AND url=?", (lid, url)).fetchone()["id"]
     return get_project(pid)
 
 

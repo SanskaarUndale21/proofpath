@@ -1,56 +1,66 @@
 'use client'
-// Path: the skill map on top, the week-by-week plan below. Everything taps into the Skill sheet or a lesson.
+// Path: "your road to the job". 1) where you stand vs the job, 2) the one thing to learn next, 3) the week by week plan.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { api, getMeta, roleTitle } from '@/lib/api'
-import { useT } from '@/lib/i18n'
+import { api, getMeta } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
-import { GraphLegend, SkillGraph } from '@/components/Viz'
-import { Icon, SkelCard, useUI } from '@/components/ui'
+import { Empty, Icon, SkelCard, useUI } from '@/components/ui'
+import { getRoad } from '@/components/path/road'
+import { GapList, NextUp, RolePicker, Step, Summary, WeekPlan } from '@/components/path/PathViews'
 
 export default function PathPage() {
-  const t = useT()
   const { user } = useAuth()
-  const { openSkill } = useUI()
+  const { openSkill, toast } = useUI()
   const q = useSearchParams()
   const lid = user.learner_id
-  const [g, setG] = useState(null), [rm, setRm] = useState(null), [all, setAll] = useState(false), [meta, setMeta] = useState(null)
-  useEffect(() => { api.graph(lid).then(setG); getMeta().then(setMeta); api.roadmap(lid).then(setRm); if (q.get('skill')) openSkill(q.get('skill')) }, [lid])
-  if (!g || !rm) return <><SkelCard /><SkelCard /></>
+  const [d, setD] = useState(null), [meta, setMeta] = useState(null), [err, setErr] = useState(false), [busy, setBusy] = useState(false)
+  const load = () => { setErr(false); return getRoad(lid).then(setD).catch(() => setErr(true)) }
+  useEffect(() => { load(); getMeta().then(setMeta); if (q.get('skill')) openSkill(q.get('skill')) }, [lid])
+
+  async function changeRole(role_id) {
+    setBusy(true)
+    try { await api.patchLearner(lid, { target_role: role_id }); await load(); toast('Plan updated for the new job') }
+    catch { toast('Could not change the job, try again') }
+    setBusy(false)
+  }
+  async function markDone(i) {
+    setBusy(true)
+    try { await api.progress(lid, { kind: 'lesson', ref: i.resource_id, skill_id: i.skill_id, minutes: Math.min(i.minutes, 240) }); await load(); toast('Marked done') }
+    catch { toast('Could not save, try again') }
+    setBusy(false)
+  }
+
+  if (err) return <Empty title="Can't load your plan" body="Check your connection." action={<button className="btn" onClick={load}>Retry</button>} />
+  if (!d) return <><SkelCard /><SkelCard /><SkelCard /></>
+  const s = d.summary, allUntested = s.total > 0 && s.untested === s.total
   return (
     <>
-      <div className="kicker">{roleTitle(meta, rm.role_id)}</div>
-      <h1>{t('yourPath')}</h1>
-      <div className="card" style={{ padding: 12 }}>
-        <div className="graphwrap"><SkillGraph graph={g} showAll={all} onPick={n => openSkill(n.id)} /></div>
-        <div className="spread" style={{ marginTop: 6 }}><GraphLegend />
-          <button className="chip" onClick={() => setAll(!all)}>{all ? 'role skills' : 'all 32'}</button></div>
-      </div>
+      <div className="kicker">Your road to</div>
+      <div className="pp-head"><h1>{d.learner.role}</h1></div>
+      <p className="pp-explain">This page compares what you have proved with what this job needs. It shows your gaps, the one thing to learn next, and a week by week plan that ends in a proof step.</p>
+      <Summary s={s} skills={d.skills} />
+      {allUntested && (
+        <div className="pp-banner">
+          <p><b>You have not proved any skill for this job yet.</b> Take a 10 minute check first. Skills you already know drop out of the plan.</p>
+          <Link className="btn" href="/l/challenge"><Icon n="bolt" size={18} /> Take the check</Link>
+        </div>
+      )}
+      <RolePicker meta={meta} value={d.learner.role_id} onChange={changeRole} busy={busy} />
 
-      {rm.weeks.length === 0 && <div className="empty"><b>{t('ready')}</b><Link className="btn" href="/l/proof?issue=1">{t('ns_credential_b')}</Link></div>}
-      {rm.weeks.map((w, wi) => {
-        const doneN = w.items.filter(i => i.done).length
-        const skills = [...new Set(w.items.map(i => i.skill_id))]
-        return (
-          <div key={w.week} className={'card' + (wi === 0 ? ' hot' : '')}>
-            <div className="spread"><h3 style={{ margin: 0, fontFamily: 'var(--serif)', fontSize: 20 }}>{t('week')} {w.week}</h3>
-              <span className="note">{doneN}/{w.items.length}, {Math.round(w.minutes / 6) / 10} h</span></div>
-            {w.items.map((i, k) => (
-              <Link key={k} href={`/l/lesson?ref=${i.resource_id}&skill=${i.skill_id}`} className="linkrow" style={{ textDecoration: 'none' }}>
-                <span style={{ flex: 1 }}>
-                  <span style={{ opacity: i.done ? .55 : 1 }}>{i.title}</span>
-                  {i.requested_by && <span className="tag ac" style={{ marginLeft: 6 }}>{t('askedBy', { org: i.requested_by })}</span>}
-                  <span className="meta">{i.language}, {i.minutes} {t('min')}, {i.data_use} data</span>
-                </span>
-                {i.done ? <span className="ok-t"><Icon n="check" size={20} /></span> : <Icon n="arrow" size={16} />}
-              </Link>
-            ))}
-            {wi === 0 && <Link className={'btn ' + (doneN === w.items.length ? '' : 'ghost') + ' block'} style={{ marginTop: 10 }}
-              href={`/l/challenge?skill=${skills.slice(0, 3).join(',')}`}><Icon n="bolt" size={18} /> {t('checkpoint')}: {t('reprove').toLowerCase()}</Link>}
-          </div>
-        )
-      })}
+      <Step n="1" title="Where you stand" sub="Each skill the job needs, your proven level and why. Foundations first." right={<Link className="note" href="/l/feedback">See your feedback</Link>} />
+      <GapList skills={d.skills} onOpen={openSkill} />
+
+      <Step n="2" title="Learn this next" sub="One skill, one free resource, then prove it." />
+      {d.next ? <NextUp n={d.next} onDone={markDone} busy={busy} />
+        : <div className="pp-banner"><p><b>Nothing left to learn for this job.</b> Sign your proof and start applying.</p>
+          <Link className="btn" href="/l/proof?issue=1"><Icon n="shield" size={18} /> Sign my proof</Link>
+          <Link className="btn ghost" href="/l/feed"><Icon n="brief" size={18} /> See jobs</Link></div>}
+
+      {d.weeks.length > 0 && <>
+        <Step n="3" title="Week by week plan" sub={`${d.weeks.length} ${d.weeks.length === 1 ? 'week' : 'weeks'} at ${s.hours} hours a week. Tick each one when you finish it.`} />
+        <WeekPlan weeks={d.weeks} onDone={markDone} busy={busy} />
+      </>}
     </>
   )
 }

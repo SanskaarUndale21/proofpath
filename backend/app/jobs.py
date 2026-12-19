@@ -69,7 +69,18 @@ def list_jobs(recruiter_id=None):
         q = "SELECT id FROM jobs WHERE recruiter_id=? ORDER BY created_at DESC" if recruiter_id else \
             "SELECT id FROM jobs WHERE status='open' ORDER BY created_at DESC"
         ids = [r["id"] for r in c.execute(q, (recruiter_id,) if recruiter_id else ())]
-    return [get_job(i) for i in ids]
+        apps = {}
+        if recruiter_id:
+            for a in c.execute("SELECT a.job_id, a.stage, a.created_at FROM applications a JOIN jobs j ON j.id=a.job_id WHERE j.recruiter_id=?",
+                               (recruiter_id,)):
+                apps.setdefault(a["job_id"], []).append(dict(a))
+    out = [get_job(i) for i in ids]
+    if recruiter_id:
+        for j in out:
+            mine = apps.get(j["id"], [])
+            j["stages"] = {st: sum(1 for a in mine if a["stage"] == st) for st in STAGES}
+            j["applied_at"] = sorted((a["created_at"] for a in mine), reverse=True)
+    return out
 
 
 # ---------- the pipeline ----------
@@ -96,6 +107,20 @@ def _skills(job, lid, claimed):
             "claimed_not_proven": [r["name"] for r in rows if r["claimed"] and r["status"] != "met"]}
 
 
+def _numbers(rep):
+    """GitHub contribution numbers pulled out of the check details, so they can be shown without the account name."""
+    if rep.get("method", "github") != "github":
+        return None
+    ch = {c["name"]: str(c.get("detail") or "") for c in rep.get("checks", [])}
+    m = re.search(r"(\d+) of (\d+) commits \((\d+)%\)", ch.get("Candidate wrote most of it", ""))
+    ln = re.search(r"(\d+) of (\d+) added lines", ch.get("Lines written by the candidate", ""))
+    up = re.search(r"(\d+) commit\(s\) uploaded", ch.get("Not a one-shot upload", ""))
+    return {"commits": rep.get("commits"), "commits_total": int(m[2]) if m else None, "commit_share": int(m[3]) if m else None,
+            "days": rep.get("days"), "lines_mine": int(ln[1]) if ln else None, "lines_all": int(ln[2]) if ln else None,
+            "uploads": int(up[1]) if up else 0, "bulk": "one week" in ch.get("Not a one-shot upload", ""),
+            "languages": list((rep.get("languages") or {}).keys())[:4]}
+
+
 def _projects(lid, job):
     need = {s["skill_id"] for s in job["skills"]}
     items, best = [], 0
@@ -111,6 +136,7 @@ def _projects(lid, job):
         best = max(best, val)
         items.append({"kind": rep.get("kind") or "GitHub repository", "band": rep.get("band"), "score": rep.get("score"),
                       "defense": d, "status": p["status"], "relevant": relevant, "method": rep.get("method", "github"),
+                      "numbers": _numbers(rep),
                       "checks": [{"name": c["name"], "ok": c["ok"], "by": c.get("by", "GitHub")} for c in rep.get("checks", [])]})
     return {"score": round(best), "items": items,
             "fix": None if best >= 70 else "Add a project link and defend it" if not items else "Defend your best project (3 questions)"}
@@ -125,9 +151,13 @@ def _certs(lid):
     return {"score": best, "items": out, "fix": None if out else "Optional: upload a certificate with a verify link"}
 
 
-def _interview(lid):
+def _interview(lid, app_id=None):
     with db.conn() as c:
-        r = c.execute("SELECT * FROM interviews WHERE learner_id=? AND status='done' ORDER BY created_at DESC", (lid,)).fetchone()
+        r = None
+        if app_id:   # the interview taken for this application comes first
+            r = c.execute("SELECT i.* FROM interviews i JOIN app_interviews a ON a.interview_id=i.id WHERE a.app_id=? "
+                          "AND i.status='done' ORDER BY a.created_at DESC", (app_id,)).fetchone()
+        r = r or c.execute("SELECT * FROM interviews WHERE learner_id=? AND status='done' ORDER BY created_at DESC", (lid,)).fetchone()
     if not r:
         return {"score": 0, "done": False, "fix": "Take the 8 minute AI interview"}
     st = db.loads(r["state_json"]) or {}
@@ -135,10 +165,13 @@ def _interview(lid):
     sc = [v["score"] for v in (st.get("task_scores") or {}).values()]
     avg = sum(sc) / len(sc) if sc else None
     risk = proctor_grade((st or {}).get("integrity") or {})["risk"]
-    return {"score": round((avg or 0) / 4 * 100), "done": True, "avg": avg, "risk": risk, "fix": None}
+    return {"score": round((avg or 0) / 4 * 100), "done": True, "avg": avg, "risk": risk, "fix": None,
+            "interview_id": r["id"], "for_this_job": bool(st.get("app_id")) and st.get("app_id") == app_id,
+            "turns": [{"q": t["question"], "a": t["answer"][:400], "score": t["score"], "move": t["move"], "why": t["why"],
+                       "reason": t.get("reason", "")} for t in st.get("turns", [])]}
 
 
-def screen(job, lid):
+def screen(job, lid, app_id=None):
     res = claims.latest_resume(lid) or {}
     text = res.get("text", "")
     claimed = {c["skill_id"] for c in res.get("claims", [])}
@@ -147,7 +180,7 @@ def screen(job, lid):
     pr = _projects(lid, job)
     ce = _certs(lid)
     try:
-        iv = _interview(lid)
+        iv = _interview(lid, app_id)
     except Exception:
         iv = {"score": 0, "done": False, "fix": "Take the 8 minute AI interview"}
     proof = round((sk["score"] * W["skills"] + pr["score"] * W["projects"] + ce["score"] * W["certificates"] + iv["score"] * W["interview"]) / 100)
@@ -168,7 +201,11 @@ def screen(job, lid):
     if k["score"] < 40 and proof >= 65:
         why.append("Low keyword match but strong proof: a keyword ATS would have rejected this candidate.")
     fixes = [x for x in [*(r["fix"] for r in sk["rows"] if r["fix"]), pr["fix"], iv.get("fix"), ce["fix"]] if x]
-    return {"proof_score": proof, "recommendation": rec, "why": why, "next_steps": fixes[:5], "has_resume": bool(text),
+    try:
+        tr = trust(lid, k, sk, pr, ce, iv)
+    except Exception:   # trust is advisory: never block a screening
+        tr = None
+    return {"proof_score": proof, "recommendation": rec, "why": why, "next_steps": fixes[:5], "has_resume": bool(text), "trust": tr,
             "keyword": k, "skills": sk, "projects": pr, "certificates": ce, "interview": iv, "at": db.now(),
             "steps": [
                 {"name": "Resume read", "ok": bool(text), "detail": f"{len(claimed)} skills claimed, keyword match {k['score']}%"},
@@ -187,8 +224,9 @@ def apply(job_id, lid, note=""):
         raise ValueError("Add your resume first, then apply")
     rep = screen(job, lid)
     with db.conn() as c:
-        ex = c.execute("SELECT id FROM applications WHERE job_id=? AND learner_id=?", (job_id, lid)).fetchone()
+        ex = c.execute("SELECT id, report_json FROM applications WHERE job_id=? AND learner_id=?", (job_id, lid)).fetchone()
         if ex:
+            rep["history"] = (db.loads(ex["report_json"]) or {}).get("history", [])
             c.execute("UPDATE applications SET report_json=?, updated_at=? WHERE id=?", (db.dumps(rep), db.now(), ex["id"]))
             aid = ex["id"]
         else:
@@ -206,7 +244,9 @@ def get_application(aid, refresh=False):
     job = get_job(r["job_id"])
     rep = db.loads(r["report_json"])
     if refresh:   # proof changes over time: re-screen on view (cheap, uses stored project checks)
-        rep = screen(job, r["learner_id"])
+        hist = (rep or {}).get("history", [])
+        rep = screen(job, r["learner_id"], aid)
+        rep["history"] = hist
         with db.conn() as c:
             c.execute("UPDATE applications SET report_json=? WHERE id=?", (db.dumps(rep), aid))
     return {"id": r["id"], "job": {k: job[k] for k in ("id", "title", "org", "location", "role_id")}, "learner_id": r["learner_id"],
@@ -223,8 +263,11 @@ def applicants(job_id, sort="proof"):
     with db.conn() as c:
         ids = [x["id"] for x in c.execute("SELECT id FROM applications WHERE job_id=?", (job_id,))]
     rows = [get_application(i, refresh=True) for i in ids]
-    for r in rows:   # blind: no names, only a stable short code
-        r["code"] = "C-" + r["learner_id"][-4:].upper()
+    names = _names([r["learner_id"] for r in rows])
+    for r in rows:   # blind: no names, only a stable short code, until the recruiter shortlists
+        r["code"] = code_of(r["learner_id"])
+        r["revealed"] = revealed(r)
+        r["name"] = names.get(r["learner_id"]) if r["revealed"] else None
     key = (lambda r: -r["report"]["keyword"]["score"]) if sort == "keyword" else (lambda r: -r["report"]["proof_score"])
     rows.sort(key=key)
     kw_rank = {r["id"]: i + 1 for i, r in enumerate(sorted(rows, key=lambda r: -r["report"]["keyword"]["score"]))}
@@ -234,9 +277,404 @@ def applicants(job_id, sort="proof"):
     return rows
 
 
-def move(aid, stage):
+def move(aid, stage, by=None):
     if stage not in STAGES:
         raise ValueError("bad stage")
     with db.conn() as c:
-        c.execute("UPDATE applications SET stage=?, updated_at=? WHERE id=?", (stage, db.now(), aid))
+        r = c.execute("SELECT stage, report_json FROM applications WHERE id=?", (aid,)).fetchone()
+        if not r:
+            raise KeyError("application not found")
+        rep = db.loads(r["report_json"]) or {}
+        if r["stage"] != stage:
+            rep.setdefault("history", []).append({"at": db.now(), "from": r["stage"], "stage": stage, "by": by})
+        c.execute("UPDATE applications SET stage=?, report_json=?, updated_at=? WHERE id=?", (stage, db.dumps(rep), db.now(), aid))
     return get_application(aid)
+
+
+# ---------- trust: is the evidence itself honest? ----------
+# Five factors, each with points, a max and a plain reason. A factor with nothing to check is left out of the total
+# (shown as "no data"), so missing evidence never reads as dishonesty. Trust informs a person; it never rejects anyone.
+TRUST_MAX = {"claims": 25, "projects": 20, "certificates": 15, "integrity": 25, "consistency": 15}
+AUTH_CHECKS = {"Owned by the candidate", "Original, not a fork", "Candidate wrote most of it", "Lines written by the candidate",
+               "Not a one-shot upload", "Built over time", "Not a common tutorial project", "Account history",
+               "Candidate named on it", "Shows hands-on work", "Red flag"}
+SRC = {"items": "challenge", "task": "challenge task", "interview": "AI interview", "project": "project defense", "seed": "challenge history"}
+
+
+def _f(key, name, points, mx, reason, signals=()):
+    return {"key": key, "name": name, "points": None if points is None else max(0, min(mx, round(points))), "max": mx,
+            "reason": reason, "signals": [x for x in signals if x]}
+
+
+def _trust_claims(lid, k, sk):
+    cs = claims.claims_status(lid)
+    stuffed = k["score"] >= 60 and sk["score"] < 40
+    if not cs and not stuffed:
+        return _f("claims", "Resume matches proof", None, TRUST_MAX["claims"], "The resume claims no skills, so there is nothing to cross-check.")
+    overc = [c for c in cs if c["status"] == "below_claim"]
+    over = [f"{c['skill']} (claims {c['claimed_level']}, proven {c['proven_level']})" for c in overc]
+    unp = [c["skill"] for c in cs if c["status"] == "unproven"]
+    prov = [c["skill"] for c in cs if c["status"] == "proven"]
+    gap_pen = sum(3 if c["claimed_level"] - (c["proven_level"] or 0) <= 1 else 7 for c in overc)   # one level off is minor
+    pts = TRUST_MAX["claims"] - gap_pen - min(10, 2 * len(unp)) - (8 if stuffed else 0)
+    reason = f"{len(prov)} of {len(cs)} resume claims proven, {len(over)} overclaimed, {len(unp)} not tested yet."
+    sig = [f"Overclaimed: {', '.join(over[:4])}" if over else "",
+           f"Not tested yet: {', '.join(unp[:5])}" + (" and more" if len(unp) > 5 else "") if unp else "",
+           f"Resume matches {k['score']}% of the job's keywords but only {sk['score']}/100 of the skills are proven: reads like a copy of the job post" if stuffed else ""]
+    return _f("claims", "Resume matches proof", pts, TRUST_MAX["claims"], reason, sig)
+
+
+def _trust_projects(pr):
+    if not pr["items"]:
+        return _f("projects", "Projects are their own work", None, TRUST_MAX["projects"], "No projects submitted.")
+    per, flags = [], []
+    for p in pr["items"]:
+        cs = [c for c in p["checks"] if c["name"] in AUTH_CHECKS and c["ok"] is not None]
+        ratio = sum(1 for c in cs if c["ok"]) / len(cs) if cs else .5
+        flags += [c["name"] for c in cs if not c["ok"]]
+        d = p.get("defense")
+        dp = 5 if d is not None and d >= 2.5 else (d / 4 * 5 if d is not None else 2.5)
+        per.append(15 * ratio + dp)
+        n = p.get("numbers") or {}
+        if n.get("uploads"):
+            flags.append(f"{n['uploads']} commit(s) uploaded through the browser")
+        if n.get("bulk"):
+            flags.append("Most code landed in one week")
+    defended = [p["defense"] for p in pr["items"] if p.get("defense") is not None]
+    reason = (f"{len(pr['items'])} project(s): authorship checks on GitHub and the live link, "
+              + (f"defended {max(defended)}/4 in a code walk-through." if defended else "not defended yet (counts as half)."))
+    return _f("projects", "Projects are their own work", sum(per) / len(per), TRUST_MAX["projects"], reason,
+              [f"Failed: {x}" for x in dict.fromkeys(flags)][:6])
+
+
+def _trust_certs(ce):
+    if not ce["items"]:
+        return _f("certificates", "Certificates are genuine", None, TRUST_MAX["certificates"], "No certificates uploaded.")
+    W_ = {"Confirmed on the issuer's site": 5, "No signs of editing": 4, "Not reused by another account": 4, "Issued to the candidate": 2}
+    per, sig = [], []
+    for c in ce["items"]:
+        ok = {x["name"]: x["ok"] for x in c["checks"]}
+        if ok.get("Not reused by another account") is False:
+            per.append(0)
+            sig.append("Same file was uploaded by another account")
+            continue
+        per.append(sum(w for n, w in W_.items() if ok.get(n)) + sum(w * .5 for n, w in W_.items() if ok.get(n) is None))
+        sig += [f"Failed: {n}" for n in W_ if ok.get(n) is False]
+    conf = sum(1 for c in ce["items"] if any(x["name"] == "Confirmed on the issuer's site" and x["ok"] for x in c["checks"]))
+    return _f("certificates", "Certificates are genuine", sum(per) / len(per), TRUST_MAX["certificates"],
+              f"{len(ce['items'])} certificate(s), {conf} confirmed on the issuer's own site.", list(dict.fromkeys(sig)))
+
+
+def _trust_integrity(iv, integ):
+    pts, mx, sig, parts = 0, 0, [], []
+    if iv.get("done"):
+        mx += 15
+        risk = iv.get("risk") or "clear"
+        pts += {"clear": 15, "review": 8, "high": 2}.get(risk, 15)
+        parts.append(f"interview proctoring risk: {risk}")
+        g = (iv.get("integrity") or {})
+        for kf, label in PROCTOR_LABEL.items():
+            if g.get(kf):
+                sig.append(f"Interview: {label} {g[kf]}")
+    n = integ.get("answers") or 0
+    if n:
+        mx += 10
+        pasted, tabs, fast = integ.get("pasted", 0), integ.get("tab_switches", 0), integ.get("fast_correct", 0)
+        pts += max(0, 10 - min(10, round(20 * pasted / n + 3 * min(tabs, n) / n + 4 * fast / n)))
+        parts.append(f"{n} challenge answers, {pasted} pasted, {tabs} tab switches, {fast} very fast")
+        if pasted:
+            sig.append(f"Challenges: {pasted} answer(s) pasted")
+        if tabs:
+            sig.append(f"Challenges: {tabs} tab switch(es)")
+        if fast:
+            sig.append(f"Challenges: {fast} correct answer(s) faster than reading time")
+    if not mx:
+        return _f("integrity", "Tests taken honestly", None, TRUST_MAX["integrity"], "No proctored interview or challenge answers yet.")
+    f = _f("integrity", "Tests taken honestly", pts * TRUST_MAX["integrity"] / mx, TRUST_MAX["integrity"],
+           "From " + "; ".join(parts) + ". Slow phones and patchy data are not penalised.", sig)
+    return f
+
+
+PROCTOR_LABEL = {"tab_hidden": "left the tab", "fs_exits": "left full screen", "paste_blocked": "paste attempts", "bulk_insert": "bulk text inserts",
+                 "robotic_typing": "robotic typing", "devtools": "developer tools opened", "split_screen": "split screen",
+                 "multi_screen": "second screen", "multi_face": "more than one face", "no_face_s": "seconds with no face",
+                 "look_away_s": "seconds looking away", "camera_off": "camera off"}
+
+
+def _trust_consistency(prof):
+    rows = []
+    for s in prof["skills"]:
+        latest = {}
+        for e in s["why"]:
+            latest.setdefault(e["source"], e["level"])
+        if len(latest) >= 2:
+            rows.append((s["skill"], latest, max(latest.values()) - min(latest.values()) <= 1))
+    if not rows:
+        return _f("consistency", "Sources agree", None, TRUST_MAX["consistency"], "Each skill was checked by one source only, nothing to compare yet.")
+    agree = sum(1 for r in rows if r[2])
+    sig = [f"{n}: " + ", ".join(f"{SRC.get(k, k)} level {v}" for k, v in lv.items()) for n, lv, ok in rows if not ok]
+    return _f("consistency", "Sources agree", TRUST_MAX["consistency"] * agree / len(rows), TRUST_MAX["consistency"],
+              f"{agree} of {len(rows)} skill(s) checked two ways (challenge, interview, project) land within one level of each other.", sig[:4])
+
+
+def trust(lid, k, sk, pr, ce, iv):
+    prof = profile.build(lid)
+    if iv.get("done") and iv.get("interview_id"):
+        try:
+            from .interview import proctor_grade, transcript
+            iv = {**iv, "integrity": proctor_grade(transcript(iv["interview_id"]).get("integrity") or {}) or {}}
+        except Exception:
+            pass
+    fs = [_trust_claims(lid, k, sk), _trust_projects(pr), _trust_certs(ce), _trust_integrity(iv, prof.get("integrity") or {}),
+          _trust_consistency(prof)]
+    have = [f for f in fs if f["points"] is not None]
+    mx = sum(f["max"] for f in have)
+    score = round(100 * sum(f["points"] for f in have) / mx) if mx else None
+    band = None if score is None else "high" if score >= 75 else "medium" if score >= 50 else "low"
+    return {"score": score, "band": band, "coverage": len(have), "of": len(fs), "factors": fs,
+            "formula": "Sum of points over the factors that have data, scaled to 100. Factors without data are left out.",
+            "note": "Trust shows what to look at more closely. It never rejects anyone: a person decides."}
+
+
+# ---------- blind review and the full dossier ----------
+REVEAL = {"shortlisted", "interview", "offer", "hired"}
+
+
+def code_of(lid):
+    return "C-" + lid[-4:].upper()
+
+
+def revealed(app):
+    """Fairness rule: the first screen is blind. The name is shown once the recruiter shortlists (and stays shown)."""
+    hist = (app.get("report") or {}).get("history", [])
+    return app["stage"] in REVEAL or any(h.get("stage") in REVEAL for h in hist)
+
+
+def _names(lids):
+    if not lids:
+        return {}
+    with db.conn() as c:
+        q = "SELECT id, display_name FROM learners WHERE id IN (" + ",".join("?" * len(lids)) + ")"
+        return {r["id"]: r["display_name"] for r in c.execute(q, tuple(lids))}
+
+
+def job_owner(jid):
+    with db.conn() as c:
+        r = c.execute("SELECT recruiter_id FROM jobs WHERE id=?", (jid,)).fetchone()
+    if not r:
+        raise KeyError("job not found")
+    return r["recruiter_id"]
+
+
+def check_owner(jid, user):
+    if job_owner(jid) != user["id"]:
+        raise PermissionError("Only the recruiter who posted this job can see its applicants")
+
+
+def check_access(aid, user):
+    with db.conn() as c:
+        r = c.execute("SELECT job_id, learner_id FROM applications WHERE id=?", (aid,)).fetchone()
+    if not r:
+        raise KeyError("application not found")
+    if user["role"] == "recruiter":
+        check_owner(r["job_id"], user)
+    elif user.get("learner_id") != r["learner_id"]:
+        raise PermissionError("This is not your application")
+
+
+_STOP = {"the", "and", "for", "with", "class", "from", "skills", "python", "java", "data"}
+
+
+def redact(text, words=()):
+    """Hide what reveals identity while the screen is blind: emails, phone numbers, links and the person's own names."""
+    t = text or ""
+    t = re.sub(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", "[email hidden]", t)
+    t = re.sub(r"(https?://|www\.)[^\s)>\]]+", "[link hidden]", t, flags=re.I)
+    t = re.sub(r"\b(github|gitlab|linkedin|kaggle|behance|leetcode|hackerrank)\.(com|in)/[^\s)>\]]*", "[link hidden]", t, flags=re.I)
+    t = re.sub(r"\+?\d[\d\s().-]{8,}\d", lambda m: "[phone hidden]" if len(re.sub(r"\D", "", m[0])) >= 10 else m[0], t)
+    t = re.sub(r"(?im)^(\s*(name|full name|father'?s name|address|dob|date of birth)\s*[:\-]).*$", r"\1 [hidden]", t)
+    for w in sorted({w for w in words if w and len(w) >= 3 and w.lower() not in _STOP}, key=len, reverse=True):
+        t = re.sub(r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])", "[name hidden]", t, flags=re.I)
+    return t
+
+
+def _identity_words(lid, projects=()):
+    with db.conn() as c:
+        L = c.execute("SELECT display_name FROM learners WHERE id=?", (lid,)).fetchone()
+        us = [r["handle"] for r in c.execute("SELECT handle FROM users WHERE learner_id=?", (lid,))]
+    res = claims.latest_resume(lid) or {}
+    words = set(re.split(r"\s+", (L["display_name"] if L else "") or "")) | set(us)
+    words.add(res.get("github_user") or "")
+    for p in projects:
+        if p.get("source") == "github" and "/" in (p.get("name") or ""):
+            o, r_ = p["name"].split("/", 1)
+            words |= {o, r_}
+        elif p.get("source") == "proof":
+            words.add(p.get("repo") or "")
+    return {w for w in words if w}
+
+
+def _marks(text, cmap):
+    """Where each claimed skill appears in the resume text, tagged proven / below / unproven."""
+    out = []
+    for rx, sid in claims._alias_index():
+        if sid not in cmap:
+            continue
+        for m in rx.finditer(text):
+            out.append({"start": m.start(), "end": m.end(), "skill_id": sid, "skill": cmap[sid]["skill"], "status": cmap[sid]["status"]})
+    out.sort(key=lambda x: (x["start"], -(x["end"] - x["start"])))
+    keep, end = [], -1
+    for m in out:
+        if m["start"] >= end:
+            keep.append(m)
+            end = m["end"]
+    return keep
+
+
+def _groups(checks, scrub):
+    order = ["GitHub", "Live check", "AI reading", "Issuer site", "Duplicate scan", "Text match", "Rule check", "Text extraction", "Not checked"]
+    g = {}
+    for c in checks:
+        g.setdefault(c.get("by") or "GitHub", []).append({"name": c["name"], "ok": c["ok"], "detail": scrub(str(c.get("detail") or ""))})
+    return [{"by": k, "checks": g[k]} for k in sorted(g, key=lambda x: order.index(x) if x in order else 99)]
+
+
+def _ats(job, rep):
+    """Why the proof ranking differs from a keyword ATS, keyword by keyword."""
+    k, rows = rep["keyword"], rep["skills"]["rows"]
+    sk = data.skills()
+
+    def skill_of(kw):
+        for r in rows:
+            s = sk.get(r["skill_id"], {})
+            names = [r["name"].lower(), *[str(a).lower() for a in (s.get("aliases") or [])]]
+            if kw in names or any(kw in re.findall(r"[a-z]+", n) for n in names):
+                return r
+        return None
+    words_not_proof = sorted({skill_of(w)["name"] for w in k["matched"] if skill_of(w) and skill_of(w)["status"] != "met"})
+    proof_not_words = sorted({r["name"] for r in rows if r["status"] == "met" and not any(skill_of(w) is r for w in k["matched"])})
+    notes = []
+    if words_not_proof:
+        notes.append(f"The resume says {', '.join(words_not_proof[:5])}, so a keyword ATS counts it. None of these is proven at the level this job needs.")
+    if proof_not_words:
+        notes.append(f"{', '.join(proof_not_words[:5])} proven in challenges or the interview, but the resume never uses the words, so a keyword ATS misses it.")
+    if not notes:
+        notes.append("Keywords and proof agree for this applicant.")
+    return {"score": k["score"], "matched": k["matched"], "missing": k["missing"], "said_not_proven": words_not_proof,
+            "proven_not_said": proof_not_words, "notes": notes}
+
+
+def dossier(aid, user):
+    """Everything a recruiter needs to decide on one application, explainable line by line. Blind until shortlisted."""
+    check_access(aid, user)
+    app = get_application(aid, refresh=True)
+    job = get_job(app["job"]["id"])
+    lid, rep = app["learner_id"], app["report"]
+    rv = revealed(app)
+    blind = user["role"] == "recruiter" and not rv
+    projs = claims.list_projects(lid)
+    words = _identity_words(lid, projs) if blind else set()
+    scrub = (lambda t: redact(t, words)) if blind else (lambda t: t)
+    name = _names([lid]).get(lid) if not blind else None
+
+    # resume, with each claimed skill tagged
+    res = claims.latest_resume(lid) or {}
+    cs = claims.claims_status(lid)
+    cmap = {c["skill_id"]: c for c in cs}
+    text = scrub(res.get("text", ""))
+    resume = {"text": text, "at": res.get("at"), "redacted": blind, "marks": _marks(text, cmap),
+              "claims": [{"skill_id": c["skill_id"], "skill": c["skill"], "line": scrub(c.get("line", "")), "claimed_level": c["claimed_level"],
+                          "proven_level": c["proven_level"], "status": c["status"]} for c in cs],
+              "links": [] if blind else res.get("links", []), "repos": [] if blind else res.get("repos", [])}
+
+    # skills with the evidence behind each level
+    prof = profile.build(lid)
+    pmap = {s["skill_id"]: s for s in prof["skills"]}
+    skills = []
+    for r in rep["skills"]["rows"]:
+        p = pmap.get(r["skill_id"]) or {}
+        skills.append({**r, "confidence": p.get("confidence"), "claimed_level": (cmap.get(r["skill_id"]) or {}).get("claimed_level"),
+                       "why": [{"source": SRC.get(e["source"], e["source"]), "level": e["level"], "detail": scrub(e["detail"]),
+                                "quotes": [scrub(q) for q in (e.get("quotes") or [])][:3], "at": e["at"]} for e in p.get("why", [])]})
+
+    # projects and certificates, every check grouped by who checked it
+    need = {s["skill_id"] for s in job["skills"]}
+    with db.conn() as c:
+        dj = {r["id"]: db.loads(r["defense_json"]) or {} for r in c.execute("SELECT id, defense_json FROM projects WHERE learner_id=?", (lid,))}
+    projects, certs = [], []
+    for p in projs:
+        r_ = p["report"] or {}
+        if p.get("source") == "proof":
+            certs.append({"id": p["id"], "title": None if blind else p["repo"], "kind": r_.get("kind") or "Document", "issuer": r_.get("issuer"),
+                          "band": r_.get("band"), "score": r_.get("score"), "groups": _groups(r_.get("checks", []), scrub)})
+            continue
+        d = dj.get(p["id"]) or {}
+        qs = d.get("questions") or []
+        ans, grades = d.get("answers") or [], d.get("grades") or []
+        projects.append({"id": p["id"], "name": None if blind else p["name"], "url": None if blind else p["url"],
+                         "method": r_.get("method", "github"), "kind": r_.get("kind") or "GitHub repository", "band": r_.get("band"),
+                         "score": r_.get("score"), "status": p["status"], "relevant": bool(set(r_.get("skills", [])) & need),
+                         "description": None if blind else r_.get("description"), "numbers": _numbers(r_),
+                         "groups": _groups(r_.get("checks", []), scrub),
+                         "defense": None if not d.get("score") and d.get("score") != 0 else {
+                             "score": d.get("score"), "at": d.get("at"),
+                             "questions": [{"q": scrub(q.get("q", "")), "file": None if blind else q.get("file"),
+                                            "answer": scrub(ans[i]) if i < len(ans) else None,
+                                            "grade": (grades[i] or {}).get("score") if i < len(grades) else None,
+                                            "reason": (grades[i] or {}).get("reason") if i < len(grades) else None} for i, q in enumerate(qs)]}})
+
+    # interview transcript, turn by turn
+    iv = dict(rep.get("interview") or {})
+    if iv.get("done") and iv.get("interview_id"):
+        from .interview import proctor_grade, transcript
+        try:
+            t = transcript(iv["interview_id"])
+            g = proctor_grade(t.get("integrity") or {}) or {}
+            iv["turns"] = [{"q": x["question"], "a": scrub(x["answer"]), "score": x["score"], "move": x["move"], "why": x["why"],
+                            "reason": x.get("reason", ""), "kind": x.get("kind"), "criteria": x.get("criteria") or {},
+                            "quotes": [scrub(q) for q in (x.get("quotes") or [])][:3], "mode": x.get("mode")} for x in t["turns"]]
+            iv["integrity"] = {"risk": g.get("risk", "clear") if g else None, "points": g.get("points"), "recorded": bool(t.get("integrity")),
+                               "flags": [{"name": lab, "value": g[k_]} for k_, lab in PROCTOR_LABEL.items() if g.get(k_)]}
+            iv["plan"] = t.get("plan")
+            iv["job_title"] = (t.get("job") or {}).get("title") if isinstance(t.get("job"), dict) else None
+        except Exception:
+            pass
+
+    # timeline
+    tl = [{"at": app["created_at"], "what": "Applied", "detail": "Resume read and every claim checked on arrival"}]
+    if res.get("at"):
+        tl.append({"at": res["at"], "what": "Resume submitted", "detail": f"{len(cs)} skill(s) claimed"})
+    for p in projs:
+        if (dj.get(p["id"]) or {}).get("at"):
+            tl.append({"at": dj[p["id"]]["at"], "what": "Project defended", "detail": f"{dj[p['id']].get('score')}/4"})
+    if iv.get("done"):
+        with db.conn() as c:
+            ir = c.execute("SELECT created_at FROM interviews WHERE id=?", (iv.get("interview_id"),)).fetchone()
+        tl.append({"at": ir["created_at"] if ir else None, "what": "AI interview taken", "detail": f"{iv.get('score')}/100, integrity {iv.get('risk')}"})
+    for h in rep.get("history", []):
+        tl.append({"at": h["at"], "what": "Moved to " + h["stage"].replace("_", " "), "detail": "Name revealed (shortlisted)" if h["stage"] in REVEAL and h.get("from") not in REVEAL else ""})
+    tl.append({"at": rep.get("at"), "what": "Verified again", "detail": f"Proof score {rep['proof_score']}/100 with the latest evidence"})
+    tl.sort(key=lambda x: x["at"] or "9")
+
+    # rank among this job's applicants (stored reports, no re-screen)
+    with db.conn() as c:
+        others = [db.loads(r["report_json"]) or {} for r in c.execute("SELECT report_json FROM applications WHERE job_id=? AND id<>?", (job["id"], aid))]
+    rank = {"proof": 1 + sum(1 for o in others if o.get("proof_score", 0) > rep["proof_score"]),
+            "keyword": 1 + sum(1 for o in others if (o.get("keyword") or {}).get("score", 0) > rep["keyword"]["score"]), "of": len(others) + 1}
+
+    return {"id": aid, "job": job, "stage": app["stage"], "created_at": app["created_at"], "learner_id": lid,
+            "code": code_of(lid), "revealed": rv, "blind": blind, "name": name, "viewer": user["role"], "rank": rank,
+            "report": rep, "trust": rep.get("trust"), "ats": _ats(job, rep), "resume": resume, "skills": skills,
+            "projects": projects, "certificates": certs, "interview": iv, "timeline": tl,
+            "growth": _growth(lid, [s["skill_id"] for s in job["skills"]]),
+            "challenge_integrity": prof.get("integrity")}
+
+
+def _growth(lid, skill_ids):
+    from . import recruiter
+    try:
+        g = recruiter.growth(lid)
+        g["job_skills"] = recruiter.growth(lid, skill_ids)
+        return g
+    except Exception:
+        return None

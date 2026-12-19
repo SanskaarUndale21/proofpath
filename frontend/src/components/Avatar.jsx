@@ -4,11 +4,11 @@
 // Mouth is driven by live audio level `open` (0..1) and `wide` (0..1, brighter sounds = wider).
 
 export const PERSONAS = {
-  meera: { id: 'meera', name: 'Meera', role: 'HR lead', blurb: 'Warm, patient. Good first interview.',
+  meera: { id: 'meera', name: 'Anna Brooks', first: 'Anna', role: 'HR lead', photo: '/avatars/anna.jpg', blurb: 'Warm and patient. Starts with your story, then your resume.',
     skin: '#c98b63', skin2: '#a96c48', hair: '#1b1210', top: '#7a1f2b', top2: '#4d121b', trim: '#e8b04a', wall: '#2a201a', hairStyle: 'bun', bindi: true, ear: 'drop' },
-  kavya: { id: 'kavya', name: 'Kavya', role: 'Support manager', blurb: 'Practical. Asks about real customers.',
+  kavya: { id: 'kavya', name: 'Sarah Mitchell', first: 'Sarah', role: 'Technical lead', photo: '/avatars/sarah.jpg', blurb: 'Practical. Digs into your project: the stack, the files, the trade-offs.',
     skin: '#b9784f', skin2: '#97603c', hair: '#24160f', top: '#c58a1c', top2: '#8f6210', trim: '#f4e3c0', wall: '#1d2228', hairStyle: 'bob', glasses: true, ear: 'stud' },
-  arjun: { id: 'arjun', name: 'Arjun', role: 'Tech lead', blurb: 'Direct. Digs into how and why.',
+  arjun: { id: 'arjun', name: 'Lucas Reed', first: 'Lucas', role: 'Hiring manager', photo: '/avatars/lucas.jpg', blurb: 'Direct. Tests the job scenarios and challenges your claims.',
     skin: '#a86a45', skin2: '#8a5436', hair: '#16100c', top: '#2d4f86', top2: '#1f375e', trim: '#dfe7f5', wall: '#1c1c22', hairStyle: 'short', beard: true },
 }
 

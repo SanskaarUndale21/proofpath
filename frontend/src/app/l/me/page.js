@@ -40,6 +40,7 @@ export default function Me() {
         <div className="note" style={{ marginTop: 8 }}>your plan, lessons and resources re-adjust to these</div>
       </div>
       <div className="card" style={{ padding: '4px 16px' }}>
+        <Link href="/l/verify-me" className="linkrow" style={{ textDecoration: 'none' }}><span>Verify it&apos;s you</span><Icon n="arrow" size={16} /></Link>
         <Link href="/fairness" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('fairness')}</span><Icon n="arrow" size={16} /></Link>
         <Link href="/verify" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('verifyCred')}</span><Icon n="arrow" size={16} /></Link>
         <button className="linkrow" onClick={() => { signOut(); router.push('/') }}><span className="bad-t">{t('logout')}</span></button>

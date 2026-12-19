@@ -95,14 +95,38 @@ def sample_answers():
     ]
 
 
+def _fake_url(u):
+    return not u.startswith("https://") or any(x in u for x in ("example.com", "example.org", "localhost"))
+
+
+def _norm_resource(r):
+    r = dict(r)
+    r["url"] = (r.get("url") or "").strip()
+    r["teaches_up_to_level"] = int(r["teaches_up_to_level"])
+    r["minutes"] = int(r["minutes"])
+    for k in ("provider", "kind", "why"):
+        r[k] = (r.get(k) or "").strip()
+    return r
+
+
 @lru_cache
 def resources():
-    out = []
+    """Curated real resources (content/resources_curated.csv, every URL checked) come first.
+    For a skill that has curated rows, older kit/content rows are kept only if their URL is one
+    of the checked curated URLs; rows with no URL or a fake URL are dropped for that skill.
+    Skills with no curated rows keep the old rows as before."""
+    curated = [_norm_resource(r) for r in _content_csv("resources_curated.csv")]
+    curated = [r for r in curated if not _fake_url(r["url"])]
+    covered = {r["skill_id"] for r in curated}
+    checked = {r["url"] for r in curated}
+    seen = {(r["skill_id"], r["url"]) for r in curated}
+    out = list(curated)
     for r in _csv("resources/free_resources.csv") + _content_csv("resources.csv"):
-        r.setdefault("url", "")
-        r["url"] = r["url"] or ""
-        r["teaches_up_to_level"] = int(r["teaches_up_to_level"])
-        r["minutes"] = int(r["minutes"])
+        r = _norm_resource(r)
+        if r["skill_id"] in covered:
+            if r["url"] not in checked or (r["skill_id"], r["url"]) in seen:
+                continue
+            seen.add((r["skill_id"], r["url"]))
         out.append(r)
     return out
 

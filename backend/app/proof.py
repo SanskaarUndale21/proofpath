@@ -180,3 +180,51 @@ def check_document(lid: str, b64: str, mime: str, filename: str, note: str = "")
             "skills": skills, "title": info.get("title") or filename, "description": info.get("summary") or note,
             "issuer": issuer, "date": info.get("date"), "digest": digest,
             "context": f"{info}\n{text}"[:6000], "method": "document"}
+
+
+CERT_HOSTS = re.compile(r"coursera\.org/(verify|account/accomplishments)|credly\.com/badges|nptel\.ac\.in|onlinecourses\.nptel|"
+                        r"learn\.microsoft\.com/.*/(transcript|credentials)|skillshop|cloud\.google\.com/.*certif|"
+                        r"udemy\.com/certificate|hackerrank\.com/certificates|freecodecamp\.org/certification|"
+                        r"linkedin\.com/learning/certificates|edx\.org|swayam|credential\.net|accredible|certificate", re.I)
+CERT_PHRASE = re.compile(r"(certified|certification|certificate|nptel|coursera|udemy|credly|swayam|elite|topper)[^\n]{0,80}", re.I)
+
+
+def is_cert_link(url: str) -> bool:
+    return bool(CERT_HOSTS.search(url or ""))
+
+
+def check_cert_link(lid: str, url: str) -> dict:
+    """A certificate given as a link (in the resume or pasted): open the issuer's page and confirm it names the candidate."""
+    if not re.match(r"https?://", url):
+        url = "https://" + url.strip()
+    host = (urlparse(url).hostname or "").removeprefix("www.")
+    status, final, htm = _fetch(url)
+    title, body = _text(htm) if htm else ("", "")
+    learner = _learner(lid)
+    live = status is not None and status < 400
+    named = _name_in(learner.get("display_name", ""), body)
+    issuer_ok = bool(ISSUERS.search(host + " " + title))
+    ai = llm.complete_json(
+        "This page should be a certificate or badge verification page. Return JSON {\"is_certificate\": true or false, "
+        "\"recipient\": name shown, \"issuer\": organisation, \"title\": course or badge, \"skills\": [skills], \"summary\": one sentence}",
+        f"URL: {final}\nTitle: {title}\n\n{body[:5000]}") if live and body else None
+    ai = ai if isinstance(ai, dict) else None
+    is_cert = bool(ai.get("is_certificate")) if ai else bool(re.search(r"certif|badge|completed|accomplish", body[:3000], re.I))
+    named = named or bool(ai and _name_in(learner.get("display_name", ""), ai.get("recipient") or ""))
+    s = 25 * live + 20 * is_cert + 35 * named + 20 * issuer_ok
+    checks = [
+        {"name": "Issuer page opens", "ok": live, "by": "Issuer site", "detail": f"HTTP {status}" if status else "Could not reach the page"},
+        {"name": "It is a certificate page", "ok": is_cert, "by": "AI reading" if ai else "Text match", "detail": (ai or {}).get("summary") or title or host},
+        {"name": "Issued to the candidate", "ok": named, "by": "Issuer site",
+         "detail": f"Name on page: {(ai or {}).get('recipient')}" if ai and ai.get("recipient") else ("Name found on the issuer page" if named else "Candidate name not on the page")},
+        {"name": "Known issuer", "ok": issuer_ok, "by": "Rule check", "detail": (ai or {}).get("issuer") or host},
+    ]
+    return {"exists": live, "kind": "Certificate (issuer link)", "score": max(0, min(100, s)), "band": _band(s), "checks": checks,
+            "skills": _skills_from((ai or {}).get("skills")), "title": (ai or {}).get("title") or title or host,
+            "issuer": (ai or {}).get("issuer") or host, "description": (ai or {}).get("summary") or title,
+            "context": f"{title}\n{body}"[:6000], "method": "cert_link", "host": host}
+
+
+def cert_mentions(text: str) -> list:
+    """Certificates written in a resume without a link or file: listed as claimed, not verified."""
+    return sorted({m.group(0).strip()[:100] for m in CERT_PHRASE.finditer(text or "")})[:8]

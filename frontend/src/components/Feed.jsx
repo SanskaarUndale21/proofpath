@@ -31,7 +31,7 @@ export default function Feed() {
         <div key={i.id} className={'invite ' + i.stage}>
           <Icon n={i.stage === 'interview' ? 'mic' : 'check'} />
           <div style={{ flex: 1 }}><b>{STAGE[i.stage]}: {i.title}</b><div className="muted">{i.org}</div></div>
-          {i.stage === 'interview' && <Link className="btn sm" href={`/l/interview?role=${i.role_id}`}>Start interview</Link>}
+          {i.stage === 'interview' && <Link className="btn sm" href={`/l/interview?app=${i.id}`}>Start interview</Link>}
         </div>))}
 
       <div className="seg">{[['', 'All'], ['job', 'Jobs'], ['internship', 'Internships'], ['opportunity', 'Opportunities']].map(([k, l]) =>
