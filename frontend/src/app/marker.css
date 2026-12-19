@@ -157,7 +157,9 @@ tr.pick td { background: var(--mkbg); }
 /* ===== Motion: centred hero, fanning card deck, animated walkthrough (all gated for reduced motion) ===== */
 main:has(.herocenter) { max-width: 1180px; }
 .herocenter { display: grid; justify-items: center; text-align: center; padding-top: 44px; }
-.herocenter .display { max-width: 15ch; margin: 0 auto 6px; font-size: clamp(46px, 8.4vw, 100px); }
+.herocenter .display { max-width: none; margin: 0 auto 6px; font: 900 clamp(38px, 9vw, 104px)/1.06 var(--display); letter-spacing: -.04em; word-spacing: .05em; }
+.herocenter .display .ln { display: block; }
+.herocenter .display .ac { display: inline-block; }
 .herocenter .lede { margin: 14px auto 0; text-align: center; }
 .herocenter .cta { justify-content: center; }
 .statline { text-align: center; margin: 8px 0 0; font-weight: 600; }
@@ -166,18 +168,18 @@ main:has(.herocenter) { max-width: 1180px; }
 @keyframes sweep { from { background-size: 0% 100%; color: var(--tx); } 55% { color: var(--tx); } to { background-size: 100% 100%; color: var(--onmk); } }
 
 /* deck */
-.deckwrap { margin-top: 8px; }
+.deckwrap { margin-top: 8px; overflow-x: clip; overflow-y: visible; }
 .demo3d { display: grid; justify-items: center; gap: 12px; }
-.stage3d { perspective: 1400px; width: 100%; display: grid; place-items: center; padding: 28px 0 8px; transform-style: preserve-3d; }
-.deck { --sx: 16px; --rot: 2deg; --ay: 3px; --w: 276px; position: relative; width: var(--w); height: 352px; transform-style: preserve-3d; cursor: pointer; transition: width .6s cubic-bezier(.2,.9,.3,1.1); }
+.stage3d { perspective: 1400px; width: 100%; display: grid; place-items: center; padding: 28px 0 8px; }
+.deck { --sx: 16px; --rot: 2deg; --ay: 3px; --w: 276px; position: relative; width: var(--w); height: 352px; cursor: pointer; transition: width .6s cubic-bezier(.2,.9,.3,1.1); }
 .deck.open { --sx: 176px; --rot: 5.5deg; --ay: 9px; width: calc(var(--w) + 4 * 176px); }
 .dc { position: absolute; top: 0; left: calc(50% - var(--w) / 2); width: var(--w); height: 100%; border: 2px solid var(--tx); border-radius: 6px; background: var(--s1); color: var(--tx);
-  --lift: 0px; z-index: calc(10 - var(--a)); transform-style: preserve-3d; will-change: transform;
-  transform: translate3d(calc(var(--i) * var(--sx)), calc(var(--i) * var(--i) * var(--ay) + var(--lift)), calc(var(--a) * -26px)) rotate(calc(var(--i) * var(--rot)));
+  --lift: 0px; z-index: calc(10 - var(--a)); will-change: transform;
+  transform: translate3d(calc(var(--i) * var(--sx)), calc(var(--i) * var(--i) * var(--ay) + var(--lift)), 0) rotate(calc(var(--i) * var(--rot) * var(--tilt, 1))) scale(calc((1 - var(--a) * var(--sd, .035)) * var(--sc, 1)));
   transition: transform .65s cubic-bezier(.2,.9,.3,1.12), box-shadow .2s; transition-delay: calc(var(--a) * 35ms); }
 .dc:not(.front) { background: var(--s2); }
 .dc.front { background: var(--s1); box-shadow: var(--hard); }
-.deck.open .dc:hover { --lift: -18px; z-index: 30; transition-delay: 0ms; box-shadow: var(--hard); background: var(--s1); }
+.deck.open .dc:hover { --lift: -40px; --tilt: 0; --sc: 1.07; --sd: 0; z-index: 30; transition-delay: 0ms; box-shadow: var(--hard); background: var(--s1); }
 .dc .pad { padding: 18px; height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
 .deck:not(.open) .dc:not(.front) .pad { opacity: .0; }
 .dc .pad { transition: opacity .35s .1s; }
@@ -190,7 +192,7 @@ main:has(.herocenter) { max-width: 1180px; }
 .r3 > span:first-child { flex: 1; font-weight: 700; font-size: 15px; } .r3 .meter { width: 34%; flex: none; }
 .r3.cheated .lvl { background: var(--bad); color: #fff; border-color: var(--bad); } .r3.cheated .meter > i { background: var(--bad); }
 .seal3 { position: absolute; right: -26px; bottom: -30px; width: 108px; height: 108px; border-radius: 50%; display: grid; place-content: center; text-align: center;
-  background: var(--mk); color: var(--onmk); border: 3px solid var(--tx); box-shadow: 4px 4px 0 var(--tx); font-family: var(--display); z-index: 3; transform: translateZ(30px); }
+  background: var(--mk); color: var(--onmk); border: 3px solid var(--tx); box-shadow: 4px 4px 0 var(--tx); font-family: var(--display); z-index: 3; }
 .seal3 span { font-weight: 900; font-size: 16px; letter-spacing: -.01em; } .seal3 small { font: 700 11px var(--sans); }
 .seal3.bad { background: var(--bad); color: #fff; } [data-theme="dark"] .seal3.bad { color: #0B0B0A; }
 .seal3.inline { position: static; transform: rotate(-8deg); width: 130px; height: 130px; animation: thump .6s cubic-bezier(.2,.9,.3,1.4) both; }

@@ -17,7 +17,7 @@ export default function Landing() {
   return (
     <>
       <section className="hero herocenter">
-        <h1 className="display">{t('heroA')} {t('heroB')} <span className="ac">{t('heroC')}</span></h1>
+        <h1 className="display"><span className="ln">{t('heroA')}</span><span className="ln">{t('heroB')}</span><span className="ln"><span className="ac">{t('heroC')}</span></span></h1>
         <p className="lede">{t('heroSub')}</p>
         <div className="cta">
           <Link className="btn" href={learnHref}>{t('imLearner')}</Link>
