@@ -222,6 +222,9 @@ class RoadmapItem(BaseModel):
     why: str
     url: str = ""
     provider: str = ""
+    kind: str = ""
+    note: str = ""
+    level: int | None = None
     done: bool = False
     requested_by: str | None = None
 

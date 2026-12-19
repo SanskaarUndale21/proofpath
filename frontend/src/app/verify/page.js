@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { api } from '@/lib/api'
-import { checkEvidence, checkSignature, unpackCredential } from '@/lib/verify'
+import { checkEvidence, unpackCredential, verifyLocal } from '@/lib/verify'
 import { useT } from '@/lib/i18n'
 import { Lvl } from '@/components/Viz'
 
@@ -32,8 +32,8 @@ export default function Verify() {
     const out = []
     const push = async x => { out.push(x); setChecks([...out]); await sleep(260) }
     const issuer = await api.issuer().catch(() => null)
-    const local = await checkSignature(c, issuer?.public_key_b64)
-    await push({ name: 'Signature (this device)', ok: local.ok !== false, detail: local.detail })
+    const local = await verifyLocal(c, issuer?.public_key_b64)
+    await push({ name: 'Shape, issuer and signature (this device)', ok: local.ok !== false, detail: local.detail })
     let server = null
     try { server = await api.verify(c) } catch { await push({ name: 'Server', ok: null, detail: 'Offline: only on-device checks ran' }) }
     if (server) for (const x of server.checks) await push({ name: x.name[0].toUpperCase() + x.name.slice(1), ok: x.ok, detail: x.detail })
