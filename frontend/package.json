@@ -12,6 +12,7 @@
     "@react-three/fiber": "^9.8.2",
     "@xyflow/react": "^13.1.0",
     "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
     "next": "^16.5.3",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",

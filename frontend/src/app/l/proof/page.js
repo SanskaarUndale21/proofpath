@@ -23,7 +23,7 @@ export default function Proof() {
     setCred(c)
     const packed = await packCredential(c)
     const url = packed.length < 1700 ? `${location.origin}/verify?c=${packed}` : `${location.origin}/verify?id=${encodeURIComponent(c.id)}`
-    setLink(url); setQr(await QRCode.toDataURL(url, { margin: 1, width: 260, color: { dark: '#182028', light: '#ffffff' } }))
+    setLink(url); setQr(await QRCode.toDataURL(url, { margin: 1, width: 260, color: { dark: '#121211', light: '#F9F6EE' } }))
   }
   async function load() { const l = await api.credentials(lid); setList(l); if (l.length) show(l[l.length - 1]); return l }
   async function issue() {

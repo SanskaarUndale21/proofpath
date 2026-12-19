@@ -5,7 +5,7 @@
 
 export const PERSONAS = {
   meera: { id: 'meera', name: 'Meera', role: 'HR lead', blurb: 'Warm, patient. Good first interview.',
-    skin: '#c98b63', skin2: '#a96c48', hair: '#1b1210', top: '#1f6f6b', top2: '#144a47', trim: '#e8b04a', wall: '#2a201a', hairStyle: 'bun', bindi: true, ear: 'drop' },
+    skin: '#c98b63', skin2: '#a96c48', hair: '#1b1210', top: '#7a1f2b', top2: '#4d121b', trim: '#e8b04a', wall: '#2a201a', hairStyle: 'bun', bindi: true, ear: 'drop' },
   kavya: { id: 'kavya', name: 'Kavya', role: 'Support manager', blurb: 'Practical. Asks about real customers.',
     skin: '#b9784f', skin2: '#97603c', hair: '#24160f', top: '#c58a1c', top2: '#8f6210', trim: '#f4e3c0', wall: '#1d2228', hairStyle: 'bob', glasses: true, ear: 'stud' },
   arjun: { id: 'arjun', name: 'Arjun', role: 'Tech lead', blurb: 'Direct. Digs into how and why.',

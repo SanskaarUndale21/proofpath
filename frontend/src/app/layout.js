@@ -1,4 +1,5 @@
 import './globals.css'
+import './marker.css' // P4 theme overlay (Marker): see marker.css
 import { Bricolage_Grotesque, Noto_Sans, Noto_Sans_Devanagari, Noto_Sans_Kannada } from 'next/font/google'
 import Shell from '@/components/Shell'
 
@@ -12,7 +13,7 @@ export const metadata = {
   description: 'Show what you can do, in your language, on any phone. Get a credential employers verify in seconds.',
   manifest: '/manifest.webmanifest',
 }
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#eef1ee' }, { media: '(prefers-color-scheme: dark)', color: '#11152b' }] }
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#EFEBE0' }, { media: '(prefers-color-scheme: dark)', color: '#0B0B0A' }] }
 
 // Set the theme before paint so there is no flash.
 const themeScript = `try{var t=localStorage.getItem('pp_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}`

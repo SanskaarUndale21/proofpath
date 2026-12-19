@@ -5,6 +5,7 @@ import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import HeroSeal from '@/components/landing/HeroSeal'
+import CardDeck from '@/components/CardDeck'
 import { HireSequence, FieldList, InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
 
 export default function Landing() {
@@ -40,6 +41,8 @@ export default function Landing() {
       </section>
 
       <HeroSeal />
+
+      <section className="deckwrap"><CardDeck /></section>
 
       <section className="lp-sec">
         <h2 className="lp-h2">How a hire happens</h2>
