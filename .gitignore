@@ -10,3 +10,6 @@ backend/keys/
 .Codex/
 .next/
 next-env.d.ts
+
+.vercel
+.env*

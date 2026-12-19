@@ -35,6 +35,9 @@ def _key() -> Ed25519PrivateKey:
     global _KEY
     if _KEY:
         return _KEY
+    if config.ISSUER_KEY_PEM:
+        _KEY = serialization.load_pem_private_key(config.ISSUER_KEY_PEM.replace("\\n", "\n").encode(), None)
+        return _KEY
     path = config.KEYS_DIR / "issuer_ed25519.pem"
     if path.exists():
         _KEY = serialization.load_pem_private_key(path.read_bytes(), None)

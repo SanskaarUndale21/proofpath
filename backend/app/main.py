@@ -19,6 +19,11 @@ from .schemas import (Answer, AnswerResp, Gap, LearnerSummary, Meta, NewLearner,
 async def lifespan(_app):
     db.init_db()
     credential.issuer()  # creates signing key on first run
+    from . import seed
+    with db.conn() as c:
+        row = c.execute("SELECT COUNT(*) AS n FROM learners").fetchone()
+    if not (row["n"] if db.is_pg() else row[0]):
+        seed.run()  # empty DB (fresh Supabase or serverless /tmp): load mock kit
     yield
 
 

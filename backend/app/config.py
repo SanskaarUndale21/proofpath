@@ -17,8 +17,11 @@ GEMINI_TTS_MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
 GEMINI_VOICE = os.getenv("GEMINI_VOICE", "Kore")
 
 DATABASE_URL = os.getenv("DATABASE_URL", "")  # Supabase Postgres; empty = local SQLite
-DB_PATH = Path(os.getenv("DB_PATH", ROOT / "backend" / "proofpath.db"))
-KEYS_DIR = Path(os.getenv("KEYS_DIR", ROOT / "backend" / "keys"))
+# Serverless (Vercel): only /tmp is writable
+_TMP = Path("/tmp") if os.getenv("VERCEL") else ROOT / "backend"
+DB_PATH = Path(os.getenv("DB_PATH", _TMP / "proofpath.db"))
+KEYS_DIR = Path(os.getenv("KEYS_DIR", _TMP / "keys"))
+ISSUER_KEY_PEM = os.getenv("ISSUER_KEY_PEM", "")  # set in hosting so the signing key never changes
 PUBLIC_URL = os.getenv("PUBLIC_URL", "http://localhost:5173")
 ISSUER_NAME = "ProofPath (demo issuer)"
 
