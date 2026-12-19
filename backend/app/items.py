@@ -8,7 +8,7 @@ import re
 
 from functools import lru_cache
 
-from . import data, labs
+from . import data, fielditems, labs
 
 LANGS = ["en", "hi", "kn"]
 
@@ -97,8 +97,9 @@ def make_variant(item, rng):
 
 @lru_cache
 def all_items():
-    """Kit item bank + interactive performance items (parsons, spot, bugline)."""
-    return {**data.item_bank(), **labs.bank()}
+    """Kit item bank + interactive performance items (parsons, spot, bugline)
+    + items for the extra career fields (numeric generators and fact MCQs)."""
+    return {**data.item_bank(), **labs.bank(), **fielditems.bank()}
 
 
 # Applied (doing) items are preferred over recall MCQ when information is close.
@@ -108,6 +109,8 @@ KIND_WEIGHT = {"mcq": 0.7, "predict_output": 1.0, "parsons": 1.1, "spot": 1.1, "
 def present(item, lang, rng):
     """Returns (public payload, secret answer). Answer never leaves the server."""
     lang = lang if lang in LANGS else "en"
+    if fielditems.is_field(item["id"]):
+        return fielditems.present(item, lang, rng)
     if item["type"] in ("parsons", "spot", "bugline"):
         return labs.present(item, lang, rng)
     if item["type"] == "predict_output":
@@ -122,8 +125,40 @@ def present(item, lang, rng):
             "head": q or item["prompt"], "options": opts}, item["answer"]
 
 
-def check(answer_given, answer_key):
+_NUM_RX = re.compile(r"-?\d+(?:\.\d+)?(?:\s*/\s*-?\d+(?:\.\d+)?)?")
+
+
+def parse_number(text):
+    """First number in the text: '1,250.5', 'Rs 1250', '12.5 %', '-3', '5/36' (fraction). None if none."""
+    t = str(text).replace(",", "").replace("\u2212", "-").replace("\u20b9", "").strip().lower()
+    t = re.sub(r"(?<=\d)\s+(?=\d)", "", t)  # '1 250' -> '1250'
+    t = re.sub(r"(?<![\d])\.(?=\d)", "0.", t)
+    m = _NUM_RX.search(t)
+    if not m:
+        return None
+    s = m.group(0).replace(" ", "")
+    try:
+        if "/" in s:
+            a, b = s.split("/")
+            return float(a) / float(b) if float(b) else None
+        return float(s)
+    except ValueError:
+        return None
+
+
+def check(answer_given, answer_key, tol=None):
+    """tol None: exact text (spaces and case ignored). tol [abs, rel]: numeric, passes within either.
+    tol 'bin': binary strings compared by value (leading zeros optional)."""
     norm = lambda s: re.sub(r"\s+", " ", str(s).strip().lower())
+    if tol == "bin":
+        g, k = re.sub(r"[\s_]", "", str(answer_given)), str(answer_key)
+        return bool(re.fullmatch(r"[01]+", g)) and int(g, 2) == int(k, 2)
+    if tol:
+        g, k = parse_number(answer_given), parse_number(answer_key)
+        if g is None or k is None:
+            return norm(answer_given) == norm(answer_key)
+        a, r = tol
+        return abs(g - k) <= max(a, r * abs(k)) + 1e-9
     return norm(answer_given) == norm(answer_key)
 
 
@@ -185,3 +220,9 @@ def tasks_for_role(role_id, limit=2):
         chosen.append(best)
         covered |= gain
     return chosen
+
+
+# Workplace tasks for the extra career fields (content/tasks.json): same shape as above.
+for _tid, _t in data.content_tasks().items():
+    TASKS[_tid] = {"skills": _t["skills"], "kind": _t["kind"], "en": _t["en"], "hi": _t["hi"], "kn": _t["kn"],
+                   "field": _t.get("field")}

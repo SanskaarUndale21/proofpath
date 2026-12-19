@@ -6,7 +6,7 @@ Secret answers of served variants stay in sessions.state_json, never in response
 import random
 import uuid
 
-from . import config, data, db, irt, items
+from . import config, data, db, fielditems, irt, items
 
 PER_SKILL_MAX = {"S01": 5}  # Python has 28 items; others have 1 to 5
 DEFAULT_PER_SKILL = 3
@@ -42,6 +42,9 @@ def _next_item(state, rng):
     public, secret = items.present(it, state["lang"], rng)
     state["used"].append(it["id"])
     state["current"] = {"item_id": it["id"], "skill_id": s, "b": it["b"], "answer": secret}
+    tol = fielditems.tolerance(it["id"])
+    if tol is not None:
+        state["current"]["tol"] = tol  # numeric answers are checked with a tolerance
     return public
 
 
@@ -100,7 +103,7 @@ def answer(sid, ans):
     cur = state.get("current")
     if not cur or cur["item_id"] != ans["item_id"]:
         raise ValueError("item mismatch")
-    ok = items.check(ans["answer"], cur["answer"])
+    ok = items.check(ans["answer"], cur["answer"], cur.get("tol"))
     flags = {"fast": ok and 0 < ans.get("ms", 0) < config.FAST_MS,
              "paste": bool(ans.get("paste")), "tab_switches": int(ans.get("tab_switches", 0))}
     sk = state["skills"][cur["skill_id"]]
@@ -117,7 +120,11 @@ def answer(sid, ans):
     if nxt is None:
         state["current"] = None
     _save(sid, state)
-    return {"correct": ok, "item": nxt, "progress": _progress(state), "done": nxt is None}
+    out = {"correct": ok, "item": nxt, "progress": _progress(state), "done": nxt is None}
+    why = fielditems.explain(cur["item_id"])
+    if why:
+        out["explain"] = why  # method for the item just answered (never the next one)
+    return out
 
 
 def tasks(sid):

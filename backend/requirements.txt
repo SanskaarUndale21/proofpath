@@ -6,3 +6,4 @@ python-dotenv
 pytest
 psycopg[binary]
 pypdf
+edge-tts>=7.0

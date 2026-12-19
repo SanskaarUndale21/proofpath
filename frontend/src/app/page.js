@@ -4,14 +4,8 @@ import Link from 'next/link'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-
-const STEPS = [
-  ['01', 'Prove', 'Adaptive challenges: build code from blocks, find the bug, spot the wrong row. Questions get harder or easier with every answer. Fresh numbers each time, so answers cannot be copied.', 'Rasch adaptive engine picks the most informative next task'],
-  ['02', 'Talk', 'Meera, an AI interviewer, asks you questions out loud in English, Hindi or Kannada and follows up on what you said. Answer by voice or typing.', 'Follow-ups follow a visible rule: probe the missing reason, example or trade-off'],
-  ['03', 'See why', 'Every skill level shows the exact evidence: which tasks, how hard, and the lines from your answer that earned it.', 'Scored on a public 0 to 4 rubric, cross-checked by two scorers'],
-  ['04', 'Grow', 'A skill map shows your gaps against a real job, and a week-by-week plan of free resources in your language, sized to your data plan.', 'Prerequisite graph first, then the shortest path'],
-  ['05', 'Get verified', 'A signed credential with a QR. Any employer checks it in seconds. Change one level and it turns red.', 'Ed25519 signature, evidence fingerprints, hash-chained history'],
-]
+import HeroSeal from '@/components/landing/HeroSeal'
+import { HireSequence, FieldList, InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
 
 export default function Landing() {
   const t = useT()
@@ -20,56 +14,84 @@ export default function Landing() {
   useEffect(() => { api.stats().then(setS).catch(() => {}) }, [])
   const learnHref = user?.role === 'learner' ? '/l' : '/login?as=learner'
   const hireHref = user?.role === 'recruiter' ? '/r' : '/login?as=recruiter'
+  const home = user ? (user.role === 'recruiter' ? '/r' : '/l') : null
+
   return (
-    <>
-      <section className="hero">
-        <span className="pill"><b />CodeBharat 2026, PS 3, demo</span>
-        <h1 className="display">{t('heroA')} {t('heroB')} {t('heroC')}</h1>
-        <p className="lede" style={{ margin: '0 auto' }}>{t('heroSub')}</p>
-        <div className="cta">
-          <Link className="btn" href={learnHref}>{t('imLearner')}</Link>
-          <Link className="btn ghost" href={hireHref}>{t('imRecruiter')}</Link>
+    <div className="lp">
+      <section className="lp-hero">
+        <h1 className="lp-h">
+          <span>Stop reading</span>
+          <span className="m">keywords.</span>
+          <span className="a">Read proof.</span>
+        </h1>
+        <div className="lp-rule" aria-hidden="true" />
+        <p className="lp-sub">
+          ProofPath replaces keyword screening. Every application is checked for proven skills, verified GitHub and project work,
+          and genuine certificates. The shortlist is ranked by proof.
+        </p>
+        <div className="lp-cta">
+          <Link className="lp-pill fill" href={hireHref}>{t('imRecruiter')}</Link>
+          <Link className="lp-pill" href={learnHref}>{t('imLearner')}</Link>
         </div>
-        <Link href="/verify" className="muted">{t('verifyCred')}</Link>
+        <p className="lp-links">
+          {home ? <Link href={home}>{t('dashboard')}</Link> : <Link href="/login?as=recruiter">{t('tryDemo')}</Link>}
+          <Link href="/verify">{t('verifyCred')}</Link>
+        </p>
       </section>
 
-      {s && <p className="muted" style={{ margin: '28px 0 0' }}>The demo holds {s.learners} learners, {s.credentials} signed credentials, {s.items} adaptive tasks and {s.skills} mapped skills.</p>}
+      <HeroSeal />
 
-      <section className="narrow" style={{ margin: '50px auto' }}>
-        <div className="kicker">The problem</div>
-        <h1>Asha built a working app. Nobody looked, because her college wasn't on the list.</h1>
-        <p className="lede">Degrees look identical. Marks reward memory. Claims can't be checked in the six seconds a recruiter has. Talent isn't missing. Trusted evidence is.</p>
+      <section className="lp-sec">
+        <h2 className="lp-h2">How a hire happens</h2>
+        <p className="lp-intro">A keyword match tells you someone wrote a word. ProofPath checks whether they can do the work.</p>
+        <HireSequence />
+        {s && <p className="lp-note">The demo holds {s.learners} candidates, {s.credentials} signed credentials and {s.items} adaptive tasks.</p>}
       </section>
 
-      <section className="steps">
-        <div className="kicker">How it works</div>
-        {STEPS.map(([k, h, p, n]) => (
-          <div className="step" key={k}>
-            <div className="k">STEP {k}</div>
-            <div><h2 style={{ marginTop: 0 }}>{h}</h2><p className="muted" style={{ fontSize: 16 }}>{p}</p><div className="note">{n}</div></div>
-          </div>
-        ))}
+      <section className="lp-sec">
+        <h2 className="lp-h2">For the talent a degree does not show</h2>
+        <p className="lp-intro">
+          Prove one skill in 10 minutes, in English, Hindi or Kannada, on a basic phone. You get a gap map, a week by week path,
+          and a signed credential any employer can check offline with a QR code. Not only software:
+        </p>
+        <FieldList />
+        <div className="lp-cta left"><Link className="lp-pill fill" href={learnHref}>Prove a skill</Link></div>
       </section>
 
-      <section className="grid2" style={{ marginTop: 40 }}>
-        <div className="card hot">
-          <div className="kicker">For learners</div>
-          <h2>Built for a ₹7,000 phone</h2>
-          <p className="muted">Under 100 KB to start. No video. Works on patchy data. Every screen in English, हिन्दी, ಕನ್ನಡ.</p>
-          <Link className="btn block" href={learnHref}>{t('imLearner')}</Link>
+      <section className="lp-sec lp-two">
+        <div>
+          <h2 className="lp-h2 sm">An interviewer that listens</h2>
+          <p className="lp-intro">Meera talks with you face to face, reads your resume and asks about the work you claim. Each follow-up comes from what you just said.</p>
+          <InterviewDemo />
+          <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/feed">See open jobs and internships</Link></p>
         </div>
-        <div className="card">
-          <div className="kicker">For recruiters</div>
-          <h2>Search by what people can do</h2>
-          <p className="muted">Blind by default: no names, no colleges, no marks. Every level opens to the evidence behind it.</p>
-          <Link className="btn ghost block" href={hireHref}>{t('imRecruiter')}</Link>
+        <div>
+          <h2 className="lp-h2 sm">Do the experiment, not the quiz</h2>
+          <p className="lp-intro">Circuits, titrations, loans and code run on a live canvas. You see it happen, and every step you take becomes evidence. Try it.</p>
+          <TitrationDemo />
+          <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/l/canvas">Open the full canvas</Link></p>
         </div>
       </section>
 
-      <footer className="footer row muted">
+      <section className="lp-sec lp-fair">
+        <p>
+          Fresh numbers on every attempt, so answers cannot be shared. Names, colleges and marks stay hidden from recruiters.
+          Proctoring flags, a person decides. <Link href="/fairness">How we keep it fair</Link>
+        </p>
+      </section>
+
+      <section className="lp-end">
+        <h2 className="lp-h lp-h-end"><span>Rank by proof.</span></h2>
+        <div className="lp-cta">
+          <Link className="lp-pill fill" href={hireHref}>{t('imRecruiter')}</Link>
+          <Link className="lp-pill" href={learnHref}>{t('imLearner')}</Link>
+        </div>
+      </section>
+
+      <footer className="lp-foot">
         <span>ProofPath, fictional data only</span>
-        <Link href="/fairness">{t('fairness')}</Link><Link href="/verify">{t('verifyCred')}</Link>
+        <span className="lp-foot-links"><Link href="/fairness">{t('fairness')}</Link><Link href="/verify">{t('verifyCred')}</Link></span>
       </footer>
-    </>
+    </div>
   )
 }

@@ -1,0 +1,35 @@
+skill_id,skill,category,prerequisites,also_called
+S33,Circuit analysis,Electronics and Communication,,ohm's law;ohms law;circuit theory;network analysis;kvl;kcl;ओम का नियम
+S34,Digital logic,Electronics and Communication,,logic gates;boolean algebra;digital electronics;flip flops;डिजिटल इलेक्ट्रॉनिक्स
+S35,Microcontrollers and embedded C,Electronics and Communication,S34,microcontroller;microcontrollers;embedded c;embedded systems;arduino;8051;stm32;firmware;माइक्रोकंट्रोलर
+S36,Signals and communication,Electronics and Communication,S33,signals and systems;communication systems;modulation;analog communication;digital communication
+S37,PCB design,Electronics and Communication,S33,pcb;pcb layout;pcb designing;kicad;schematic capture
+S38,Measurement instruments,Electronics and Communication,S33,multimeter;oscilloscope;test and measurement;measuring instruments;soldering and testing
+S39,AC circuits and power,Electrical,S33,ac circuits;power factor;three phase;3 phase supply;electrical power;kwh
+S40,Motors and transformers,Electrical,S39,electrical machines;induction motor;power transformer;distribution transformer;motors;motor maintenance;मोटर
+S41,Electrical safety,Electrical,,lockout tagout;loto;electrical safety rules;safe isolation;विद्युत सुरक्षा
+S42,Wiring and protection,Electrical,S39 S41,electrical wiring;house wiring;mcb;rccb;elcb;earthing;switchgear;protection devices;वायरिंग
+S43,Stoichiometry and mole balance,Chemical Engineering,,stoichiometry;mole balance;material balance;mass balance;chemical process calculations
+S44,Reactions and pH,Chemical Engineering,S43,ph value;ph meter;acids and bases;titration;chemical reactions;neutralisation
+S45,Unit operations,Chemical Engineering,S43,distillation;heat exchanger;heat exchangers;heat transfer;mass transfer;unit operation
+S46,Process safety,Chemical Engineering,,hazop;msds;sds;safety data sheet;process safety management;psm;रासायनिक सुरक्षा
+S47,Lab measurement and analysis,Chemical Engineering,S44,lab chemist;qc lab;quality control lab;analytical chemistry;glp;lab analysis
+S48,Algebra and functions,Mathematics,,algebra;linear equations;quadratic equations;बीजगणित
+S49,Probability,Mathematics,S48,probability theory;प्रायिकता;संभावना
+S50,Linear algebra basics,Mathematics,S48,linear algebra;matrices;matrix;vectors;determinants;आव्यूह
+S51,Calculus basics,Mathematics,S48,calculus;differentiation;integral calculus;differential calculus;कलन
+S52,Numerical reasoning,Mathematics,,quantitative aptitude;aptitude;quant;percentages;ratio and proportion;arithmetic reasoning
+S53,Model evaluation metrics,AI Engineering,S15 S11,model evaluation;confusion matrix;precision and recall;f1 score;roc auc;evaluation metrics
+S54,Neural network basics,AI Engineering,S15,neural networks;neural network;deep learning;pytorch;tensorflow;keras;cnn
+S55,Prompt engineering and LLM apps,AI Engineering,S01,prompt engineering;llm;llms;large language models;generative ai;genai;rag;chatbot development
+S56,Data pipelines for ML,AI Engineering,S14 S05,data pipeline;data pipelines;etl;feature engineering;data preprocessing;mlops
+S57,Accounting basics,Finance,,accounting;bookkeeping;book keeping;journal entries;ledger;tally;debit and credit;double entry;बहीखाता;लेखांकन
+S58,Financial statements,Finance,S57,balance sheet;profit and loss;p&l;final accounts;cash flow statement;ratio analysis;financial analysis
+S59,Time value of money,Finance,S52,emi;compound interest;npv;present value;interest calculation;loan calculation;ब्याज;ईएमआई
+S60,GST and Indian taxation,Finance,S57,gst;goods and services tax;income tax;tds;gst returns;taxation;जीएसटी
+S61,Banking operations and KYC,Finance,,kyc;banking;bank operations;neft;rtgs;imps;banking operations;बैंकिंग
+S62,Indian contract law,Law,,contract law;indian contract act;contracts;law of contracts;अनुबंध
+S63,Legal research and citation,Law,,legal research;case law;citation;case citation;manupatra;scc online
+S64,Legal drafting,Law,S62,drafting;legal drafting;legal notice;legal notices;agreement drafting;conveyancing
+S65,Criminal law and procedure basics,Law,,criminal law;bns;bnss;ipc;crpc;bharatiya nyaya sanhita;criminal procedure
+S66,Compliance and data privacy,Law,,compliance;dpdp;dpdp act;data privacy;data protection;regulatory compliance;secretarial compliance

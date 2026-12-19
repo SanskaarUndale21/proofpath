@@ -34,3 +34,12 @@ def llm_ready() -> bool:
     if LLM_PROVIDER == "openai":
         return bool(OPENAI_API_KEY)
     return bool(GEMINI_API_KEY)
+
+# Voice and real-time avatar
+NEURAL_TTS = os.getenv("NEURAL_TTS", "1") != "0"                     # free neural voices (edge-tts)
+SIMLI_API_KEY = os.getenv("SIMLI_API_KEY", "")                       # simli.com real-time human avatar
+SIMLI_FACES = {                                                        # override any with SIMLI_FACE_<PERSONA>
+    "meera": os.getenv("SIMLI_FACE_MEERA", "14c60d62-6ebf-424d-b626-1f4f91c33b04"),
+    "kavya": os.getenv("SIMLI_FACE_KAVYA", "f735e62c-dce7-4c0b-8e85-1c7e21774c45"),
+    "arjun": os.getenv("SIMLI_FACE_ARJUN", "a36d66df-a23d-4569-996b-d0e990019857"),
+}

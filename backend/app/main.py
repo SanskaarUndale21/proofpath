@@ -1,17 +1,18 @@
 """FastAPI app: the API contract (docs/API.md). Owner: P1.
 Run from repo root: .venv/Scripts/uvicorn app.main:app --reload --app-dir backend
 """
+import httpx
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, HTTPException, Response
+from fastapi import Depends, Header, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import (assess, auth, claims, config, credential, data, db, fairness, feedback, gap, interview, items, journey, labs,
+from . import (assess, auth, claims, feed, jobs, config, credential, data, db, fairness, feedback, gap, interview, items, journey, labs,
                llm, profile, recruiter, scorer)
-from .schemas import (Answer, AnswerResp, Gap, LearnerSummary, Meta, NewLearner, Profile, Roadmap, Search,
+from .schemas import (RoleReq, Answer, AnswerResp, Gap, LearnerSummary, Meta, NewLearner, Profile, Roadmap, Search,
                       SearchResp, StartReq, StartResp, Task, TaskAnswer, TaskScore, VerifyReq, VerifyResp)
 
 
@@ -59,7 +60,21 @@ def health():
 
 @app.get("/api/meta", response_model=Meta)
 def meta():
-    return {"skills": list(data.skills().values()), "roles": list(data.roles().values()), "langs": items.LANGS}
+    return {"skills": list(data.skills().values()), "roles": list(data.roles().values()), "langs": items.LANGS,
+            "fields": data.fields()}
+
+
+@app.get("/api/fields")
+def fields():
+    """Career fields with their roles. Software and IT first, then the extra fields."""
+    roles = data.roles()
+    out = []
+    for f in data.fields():
+        rs = [{"role_id": r, "title": roles[r]["title"], "skill_count": len(roles[r]["required_skills"])}
+              for r in f["role_ids"] if r in roles]
+        out.append({"id": f["id"], "name": f["name"], "icon": f["icon"], "description": f["description"],
+                    "skill_count": len(data.field_skill_ids(f)), "roles": rs})
+    return out
 
 
 @app.get("/api/stats")
@@ -294,6 +309,29 @@ def tts(b: Speak):
     return Response(content=audio, media_type=mime, headers={"Cache-Control": "public, max-age=86400"})
 
 
+class AvatarReq(BaseModel):
+    persona: str = "meera"
+
+
+@app.post("/api/avatar/session")
+def avatar_session(b: AvatarReq):
+    """Short-lived token for the real-time human avatar (Simli). The API key never leaves the server.
+    503 when no key is set; the room then uses the drawn avatar."""
+    if not config.SIMLI_API_KEY:
+        raise HTTPException(503, "Real-time avatar is not set up")
+    try:
+        r = httpx.post("https://api.simli.ai/compose/token",
+                       headers={"x-simli-api-key": config.SIMLI_API_KEY, "Content-Type": "application/json"},
+                       json={"faceId": config.SIMLI_FACES.get(b.persona, config.SIMLI_FACES["meera"]),
+                             "handleSilence": True, "maxSessionLength": 1200, "maxIdleTime": 120},
+                       timeout=10)
+        if r.status_code >= 400:
+            raise HTTPException(502, f"Avatar service said {r.status_code}: {r.text[:160]}")
+        return {"session_token": r.json()["session_token"], "face": b.persona}
+    except httpx.HTTPError as e:
+        raise HTTPException(502, f"Avatar service unreachable: {type(e).__name__}")
+
+
 class Listen(BaseModel):
     audio_b64: str = Field(min_length=10, max_length=6_000_000)
     mime: str = "audio/webm"
@@ -307,6 +345,16 @@ def stt(b: Listen):
     if text is None:
         raise HTTPException(503, "speech service unavailable")
     return {"text": text}
+
+
+# ---------- experiment canvas ----------
+@app.post("/api/canvas/run")
+def canvas_run(b: dict):
+    from . import canvas
+    try:
+        return canvas.run(b)
+    except canvas.GraphError as e:
+        raise HTTPException(400, str(e))
 
 
 # ---------- visual learning labs ----------
@@ -403,6 +451,23 @@ def get_claims(lid: str, u=Depends(auth.current_user)):
 def post_project(lid: str, b: ProjectIn, u=Depends(auth.current_user)):
     _owner(lid, u)
     return _run(claims.add_project, lid, b.url, b.github_user)
+
+
+class ProofIn(BaseModel):
+    file_b64: str = Field(min_length=20, max_length=6_000_000)
+    mime: str = "application/pdf"
+    filename: str = "document"
+    note: str = ""
+
+
+@app.post("/api/learners/{lid}/proofs")
+def add_proof(lid: str, b: ProofIn, u=Depends(auth.current_user)):
+    """Upload a certificate, internship letter or project report. Checked: readable, issued to the candidate,
+    known issuer, confirmed on the issuer's verify page, signs of editing, reuse by another account."""
+    _owner(lid, u)
+    if not (b.mime.startswith("image/") or "pdf" in b.mime):
+        raise HTTPException(400, "Upload a PDF or a photo (JPG, PNG)")
+    return _run(claims.add_proof, lid, b.file_b64, b.mime, b.filename, b.note)
 
 
 @app.post("/api/projects/{pid}/defense/start")
@@ -546,6 +611,99 @@ class Stage(BaseModel):
     reasons: list[str] = []
     note: str = ""
     query: str = ""
+
+
+# ---------- opportunity feed ----------
+class PostIn(BaseModel):
+    kind: str = "job"
+    title: str
+    body: str
+    role_id: str | None = None
+    location: str = ""
+    pay: str = ""
+    deadline: str = ""
+
+
+def _maybe_user(authorization):
+    tok = authorization.removeprefix("Bearer ").strip()
+    return auth.user_from_token(tok) if tok else None
+
+
+@app.get("/api/feed")
+def feed_list(kind: str | None = None, authorization: str = Header(default="")):
+    u = _maybe_user(authorization)
+    out = {"posts": feed.list_posts(u, kind)}
+    if u and u["role"] == "learner":
+        out["invites"] = feed.invites(u["learner_id"])
+    return out
+
+
+@app.post("/api/feed")
+def feed_post(b: PostIn, u=Depends(auth.require("recruiter"))):
+    return _run(feed.create, u, b.kind, b.title, b.body, b.role_id, b.location, b.pay, b.deadline)
+
+
+@app.post("/api/feed/{pid}/like")
+def feed_like(pid: str, u=Depends(auth.current_user)):
+    return _run(feed.like, pid, u)
+
+
+# ---------- jobs: apply, verify, shortlist by proof (replaces keyword ATS) ----------
+class JobIn(BaseModel):
+    title: str = ""
+    role_id: str
+    location: str = ""
+    description: str = ""
+    skills: list[RoleReq] | None = None
+    keywords: list[str] = []
+
+
+@app.post("/api/jobs")
+def job_create(b: JobIn, u=Depends(auth.require("recruiter"))):
+    return _run(jobs.create_job, u, b.title, b.role_id, b.location, b.description,
+                [s.model_dump() for s in b.skills] if b.skills else None, b.keywords)
+
+
+@app.get("/api/jobs")
+def job_list(mine: bool = False, authorization: str = Header(default="")):
+    if mine:
+        u = auth.require("recruiter")(authorization)
+        return jobs.list_jobs(u["id"])
+    return jobs.list_jobs()
+
+
+@app.get("/api/jobs/{jid}")
+def job_get(jid: str):
+    return _run(jobs.get_job, jid)
+
+
+class ApplyIn(BaseModel):
+    note: str = ""
+
+
+@app.post("/api/jobs/{jid}/apply")
+def job_apply(jid: str, b: ApplyIn, u=Depends(auth.require("learner"))):
+    return _run(jobs.apply, jid, u["learner_id"], b.note)
+
+
+@app.get("/api/me/applications")
+def my_apps(u=Depends(auth.require("learner"))):
+    return jobs.my_applications(u["learner_id"])
+
+
+@app.get("/api/jobs/{jid}/applicants")
+def job_applicants(jid: str, sort: str = "proof", u=Depends(auth.require("recruiter"))):
+    j = _run(jobs.get_job, jid)
+    return {"job": j, "applicants": jobs.applicants(jid, sort)}
+
+
+class AppStage(BaseModel):
+    stage: str
+
+
+@app.post("/api/applications/{aid}/stage")
+def app_stage(aid: str, b: AppStage, u=Depends(auth.require("recruiter"))):
+    return _run(jobs.move, aid, b.stage)
 
 
 @app.get("/api/recruiter/pipeline")

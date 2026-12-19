@@ -14,6 +14,15 @@ PHRASES = {
     "calm with users": ("S24", 2), "it support": ("S23", 2), "explain findings": ("S17", 2),
     "data analyst": ("S10", 2), "live sites": ("S29", 2), "web developer": ("S03", 2),
     "support associate": ("S24", 2), "junior developer": ("S32", 2),
+    # extra career fields (role words -> core skill)
+    "embedded trainee": ("S35", 2), "embedded engineer": ("S35", 2), "electronics test": ("S38", 2),
+    "test technician": ("S38", 2), "pcb designer": ("S37", 2), "electrical maintenance": ("S40", 2),
+    "maintenance electrician": ("S42", 2), "process trainee": ("S45", 2), "process engineer": ("S45", 2),
+    "lab chemist": ("S47", 2), "qc chemist": ("S47", 2), "quant analyst": ("S52", 2),
+    "ml engineer": ("S15", 2), "ai engineer": ("S15", 2), "machine learning": ("S15", 2),
+    "accountant": ("S57", 2), "financial analyst": ("S58", 2), "banking associate": ("S61", 2),
+    "bank associate": ("S61", 2), "paralegal": ("S63", 2), "legal assistant": ("S63", 2),
+    "compliance associate": ("S66", 2),
 }
 
 
@@ -22,7 +31,7 @@ def parse_need(text: str) -> dict:
     reqs = {}
     for sid, s in data.skills().items():
         names = [s["name"].lower()] + [a.lower() for a in s["aliases"]]
-        if any(re.search(r"\b" + re.escape(n) + r"\b", t) for n in names):
+        if any((re.search(r"\b" + re.escape(n) + r"\b", t) if n.isascii() else n in t) for n in names):
             reqs[sid] = 2
     for p, (sid, lvl) in PHRASES.items():
         if p in t:

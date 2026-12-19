@@ -4,7 +4,7 @@ import { createContext, useContext } from 'react'
 
 export const STRINGS = {
   en: {
-    tHome: 'Home', tPath: 'Path', tProve: 'Prove', tProof: 'Proof', tMe: 'Me', tSearch: 'Search', tPipeline: 'Pipeline', tVerify: 'Verify', tAccount: 'Account',
+    tHome: 'Home', tPath: 'Path', tProve: 'Prove', tProof: 'Proof', tJobs: 'Feed', tPosts: 'My jobs', tMe: 'Me', tSearch: 'Search', tPipeline: 'Pipeline', tVerify: 'Verify', tAccount: 'Account',
     or: 'or', min: 'min', close: 'Close', save: 'Save', saved: 'Saved', open: 'Open', done: 'Done', markDone: 'I finished this', back: 'Back',
     ns_challenge_k: 'Start here', ns_challenge_t: 'Prove your first skill', ns_challenge_b: 'Start challenge',
     ns_lesson_k: 'Biggest gap for your job', ns_lesson_kr: '{org} asked for this', ns_lesson_t: 'Today: learn {skill}', ns_lesson_b: 'Start lesson',
@@ -40,7 +40,7 @@ export const STRINGS = {
     shortlist: 'Shortlist', notNow: 'Not now', invite: 'Invite', growth: 'Growth', evidence: 'Evidence',
   },
   hi: {
-    tHome: 'होम', tPath: 'रास्ता', tProve: 'साबित करें', tProof: 'सबूत', tMe: 'मैं', tSearch: 'खोजें', tPipeline: 'पाइपलाइन', tVerify: 'जाँचें', tAccount: 'खाता',
+    tHome: 'होम', tPath: 'रास्ता', tProve: 'साबित करें', tProof: 'सबूत', tJobs: 'अवसर', tPosts: 'मेरी नौकरियाँ', tMe: 'मैं', tSearch: 'खोजें', tPipeline: 'पाइपलाइन', tVerify: 'जाँचें', tAccount: 'खाता',
     or: 'या', min: 'मिनट', close: 'बंद करें', save: 'सेव करें', saved: 'सेव हो गया', open: 'खोलें', done: 'हो गया', markDone: 'मैंने यह पूरा किया', back: 'वापस',
     ns_challenge_k: 'यहाँ से शुरू करें', ns_challenge_t: 'अपना पहला कौशल साबित करें', ns_challenge_b: 'चैलेंज शुरू करें',
     ns_lesson_k: 'आपकी नौकरी के लिए सबसे बड़ी कमी', ns_lesson_kr: '{org} ने यह माँगा है', ns_lesson_t: 'आज: {skill} सीखें', ns_lesson_b: 'पाठ शुरू करें',
@@ -76,7 +76,7 @@ export const STRINGS = {
     shortlist: 'शॉर्टलिस्ट', notNow: 'अभी नहीं', invite: 'बुलाएँ', growth: 'प्रगति', evidence: 'सबूत',
   },
   kn: {
-    tHome: 'ಮುಖಪುಟ', tPath: 'ದಾರಿ', tProve: 'ಸಾಬೀತು', tProof: 'ಪುರಾವೆ', tMe: 'ನಾನು', tSearch: 'ಹುಡುಕಿ', tPipeline: 'ಪೈಪ್‌ಲೈನ್', tVerify: 'ಪರಿಶೀಲಿಸಿ', tAccount: 'ಖಾತೆ',
+    tHome: 'ಮುಖಪುಟ', tPath: 'ದಾರಿ', tProve: 'ಸಾಬೀತು', tProof: 'ಪುರಾವೆ', tJobs: 'ಅವಕಾಶಗಳು', tPosts: 'ನನ್ನ ಉದ್ಯೋಗಗಳು', tMe: 'ನಾನು', tSearch: 'ಹುಡುಕಿ', tPipeline: 'ಪೈಪ್‌ಲೈನ್', tVerify: 'ಪರಿಶೀಲಿಸಿ', tAccount: 'ಖಾತೆ',
     or: 'ಅಥವಾ', min: 'ನಿಮಿಷ', close: 'ಮುಚ್ಚಿ', save: 'ಉಳಿಸಿ', saved: 'ಉಳಿಸಲಾಗಿದೆ', open: 'ತೆರೆಯಿರಿ', done: 'ಮುಗಿದಿದೆ', markDone: 'ನಾನು ಇದನ್ನು ಮುಗಿಸಿದೆ', back: 'ಹಿಂದೆ',
     ns_challenge_k: 'ಇಲ್ಲಿಂದ ಶುರು ಮಾಡಿ', ns_challenge_t: 'ನಿಮ್ಮ ಮೊದಲ ಕೌಶಲ್ಯ ಸಾಬೀತುಪಡಿಸಿ', ns_challenge_b: 'ಸವಾಲು ಶುರು ಮಾಡಿ',
     ns_lesson_k: 'ನಿಮ್ಮ ಕೆಲಸಕ್ಕೆ ದೊಡ್ಡ ಕೊರತೆ', ns_lesson_kr: '{org} ಇದನ್ನು ಕೇಳಿದ್ದಾರೆ', ns_lesson_t: 'ಇಂದು: {skill} ಕಲಿಯಿರಿ', ns_lesson_b: 'ಪಾಠ ಶುರು ಮಾಡಿ',

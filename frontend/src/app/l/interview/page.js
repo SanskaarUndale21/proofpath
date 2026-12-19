@@ -6,6 +6,7 @@ import { api } from '@/lib/api'
 import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import Avatar, { PERSONAS } from '@/components/Avatar'
+import RealAvatar from '@/components/RealAvatar'
 import { MIC_ERR, pickVoice, unlockAudio, useListener, useSpeaker } from '@/components/voice'
 import Delta from '@/components/Delta'
 import { Icon } from '@/components/ui'
@@ -88,6 +89,7 @@ function Room({ cfg, onDone, onLeave }) {
   const { user } = useAuth()
   const P = PERSONAS[cfg.persona]
   const voice = useSpeaker(lang, cfg.persona)
+  const [real, setReal] = useState(true)   // real human avatar when the server has a key, else the drawn one
   const mic = useListener(lang)
   const [iv, setIv] = useState(null), [q, setQ] = useState(null), [caption, setCaption] = useState('Joining…')
   const [busy, setBusy] = useState(false), [cc, setCc] = useState(true), [muted, setMuted] = useState(false)
@@ -183,7 +185,8 @@ function Room({ cfg, onDone, onLeave }) {
 
       <div className="room-stage">
         <div className={'tile' + (voice.speaking ? ' speaking' : '')} style={{ background: `linear-gradient(135deg, ${P.wall}, #0c0b0a)` }}>
-          <Avatar persona={cfg.persona} open={voice.open} wide={voice.wide} state={state} fit="meet" />
+          {real ? <RealAvatar persona={cfg.persona} onFail={() => setReal(false)} />
+            : <Avatar persona={cfg.persona} open={voice.open} wide={voice.wide} state={state} fit="meet" />}
           <div className="name">{P.name}</div>
           {pr.alert && <div className="proctor-alert" role="alert"><Icon n="alert" size={16} /> {pr.alert}</div>}
           {pr.locked && <div className="lockscreen"><div>

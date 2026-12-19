@@ -87,7 +87,8 @@ def roadmap(gap: dict, lang="en", weekly_hours=6, connectivity="patchy", priorit
 
 
 def graph(levels: dict, role_id: str) -> dict:
-    """Skill knowledge graph for the map view: all 32 skills, prerequisite edges,
+    """Skill knowledge graph for the map view: the skills of the role's career field (all 32 kit
+    skills for Software and IT) plus the role's own skills and their prerequisites, prerequisite edges,
     depth (longest prerequisite chain) for layout, status vs the chosen role,
     and the learning order (topological) for this learner's gaps."""
     sk = data.skills()
@@ -106,8 +107,13 @@ def graph(levels: dict, role_id: str) -> dict:
             if p not in needed_prereqs:
                 needed_prereqs.add(p)
                 stack.append(p)
+    fld = data.field_of_role(role_id)
+    keep = set(data.field_skill_ids(fld)) if fld else set(sk)
+    keep |= set(need) | needed_prereqs
     nodes = []
     for s, v in sk.items():
+        if s not in keep:
+            continue
         have = levels.get(s)
         n = need.get(s) or (1 if s in needed_prereqs else None)
         if n is None:
@@ -118,7 +124,7 @@ def graph(levels: dict, role_id: str) -> dict:
             status = "met" if have >= n else "gap"
         nodes.append({"id": s, "name": v["name"], "category": v["category"], "depth": d(s),
                       "have": have or 0, "need": n, "status": status, "required": s in need})
-    edges = [{"from": p, "to": s} for s, v in sk.items() for p in v["prereqs"]]
+    edges = [{"from": p, "to": s} for s, v in sk.items() if s in keep for p in v["prereqs"] if p in keep]
     path = sorted([n for n in nodes if n["status"] in ("gap", "unassessed")],
                   key=lambda n: (n["depth"], -(n["need"] or 0) + n["have"]))
     return {"role_id": role_id, "nodes": nodes, "edges": edges, "path": [n["id"] for n in path]}

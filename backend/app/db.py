@@ -36,6 +36,13 @@ TABLES = [
     ("resumes", """id {AUTO}, learner_id TEXT, text TEXT, claims_json TEXT, created_at TEXT"""),
     ("projects", """id {AUTO}, learner_id TEXT, url TEXT, owner TEXT, repo TEXT, report_json TEXT, defense_json TEXT, status TEXT, created_at TEXT"""),
     ("gh_cache", """key TEXT PRIMARY KEY, body TEXT, fetched_at REAL"""),
+    ("jobs", """id TEXT PRIMARY KEY, recruiter_id TEXT, org TEXT, title TEXT, role_id TEXT, location TEXT, description TEXT,
+      skills_json TEXT, keywords_json TEXT, status TEXT, created_at TEXT"""),
+    ("posts", """id TEXT PRIMARY KEY, author_id TEXT, org TEXT, kind TEXT, title TEXT, body TEXT, location TEXT, pay TEXT,
+      deadline TEXT, job_id TEXT, created_at TEXT"""),
+    ("post_likes", """post_id TEXT, user_id TEXT, created_at TEXT"""),
+    ("applications", """id TEXT PRIMARY KEY, job_id TEXT, learner_id TEXT, stage TEXT, report_json TEXT, note TEXT,
+      created_at TEXT, updated_at TEXT"""),
 ]
 INDEXES = ["CREATE INDEX IF NOT EXISTS ev_learner ON evidence(learner_id)",
            "CREATE INDEX IF NOT EXISTS cr_learner ON credentials(learner_id)",

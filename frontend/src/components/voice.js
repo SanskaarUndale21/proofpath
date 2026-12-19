@@ -1,7 +1,7 @@
 'use client'
 // Voice for the interview room.
-// Speaker: the device's own voices are primary (fast, free, offline; Edge and Android ship natural Indian voices).
-//   Cloud voice is used only while the server has quota, and switches itself off on failure.
+// Speaker: natural neural voices from the server first (Hindi, Kannada, Indian English), then the device's own voice.
+//   When a real-time human avatar is connected, the audio is streamed into it so the face speaks it with lip sync.
 //   Text is spoken sentence by sentence with a watchdog, because Chrome can stop long utterances without firing onend.
 // Listener: Web Speech recognition where available (Chrome, Edge, Safari); otherwise record and transcribe on the server.
 //   Each recognition session is a fresh object so a late 'end' from an old session can never kill the new one.
@@ -12,6 +12,11 @@ import { SPEECH_LANG } from '@/lib/i18n'
 let ctx = null
 const audioCtx = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)())
 let cloudOffUntil = 0
+
+// The real-time avatar registers a sink here: (AudioBuffer) => Promise that resolves when the face has said it.
+let sink = null
+export const setAvatarSink = fn => { sink = fn }
+export const hasAvatarSink = () => !!sink
 
 // Call from a click handler (a user gesture) before the room opens, or the first question plays silently.
 export function unlockAudio() {
@@ -92,6 +97,7 @@ export function useSpeaker(lang, persona = 'meera') {
     for (let i = 0; i < jobs.length && !stopped.current; i++) {
       let buf
       try { buf = i === 0 ? first : await jobs[i] } catch { cloudOffUntil = Date.now() + 120000; await device(parts.slice(i)); break }
+      if (sink) { try { await sink(buf); continue } catch { /* avatar dropped: play locally */ } }
       await new Promise(res => { const s = ac.createBufferSource(); s.buffer = buf; s.connect(an); s.onended = res; src.current = s; s.start() })
     }
     return true
