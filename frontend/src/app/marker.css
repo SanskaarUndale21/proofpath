@@ -270,3 +270,28 @@ pre.mini { margin: 4px 0; font-size: 15px; line-height: 1.9; } .mini .ln { displ
   .display .ac, .dc .who, .wave i, .spark polyline, .ppath line, .node.now i { animation: none !important; } .spark polyline, .ppath line { stroke-dashoffset: 0; }
   .dc { transition: none; } .bar { display: none; }
 }
+
+/* Marker look for the newer screens: feed, hiring, verification report, resume, canvas */
+.post, .approw, .listrow.card, .claim-card { border: 1.5px solid var(--tx); border-radius: var(--r); box-shadow: none; }
+.post:hover, .approw:hover { box-shadow: var(--hard); }
+.avatar-i { border-radius: 4px; background: var(--mk); color: var(--onmk); border: 1.5px solid var(--tx); }
+.post footer { border-top: 1.5px solid var(--line2); }
+.linkbtn.on { color: var(--onmk); background: var(--mk); }
+.invite { border: 1.5px solid var(--tx); border-radius: var(--r); background: var(--s1); }
+.invite.interview { background: var(--mk); color: var(--onmk); }
+.invite.interview .muted { color: var(--onmk); opacity: .75; }
+.seg { border: 2px solid var(--tx); border-radius: 4px; }
+.seg button { border-radius: 2px; font-weight: 700; color: var(--tx); }
+.seg button.on { background: var(--mk); color: var(--onmk); }
+.mbar-t { border-radius: 2px; border: 1.5px solid var(--tx); height: 12px; background: var(--s1); }
+.mbar-t i { background: var(--mk); border-radius: 0; border-right: 1.5px solid var(--tx); }
+.vsteps .dot { border-radius: 4px; border: 1.5px solid var(--tx); }
+.vsteps li.ok .dot { background: var(--mk); color: var(--onmk); border-color: var(--tx); }
+.vsteps li:not(:last-child)::after { background: var(--tx); width: 1.5px; }
+.kw-note { border-left: 4px solid var(--tx); }
+.approw .cells i { border-radius: 1px; } .approw .cells i.ok { background: var(--mk); outline: 1.5px solid var(--tx); }
+.approw .rank { font-weight: 900; color: var(--tx); }
+.real-avatar { border-radius: var(--r); }
+.spin { border-top-color: var(--tx); }
+.cv-node, .cv-part, .cv-search, .cv-select, .cv-root .react-flow__controls { border-radius: 4px; border-color: var(--tx); }
+.cv-node { border-width: 1.5px; }

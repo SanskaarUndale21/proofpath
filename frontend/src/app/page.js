@@ -6,6 +6,7 @@ import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import HeroSeal from '@/components/landing/HeroSeal'
 import CardDeck from '@/components/CardDeck'
+import HowItWorks from '@/components/HowItWorks'
 import { HireSequence, FieldList, InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
 
 export default function Landing() {
@@ -59,6 +60,27 @@ export default function Landing() {
         </p>
         <FieldList />
         <div className="lp-cta left"><Link className="lp-pill fill" href={learnHref}>Prove a skill</Link></div>
+      </section>
+
+      <section className="lp-sec">
+        <h2 className="lp-h2">How proving works</h2>
+        <p className="lp-intro">What a learner does, step by step, and what decides each result.</p>
+        <HowItWorks />
+      </section>
+
+      <section className="grid2 lp-sec">
+        <div className="card hot">
+          <div className="kicker">For learners</div>
+          <h2>Built for a ₹7,000 phone</h2>
+          <p className="muted">Under 100 KB to start. Works on patchy data. Every screen in English, हिन्दी, ಕನ್ನಡ.</p>
+          <Link className="btn block" href={learnHref}>{t('imLearner')}</Link>
+        </div>
+        <div className="card">
+          <div className="kicker">For recruiters</div>
+          <h2>Search by what people can do</h2>
+          <p className="muted">Blind by default: no names, no colleges, no marks. Every level opens to the evidence behind it.</p>
+          <Link className="btn ghost block" href={hireHref}>{t('imRecruiter')}</Link>
+        </div>
       </section>
 
       <section className="lp-sec lp-two">
