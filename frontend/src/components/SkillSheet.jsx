@@ -22,13 +22,13 @@ export default function SkillSheet({ sid, onClose }) {
   const lesson = s.lessons.find(l => !l.done) || s.lessons[0]
   return (
     <div>
-      <div className="kicker">{s.category}{s.asked_by ? ' · ' + t('askedBy', { org: s.asked_by }) : ''}</div>
+      <div className="kicker">{s.category}{s.asked_by ? ', ' + t('askedBy', { org: s.asked_by }) : ''}</div>
       <h2 style={{ margin: '4px 0 10px' }}>{s.skill}</h2>
       <div className="lvlrow">
         <div><div className="cap">{t('level')}</div><div className="big2">{s.level}<span className="muted">/4</span></div></div>
-        <div><div className="cap">{t('need')}</div><div className="big2">{s.need ?? '·'}</div></div>
+        <div><div className="cap">{t('need')}</div><div className="big2">{s.need ?? ''}</div></div>
         <div style={{ flex: 1, alignSelf: 'center' }}><LevelDots level={s.level} need={s.need} />
-          <div className="note" style={{ marginTop: 4 }}>{s.status === 'met' ? t('metTag') : s.status === 'unassessed' ? t('notShown') : t('gapTag')}{s.confidence ? ` · ${s.confidence}` : ''}</div></div>
+          <div className="note" style={{ marginTop: 4 }}>{s.status === 'met' ? t('metTag') : s.status === 'unassessed' ? t('notShown') : t('gapTag')}{s.confidence ? `, ${s.confidence}` : ''}</div></div>
       </div>
 
       {top && <div className="block">
@@ -41,11 +41,11 @@ export default function SkillSheet({ sid, onClose }) {
       {s.prereqs.length > 0 && <div className="block"><div className="cap">{t('prereq')}</div>
         {s.prereqs.map(p => <button key={p.skill_id} className="linkrow" onClick={() => openSkill(p.skill_id)}><span>{p.skill}</span><LevelDots level={p.level} /></button>)}</div>}
 
-      {lesson && <div className="block"><div className="cap">{t('learnIt')}{s.week ? ' · ' + t('inWeek', { w: s.week }) : ''}</div>
+      {lesson && <div className="block"><div className="cap">{t('learnIt')}{s.week ? ', ' + t('inWeek', { w: s.week }) : ''}</div>
         {s.lessons.slice(0, 3).map(l => (
           <button key={l.ref} className="linkrow" onClick={() => go(`/l/lesson?ref=${l.ref}&skill=${s.skill_id}`)}>
-            <span><Icon n="book" size={16} /> {l.title}<span className="meta">{l.language} · {l.minutes} {t('min')} · {l.data_use} data</span></span>
-            {l.done ? <span className="ok-t">✓</span> : <Icon n="arrow" size={16} />}
+            <span><Icon n="book" size={16} /> {l.title}<span className="meta">{l.language}, {l.minutes} {t('min')}, {l.data_use} data</span></span>
+            {l.done ? <span className="ok-t"><Icon n="tick" size={16} /></span> : <Icon n="arrow" size={16} />}
           </button>))}
       </div>}
 

@@ -25,7 +25,7 @@ export default function Learn() {
   const [offer, setOffer] = useState(false)
   async function finish() {
     await api.progress(user.learner_id, { kind: 'lab', ref: lab, skill_id: skill, minutes: 10 })
-    toast('✓'); setOffer(true)
+    toast('Lab marked done'); setOffer(true)
   }
   return (
     <>
@@ -90,9 +90,9 @@ function Tracer({ id }) {
       </div>
       <input type="range" min="0" max={tr.steps.length - 1} value={i} onChange={e => { setPlay(false); setI(+e.target.value) }} />
       <div className="row">
-        <button className="btn ghost sm" onClick={() => setI(Math.max(0, i - 1))}>◀ back</button>
-        <button className="btn sm" onClick={() => { if (i >= tr.steps.length - 1) setI(0); setPlay(!play) }}>{play ? '❚❚ pause' : '▶ run'}</button>
-        <button className="btn ghost sm" onClick={() => setI(Math.min(tr.steps.length - 1, i + 1))}>step ▶</button>
+        <button className="btn ghost sm" onClick={() => setI(Math.max(0, i - 1))}>Back</button>
+        <button className="btn sm" onClick={() => { if (i >= tr.steps.length - 1) setI(0); setPlay(!play) }}><Icon n={play ? 'x' : 'play'} size={16} /> {play ? 'Pause' : 'Run'}</button>
+        <button className="btn ghost sm" onClick={() => setI(Math.min(tr.steps.length - 1, i + 1))}>Step</button>
         <span className="note">step {i + 1} / {tr.steps.length}</span>
       </div>
       <hr />
@@ -130,15 +130,15 @@ function IndexRace() {
       <input type="range" min="0" max={N - 1} value={target} onChange={e => setTarget(+e.target.value)} />
       <Row label="No index: full scan" hit={k => k <= scan} steps={Math.max(0, scan + 1)} />
       <Row label="With index: halve each time" hit={k => bin.includes(k)} steps={bin.length} />
-      <button className="btn sm" disabled={run} onClick={go}>▶ race</button>
-      <div className="note" style={{ marginTop: 8 }}>with 1 million rows: scan up to 1,000,000 looks · index about 20</div>
+      <button className="btn sm" disabled={run} onClick={go}><Icon n="play" size={16} /> Race</button>
+      <div className="note" style={{ marginTop: 8 }}>with 1 million rows: scan up to 1,000,000 looks, index about 20</div>
     </>
   )
 }
 
 function DnsTrip() {
-  const HOPS = [['📱', 'Your phone', 'asks: where is shop.in?'], ['🏠', 'Wi-Fi router', 'checks its cache'], ['🧭', 'DNS resolver', 'asks the root servers'],
-    ['🌐', '.in servers', 'point to shop.in\'s name server'], ['📒', 'Name server', 'answers: 103.21.4.8'], ['🖥', 'Web server', 'sends the page back']]
+  const HOPS = [['user', 'Your phone', 'asks: where is shop.in?'], ['home', 'Wi-Fi router', 'checks its cache'], ['search', 'DNS resolver', 'asks the root servers'],
+    ['path', '.in servers', 'point to shop.in\'s name server'], ['book', 'Name server', 'answers: 103.21.4.8'], ['screen', 'Web server', 'sends the page back']]
   const [k, setK] = useState(0)
   return (
     <>
@@ -146,12 +146,12 @@ function DnsTrip() {
       <div style={{ display: 'flex', gap: 6, overflowX: 'auto', padding: '10px 0' }}>
         {HOPS.map(([e, n, d], i) => (
           <div key={n} onClick={() => setK(i)} style={{ minWidth: 110, textAlign: 'center', padding: 10, borderRadius: 12, cursor: 'pointer', border: '1px solid ' + (i === k ? 'var(--ac)' : 'var(--line)'), background: i <= k ? 'var(--acbg)' : 'var(--s2)', transition: 'all .3s' }}>
-            <div style={{ fontSize: 28 }}>{e}</div><b style={{ fontSize: 13 }}>{n}</b></div>
+            <div style={{ color: 'var(--ac)', display: 'grid', placeItems: 'center', marginBottom: 4 }}><Icon n={e} size={26} /></div><b style={{ fontSize: 13 }}>{n}</b></div>
         ))}
       </div>
       <div className="caption">{HOPS[k][2]}</div>
-      <div className="row"><button className="btn ghost sm" onClick={() => setK(Math.max(0, k - 1))}>◀</button>
-        <button className="btn sm" onClick={() => setK((k + 1) % HOPS.length)}>next hop ▶</button></div>
+      <div className="row"><button className="btn ghost sm" onClick={() => setK(Math.max(0, k - 1))}><Icon n="back" size={16} /></button>
+        <button className="btn sm" onClick={() => setK((k + 1) % HOPS.length)}>Next hop</button></div>
       <div className="note" style={{ marginTop: 8 }}>IT support tip: if steps 1 to 4 fail, the site "doesn't open" even though the internet works</div>
     </>
   )
@@ -168,16 +168,16 @@ function GitGraph() {
     <>
       <h2 style={{ marginTop: 0 }}>Branches are parallel timelines</h2>
       <svg viewBox={`0 0 ${Math.max(300, commits.length * 56 + 40)} ${branches.length * 44 + 20}`} className="graph">
-        {branches.map((b, i) => <text key={b} x="4" y={i * 44 + 30} fontSize="10" style={{ fill: '#6c645c' }}>{b}</text>)}
+        {branches.map((b, i) => <text key={b} x="4" y={i * 44 + 30} fontSize="10" style={{ fill: 'var(--dim)' }}>{b}</text>)}
         {commits.map((c, i) => {
           const x = 70 + i * 56, y = lane(c.br) * 44 + 26
           const p = commits.slice(0, i).reverse().find(d => d.br === c.br) || commits[i - 1]
           const pi = commits.indexOf(p)
           const m = c.merge && commits.slice(0, i).reverse().find(d => d.br === c.merge)
           return <g key={c.id}>
-            {p && <line x1={70 + pi * 56} y1={lane(p.br) * 44 + 26} x2={x} y2={y} stroke="#3a332d" strokeWidth="2" />}
-            {m && <line x1={70 + commits.indexOf(m) * 56} y1={lane(m.br) * 44 + 26} x2={x} y2={y} stroke="#ff6a2b" strokeWidth="2" strokeDasharray="4 3" />}
-            <circle cx={x} cy={y} r="9" fill={c.br === 'main' ? '#ff6a2b' : '#6ec3ff'} />
+            {p && <line x1={70 + pi * 56} y1={lane(p.br) * 44 + 26} x2={x} y2={y} style={{ stroke: 'var(--line2)' }} strokeWidth="2" />}
+            {m && <line x1={70 + commits.indexOf(m) * 56} y1={lane(m.br) * 44 + 26} x2={x} y2={y} style={{ stroke: 'var(--ac)' }} strokeWidth="2" strokeDasharray="4 3" />}
+            <circle cx={x} cy={y} r="9" fill={c.br === 'main' ? 'var(--ac)' : 'var(--info)'} />
           </g>
         })}
       </svg>

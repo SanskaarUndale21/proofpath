@@ -6,7 +6,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LangCtx, useT } from '@/lib/i18n'
 import { AuthProvider, useAuth } from '@/lib/auth'
-import { Icon, UIProvider } from './ui'
+import { Icon, Logo, Mark, ThemeToggle, UIProvider } from './ui'
+import Guide from './Guide'
 import SkillSheet from './SkillSheet'
 
 const LEARNER_TABS = [['/l', 'home', 'tHome'], ['/l/path', 'path', 'tPath'], ['/l/prove', 'bolt', 'tProve'], ['/l/proof', 'shield', 'tProof'], ['/l/me', 'user', 'tMe']]
@@ -29,11 +30,11 @@ function PublicNav() {
   const L = (href, label) => <Link href={href} className={path === href ? 'on' : ''}>{label}</Link>
   return (
     <nav className="nav">
-      <Link href="/" className="logo"><i />ProofPath</Link>
+      <Link href="/" aria-label="ProofPath home"><Logo /></Link>
       <div className="links">
         <span className="hide-sm">{L('/verify', t('verifyCred'))}</span><span className="hide-sm">{L('/fairness', t('fairness'))}</span>
         {user ? <Link className="btn sm" href={user.role === 'recruiter' ? '/r' : '/l'}>{t('dashboard')}</Link> : L('/login', t('login'))}
-        <LangPick />
+        <LangPick /><ThemeToggle />
       </div>
     </nav>
   )
@@ -45,7 +46,7 @@ function TabBar({ tabs }) {
   const active = href => href === '/l' || href === '/r' ? path === href : path.startsWith(href)
   return (
     <nav className="tabbar" aria-label="Main">
-      <Link href="/" className="rail-logo" aria-label="ProofPath"><i /></Link>
+      <Link href="/" className="rail-logo" aria-label="ProofPath"><Mark size={30} /></Link>
       {tabs.map(([href, icon, key]) => (
         <Link key={href} href={href} className={'tab' + (active(href) ? ' on' : '')} aria-current={active(href) ? 'page' : undefined}>
           <Icon n={icon} /><span>{t(key)}</span>
@@ -69,10 +70,11 @@ function AppFrame({ children }) {
       {ready && user && <TabBar tabs={tabs} />}
       <div className="app-main">
         <header className="appbar">
-          <Link href={user?.role === 'recruiter' ? '/r' : '/l'} className="logo sm"><i />ProofPath</Link>
+          <Link href={user?.role === 'recruiter' ? '/r' : '/l'} className="appbar-logo"><Logo small /></Link>
           {user?.org && <span className="muted hide-sm">{user.org}</span>}
           <span style={{ marginLeft: 'auto' }} />
-          <LangPick />
+          {user && <Guide role={user.role} />}
+          <LangPick /><ThemeToggle />
         </header>
         <main className="app-body">{children}</main>
       </div>

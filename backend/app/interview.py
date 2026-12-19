@@ -178,8 +178,29 @@ def _phrase(st, move, base_text):
     return t if isinstance(t, str) and 5 < len(t) < 400 else base_text
 
 
-def answer(iid, text, mode="text", ms=0):
+# Proctoring. The browser sends cumulative counters; the server keeps only known numeric fields
+# and grades them. Signals are for human review, never an automatic fail.
+PROCTOR_FIELDS = ("tab_hidden", "hidden_s", "blur", "blur_s", "fs_exits", "paste_blocked", "copy_blocked", "bulk_insert",
+                  "robotic_typing", "devtools", "split_screen", "multi_screen", "no_face_s", "multi_face", "look_away_s", "camera_off")
+PROCTOR_W = {"tab_hidden": 2, "blur": 1, "fs_exits": 2, "paste_blocked": 2, "bulk_insert": 3, "robotic_typing": 3, "devtools": 3,
+             "split_screen": 2, "multi_screen": 3, "multi_face": 3}
+
+
+def proctor_grade(p):
+    if not p:
+        return None
+    p = {k: max(0, int(p.get(k) or 0)) for k in PROCTOR_FIELDS}
+    pts = sum(min(p[k], 5) * w for k, w in PROCTOR_W.items())
+    pts += p["hidden_s"] // 10 + p["blur_s"] // 15 + p["no_face_s"] // 10 + p["look_away_s"] // 15 + (4 if p["camera_off"] else 0)
+    p["points"] = pts
+    p["risk"] = "clear" if pts < 4 else "review" if pts < 12 else "high"
+    return p
+
+
+def answer(iid, text, mode="text", ms=0, integrity=None):
     row, st = _load(iid)
+    if integrity:
+        st["integrity"] = proctor_grade(integrity)
     if row["status"] != "active":
         raise ValueError("interview finished")
     q, lang = st["current"], st["lang"]
@@ -235,7 +256,7 @@ def finish(iid):
             for s in items.TASKS[tid]["skills"]:
                 detail = {"text": f"Interview task {tid}: rubric {sc['score']}/4 after {len(turns)} turn(s) [{path}]. {sc.get('reason', '')}",
                           "quotes": sc.get("quotes", []), "scorer": sc.get("scorer"), "interview_id": iid,
-                          "criteria": sc.get("criteria", {})}
+                          "criteria": sc.get("criteria", {}), "proctor": st.get("integrity")}
                 c.execute("INSERT INTO evidence(learner_id,skill_id,source,level,detail_json,created_at) VALUES(?,?,?,?,?,?)",
                           (row["learner_id"], s, "interview", sc["score"], db.dumps(detail), db.now()))
     _save(iid, st, "done")
@@ -245,4 +266,4 @@ def finish(iid):
 def transcript(iid):
     row, st = _load(iid)
     return {"interview_id": iid, "status": row["status"], "lang": st["lang"], "turns": st["turns"],
-            "tasks": st["tasks"]}
+            "tasks": st["tasks"], "integrity": st.get("integrity")}

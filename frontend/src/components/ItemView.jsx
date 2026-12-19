@@ -63,8 +63,8 @@ export default function ItemView({ item, busy, onAnswer, onPaste }) {
 
       {item.kind === 'bugline' && <>
         <div className="card" style={{ margin: '8px 0' }}>
-          <div className="ok-t">✓ {item.expected}</div>
-          <div className="bad-t">✗ {item.actual}</div>
+          <div className="ok-t">Expected: {item.expected}</div>
+          <div className="bad-t">Actual: {item.actual}</div>
         </div>
         <p className="muted">{t('tapLine')}</p>
         <div className="code" style={{ padding: 6 }}>

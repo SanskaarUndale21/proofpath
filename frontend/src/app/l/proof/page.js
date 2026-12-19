@@ -23,7 +23,7 @@ export default function Proof() {
     setCred(c)
     const packed = await packCredential(c)
     const url = packed.length < 1700 ? `${location.origin}/verify?c=${packed}` : `${location.origin}/verify?id=${encodeURIComponent(c.id)}`
-    setLink(url); setQr(await QRCode.toDataURL(url, { margin: 1, width: 260, color: { dark: '#0c0b0a', light: '#f4eee7' } }))
+    setLink(url); setQr(await QRCode.toDataURL(url, { margin: 1, width: 260, color: { dark: '#182028', light: '#ffffff' } }))
   }
   async function load() { const l = await api.credentials(lid); setList(l); if (l.length) show(l[l.length - 1]); return l }
   async function issue() {
@@ -57,7 +57,7 @@ export default function Proof() {
       <h1>{t('yourProof')}</h1>
       {diff && <div className="card hot levelup">
         <div className="kicker">{t('whatChanged')}</div>
-        {diff.length ? diff.map(s => <div key={s.skill_id} className="spread" style={{ padding: '4px 0' }}><span>{s.skill}</span><span><span className="muted">{s.from}</span> → <b className="ok-t">{s.level}</b></span></div>)
+        {diff.length ? diff.map(s => <div key={s.skill_id} className="spread" style={{ padding: '4px 0' }}><span>{s.skill}</span><span><span className="muted">{s.from}</span> <b className="ok-t">{s.level}</b></span></div>)
           : <p className="muted" style={{ margin: 0 }}>{t('noChange')}</p>}
       </div>}
       {!cred ? <div className="empty"><b>{t('credNone')}</b><p className="muted">Sign your current levels into a credential any employer can check in seconds.</p>
@@ -77,7 +77,7 @@ export default function Proof() {
       <div className="sec"><h3>{t('evidence')}</h3><span className="note">{t('why')}</span></div>
       {!prof ? <SkelCard /> : <div className="card" style={{ padding: '4px 16px' }}>
         {prof.skills.map(s => <button key={s.skill_id} className="linkrow" onClick={() => openSkill(s.skill_id)}>
-          <span style={{ flex: 1 }}>{s.skill}<span className="meta">{({ seed: 'earlier attempts', items: 'adaptive tasks', task: 'written answer', interview: 'AI interview' })[s.why[0]?.source] || s.why[0]?.source} · {s.confidence} confidence</span></span>
+          <span style={{ flex: 1 }}>{s.skill}<span className="meta">{({ seed: 'earlier attempts', items: 'adaptive tasks', task: 'written answer', interview: 'AI interview' })[s.why[0]?.source] || s.why[0]?.source}, {s.confidence} confidence</span></span>
           <LevelDots level={s.level} /><Icon n="arrow" size={16} /></button>)}
       </div>}
       {prof?.integrity?.answers > 0 && <div className="card">
@@ -93,7 +93,7 @@ export default function Proof() {
         <div className="card" style={{ padding: '4px 16px' }}>
           {list.slice().reverse().map((c, i) => <button key={c.id} className="linkrow" onClick={() => show(c)}>
             <span>{c.validFrom.slice(0, 10)}{i === 0 && <span className="tag ok" style={{ marginLeft: 6 }}>latest</span>}</span>
-            <span className="note">total {c.credentialSubject.skills.reduce((a, s) => a + s.level, 0)} · linked</span></button>)}
+            <span className="note">total {c.credentialSubject.skills.reduce((a, s) => a + s.level, 0)}, linked</span></button>)}
         </div>
         <div className="note">each credential carries the fingerprint of the one before it, so history can't be rewritten quietly</div>
       </>}

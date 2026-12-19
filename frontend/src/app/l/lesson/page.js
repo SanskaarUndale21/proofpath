@@ -21,11 +21,11 @@ export default function Lesson() {
   async function finish() {
     setBusy(true)
     await api.progress(user.learner_id, { kind: 'lesson', ref: l.ref, skill_id: sid, minutes: Math.max(l.minutes, Math.round(secs / 60)) })
-    toast(t('done') + ' ✓'); setBusy(false); setOffer(true)
+    toast(t('done')); setBusy(false); setOffer(true)
   }
   return (
     <>
-      <div className="closebar"><Link href="/l" aria-label={t('close')}><Icon n="x" /></Link><span className="kicker">{t('lessonTitle')} · {s.skill}</span>
+      <div className="closebar"><Link href="/l" aria-label={t('close')}><Icon n="x" /></Link><span className="kicker">{t('lessonTitle')}, {s.skill}</span>
         <span className="note" style={{ marginLeft: 'auto' }}>{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}</span></div>
       <h1>{l.title}</h1>
       <div className="row"><span className="tag">{l.type}</span>{l.language && <span className="tag">{l.language}</span>}<span className="tag">{l.minutes} {t('min')}</span><span className="tag">{l.data_use} data</span>
@@ -37,7 +37,7 @@ export default function Lesson() {
       </div>
       <div className="card">
         <div className="cap">{t('keyIdeas')}</div>
-        {s.tips.map(x => <p key={x} style={{ margin: '8px 0' }}>→ {x}</p>)}
+        {s.tips.map(x => <p key={x} style={{ margin: '8px 0' }}>{x}</p>)}
         {s.lab && <Link className="btn ghost block" href={`/l/learn?lab=${s.lab}&skill=${sid}`}><Icon n="lab" size={18} /> {t('openLab')}</Link>}
       </div>
       <button className="btn block" style={{ minHeight: 54, fontSize: 17 }} disabled={busy} onClick={finish}><Icon n="check" size={20} /> {t('markDone')}</button>

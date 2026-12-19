@@ -21,7 +21,7 @@ export default function Recruiter() {
     try { setRes(await api.search({ need_text: text, blind: true, limit: 20 })) } finally { setBusy(false) }
   }
   async function save() { await api.saveSearch(need); setSaved(await api.searches()); toast(t('saved')) }
-  async function shortlist(c) { await api.moveStage({ learner_id: c.learner_id, stage: 'shortlisted', query: need }); loadPipe(); toast(`${c.alias} → ${t('shortlist')}`) }
+  async function shortlist(c) { await api.moveStage({ learner_id: c.learner_id, stage: 'shortlisted', query: need }); loadPipe(); toast(`${c.alias} ${t('shortlist')}`) }
   const pick = c => setCmp(cmp.find(x => x.learner_id === c.learner_id) ? cmp.filter(x => x.learner_id !== c.learner_id) : [...cmp, c].slice(-3))
 
   return (
@@ -35,7 +35,7 @@ export default function Recruiter() {
           {res && need.trim().length > 2 && <button className="btn ghost" onClick={save}>{t('save')}</button>}
         </div>
       </div>
-      {saved.length > 0 && <div className="hscroll">{saved.map(s => <button key={s.id} className="chip on" onClick={() => go(s.need_text)}>★ {s.need_text.slice(0, 40)}</button>)}</div>}
+      {saved.length > 0 && <div className="hscroll">{saved.map(s => <button key={s.id} className="chip on" onClick={() => go(s.need_text)}><Icon n="star" size={14} /> {s.need_text.slice(0, 40)}</button>)}</div>}
       {!res && <><div className="sec"><h3>Start from a template</h3></div>
         {qs.map(q => <button key={q.query_id} className="linkrow" onClick={() => go(q.need)}><span>{q.need}</span><Icon n="arrow" size={16} /></button>)}</>}
 
@@ -55,7 +55,7 @@ export default function Recruiter() {
               <Link href={`/r/candidate?id=${c.learner_id}&q=${encodeURIComponent(need)}`} style={{ color: 'inherit', textDecoration: 'none', flex: 1 }}>
                 <b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>{c.alias}</b>
                 <div className="row" style={{ gap: 4, marginTop: 2 }}>{c.languages.map(l => <span key={l} className="tag">{l}</span>)}
-                  {c.credential_id && <span className="tag ok">signed</span>}{c.growth > 0 && <span className="tag ok">↑ +{c.growth}</span>}
+                  {c.credential_id && <span className="tag ok">signed</span>}{c.growth > 0 && <span className="tag ok"><Icon n="up" size={13} /> +{c.growth}</span>}
                   {pipe[c.learner_id] && <span className="tag ac">{pipe[c.learner_id].replace('_', ' ')}</span>}</div>
               </Link>
               <span className="big" style={{ fontSize: 30, color: 'var(--ac)' }}>{Math.round(c.match * 100)}%</span>
@@ -80,8 +80,8 @@ export default function Recruiter() {
             {res?.parsed.skills.map(s => <tr key={s.skill_id}><td>{skillName(meta, s.skill_id)} <span className="note">≥{s.min_level}</span></td>
               {cmp.map(c => { const x = c.skills.find(y => y.skill_id === s.skill_id); return <td key={c.learner_id}><LevelDots level={x?.level || 0} need={s.min_level} /></td> })}</tr>)}
             <tr><td>Match</td>{cmp.map(c => <td key={c.learner_id}><b>{Math.round(c.match * 100)}%</b></td>)}</tr>
-            <tr><td>Growth</td>{cmp.map(c => <td key={c.learner_id}>{c.growth ? `+${c.growth}` : '·'}</td>)}</tr>
-            <tr><td>Signed</td>{cmp.map(c => <td key={c.learner_id}>{c.credential_id ? '✓' : '·'}</td>)}</tr>
+            <tr><td>Growth</td>{cmp.map(c => <td key={c.learner_id}>{c.growth ? `+${c.growth}` : ''}</td>)}</tr>
+            <tr><td>Signed</td>{cmp.map(c => <td key={c.learner_id}>{c.credential_id ? <Icon n="tick" size={16} /> : 'No'}</td>)}</tr>
           </tbody></table></div>
         <div className="sheet-actions">{cmp.map(c => <button key={c.learner_id} className="btn ghost sm" onClick={() => { shortlist(c); setShowCmp(false) }}>{t('shortlist')} {c.alias}</button>)}</div>
       </Sheet>

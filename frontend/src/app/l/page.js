@@ -28,7 +28,7 @@ export default function Home() {
         {s.days > 0 && <span className="streakpill"><Icon n="flame" size={16} />{t('streak', { n: s.days })}</span>}
       </div>
 
-      <NextStep n={h.next} alt={h.next.kind !== 'challenge' && <Link className="alt" href="/l/prove">{t('or')} {t('proveTitle').toLowerCase()} →</Link>} />
+      <NextStep n={h.next} alt={h.next.kind !== 'challenge' && <Link className="alt" href="/l/prove">{t('or')} {t('proveTitle').toLowerCase()}</Link>} />
 
       <div className="card progress">
         <Ring pct={h.ready_pct} size={92} />
@@ -42,7 +42,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="sec"><h3>{t('yourSkills')}</h3><Link href="/l/path">{t('tPath')} →</Link></div>
+      <div className="sec"><h3>{t('yourSkills')}</h3><Link href="/l/path">{t('tPath')}</Link></div>
       <div className="hscroll">{h.skills.map(x => <SkillChip key={x.skill_id} s={x} onOpen={openSkill} />)}</div>
 
       {h.signals.length > 0 && <>
@@ -51,18 +51,18 @@ export default function Home() {
           <div key={i} className="card" style={{ margin: '8px 0' }}>
             <div className="spread"><b>{g.org}</b><span className={'tag ' + (g.decision === 'not_now' ? 'bad' : 'ok')}>{g.decision.replace('_', ' ')}</span></div>
             {g.note && <div className="quote">{g.note}</div>}
-            {g.reasons.map(r => <button key={r.skill_id} className="linkrow" onClick={() => openSkill(r.skill_id)}>
+            {g.reasons.map((r, ri) => <button key={r.skill_id + ri} className="linkrow" onClick={() => openSkill(r.skill_id)}>
               <span>{r.skill} <span className="tag ac">{t('addedToPlan')}</span></span><Icon n="arrow" size={16} /></button>)}
           </div>
         ))}
       </>}
 
       {h.recent.length > 0 && <>
-        <div className="sec"><h3>{t('recentProof')}</h3><Link href="/l/proof">{t('tProof')} →</Link></div>
+        <div className="sec"><h3>{t('recentProof')}</h3><Link href="/l/proof">{t('tProof')}</Link></div>
         {h.recent.map((e, i) => (
           <button key={i} className="event" onClick={() => openSkill(e.skill_id)}>
             <span className="ic"><Icon n={SRC[e.source] || 'check'} size={18} /></span>
-            <span style={{ flex: 1 }}>{e.skill} <span className="lvl" style={{ marginLeft: 6 }}>{e.level}</span><div className="sub">{e.source} · {e.at.slice(0, 10)}</div></span>
+            <span style={{ flex: 1 }}>{e.skill} <span className="lvl" style={{ marginLeft: 6 }}>{e.level}</span><div className="sub">{e.source}, {e.at.slice(0, 10)}</div></span>
           </button>
         ))}
       </>}

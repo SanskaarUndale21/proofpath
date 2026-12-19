@@ -12,7 +12,7 @@ export default function Delta({ d }) {
   return (
     <div>
       <div className="kicker">{t('whatChanged')}</div>
-      <h1 style={{ marginBottom: 6 }}>{d.changed.some(c => c.to > c.from) ? '↑ ' : ''}{t('ready')} {d.ready_pct.to}%
+      <h1 style={{ marginBottom: 6 }}>{t('ready')} {d.ready_pct.to}%
         {up !== 0 && <span className={up > 0 ? 'ok-t' : 'muted'} style={{ fontSize: 20, marginLeft: 8 }}>{up > 0 ? '+' : ''}{up}</span>}</h1>
       {d.changed.length === 0 && <p className="muted">{t('noChange')}</p>}
       {d.changed.map(c => (

@@ -27,8 +27,8 @@ export default function Login() {
       router.push(u.role === 'recruiter' ? '/r' : '/l')
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
-  const demo = as === 'learner' ? [['asha', 'Asha · Tier 3 · Kannada · basic phone'], ['imran', 'Imran · self-taught · English']]
-    : [['rao', 'Mr Rao · 40-person software firm'], ['menon', 'Dr Menon · college placement cell']]
+  const demo = as === 'learner' ? [['asha', 'Asha, Tier 3, Kannada, basic phone'], ['imran', 'Imran, self-taught, English']]
+    : [['rao', 'Mr Rao, 40-person software firm'], ['menon', 'Dr Menon, college placement cell']]
 
   return (
     <div className="narrow">
@@ -66,7 +66,7 @@ export default function Login() {
       <div className="card">
         <div className="kicker">{t('tryDemo')}</div>
         {demo.map(([h, d]) => <button key={h} className="opt" disabled={busy} onClick={() => go(h, '1234')}>
-          <b>{h}</b> <span className="muted">· {d}</span></button>)}
+          <b>{h}</b> <span className="muted"> {d}</span></button>)}
         <div className="note">Demo accounts use mock data from the organiser kit.</div>
       </div>
     </div>

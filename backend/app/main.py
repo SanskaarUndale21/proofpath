@@ -238,6 +238,7 @@ class IvAnswer(BaseModel):
     text: str = Field(min_length=1, max_length=4000)
     mode: str = "text"
     ms: int = 0
+    integrity: dict | None = None  # cumulative proctoring counters from the room
 
 
 @app.post("/api/interview/start")
@@ -250,7 +251,7 @@ def interview_start(b: IvStart):
 
 @app.post("/api/interview/{iid}/answer")
 def interview_answer(iid: str, b: IvAnswer):
-    return _404(interview.answer, iid, b.text, b.mode, b.ms)
+    return _404(interview.answer, iid, b.text, b.mode, b.ms, b.integrity)
 
 
 @app.post("/api/interview/{iid}/finish")

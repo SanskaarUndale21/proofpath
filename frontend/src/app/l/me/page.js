@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { api, getMeta } from '@/lib/api'
 import { LangCtx, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import { useUI } from '@/components/ui'
+import { Icon, useUI } from '@/components/ui'
 
 export default function Me() {
   const t = useT(), router = useRouter()
@@ -40,8 +40,8 @@ export default function Me() {
         <div className="note" style={{ marginTop: 8 }}>your plan, lessons and resources re-adjust to these</div>
       </div>
       <div className="card" style={{ padding: '4px 16px' }}>
-        <Link href="/fairness" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('fairness')}</span><span>→</span></Link>
-        <Link href="/verify" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('verifyCred')}</span><span>→</span></Link>
+        <Link href="/fairness" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('fairness')}</span><Icon n="arrow" size={16} /></Link>
+        <Link href="/verify" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('verifyCred')}</span><Icon n="arrow" size={16} /></Link>
         <button className="linkrow" onClick={() => { signOut(); router.push('/') }}><span className="bad-t">{t('logout')}</span></button>
       </div>
       <div className="note">we never ask for your college, marks or gender</div>

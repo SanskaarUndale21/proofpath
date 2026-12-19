@@ -65,7 +65,7 @@ export default function Challenge() {
   }
 
   const close = <div className="closebar"><Link href="/l" aria-label={t('close')}><Icon n="x" /></Link>
-    <span className="kicker">{focus ? `${t('reprove')} · ${focus.map(s => skillName(meta, s)).join(', ')}` : t('challenge')}</span></div>
+    <span className="kicker">{focus ? `${t('reprove')}, ${focus.map(s => skillName(meta, s)).join(', ')}` : t('challenge')}</span></div>
 
   if (delta) return <>{close}<Delta d={delta} /></>
 
@@ -75,11 +75,11 @@ export default function Challenge() {
         <h1>Show, don't tell.</h1>
         <p className="lede">About 12 short tasks, then one written answer. Get one right and the next is harder. No trick questions, no timer on screen.</p>
         <div className="card">
-          <div className="note">build code from blocks · find the buggy line · spot the wrong row · predict output</div>
-          <div className="note">fresh numbers every time · answers are checked on the server</div>
+          <div className="note">build code from blocks, find the buggy line, spot the wrong row, predict output</div>
+          <div className="note">fresh numbers every time, answers are checked on the server</div>
           <div className="note">switching tabs or pasting is noted, never auto-failed</div>
         </div>
-        <button className="btn block" style={{ minHeight: 54 }} disabled={busy} onClick={begin}>{busy ? t('loading') : t('start')} →</button>
+        <button className="btn block" style={{ minHeight: 54 }} disabled={busy} onClick={begin}>{busy ? t('loading') : t('start')}</button>
       </>}
       {err && <p className="bad-t">{err}</p>}
     </>
@@ -91,13 +91,13 @@ export default function Challenge() {
       {close}
       <div className="meter"><i style={{ width: (item ? pct : 100) + '%' }} /></div>
       <div className="spread" style={{ margin: '8px 0', minHeight: 24 }}>
-        <span className="row" style={{ gap: 4 }}>{prog && Object.entries(prog.skills).map(([s, v]) => <span key={s} className="tag">{skillName(meta, s)} · {v.n}</span>)}</span>
-        {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? '✓ going harder' : '✗ adjusting'}</span>}
+        <span className="row" style={{ gap: 4 }}>{prog && Object.entries(prog.skills).map(([s, v]) => <span key={s} className="tag">{skillName(meta, s)}, {v.n}</span>)}</span>
+        {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? 'Correct, next one is harder' : 'Not quite, adjusting'}</span>}
       </div>
       <div className="card">
         {item ? <ItemView item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} />
           : tasks ? <>
-            <div className="kicker">Show your thinking · {ti + 1}/{tasks.length}</div>
+            <div className="kicker">Show your thinking, {ti + 1}/{tasks.length}</div>
             <h2>{tasks[ti].prompt}</h2>
             {tasks[ti].code && <pre>{tasks[ti].code}</pre>}
             <textarea value={mic.text} onChange={e => mic.setText(e.target.value)} onPaste={() => (pasted.current = true)} placeholder={t('answer')} />

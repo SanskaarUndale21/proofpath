@@ -2,26 +2,36 @@
 // Shared app UI: icons, bottom sheet, toast, skill chip, level dots, skeleton, empty state, UI context.
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
-const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }
-const ICONS = {
-  home: <><path d="M3 11l9-7 9 7" {...P} /><path d="M5 10v10h14V10" {...P} /></>,
-  path: <><circle cx="6" cy="18" r="2" {...P} /><circle cx="18" cy="6" r="2" {...P} /><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" {...P} /></>,
-  bolt: <path d="M13 3L5 14h6l-1 7 8-11h-6z" {...P} />,
-  shield: <><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" {...P} /><path d="M9 12l2 2 4-4" {...P} /></>,
-  user: <><circle cx="12" cy="8" r="4" {...P} /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" {...P} /></>,
-  search: <><circle cx="11" cy="11" r="7" {...P} /><path d="M20 20l-4-4" {...P} /></>,
-  cols: <><rect x="3" y="4" width="5" height="16" rx="1.5" {...P} /><rect x="10" y="4" width="5" height="11" rx="1.5" {...P} /><rect x="17" y="4" width="4" height="7" rx="1.5" {...P} /></>,
-  check: <><circle cx="12" cy="12" r="9" {...P} /><path d="M8 12l3 3 5-6" {...P} /></>,
-  x: <path d="M6 6l12 12M18 6L6 18" {...P} />,
-  arrow: <path d="M5 12h14M13 6l6 6-6 6" {...P} />,
-  flame: <path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2.5 2.5 3 4 .5-2 0-5 0-7z" {...P} />,
-  play: <path d="M7 4l13 8-13 8z" {...P} />,
-  mic: <><rect x="9" y="3" width="6" height="11" rx="3" {...P} /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" {...P} /></>,
-  book: <><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" {...P} /><path d="M4 19V5" {...P} /></>,
-  lab: <><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" {...P} /></>,
-  share: <><circle cx="6" cy="12" r="2.5" {...P} /><circle cx="18" cy="6" r="2.5" {...P} /><circle cx="18" cy="18" r="2.5" {...P} /><path d="M8 11l8-4M8 13l8 4" {...P} /></>,
+import { House, Route, Zap, ShieldCheck, UserRound, Search, Columns3, CircleCheck, X, ArrowRight, Flame, Play, Mic, MicOff, BookOpen, FlaskConical,
+  Share2, Sun, Moon, Eye, ScanFace, MonitorX, ClipboardX, Users, Maximize, CircleAlert, Star, TrendingUp, Check, ChevronLeft, CircleHelp, Download, RotateCcw, Keyboard, Send, SkipForward, PhoneOff, Captions, Video, VideoOff, Volume2, VolumeX, Lock } from 'lucide-react'
+
+const ICONS = { home: House, path: Route, bolt: Zap, shield: ShieldCheck, user: UserRound, search: Search, cols: Columns3, check: CircleCheck, tick: Check,
+  x: X, arrow: ArrowRight, back: ChevronLeft, flame: Flame, play: Play, mic: Mic, micoff: MicOff, book: BookOpen, lab: FlaskConical, share: Share2, sun: Sun, moon: Moon,
+  eye: Eye, face: ScanFace, screen: MonitorX, paste: ClipboardX, people: Users, full: Maximize, alert: CircleAlert, star: Star, up: TrendingUp, help: CircleHelp,
+  download: Download, again: RotateCcw, keyboard: Keyboard, send: Send, skip: SkipForward, end: PhoneOff, cc: Captions, cam: Video, camoff: VideoOff,
+  sound: Volume2, mute: VolumeX, lock: Lock }
+export const Icon = ({ n, size = 22 }) => { const C = ICONS[n] || CircleHelp; return <C size={size} strokeWidth={1.75} aria-hidden="true" /> }
+
+// The mark: a violet attestation stamp. Ring, inner ring, and a rising path that ends in a tick.
+export const Mark = ({ size = 28 }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="mark">
+    <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" strokeWidth="2" />
+    <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="1.6 1.6" />
+    <path d="M8.5 19.5l4-3.5 3 2.5 7-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+export const Logo = ({ small }) => <span className={'logo' + (small ? ' sm' : '')}><Mark size={small ? 24 : 28} /><span>ProofPath</span></span>
+
+export function useTheme() {
+  const [theme, set] = useState('light')
+  useEffect(() => { set(document.documentElement.dataset.theme || 'light') }, [])
+  const toggle = () => { const t = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('pp_theme', t); set(t) }
+  return [theme, toggle]
 }
-export const Icon = ({ n, size = 22 }) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>
+export function ThemeToggle() {
+  const [theme, toggle] = useTheme()
+  return <button className="iconbtn" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title="Theme"><Icon n={theme === 'dark' ? 'sun' : 'moon'} size={18} /></button>
+}
 
 export function LevelDots({ level = 0, need }) {
   return (

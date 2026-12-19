@@ -23,20 +23,17 @@ export default function Landing() {
   return (
     <>
       <section className="hero">
-        <span className="pill"><b />CodeBharat 2026 · PS 3 · demo</span>
-        <h1 className="display">{t('heroA')}<br /><em>{t('heroB')}</em><br /><span className="ac">{t('heroC')}</span></h1>
+        <span className="pill"><b />CodeBharat 2026, PS 3, demo</span>
+        <h1 className="display">{t('heroA')} {t('heroB')} {t('heroC')}</h1>
         <p className="lede" style={{ margin: '0 auto' }}>{t('heroSub')}</p>
         <div className="cta">
-          <Link className="btn" href={learnHref}>{t('imLearner')} →</Link>
+          <Link className="btn" href={learnHref}>{t('imLearner')}</Link>
           <Link className="btn ghost" href={hireHref}>{t('imRecruiter')}</Link>
         </div>
-        <Link href="/verify" className="muted">{t('verifyCred')} ↗</Link>
+        <Link href="/verify" className="muted">{t('verifyCred')}</Link>
       </section>
 
-      {s && <div className="grid" style={{ margin: '40px 0' }}>
-        {[[s.learners, 'mock learners'], [s.credentials, 'signed credentials'], [s.items, 'adaptive tasks'], [s.skills, 'skills mapped']].map(([v, l]) =>
-          <div className="card stat" key={l}><div className="big">{v}</div><div className="muted">{l}</div></div>)}
-      </div>}
+      {s && <p className="muted" style={{ margin: '28px 0 0' }}>The demo holds {s.learners} learners, {s.credentials} signed credentials, {s.items} adaptive tasks and {s.skills} mapped skills.</p>}
 
       <section className="narrow" style={{ margin: '50px auto' }}>
         <div className="kicker">The problem</div>
@@ -70,7 +67,7 @@ export default function Landing() {
       </section>
 
       <footer className="footer row muted">
-        <span>ProofPath · fictional data only</span>
+        <span>ProofPath, fictional data only</span>
         <Link href="/fairness">{t('fairness')}</Link><Link href="/verify">{t('verifyCred')}</Link>
       </footer>
     </>

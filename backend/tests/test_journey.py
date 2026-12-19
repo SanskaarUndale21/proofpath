@@ -95,3 +95,20 @@ def test_pipeline_and_saved_search():
     client.post("/api/recruiter/searches", headers=hr, json={"need_text": "Data analyst with SQL"})
     assert len(client.get("/api/recruiter/searches", headers=hr).json()) == 1
     assert client.get("/api/recruiter/pipeline").status_code == 401
+
+
+def test_interview_proctoring_graded_and_shown():
+    from app import interview
+    _, u = _login("imran")
+    lid = u["learner_id"]
+    iv = client.post("/api/interview/start", json={"learner_id": lid, "lang": "en", "length": "short"}).json()
+    integ = {"tab_hidden": 2, "hidden_s": 25, "paste_blocked": 1, "multi_face": 1, "look_away_s": 40, "junk": "x"}
+    r = client.post(f"/api/interview/{iv['interview_id']}/answer", json={"text": "I would restart the router and check DNS", "integrity": integ})
+    assert r.status_code == 200
+    t = client.post(f"/api/interview/{iv['interview_id']}/finish").json()
+    g = t["integrity"]
+    assert "junk" not in g and g["tab_hidden"] == 2 and g["risk"] in ("review", "high")
+    rh, _ = _login("rao")
+    c = client.get(f"/api/recruiter/candidate/{lid}", headers=rh).json()
+    assert c["proctor"]["risk"] == g["risk"]
+    assert interview.proctor_grade({}) is None

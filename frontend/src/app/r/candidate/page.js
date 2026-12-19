@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation'
 import { api, getMeta, skillName, roleTitle } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { Spark } from '@/components/Viz'
+import IntegrityGrid from '@/components/Integrity'
 import { Icon, LevelDots, Sheet, SkelCard, useUI } from '@/components/ui'
 
 const STAGES = [['shortlisted', 'shortlist'], ['interview', 'invite'], ['hired', 'Hired'], ['not_now', 'notNow']]
@@ -34,27 +35,29 @@ export default function Candidate() {
   const totals = c.history.map(h => Object.values(h.levels).reduce((a, b) => a + b, 0))
   return (
     <div style={{ paddingBottom: 90 }}>
-      <Link href="/r" className="muted" style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>← {t('candidates')}</Link>
+      <Link href="/r" className="muted" style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}><Icon n="back" size={18} /> {t('candidates')}</Link>
       <div className="spread" style={{ marginTop: 6 }}><h1 style={{ margin: 0 }}>Candidate {id}</h1>{stage && <span className="tag ac">{stage.replace('_', ' ')}</span>}</div>
       <div className="row" style={{ margin: '6px 0 12px' }}>{c.languages.map(l => <span key={l} className="tag">{l}</span>)}<span className="tag">wants: {roleTitle(meta, c.target_role)}</span></div>
 
       <div className={'banner ' + (!c.credential_id ? '' : v?.valid ? 'ok' : v ? 'bad' : '')} style={{ fontSize: 18, padding: 12, border: '1px solid var(--line2)' }}>
-        {!c.credential_id ? 'No signed credential yet' : !v ? 'Verifying…' : v.valid ? '✓ Credential verified: signature, issuer, expiry, evidence' : '✗ Credential failed verification'}
+        {!c.credential_id ? 'No signed credential yet' : !v ? 'Verifying…' : v.valid ? 'Credential verified: signature, issuer, expiry and evidence all check out' : 'Credential failed verification'}
       </div>
       {v && <details style={{ margin: '6px 0' }}><summary className="note" style={{ cursor: 'pointer' }}>{v.checks.length} checks</summary>
-        {v.checks.map(x => <div key={x.name} className={'check ' + (x.ok ? 'ok' : 'bad')}><span className="dot">{x.ok ? '✓' : '✗'}</span><div><b>{x.name}</b><div className="muted">{x.detail}</div></div></div>)}</details>}
+        {v.checks.map(x => <div key={x.name} className={'check ' + (x.ok ? 'ok' : 'bad')}><span className="dot"><Icon n={x.ok ? 'tick' : 'x'} size={14} /></span><div><b>{x.name}</b><div className="muted">{x.detail}</div></div></div>)}</details>}
 
-      {totals.length > 1 && <div className="card spread"><div><div className="cap">{t('growth')}</div><b>{totals[0]} → {totals[totals.length - 1]}</b> <span className="note">total level</span></div><Spark points={totals} /></div>}
+      {totals.length > 1 && <div className="card spread"><div><div className="cap">{t('growth')}</div><b>{totals[0]} {totals[totals.length - 1]}</b> <span className="note">total level</span></div><Spark points={totals} /></div>}
 
       <div className="sec"><h3>Proven skills</h3></div>
       {c.skills.map(s => (
         <details key={s.skill_id} className="card" style={{ margin: '8px 0' }}>
-          <summary className="spread" style={{ cursor: 'pointer', listStyle: 'none' }}><span>{s.skill} <span className="muted" style={{ fontSize: 12 }}>· {s.confidence} confidence</span></span><LevelDots level={s.level} /></summary>
+          <summary className="spread" style={{ cursor: 'pointer', listStyle: 'none' }}><span>{s.skill} <span className="muted" style={{ fontSize: 12 }}> {s.confidence} confidence</span></span><LevelDots level={s.level} /></summary>
           {s.why.map((e, i) => <div key={i} className="block"><span className="tag ac">{e.source}</span> {e.detail}{e.quotes.map(x => <div key={x} className="quote">"{x}"</div>)}</div>)}
         </details>
       ))}
 
       {c.interview && <><div className="sec"><h3>AI interview</h3></div>
+        {c.proctor ? <div className="card"><h3>Interview integrity</h3><IntegrityGrid g={c.proctor} /></div>
+          : <div className="note">This interview ran before proctoring, so it has no integrity record.</div>}
         {c.interview.map((x, i) => <div className="card" key={i} style={{ margin: '8px 0' }}>
           <div className="muted">Q. {x.question}</div><div style={{ margin: '6px 0' }}>{x.answer}</div>
           <div className="row"><span className="lvl">{x.score}</span><span className="tag">{x.move}</span></div></div>)}</>}
