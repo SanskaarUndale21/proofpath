@@ -4,15 +4,8 @@ import Link from 'next/link'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import HeroCredential from '@/components/HeroCredential'
-
-const STEPS = [
-  ['01', 'Prove', 'Adaptive challenges: build code from blocks, find the bug, spot the wrong row. Questions get harder or easier with every answer. Fresh numbers each time, so answers cannot be copied.', 'Rasch adaptive engine picks the most informative next task'],
-  ['02', 'Talk', 'Meera, an AI interviewer, asks you questions out loud in English, Hindi or Kannada and follows up on what you said. Answer by voice or typing.', 'Follow-ups follow a visible rule: probe the missing reason, example or trade-off'],
-  ['03', 'See why', 'Every skill level shows the exact evidence: which tasks, how hard, and the lines from your answer that earned it.', 'Scored on a public 0 to 4 rubric, cross-checked by two scorers'],
-  ['04', 'Grow', 'A skill map shows your gaps against a real job, and a week-by-week plan of free resources in your language, sized to your data plan.', 'Prerequisite graph first, then the shortest path'],
-  ['05', 'Get verified', 'A signed credential with a QR. Any employer checks it in seconds. Change one level and it turns red.', 'Ed25519 signature, evidence fingerprints, hash-chained history'],
-]
+import CardDeck from '@/components/CardDeck'
+import HowItWorks from '@/components/HowItWorks'
 
 export default function Landing() {
   const t = useT()
@@ -23,37 +16,21 @@ export default function Landing() {
   const hireHref = user?.role === 'recruiter' ? '/r' : '/login?as=recruiter'
   return (
     <>
-      <section className="hero herogrid">
-        <div className="herotext">
-          <span className="pill"><b />CodeBharat 2026, PS 3, demo</span>
-          <h1 className="display">{t('heroA')} {t('heroB')} <span className="ac">{t('heroC')}</span></h1>
-          <p className="lede">{t('heroSub')}</p>
-          <div className="cta">
-            <Link className="btn" href={learnHref}>{t('imLearner')}</Link>
-            <Link className="btn ghost" href={hireHref}>{t('imRecruiter')}</Link>
-          </div>
-          <Link href="/verify" className="muted">{t('verifyCred')}</Link>
+      <section className="hero herocenter">
+        <h1 className="display">{t('heroA')} {t('heroB')} <span className="ac">{t('heroC')}</span></h1>
+        <p className="lede">{t('heroSub')}</p>
+        <div className="cta">
+          <Link className="btn" href={learnHref}>{t('imLearner')}</Link>
+          <Link className="btn ghost" href={hireHref}>{t('imRecruiter')}</Link>
         </div>
-        <HeroCredential />
+        <Link href="/verify" className="muted">{t('verifyCred')}</Link>
       </section>
 
-      {s && <p className="muted" style={{ margin: '28px 0 0' }}>The demo holds {s.learners} learners, {s.credentials} signed credentials, {s.items} adaptive tasks and {s.skills} mapped skills.</p>}
+      <section className="deckwrap"><CardDeck /></section>
 
-      <section className="narrow" style={{ margin: '50px auto' }}>
-        <div className="kicker">The problem</div>
-        <h1>Asha built a working app. Nobody looked, because her college wasn't on the list.</h1>
-        <p className="lede">Degrees look identical. Marks reward memory. Claims can't be checked in the six seconds a recruiter has. Talent isn't missing. Trusted evidence is.</p>
-      </section>
+      {s && <p className="muted statline">{s.learners} learners · {s.credentials} signed credentials · {s.items} adaptive tasks · {s.skills} mapped skills</p>}
 
-      <section className="steps">
-        <div className="kicker">How it works</div>
-        {STEPS.map(([k, h, p, n]) => (
-          <div className="step" key={k}>
-            <div className="k">STEP {k}</div>
-            <div><h2 style={{ marginTop: 0 }}>{h}</h2><p className="muted" style={{ fontSize: 16 }}>{p}</p><div className="note">{n}</div></div>
-          </div>
-        ))}
-      </section>
+      <HowItWorks />
 
       <section className="grid2" style={{ marginTop: 40 }}>
         <div className="card hot">
