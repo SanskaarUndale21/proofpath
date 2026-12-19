@@ -24,7 +24,7 @@ export default function Credential() {
   const cred = q.data?.cred
   useEffect(() => {
     if (!cred) return
-    import('qrcode').then(mod => mod.toDataURL(verifyUrl(cred.id), { margin: 1, width: 400, color: { dark: '#0F2B2D', light: '#ffffff' } })).then(setQr)
+    import('qrcode').then(mod => mod.toDataURL(verifyUrl(cred.id), { margin: 1, width: 400, color: { dark: '#12302F', light: '#ffffff' } })).then(setQr)
   }, [cred?.id]) // eslint-disable-line
   const date = d => { try { return new Date(d).toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'short', year: 'numeric' }) } catch { return d } }
 
@@ -46,7 +46,7 @@ export default function Credential() {
       <div className="split rev">
         <Tilt max={4}>
           <m.article className="cred" aria-label={t('credTitle')} initial={{ opacity: 0, y: 40, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .9, ease: EASE }}>
-            <div className="row between"><span className="eyebrow" style={{ color: '#DDA15E' }}>ProofPath · Ed25519</span><Icon n="shield" size={26} /></div>
+            <div className="row between"><span className="eyebrow" style={{ color: '#E9A23B' }}>ProofPath · Ed25519</span><Icon n="shield" size={26} /></div>
             <div className="who" style={{ margin: '18px 0 6px' }}>{cred.credentialSubject.displayName}</div>
             <div className="meta">{t('issuedOn')} {date(cred.validFrom)} · {cred.issuer.name}</div>
             <div className="cred-body" style={{ marginTop: 22 }}>

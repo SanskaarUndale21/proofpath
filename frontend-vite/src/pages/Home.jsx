@@ -18,7 +18,7 @@ function DemoCard() {
     <div className="demo-stage">
       <Tilt max={9}>
         <m.div className="demo-card" initial={{ opacity: 0, y: 50, rotate: 3 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 1, delay: 0.5, ease: EASE }}>
-          <div className="row between"><span className="eyebrow" style={{ color: '#DDA15E' }}>ProofPath · Ed25519</span><Icon n="shield" size={20} /></div>
+          <div className="row between"><span className="eyebrow" style={{ color: '#E9A23B' }}>ProofPath · Ed25519</span><Icon n="shield" size={20} /></div>
           <div className="who">Asha</div>
           <div className="small" style={{ opacity: .75 }}>Junior QA Tester · Hubballi</div>
           <div style={{ marginTop: 14 }}>

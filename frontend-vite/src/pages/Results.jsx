@@ -45,7 +45,7 @@ export default function Results() {
               <div><b>{proven.length}</b><span>{t('skillsProven')}</span></div>
               <div><b>{skills[0]?.level ?? 0}</b><span>{t('topSkill')}: {skills[0]?.skill}</span></div>
             </div>
-            {hist.length > 1 && <div style={{ marginTop: 18 }}><div className="row between small"><b>{t('history')}</b><span className="badge" style={{ background: 'rgba(254,250,224,.14)', color: '#FEFAE0', border: 0 }}><Icon n="trend" />{hist[hist.length - 1] - hist[0] >= 0 ? '+' : ''}{hist[hist.length - 1] - hist[0]}</span></div><Spark values={hist} label={t('history')} /></div>}
+            {hist.length > 1 && <div style={{ marginTop: 18 }}><div className="row between small"><b>{t('history')}</b><span className="badge" style={{ background: 'rgba(246,241,228,.14)', color: '#F6F1E4', border: 0 }}><Icon n="trend" />{hist[hist.length - 1] - hist[0] >= 0 ? '+' : ''}{hist[hist.length - 1] - hist[0]}</span></div><Spark values={hist} label={t('history')} /></div>}
             <div className="cta-stack no-print">
               <Link className="btn block light" to="/roadmap"><Icon n="book" />{t('roadmap')}</Link>
               <Link className="btn block tan" to="/credential"><Icon n="award" />{t('getCred')}</Link>

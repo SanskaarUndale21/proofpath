@@ -103,7 +103,7 @@ function App() {
   useEffect(() => { document.documentElement.lang = lang }, [lang])
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#07181A' : '#FEFAE0')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#0D1A19' : '#F6F1E4')
   }, [theme])
   return (
     <LangCtx.Provider value={{ lang, setLang }}>

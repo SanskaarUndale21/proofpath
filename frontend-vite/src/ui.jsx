@@ -46,9 +46,9 @@ export function Icon({ n, size, className, ...rest }) {
 export function Logo({ className = 'logo' }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#1A5E63" />
-      <path d="M7 22c4 0 5-12 9-12s4 12 9 12" fill="none" stroke="#FEFAE0" strokeWidth="2.6" strokeLinecap="round" />
-      <circle cx="25" cy="22" r="3" fill="#DDA15E" />
+      <rect width="32" height="32" rx="9" fill="#14625F" />
+      <path d="M7 22c4 0 5-12 9-12s4 12 9 12" fill="none" stroke="#F6F1E4" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="25" cy="22" r="3" fill="#E9A23B" />
     </svg>
   )
 }

@@ -38,7 +38,7 @@ export default function HeroScene({ dark }) {
     const N = 110, S = 0.42, pos = new Float32Array(N * N * 3)
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const k = (i * N + j) * 3; pos[k] = (i - N / 2) * S; pos[k + 1] = (j - N / 2) * S; pos[k + 2] = 0 }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
-    const u = { uTime: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) }, uSize: { value: 2.4 }, uAlpha: { value: 0.9 }, uA: { value: new THREE.Color('#1A5E63') }, uB: { value: new THREE.Color('#DDA15E') } }
+    const u = { uTime: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) }, uSize: { value: 2.4 }, uAlpha: { value: 0.9 }, uA: { value: new THREE.Color('#14625F') }, uB: { value: new THREE.Color('#E9A23B') } }
     uniforms.current = u
     const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false })
     scene.add(new THREE.Points(geo, mat))
@@ -66,7 +66,7 @@ export default function HeroScene({ dark }) {
   }, [])
   useEffect(() => {
     const u = uniforms.current; if (!u) return
-    u.uA.value.set(dark ? '#5FBCC1' : '#1A5E63'); u.uB.value.set(dark ? '#EBB97E' : '#DDA15E'); u.uAlpha.value = dark ? 0.85 : 0.9
+    u.uA.value.set(dark ? '#63C7BC' : '#14625F'); u.uB.value.set(dark ? '#F0B35A' : '#E9A23B'); u.uAlpha.value = dark ? 0.85 : 0.9
   }, [dark])
   return <canvas ref={ref} className="hero-canvas" aria-hidden="true" />
 }
