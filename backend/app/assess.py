@@ -31,6 +31,8 @@ def _next_item(state, rng):
         cap = PER_SKILL_MAX.get(s, DEFAULT_PER_SKILL)
         pool = [it for it in items.all_items().values()
                 if it["skill_id"] == s and it["id"] not in state["used"]]
+        if state.get("mode") == "reprove":
+            cap = REPROVE_PER_SKILL
         if pool and len(v["resp"]) < cap and v["se"] > config.TARGET_SE:
             open_skills.append((v["se"], s, pool))
     if not open_skills or state["answered"] >= state["max"]:
@@ -57,15 +59,35 @@ def _save(sid, state, status="active"):
                   (db.dumps(state), status, sid))
 
 
-def start(learner_id, role_id, lang):
+REPROVE_PER_SKILL = 3
+
+
+def start(learner_id, role_id, lang, focus=None, before=None):
+    """focus: re-prove mode, a short check on these skills only (3 items each, or one task if no items).
+    before: current levels, kept so a short re-prove cannot wipe out earlier proof."""
     if role_id not in data.roles():
         raise KeyError("unknown role")
     sid = "s_" + uuid.uuid4().hex[:12]
     rng = random.Random(sid)
-    skills = _role_item_skills(role_id)
-    state = {"lang": lang, "answered": 0, "max": config.MAX_ITEMS, "used": [],
+    if focus:
+        focus = [s for s in focus if s in data.skills()][:3]
+        if not focus:
+            raise ValueError("no valid skills")
+        have = {it["skill_id"] for it in items.all_items().values()}
+        skills = [s for s in focus if s in have]
+        no_items = [s for s in focus if s not in have]
+        tasks = []
+        for s in no_items:
+            t = next((t for t, v in items.TASKS.items() if s in v["skills"]), None)
+            if t and t not in tasks:
+                tasks.append(t)
+        mx = REPROVE_PER_SKILL * len(skills)
+    else:
+        skills, tasks, mx = _role_item_skills(role_id), items.tasks_for_role(role_id), config.MAX_ITEMS
+    state = {"lang": lang, "answered": 0, "max": mx, "used": [],
              "skills": {s: {"theta": 0.0, "se": 1.0, "resp": []} for s in skills},
-             "tasks": items.tasks_for_role(role_id), "task_scores": {}, "current": None}
+             "tasks": tasks, "task_scores": {}, "current": None,
+             "mode": "reprove" if focus else "full", "focus": focus or [], "before": before or {}}
     item = _next_item(state, rng)
     with db.conn() as c:
         c.execute("INSERT INTO sessions VALUES(?,?,?,?,?,?,?)",

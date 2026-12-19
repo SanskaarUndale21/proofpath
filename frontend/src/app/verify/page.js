@@ -1,5 +1,6 @@
 'use client'
 // Public verify page: anyone, no login. Checks run on this device where possible, then on the server.
+import { Icon } from '@/components/ui'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { api } from '@/lib/api'
@@ -54,19 +55,19 @@ export default function Verify() {
       <div className="kicker">{t('verifyCred')}</div>
       <h1>Is this proof real?</h1>
       <p className="muted">Scan the QR or paste the credential. No login. Most checks run right here on your device.</p>
-      {valid !== null && <div className={'banner ' + (valid ? 'ok' : 'bad')}>{valid ? '✓ ' + t('valid') : '✗ ' + t('invalid')}</div>}
+      {valid !== null && <div className={'banner ' + (valid ? 'ok' : 'bad')}><Icon n={valid ? 'check' : 'alert'} size={24} /> {valid ? t('valid') : t('invalid')}</div>}
       {cred && <div className="card">
         <div className="spread"><h2 style={{ margin: 0 }}>{cred.credentialSubject?.displayName}</h2><span className="note">{cred.validFrom?.slice(0, 10)}</span></div>
         {cred.credentialSubject?.skills?.map(s => <div key={s.skill_id} className="spread" style={{ padding: '5px 0', borderBottom: '1px solid var(--line)' }}><span>{s.skill}</span><Lvl v={s.level} /></div>)}
       </div>}
       {checks.length > 0 && <div className="card">{checks.map((x, i) => (
-        <div key={i} className={'check ' + (x.ok === false ? 'bad' : 'ok')}><span className="dot">{x.ok === false ? '✗' : x.ok === null ? '·' : '✓'}</span>
+        <div key={i} className={'check ' + (x.ok === false ? 'bad' : 'ok')}><span className="dot"><Icon n={x.ok === false ? 'x' : x.ok === null ? 'help' : 'tick'} size={14} /></span>
           <div><b>{x.name}</b><div className="muted">{x.detail}</div></div></div>))}
         {busy && <div className="note">checking...</div>}</div>}
       {chain?.length > 0 && <div className="card">
         <div className="kicker">History chain</div>
         {chain.map((h, i) => <div key={h.id} className="spread" style={{ padding: '4px 0' }}><span className="note">{h.at?.slice(0, 10)}</span>
-          <span>total level {Object.values(h.levels).reduce((a, b) => a + b, 0)} {i > 0 && <span className="ok-t">· linked ✓</span>}</span></div>)}
+          <span>total level {Object.values(h.levels).reduce((a, b) => a + b, 0)} {i > 0 && <span className="ok-t">, linked to the previous one</span>}</span></div>)}
       </div>}
       <textarea style={{ fontFamily: 'var(--mono)', fontSize: 12, minHeight: 160 }} value={text} onChange={e => setText(e.target.value)} placeholder="Paste credential JSON" />
       <div className="row">

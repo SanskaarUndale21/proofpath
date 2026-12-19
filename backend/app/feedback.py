@@ -52,7 +52,7 @@ def learner_feedback(lid):
 
 
 def give(learner_id, user, decision, reasons, note):
-    if decision not in ("shortlisted", "not_now", "interview"):
+    if decision not in ("shortlisted", "not_now", "interview", "hired"):
         raise ValueError("bad decision")
     reasons = [{"skill_id": r, "skill": data.skills()[r]["name"]} for r in reasons if r in data.skills()]
     with db.conn() as c:

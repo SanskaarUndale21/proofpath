@@ -1,66 +1,105 @@
 'use client'
-// App shell: providers + top nav that changes with the signed-in role.
+// App shell. Public pages: top nav. Signed-in app: top bar + bottom tabs (left rail on desktop).
+// Full-screen flows (challenge, interview, lesson, lab) hide navigation.
 import { Suspense, useContext, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { LangCtx, useT } from '@/lib/i18n'
 import { AuthProvider, useAuth } from '@/lib/auth'
+import { Icon, Logo, Mark, ThemeToggle, UIProvider } from './ui'
+import Guide from './Guide'
+import SkillSheet from './SkillSheet'
 
-function ThemeBtn() {
-  const [th, setTh] = useState('light')
-  useEffect(() => setTh(document.documentElement.dataset.theme || 'light'), [])
-  const flip = () => { const n = th === 'dark' ? 'light' : 'dark'; setTh(n); document.documentElement.dataset.theme = n; localStorage.setItem('pp_theme', n) }
+const LEARNER_TABS = [['/l', 'home', 'tHome'], ['/l/path', 'path', 'tPath'], ['/l/prove', 'bolt', 'tProve'], ['/l/proof', 'shield', 'tProof'], ['/l/me', 'user', 'tMe']]
+const RECRUITER_TABS = [['/r', 'search', 'tSearch'], ['/r/pipeline', 'cols', 'tPipeline'], ['/verify', 'check', 'tVerify'], ['/r/me', 'user', 'tAccount']]
+const IMMERSIVE = ['/l/challenge', '/l/interview', '/l/lesson', '/l/learn']
+
+function LangPick() {
+  const { lang, setLang } = useContext(LangCtx)
   return (
-    <button className="themebtn" onClick={flip} aria-label={th === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
-      {th === 'dark'
-        ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
-        : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>}
-    </button>
+    <select className="langpick" value={lang} onChange={e => setLang(e.target.value)} aria-label="Language">
+      <option value="en">EN</option><option value="hi">हि</option><option value="kn">ಕ</option>
+    </select>
   )
 }
 
-function Nav() {
+function PublicNav() {
   const t = useT()
-  const { user, signOut } = useAuth()
+  const { user } = useAuth()
   const path = usePathname()
-  const router = useRouter()
-  const { lang, setLang } = useLangCtx()
-  const L = (href, label, cls = '') =>
-    <Link href={href} className={(path === href ? 'on ' : '') + cls}>{label}</Link>
+  const L = (href, label) => <Link href={href} className={path === href ? 'on' : ''}>{label}</Link>
   return (
     <nav className="nav">
-      <Link href="/" className="logo"><i />ProofPath</Link>
+      <Link href="/" aria-label="ProofPath home"><Logo /></Link>
       <div className="links">
-        {user?.role === 'learner' && <>
-          {L('/l', t('dashboard'))}{L('/l/challenge', t('challenge'), 'hide-sm')}{L('/l/interview', t('interview'), 'hide-sm')}
-          {L('/l/learn', t('learn'), 'hide-sm')}{L('/l/map', t('map'), 'hide-sm')}{L('/l/credential', t('credential'), 'hide-sm')}
-        </>}
-        {user?.role === 'recruiter' && <>{L('/r', t('candidates'))}{L('/fairness', t('fairness'), 'hide-sm')}</>}
-        {!user && <>{L('/verify', t('verifyCred'), 'hide-sm')}{L('/fairness', t('fairness'), 'hide-sm')}{L('/login', t('login'))}</>}
-        <select value={lang} onChange={e => setLang(e.target.value)} aria-label="Language">
-          <option value="en">EN</option><option value="hi">हि</option><option value="kn">ಕ</option>
-        </select>
-        <ThemeBtn />
-        {user && <button className="btn ghost sm" onClick={() => { signOut(); router.push('/') }}>{t('logout')}</button>}
+        <span className="hide-sm">{L('/verify', t('verifyCred'))}</span><span className="hide-sm">{L('/fairness', t('fairness'))}</span>
+        {user ? <Link className="btn sm" href={user.role === 'recruiter' ? '/r' : '/l'}>{t('dashboard')}</Link> : L('/login', t('login'))}
+        <LangPick /><ThemeToggle />
       </div>
     </nav>
   )
 }
 
-const useLangCtx = () => useContext(LangCtx)
+function TabBar({ tabs }) {
+  const t = useT()
+  const path = usePathname()
+  const active = href => href === '/l' || href === '/r' ? path === href : path.startsWith(href)
+  return (
+    <nav className="tabbar" aria-label="Main">
+      <Link href="/" className="rail-logo" aria-label="ProofPath"><Mark size={30} /></Link>
+      {tabs.map(([href, icon, key]) => (
+        <Link key={href} href={href} className={'tab' + (active(href) ? ' on' : '')} aria-current={active(href) ? 'page' : undefined}>
+          <Icon n={icon} /><span>{t(key)}</span>
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
+function AppFrame({ children }) {
+  const { user, ready } = useAuth()
+  const path = usePathname()
+  const app = path.startsWith('/l/') || path === '/l' || path.startsWith('/r/') || path === '/r' ||
+    (user && (path === '/verify' || path === '/fairness'))
+  const immersive = IMMERSIVE.some(p => path.startsWith(p))
+  if (!app) return <><PublicNav /><main>{children}</main></>
+  if (immersive) return <main className="immersive">{children}</main>
+  const tabs = user?.role === 'recruiter' ? RECRUITER_TABS : LEARNER_TABS
+  return (
+    <div className="app">
+      {ready && user && <TabBar tabs={tabs} />}
+      <div className="app-main">
+        <header className="appbar">
+          <Link href={user?.role === 'recruiter' ? '/r' : '/l'} className="appbar-logo"><Logo small /></Link>
+          {user?.org && <span className="muted hide-sm">{user.org}</span>}
+          <span style={{ marginLeft: 'auto' }} />
+          {user && <Guide role={user.role} />}
+          <LangPick /><ThemeToggle />
+        </header>
+        <main className="app-body">{children}</main>
+      </div>
+    </div>
+  )
+}
+
+function Skills({ children }) {
+  const { user } = useAuth()
+  return <UIProvider renderSkill={user?.learner_id ? (sid, close) => <SkillSheet sid={sid} onClose={close} /> : null}>{children}</UIProvider>
+}
 
 export default function Shell({ children }) {
   const [lang, setLangState] = useState('en')
   useEffect(() => {
-    const l = localStorage.getItem('pp_lang'); if (l) setLangState(l)
+    const l = localStorage.getItem('pp_lang'); if (l) { setLangState(l); document.documentElement.lang = l }
     if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('/sw.js').catch(() => {})
   }, [])
   const setLang = l => { localStorage.setItem('pp_lang', l); setLangState(l); document.documentElement.lang = l }
   return (
     <LangCtx.Provider value={{ lang, setLang }}>
       <AuthProvider>
-        <Nav />
-        <main><Suspense fallback={<p className="muted">Loading...</p>}>{children}</Suspense></main>
+        <Skills>
+          <AppFrame><Suspense fallback={null}>{children}</Suspense></AppFrame>
+        </Skills>
       </AuthProvider>
     </LangCtx.Provider>
   )

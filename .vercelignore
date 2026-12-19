@@ -1,0 +1,11 @@
+frontend
+.venv
+.env
+backend/keys
+backend/tests
+*.db
+.claude
+.Codex
+docs
+*.pdf
+ps.txt

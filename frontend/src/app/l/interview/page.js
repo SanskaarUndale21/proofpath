@@ -1,97 +1,313 @@
 'use client'
-// Live AI interview: Meera speaks each question, listens, adapts the next one.
-import { useState } from 'react'
+// Immersive AI interview: lobby -> full-screen room (interviewer on a video-call tile) -> debrief.
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { api } from '@/lib/api'
 import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import Avatar from '@/components/Avatar'
+import Avatar, { PERSONAS } from '@/components/Avatar'
 import { useListener, useSpeaker } from '@/components/voice'
+import Delta from '@/components/Delta'
+import { Icon } from '@/components/ui'
+import { useProctor } from '@/components/proctor'
+import IntegrityGrid from '@/components/Integrity'
 
-const MOVE = { harder: 'Good answer, so a harder follow-up', 'probe:example': 'Asked for a real example',
-  'probe:reasoning': 'Asked for your reasoning', 'probe:tradeoff_or_check': 'Asked about risks and checking',
-  easier: 'Rephrased more simply', next: 'Moved to the next topic' }
+const MOVE = { harder: 'Harder follow-up', 'probe:example': 'Asked for an example', 'probe:reasoning': 'Asked for reasoning',
+  'probe:tradeoff_or_check': 'Asked about risks', easier: 'Rephrased simpler', next: 'Next topic' }
+const CRIT = { example: 'real example', reasoning: 'reasoning (why)', tradeoff_or_check: 'risks / how to check', specific: 'specific details' }
+const TIP = { example: 'Add one real example: something you built, saw or fixed.', reasoning: 'Say why: "I would do X because Y".',
+  tradeoff_or_check: 'Say what could go wrong and how you would check it worked.', specific: 'Use concrete details: names of tools, numbers, steps.' }
+const FILLERS = /\b(um+|uh+|erm|like|basically|actually|you know|sort of|kind of|matlab)\b|मतलब|अं+|हम्म|ಅಂದ್ರೆ|ಅಂದರೆ/gi
+const HEDGES = /\b(maybe|probably|i think|i guess|perhaps)\b|शायद|ಬಹುಶಃ/gi
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
 export default function Interview() {
-  const t = useT(), { lang } = useLang()
+  const [phase, setPhase] = useState('lobby')
+  const [cfg, setCfg] = useState({ persona: 'meera', style: 'standard', length: 'standard', voice: true, cam: true })
+  const [log, setLog] = useState([])
+  const [delta, setDelta] = useState(null)
+  const [integ, setInteg] = useState(null)
+  const [elapsed, setElapsed] = useState(0)
+  if (phase === 'lobby') return <Lobby cfg={cfg} setCfg={setCfg} onEnter={() => setPhase('room')} />
+  if (phase === 'room') return <Room cfg={cfg} onDone={(l, secs, d, integ) => { setLog(l); setElapsed(secs); setDelta(d); setInteg(integ); setPhase('debrief') }} onLeave={() => setPhase('lobby')} />
+  return <Debrief log={log} elapsed={elapsed} persona={cfg.persona} delta={delta} integ={integ} onAgain={() => { setLog([]); setPhase('lobby') }} />
+}
+
+function Lobby({ cfg, setCfg, onEnter }) {
+  const t = useT()
+  const set = (k, v) => setCfg({ ...cfg, [k]: v })
+  const Opt = ({ k, v, label }) => <button className={'chip' + (cfg[k] === v ? ' on' : '')} onClick={() => set(k, v)}>{label}</button>
+  return (
+    <>
+      <div className="closebar"><Link href="/l" aria-label="Close"><Icon n="x" /></Link><span className="kicker">{t('interview')}</span></div>
+      <h1>Pick your interviewer.</h1>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+        {Object.values(PERSONAS).map(p => (
+          <div key={p.id} className={'card pick' + (cfg.persona === p.id ? ' on' : '')} onClick={() => set('persona', p.id)}>
+            <div className="face"><Avatar persona={p.id} state={cfg.persona === p.id ? 'listening' : 'idle'} /></div>
+            <div style={{ padding: 12 }}><b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>{p.name}</b>
+              <div className="muted">{p.role}</div><div className="note" style={{ marginTop: 4 }}>{p.blurb}</div></div>
+          </div>
+        ))}
+      </div>
+      <div className="grid2">
+        <div className="card">
+          <div className="kicker">Pressure</div>
+          <Opt k="style" v="supportive" label="Supportive" /><Opt k="style" v="standard" label="Standard" /><Opt k="style" v="demanding" label="Demanding" />
+          <div className="note">changes how follow-ups push you. never changes how answers are scored</div>
+          <div className="kicker" style={{ marginTop: 12 }}>Length</div>
+          <Opt k="length" v="short" label="~5 min, 4 questions" /><Opt k="length" v="standard" label="~10 min, 7" /><Opt k="length" v="long" label="~15 min, 10" />
+        </div>
+        <div className="card">
+          <div className="kicker">How you answer</div>
+          <Opt k="voice" v={true} label="Speak" /><Opt k="voice" v={false} label="Type" />
+          <div className="kicker" style={{ marginTop: 12 }}>Camera</div>
+          <Opt k="cam" v={true} label="On, verified interview" /><Opt k="cam" v={false} label="Off, practice only" />
+          <div className="note">Face checks run on your phone. Video never leaves it and is never scored. Without the camera the interview is marked unverified for employers.</div>
+        </div>
+      </div>
+      <div className="card">
+        <h3 style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Icon n="lock" size={18} /> Interview rules</h3>
+        <p className="muted" style={{ margin: '4px 0 8px' }}>To keep results fair for everyone, the room watches for help from outside. Nothing fails you automatically: an employer sees a short integrity note next to your answers.</p>
+        <ul className="rules">
+          <li><Icon n="full" size={16} /> Full screen for the whole interview. Leaving it pauses the room.</li>
+          <li><Icon n="screen" size={16} /> Switching tabs or apps, split screen and a second monitor are noted.</li>
+          <li><Icon n="paste" size={16} /> Copy and paste are off. Text that appears without typing is noted.</li>
+          <li><Icon n="face" size={16} /> With the camera on: no face, a second face, or looking away for long is noted.</li>
+        </ul>
+      </div>
+      <button className="btn block" style={{ marginTop: 12, fontSize: 18 }} onClick={() => { document.documentElement.requestFullscreen?.().catch(() => {}); onEnter() }}>I agree, enter the interview room</button>
+      <div className="note" style={{ marginTop: 8 }}>use headphones for best results, works on 2G with typing mode</div>
+    </>
+  )
+}
+
+function Room({ cfg, onDone, onLeave }) {
+  const { lang } = useLang()
   const { user } = useAuth()
-  const voice = useSpeaker(lang)
+  const P = PERSONAS[cfg.persona]
+  const voice = useSpeaker(lang, cfg.persona)
   const mic = useListener(lang)
-  const [iv, setIv] = useState(null), [q, setQ] = useState(null), [caption, setCaption] = useState('')
-  const [log, setLog] = useState([]), [busy, setBusy] = useState(false), [done, setDone] = useState(false)
-  const [typingPref, setTyping] = useState(false), [t0, setT0] = useState(0), [turn, setTurn] = useState(0)
-  const typing = typingPref || !mic.supported
+  const [iv, setIv] = useState(null), [q, setQ] = useState(null), [caption, setCaption] = useState('Joining…')
+  const [busy, setBusy] = useState(false), [cc, setCc] = useState(true), [muted, setMuted] = useState(false)
+  const [typing, setTyping] = useState(!cfg.voice), [secs, setSecs] = useState(0), [now, setNow] = useState(Date.now())
+  const [turn, setTurn] = useState(0), [stream, setStream] = useState(null), [ending, setEnding] = useState(false)
+  const log = useRef([]), qEndAt = useRef(0), typeAt = useRef(0), t0 = useRef(Date.now()), sayText = useRef('')
+  const videoRef = useRef(null)
+  const useMic = !typing && mic.supported && !muted
+  const pr = useProctor({ active: true, videoRef, camera: !!stream })
+
+  useEffect(() => {
+    const h = setInterval(() => { setSecs(Math.round((Date.now() - t0.current) / 1000)); setNow(Date.now()) }, 200)
+    return () => clearInterval(h)
+  }, [])
+  useEffect(() => {
+    if (!cfg.cam || !navigator.mediaDevices) return
+    let s
+    navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 }, audio: false }).then(x => { s = x; setStream(x) }).catch(() => {})
+    return () => s?.getTracks().forEach(tr => tr.stop())
+  }, [cfg.cam])
+  useEffect(() => { if (videoRef.current && stream) videoRef.current.srcObject = stream }, [stream])
 
   async function speakThen(text) {
+    sayText.current = text
     setCaption(text)
     mic.stop()
     await voice.say(text)
-    if (!typing && mic.supported) { mic.setText(''); mic.start() }
-    setT0(Date.now())
+    qEndAt.current = Date.now(); typeAt.current = 0
+    if (useMicRef.current) { mic.reset(); mic.start() }
   }
-  async function begin() {
-    setBusy(true)
-    const r = await api.ivStart({ learner_id: user.learner_id, lang })
-    setIv(r); setQ(r.question); setBusy(false)
-    await speakThen(r.say)
-  }
+  const useMicRef = useRef(useMic)
+  useEffect(() => { useMicRef.current = useMic; if (!useMic) mic.stop() }, [useMic])
+
+  useEffect(() => {
+    (async () => {
+      const r = await api.ivStart({ learner_id: user.learner_id, lang, persona: cfg.persona, length: cfg.length, style: cfg.style })
+      setIv(r); setQ(r.question)
+      await speakThen(r.say)
+    })().catch(e => setCaption('Could not start: ' + e.message))
+  }, [])
+
   async function send() {
-    const text = mic.text.trim(); if (!text) return
+    const text = mic.text.trim(); if (!text || busy) return
+    const sentAt = Date.now()
+    const spoke = !typing && mic.firstAt > 0
+    const startAt = spoke ? mic.firstAt : (typeAt.current || sentAt)
     mic.stop(); setBusy(true)
-    const r = await api.ivAnswer(iv.interview_id, { text, mode: typing ? 'text' : 'voice', ms: Date.now() - t0 })
-    setLog(l => [...l, { q: q.text, a: text, ...r.last }]); setTurn(r.turn)
-    mic.setText(''); setQ(r.question); setBusy(false)
-    if (r.done) { await api.ivFinish(iv.interview_id); setDone(true) }
-    await speakThen(r.say)
+    try {
+      const r = await api.ivAnswer(iv.interview_id, { text, mode: spoke ? 'voice' : 'text', ms: sentAt - qEndAt.current, integrity: pr.report() })
+      const words = text.split(/\s+/).filter(Boolean).length
+      log.current.push({ q: q.text, kind: q.kind, a: text, words, voice: spoke, thinkMs: Math.max(0, startAt - qEndAt.current),
+        talkMs: Math.max(1, sentAt - startAt), fillers: (text.match(FILLERS) || []).length, hedges: (text.match(HEDGES) || []).length, ...r.last })
+      setTurn(r.turn); mic.reset(); setQ(r.question)
+      if (r.done) {
+        const fin = await api.ivFinish(iv.interview_id)
+        api.progress(user.learner_id, { kind: 'interview', ref: iv.interview_id, minutes: Math.round((Date.now() - t0.current) / 60000) }).catch(() => {})
+        setBusy(false)
+        await voice.say(r.say)
+        return onDone(log.current, Math.round((Date.now() - t0.current) / 1000), fin.delta, fin.integrity)
+      }
+      setBusy(false)
+      await speakThen(r.say)
+    } catch (e) { setBusy(false); setCaption('Network problem, tap send again. ' + e.message) }
   }
 
-  const state = voice.speaking ? 'speaking' : mic.on ? 'listening' : 'idle'
+  async function endEarly() {
+    if (ending) return
+    setEnding(true); voice.stop(); mic.stop()
+    if (log.current.length && iv) { const fin = await api.ivFinish(iv.interview_id).catch(() => ({})); onDone(log.current, secs, fin.delta, fin.integrity) }
+    else onLeave()
+  }
+
+  // auto-send after a pause in speech
+  const silence = useMic && mic.on && mic.text && mic.lastAt && !voice.speaking && !busy ? now - mic.lastAt : 0
+  const AUTO = 3500
+  useEffect(() => { if (silence > AUTO) send() }, [silence > AUTO])
+
+  const state = voice.speaking ? 'speaking' : busy ? 'thinking' : mic.on ? 'listening' : 'idle'
+  const label = { speaking: `${P.name} is speaking`, thinking: 'Thinking…', listening: 'Listening', idle: typing ? 'Your turn: type' : 'Your turn' }[state]
+  const followup = q && q.kind !== 'main'
+
   return (
-    <div className="narrow">
-      <div className="spread"><span className="kicker">{t('interview')}</span>{iv && <span className="note">turn {turn + 1} of up to {iv.max_turns}</span>}</div>
-      <Avatar open={voice.open} state={state} />
-      <div className="caption">{caption || 'Hi, I am Meera. I will ask a few questions about real work and follow up on what you say.'}</div>
-      {q?.code && <pre>{q.code}</pre>}
+    <div className="room">
+      <div className="room-top">
+        <div className="who"><b>{P.name}</b> <span> {P.role}</span></div>
+        <span className={'status ' + state}><i />{label}</span>
+        {followup && <span className="tag ac">Follow-up</span>}
+        <span className="note" style={{ marginLeft: 'auto' }}>Q {Math.min(turn + 1, iv?.max_turns || 7)}/{iv?.max_turns || '…'}</span>
+        <span className="timer">{fmt(secs)}</span>
+        <button className="btn ghost sm" onClick={() => setCc(!cc)}>{cc ? 'CC on' : 'CC off'}</button>
+      </div>
+      <ProctorBar pr={pr} cam={!!stream} />
 
-      {!iv && <>
-        <div className="card">
-          <div className="note">she speaks · you answer by voice or typing · she adapts to your answer</div>
-          <div className="note">your name and college are never sent to the scorer</div>
-          <div className="note">audio is not stored. only the text of your answer</div>
-        </div>
-        <button className="btn block" disabled={busy} onClick={begin}>🎙 {t('begin')}</button>
-      </>}
-
-      {iv && !done && <div className="card">
-        <div className="spread">
-          <span className="muted">{state === 'listening' ? '● ' + t('listening') : state === 'speaking' ? 'Meera is speaking…' : t('answer')}</span>
-          {mic.supported && <button className="btn ghost sm" onClick={() => { setTyping(!typing); mic.stop() }}>{typing ? t('useVoice') : t('typeInstead')}</button>}
-        </div>
-        <textarea value={mic.text} onChange={e => mic.setText(e.target.value)} placeholder={typing ? t('answer') : 'Speak, your words appear here. You can edit before sending.'} />
-        <div className="row">
-          {!typing && mic.supported && !mic.on && !voice.speaking && <button className="btn ghost" onClick={mic.start}>🎙 {t('speak')}</button>}
-          {voice.speaking && <button className="btn ghost" onClick={voice.stop}>Skip voice</button>}
-          <button className="btn" style={{ flex: 1 }} disabled={busy || !mic.text.trim()} onClick={send}>{busy ? t('loading') : t('doneAnswer')}</button>
-        </div>
-      </div>}
-
-      {done && <div className="card hot">
-        <h2 style={{ marginTop: 0 }}>Interview complete</h2>
-        <p className="muted">Your answers became evidence for your skills. See your levels, feedback and what to learn next.</p>
-        <div className="row"><Link className="btn" href="/l/results">{t('results')} →</Link><Link className="btn ghost" href="/l">{t('dashboard')}</Link></div>
-      </div>}
-
-      {log.length > 0 && <>
-        <h2>How the interview adapted</h2>
-        {log.map((x, i) => (
-          <div className="card" key={i}>
-            <div className="muted">Q{i + 1}. {x.q}</div>
-            <div style={{ margin: '6px 0' }}>{x.a}</div>
-            <div className="row"><span className="lvl">{x.score}</span><span className="tag ac">{MOVE[x.move] || x.move}</span></div>
-            <div className="note">{x.why}</div>
+      <div className="room-stage">
+        <div className={'tile' + (voice.speaking ? ' speaking' : '')} style={{ background: `linear-gradient(135deg, ${P.wall}, #0c0b0a)` }}>
+          <Avatar persona={cfg.persona} open={voice.open} wide={voice.wide} state={state} fit="meet" />
+          <div className="name">{P.name}</div>
+          {pr.alert && <div className="proctor-alert" role="alert"><Icon n="alert" size={16} /> {pr.alert}</div>}
+          {pr.locked && <div className="lockscreen"><div>
+            <Icon n="lock" size={36} />
+            <h2>Interview paused</h2>
+            <p className="muted">{pr.locked === 'hidden' ? 'You left the interview tab. That has been noted.' : 'You left full screen. That has been noted.'} Come back to continue where you left off.</p>
+            <button className="btn" onClick={pr.resume}>Return to the interview</button>
+          </div></div>}
+          {q?.code && <div className="share"><div className="note" style={{ marginBottom: 4 }}>shared screen</div><pre>{q.code}</pre></div>}
+          {cc && caption && <div className="cc">{followup && <span className="tagline">follow-up</span>}{caption}</div>}
+          <div className={'pip' + (['none', 'multi', 'away'].includes(pr.face) ? ' flag' : mic.on && mic.lastAt && now - mic.lastAt < 800 ? ' talking' : '')}>
+            {stream ? <video ref={videoRef} autoPlay muted playsInline /> : <div className="me">{(user.learner?.display_name || 'Y')[0]}</div>}
+            <span className="lbl">You{muted ? ', muted' : ''}</span>
+            {stream && <span className="rec"><Icon n="cam" size={12} /> on device</span>}
           </div>
-        ))}
-      </>}
+        </div>
+      </div>
+
+      <div className="room-say">
+        <textarea value={mic.text} placeholder={useMic ? (state === 'listening' ? 'Speak now. Your words appear here; edit if needed.' : 'Wait for the question…') : 'Type your answer'}
+          onKeyDown={pr.inputProps.onKeyDown} onBeforeInput={pr.inputProps.onBeforeInput}
+          onChange={e => { if (!typeAt.current) typeAt.current = Date.now(); pr.inputProps.onInputLen(e.target.value.length); mic.setText(e.target.value) }} />
+        {silence > 900 && <div className="autosend"><i style={{ width: Math.min(100, (silence - 900) / (AUTO - 900) * 100) + '%' }} /></div>}
+      </div>
+
+      <div className="room-ctl">
+        {mic.supported && <button title={typing ? 'Use voice' : muted ? 'Unmute' : 'Mute'} className={'rbtn ' + (typing ? '' : muted ? 'off' : mic.on ? 'on' : '')}
+          onClick={() => { if (typing) { setTyping(false); setMuted(false); setTimeout(() => mic.start(), 0) } else { setMuted(!muted); if (muted) setTimeout(() => mic.start(), 0) } }}>
+          <Icon n={muted ? 'micoff' : 'mic'} size={20} /></button>}
+        <button title="Repeat question" className="rbtn" disabled={voice.speaking} onClick={() => speakThen(sayText.current)}><Icon n="again" size={20} /></button>
+        <button title="Type instead" className={'rbtn' + (typing ? ' on' : '')} onClick={() => { setTyping(!typing); mic.stop() }}><Icon n="keyboard" size={20} /></button>
+        <button className="btn" style={{ minWidth: 160 }} disabled={busy || !mic.text.trim() || voice.speaking} onClick={send}>{busy ? 'Sending…' : 'Send answer'}</button>
+        {voice.speaking && <button className="btn ghost sm" onClick={voice.stop}>Skip</button>}
+        <button title="End interview" className="rbtn end" onClick={endEarly}><Icon n="end" size={20} /></button>
+      </div>
+    </div>
+  )
+}
+
+function Debrief({ log, elapsed, persona, onAgain, delta, integ }) {
+  const t = useT()
+  const P = PERSONAS[persona]
+  if (!log.length) return <div className="narrow"><h1>No answers recorded.</h1><button className="btn" onClick={onAgain}>Try again</button></div>
+  const content = log.reduce((a, x) => a + x.score, 0) / (4 * log.length)
+  const voiced = log.filter(x => x.voice)
+  const words = log.reduce((a, x) => a + x.words, 0)
+  const wpm = voiced.length ? Math.round(voiced.reduce((a, x) => a + x.words, 0) / (voiced.reduce((a, x) => a + x.talkMs, 0) / 60000)) : null
+  const fill100 = +(100 * log.reduce((a, x) => a + x.fillers, 0) / Math.max(words, 1)).toFixed(1)
+  const hedge100 = +(100 * log.reduce((a, x) => a + x.hedges, 0) / Math.max(words, 1)).toFixed(1)
+  const think = Math.round(log.reduce((a, x) => a + x.thinkMs, 0) / log.length / 1000)
+  const parts = [1 - Math.min(1, fill100 / 8), think <= 10 ? 1 : Math.max(0, 1 - (think - 10) / 30)]
+  if (wpm) parts.push(wpm >= 90 && wpm <= 170 ? 1 : Math.max(0, 1 - Math.abs(wpm - 130) / 120))
+  const delivery = parts.reduce((a, b) => a + b, 0) / parts.length
+  const score = Math.round(70 * content + 30 * delivery)
+  const verdict = score >= 85 ? 'Outstanding' : score >= 70 ? 'Strong' : score >= 55 ? 'Getting there' : 'Keep practicing'
+  const best = [...log].sort((a, b) => b.score - a.score)[0]
+  const rework = [...log].sort((a, b) => a.score - b.score)[0]
+  const missing = x => Object.keys(CRIT).filter(k => x.criteria && x.criteria[k] === false)
+
+  return (
+    <>
+      <div className="closebar"><Link href="/l" aria-label="Close"><Icon n="x" /></Link><span className="kicker">Debrief, with {P.name}</span></div>
+      <div className="grid2">
+        <div className="card hot">
+          <div className="spread"><div><div className="score100">{score}</div><div className="muted">practice score / 100</div></div>
+            <div style={{ textAlign: 'right' }}><h2 style={{ margin: 0 }}>{verdict}</h2><div className="note">{log.length} answers, {fmt(elapsed)}</div></div></div>
+          <div style={{ marginTop: 12 }}>
+            <div className="metric"><span>Answer quality (70%)</span><span>{Math.round(content * 100)}</span></div>
+            <div className="metric"><span>Conversation (30%)</span><span>{Math.round(delivery * 100)}</span></div>
+          </div>
+          <div className="note" style={{ marginTop: 10 }}>only answer quality, judged on the public rubric, counts toward your skill levels. accent, grammar, speed and camera are never scored</div>
+        </div>
+        <div className="card">
+          <div className="kicker">How you spoke</div>
+          <div className="metric"><span>Words per minute</span><span>{wpm ?? 'typed'}{wpm ? (wpm < 90 ? ', slow' : wpm > 170 ? ', fast' : ', good') : ''}</span></div>
+          <div className="metric"><span>Thinking time (avg)</span><span>{think}s</span></div>
+          <div className="metric"><span>Filler words / 100</span><span>{fill100}</span></div>
+          <div className="metric"><span>Hedging / 100</span><span>{hedge100}</span></div>
+          <div className="metric"><span>Total words</span><span>{words}</span></div>
+          <div className="metric"><span>Follow-ups you got</span><span>{log.filter(x => x.kind !== 'main').length}</span></div>
+        </div>
+      </div>
+
+      <div className="grid2">
+        <div className="card"><div className="kicker ok-t">Standout moment</div><div className="muted">{best.q}</div>
+          <div className="quote">"{(best.quotes?.[0] || best.a).slice(0, 220)}"</div></div>
+        <div className="card"><div className="kicker">Rework this one</div><div className="muted">{rework.q}</div>
+          {missing(rework).slice(0, 2).map(k => <div key={k} style={{ marginTop: 6 }}>{TIP[k]}</div>)}
+          {!missing(rework).length && <div style={{ marginTop: 6 }}>Go one level deeper: add a check or a trade-off.</div>}</div>
+      </div>
+
+      {delta && <div className="card" style={{ marginTop: 12 }}><Delta d={delta} /></div>}
+      {integ && <div className="card"><h3>Integrity note employers see</h3><IntegrityGrid g={integ} /></div>}
+      <h2>Answer by answer</h2>
+      {log.map((x, i) => (
+        <details key={i} className="card" open={i === 0}>
+          <summary className="spread" style={{ cursor: 'pointer', listStyle: 'none' }}>
+            <span>Q{i + 1}. {x.q.slice(0, 90)}{x.q.length > 90 ? '…' : ''}</span><span className="lvl">{x.score}/4</span></summary>
+          <p style={{ margin: '8px 0' }}>{x.a}</p>
+          <div>{Object.entries(CRIT).map(([k, l]) => x.criteria && k in x.criteria &&
+            <span key={k} className={'tag ' + (x.criteria[k] ? 'ok' : 'bad')}><Icon n={x.criteria[k] ? 'tick' : 'x'} size={13} /> {l}</span>)}</div>
+          <div className="row" style={{ marginTop: 6 }}><span className="tag ac">{MOVE[x.move] || x.move}</span><span className="note">{x.why}</span></div>
+          <div className="note">{x.voice ? 'spoken' : 'typed'}, thought {Math.round(x.thinkMs / 1000)}s, {x.words} words</div>
+        </details>
+      ))}
+      <div className="row" style={{ marginTop: 12 }}>
+        <Link className="btn" href="/l">{t('tHome')}</Link>
+        <button className="btn ghost" onClick={onAgain}>Practice again</button>
+      </div>
+    </>
+  )
+}
+
+function ProctorBar({ pr, cam }) {
+  const c = pr.counts
+  const face = { ok: ['ok', 'Face visible'], away: ['warn', 'Looking away'], none: ['bad', 'No face'], multi: ['bad', 'Two faces'], starting: ['', 'Starting face check'],
+    unavailable: ['warn', 'Face check unavailable'], off: ['warn', 'Camera off'] }[cam ? pr.face : 'off']
+  const focus = c.tab_hidden + c.blur
+  const flags = c.fs_exits + c.paste_blocked + c.copy_blocked + c.bulk_insert + c.robotic_typing + c.devtools + c.split_screen + c.multi_face
+  return (
+    <div className="proctor-bar" aria-live="polite">
+      <Icon n="lock" size={14} /> Proctored
+      <span className={'pchip ' + face[0]}><Icon n="face" size={13} /> {face[1]}</span>
+      <span className={'pchip ' + (focus ? 'warn' : 'ok')}><Icon n="screen" size={13} /> {focus} focus {focus === 1 ? 'change' : 'changes'}</span>
+      <span className={'pchip ' + (flags ? 'warn' : 'ok')}><Icon n="alert" size={13} /> {flags} other {flags === 1 ? 'flag' : 'flags'}</span>
     </div>
   )
 }

@@ -98,11 +98,13 @@ def candidate(lid):
         L = c.execute("SELECT lang, target_role FROM learners WHERE id=?", (lid,)).fetchone()
         iv = c.execute("SELECT id FROM interviews WHERE learner_id=? AND status='done' ORDER BY created_at DESC LIMIT 1",
                        (lid,)).fetchone()
-    talk = None
+    talk, proctor = None, None
     if iv:
         t = interview.transcript(iv["id"])
+        proctor = t.get("integrity")
         talk = [{"question": x["question"], "answer": x["answer"], "score": x["score"], "move": x["move"]}
                 for x in t["turns"]]
     return {"learner_id": lid, "languages": sorted({CODE_OF.get(L["lang"], L["lang"]), "English"}),
             "target_role": L["target_role"], "skills": prof["skills"], "history": prof["history"],
-            "integrity": prof.get("integrity", {}), "credential_id": credential.latest_id(lid), "interview": talk}
+            "integrity": prof.get("integrity", {}), "credential_id": credential.latest_id(lid), "interview": talk,
+            "proctor": proctor}

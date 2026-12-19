@@ -15,14 +15,24 @@ from . import config, data, db, items, llm, scorer
 
 MAX_TURNS = 7
 
+# Interviewer personas: name per script, grammatical gender (Hindi verbs), role, voice.
+PERSONAS = {
+    "meera": {"g": "f", "en": "Meera", "hi": "मीरा", "kn": "ಮೀರಾ", "role": "HR lead"},
+    "arjun": {"g": "m", "en": "Arjun", "hi": "अर्जुन", "kn": "ಅರ್ಜುನ್", "role": "Tech lead"},
+    "kavya": {"g": "f", "en": "Kavya", "hi": "काव्या", "kn": "ಕಾವ್ಯ", "role": "Support manager"},
+}
+LENGTHS = {"short": 4, "standard": 7, "long": 10}
+STYLES = ("supportive", "standard", "demanding")
+
 SAY = {
-    "hello": {"en": "Hi {name}, I am Meera, your interviewer today. There are no trick questions. Answer in your own words, by voice or typing. Let's begin.",
-              "hi": "नमस्ते {name}, मैं मीरा हूँ, आज आपका इंटरव्यू लूँगी। कोई चालाकी वाले सवाल नहीं हैं। अपने शब्दों में, बोलकर या लिखकर जवाब दीजिए। शुरू करते हैं।",
-              "kn": "ನಮಸ್ಕಾರ {name}, ನಾನು ಮೀರಾ, ಇಂದು ನಿಮ್ಮ ಸಂದರ್ಶನ ಮಾಡುತ್ತೇನೆ. ತಂತ್ರದ ಪ್ರಶ್ನೆಗಳಿಲ್ಲ. ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ, ಮಾತನಾಡಿ ಅಥವಾ ಬರೆದು ಉತ್ತರಿಸಿ. ಶುರು ಮಾಡೋಣ."},
+    "hello": {"en": "Hi {name}, I am {iv}, your interviewer today. There are no trick questions. Answer in your own words, by voice or typing. Let's begin.",
+              "hi": "नमस्ते {name}, मैं {iv} हूँ, आज आपका इंटरव्यू {lunga}। कोई चालाकी वाले सवाल नहीं हैं। अपने शब्दों में, बोलकर या लिखकर जवाब दीजिए। शुरू करते हैं।",
+              "kn": "ನಮಸ್ಕಾರ {name}, ನಾನು {iv}, ಇಂದು ನಿಮ್ಮ ಸಂದರ್ಶನ ಮಾಡುತ್ತೇನೆ. ತಂತ್ರದ ಪ್ರಶ್ನೆಗಳಿಲ್ಲ. ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ, ಮಾತನಾಡಿ ಅಥವಾ ಬರೆದು ಉತ್ತರಿಸಿ. ಶುರು ಮಾಡೋಣ."},
+    "neutral": {"en": "Okay.", "hi": "ठीक है।", "kn": "ಸರಿ."},
     "next": {"en": "Thanks. Next question.", "hi": "धन्यवाद। अगला सवाल।", "kn": "ಧನ್ಯವಾದ. ಮುಂದಿನ ಪ್ರಶ್ನೆ."},
     "good": {"en": "Good answer.", "hi": "अच्छा जवाब।", "kn": "ಒಳ್ಳೆಯ ಉತ್ತರ."},
     "ok": {"en": "Okay, that's a start.", "hi": "ठीक है, यह शुरुआत है।", "kn": "ಸರಿ, ಇದು ಒಳ್ಳೆಯ ಆರಂಭ."},
-    "soft": {"en": "No problem, let me ask it another way.", "hi": "कोई बात नहीं, मैं दूसरे तरीके से पूछती हूँ।",
+    "soft": {"en": "No problem, let me ask it another way.", "hi": "कोई बात नहीं, मैं दूसरे तरीके से {puchu}।",
              "kn": "ಪರವಾಗಿಲ್ಲ, ಬೇರೆ ರೀತಿಯಲ್ಲಿ ಕೇಳುತ್ತೇನೆ."},
     "bye": {"en": "That's all. Thank you {name}. Your results and feedback are ready.",
             "hi": "बस इतना ही। धन्यवाद {name}। आपके नतीजे और सुझाव तैयार हैं।",
@@ -109,25 +119,38 @@ def _save(iid, st, status="active"):
         c.execute("UPDATE interviews SET state_json=?, status=? WHERE id=?", (db.dumps(st), status, iid))
 
 
-def start(learner_id, role_id, lang, name):
-    tasks = items.tasks_for_role(role_id, limit=3)
+def _hi_forms(persona):
+    f = PERSONAS[persona]["g"] == "f"
+    return {"lunga": "लूँगी" if f else "लूँगा", "puchu": "पूछती हूँ" if f else "पूछता हूँ"}
+
+
+def start(learner_id, role_id, lang, name, persona="meera", length="standard", style="standard"):
+    persona = persona if persona in PERSONAS else "meera"
+    max_turns = LENGTHS.get(length, MAX_TURNS)
+    style = style if style in STYLES else "standard"
+    tasks = items.tasks_for_role(role_id, limit=3 if max_turns <= 7 else 4)
     iid = "iv_" + uuid.uuid4().hex[:12]
     first = tasks[0]
     t = items.TASKS[first]
     q = _q(first, "main", t.get(lang) or t["en"], t.get("code"))
     st = {"lang": lang, "name": name, "tasks": tasks, "ti": 0, "turns": [], "current": q,
-          "used": {first: ["main"]}}
+          "used": {first: ["main"]}, "persona": persona, "max_turns": max_turns, "style": style}
     with db.conn() as c:
         c.execute("INSERT INTO interviews(id,learner_id,role_id,lang,state_json,status,created_at) VALUES(?,?,?,?,?,?,?)",
                   (iid, learner_id, role_id, lang, db.dumps(st), "active", db.now()))
-    return {"interview_id": iid, "say": _t(SAY["hello"], lang, name=name) + " " + q["text"],
-            "question": q, "turn": 0, "max_turns": MAX_TURNS, "done": False}
+    iv = PERSONAS[persona].get(lang) or PERSONAS[persona]["en"]
+    return {"interview_id": iid, "say": _t(SAY["hello"], lang, name=name, iv=iv, **_hi_forms(persona)) + " " + q["text"],
+            "question": q, "turn": 0, "max_turns": max_turns, "done": False,
+            "persona": {"id": persona, "name": PERSONAS[persona]["en"], "role": PERSONAS[persona]["role"]}, "style": style}
 
 
 def _decide(st, score, criteria):
-    """Returns (move, reason). Explainable adaptive policy."""
+    """Returns (move, reason). Explainable adaptive policy.
+    Style changes only the follow-up order, never the score: demanding pushes depth before simplifying."""
     tid = st["current"]["task_id"]
     used = st["used"].setdefault(tid, [])
+    if st.get("style") == "demanding" and score == 2 and "harder" not in used and tid in TWIST:
+        return "harder", "scored 2/4 in a demanding interview, so push for depth"
     if score >= 3 and "harder" not in used and tid in TWIST:
         return "harder", f"scored {score}/4, so a harder follow-up checks depth"
     if score == 2 and "probe" not in used:
@@ -145,7 +168,7 @@ def _phrase(st, move, base_text):
         return base_text
     last = st["turns"][-1]
     out = llm.complete_json(
-        "You are Meera, a warm, fair job interviewer for entry level roles in India. "
+        f"You are {PERSONAS[st.get('persona', 'meera')]['en']}, a warm, fair job interviewer for entry level roles in India. "
         "Rewrite the follow-up question so it naturally refers to the candidate's last answer. "
         "Keep the same intent, one or two short sentences, same language as given. "
         'Never judge accent or grammar. Return JSON {"text": "..."}',
@@ -155,8 +178,29 @@ def _phrase(st, move, base_text):
     return t if isinstance(t, str) and 5 < len(t) < 400 else base_text
 
 
-def answer(iid, text, mode="text", ms=0):
+# Proctoring. The browser sends cumulative counters; the server keeps only known numeric fields
+# and grades them. Signals are for human review, never an automatic fail.
+PROCTOR_FIELDS = ("tab_hidden", "hidden_s", "blur", "blur_s", "fs_exits", "paste_blocked", "copy_blocked", "bulk_insert",
+                  "robotic_typing", "devtools", "split_screen", "multi_screen", "no_face_s", "multi_face", "look_away_s", "camera_off")
+PROCTOR_W = {"tab_hidden": 2, "blur": 1, "fs_exits": 2, "paste_blocked": 2, "bulk_insert": 3, "robotic_typing": 3, "devtools": 3,
+             "split_screen": 2, "multi_screen": 3, "multi_face": 3}
+
+
+def proctor_grade(p):
+    if not p:
+        return None
+    p = {k: max(0, int(p.get(k) or 0)) for k in PROCTOR_FIELDS}
+    pts = sum(min(p[k], 5) * w for k, w in PROCTOR_W.items())
+    pts += p["hidden_s"] // 10 + p["blur_s"] // 15 + p["no_face_s"] // 10 + p["look_away_s"] // 15 + (4 if p["camera_off"] else 0)
+    p["points"] = pts
+    p["risk"] = "clear" if pts < 4 else "review" if pts < 12 else "high"
+    return p
+
+
+def answer(iid, text, mode="text", ms=0, integrity=None):
     row, st = _load(iid)
+    if integrity:
+        st["integrity"] = proctor_grade(integrity)
     if row["status"] != "active":
         raise ValueError("interview finished")
     q, lang = st["current"], st["lang"]
@@ -169,9 +213,13 @@ def answer(iid, text, mode="text", ms=0):
                         "ms": ms, "score": sc["score"], "criteria": sc.get("criteria", {}), "quotes": sc.get("quotes", []),
                         "reason": sc.get("reason", ""), "scorer": sc.get("scorer"), "move": move, "why": why})
     st.setdefault("task_scores", {})[tid] = sc
-    react = _t(SAY["good"] if sc["score"] >= 3 else SAY["ok"] if sc["score"] == 2 else SAY["soft"], lang)
+    hf = _hi_forms(st.get("persona", "meera"))
+    react = _t(SAY["good"] if sc["score"] >= 3 else SAY["ok"] if sc["score"] == 2 else SAY["soft"], lang, **hf)
+    if st.get("style") == "demanding" and sc["score"] >= 2:
+        react = _t(SAY["neutral"], lang)
+    max_turns = st.get("max_turns", MAX_TURNS)
     nxt = None
-    if len(st["turns"]) < MAX_TURNS:
+    if len(st["turns"]) < max_turns:
         if move == "harder":
             nxt = _q(tid, "harder", _phrase(st, move, _t(TWIST[tid], lang)))
         elif move.startswith("probe:"):
@@ -190,8 +238,10 @@ def answer(iid, text, mode="text", ms=0):
     _save(iid, st)
     done = nxt is None
     say = react + " " + (nxt["text"] if nxt else _t(SAY["bye"], lang, name=st["name"]))
-    return {"interview_id": iid, "say": say, "question": nxt, "turn": len(st["turns"]), "max_turns": MAX_TURNS,
-            "done": done, "last": {"score": sc["score"], "move": move, "why": why}}
+    return {"interview_id": iid, "say": say, "question": nxt, "turn": len(st["turns"]), "max_turns": max_turns,
+            "done": done, "last": {"score": sc["score"], "move": move, "why": why, "task_id": tid,
+                                   "criteria": sc.get("criteria", {}), "quotes": sc.get("quotes", []),
+                                   "reason": sc.get("reason", "")}}
 
 
 def finish(iid):
@@ -206,7 +256,7 @@ def finish(iid):
             for s in items.TASKS[tid]["skills"]:
                 detail = {"text": f"Interview task {tid}: rubric {sc['score']}/4 after {len(turns)} turn(s) [{path}]. {sc.get('reason', '')}",
                           "quotes": sc.get("quotes", []), "scorer": sc.get("scorer"), "interview_id": iid,
-                          "criteria": sc.get("criteria", {})}
+                          "criteria": sc.get("criteria", {}), "proctor": st.get("integrity")}
                 c.execute("INSERT INTO evidence(learner_id,skill_id,source,level,detail_json,created_at) VALUES(?,?,?,?,?,?)",
                           (row["learner_id"], s, "interview", sc["score"], db.dumps(detail), db.now()))
     _save(iid, st, "done")
@@ -216,4 +266,4 @@ def finish(iid):
 def transcript(iid):
     row, st = _load(iid)
     return {"interview_id": iid, "status": row["status"], "lang": st["lang"], "turns": st["turns"],
-            "tasks": st["tasks"]}
+            "tasks": st["tasks"], "integrity": st.get("integrity")}

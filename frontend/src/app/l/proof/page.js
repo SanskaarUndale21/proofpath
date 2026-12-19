@@ -1,0 +1,106 @@
+'use client'
+// Proof: the signed credential (QR, share, history chain) + the evidence behind every level.
+import { useEffect, useState } from 'react'
+import QRCode from 'qrcode'
+import { useSearchParams } from 'next/navigation'
+import { api } from '@/lib/api'
+import { useT } from '@/lib/i18n'
+import { useAuth } from '@/lib/auth'
+import { packCredential } from '@/lib/verify'
+import { Spark } from '@/components/Viz'
+import { Icon, LevelDots, SkelCard, useUI } from '@/components/ui'
+
+export default function Proof() {
+  const t = useT()
+  const q = useSearchParams()
+  const { user } = useAuth()
+  const { toast, openSkill } = useUI()
+  const lid = user.learner_id
+  const [list, setList] = useState(null), [cred, setCred] = useState(null), [qr, setQr] = useState(''), [link, setLink] = useState('')
+  const [prof, setProf] = useState(null), [busy, setBusy] = useState(false), [diff, setDiff] = useState(null)
+
+  async function show(c) {
+    setCred(c)
+    const packed = await packCredential(c)
+    const url = packed.length < 1700 ? `${location.origin}/verify?c=${packed}` : `${location.origin}/verify?id=${encodeURIComponent(c.id)}`
+    setLink(url); setQr(await QRCode.toDataURL(url, { margin: 1, width: 260, color: { dark: '#121211', light: '#F9F6EE' } }))
+  }
+  async function load() { const l = await api.credentials(lid); setList(l); if (l.length) show(l[l.length - 1]); return l }
+  async function issue() {
+    setBusy(true)
+    const before = list?.[list.length - 1]
+    await api.issue(lid)
+    const l = await load()
+    const now = l[l.length - 1]
+    const prev = Object.fromEntries((before?.credentialSubject.skills || []).map(s => [s.skill_id, s.level]))
+    setDiff(now.credentialSubject.skills.filter(s => s.level !== (prev[s.skill_id] ?? 0)).map(s => ({ ...s, from: prev[s.skill_id] ?? 0 })))
+    setBusy(false); toast(t('valid'))
+  }
+  async function share() {
+    if (navigator.share) { try { await navigator.share({ title: 'ProofPath credential', url: link }) } catch { /* cancelled */ } }
+    else { navigator.clipboard?.writeText(link); toast('Link copied') }
+  }
+  useEffect(() => {
+    load().then(l => { if (q.get('issue')) issue() })
+    api.profile(lid).then(setProf)
+  }, [])
+  const download = () => {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(cred, null, 2)], { type: 'application/json' }))
+    a.download = 'proofpath-credential.json'; a.click()
+  }
+  const totals = (list || []).map(c => c.credentialSubject.skills.reduce((a, s) => a + s.level, 0))
+  if (!list) return <><SkelCard /><SkelCard /></>
+
+  return (
+    <>
+      <h1>{t('yourProof')}</h1>
+      {diff && <div className="card hot levelup">
+        <div className="kicker">{t('whatChanged')}</div>
+        {diff.length ? diff.map(s => <div key={s.skill_id} className="spread" style={{ padding: '4px 0' }}><span>{s.skill}</span><span><span className="muted">{s.from}</span> <b className="ok-t">{s.level}</b></span></div>)
+          : <p className="muted" style={{ margin: 0 }}>{t('noChange')}</p>}
+      </div>}
+      {!cred ? <div className="empty"><b>{t('credNone')}</b><p className="muted">Sign your current levels into a credential any employer can check in seconds.</p>
+        <button className="btn" disabled={busy} onClick={issue}><Icon n="shield" size={18} /> {t('ns_credential_b')}</button></div>
+        : <div className="card hot" style={{ textAlign: 'center' }}>
+          <div className="spread" style={{ textAlign: 'left' }}><div><div className="kicker">{t('credSigned', { date: cred.validFrom.slice(0, 10) })}</div>
+            <h2 style={{ margin: '2px 0' }}>{cred.credentialSubject.displayName}</h2></div><span className="tag ok">Ed25519</span></div>
+          {qr && <img src={qr} alt="QR code to verify this credential" width="220" height="220" style={{ borderRadius: 12, margin: '10px auto', display: 'block' }} />}
+          <div className="note">{link.includes('?c=') ? 'QR holds the whole signed credential: verifies even offline' : 'QR links to the verify page'}</div>
+          <div className="row" style={{ justifyContent: 'center', marginTop: 10 }}>
+            <button className="btn" onClick={share}><Icon n="share" size={18} /> {t('ns_share_b')}</button>
+            <a className="btn ghost" href={link} target="_blank">{t('tVerify')}</a>
+            <button className="btn ghost" disabled={busy} onClick={issue}>{busy ? '…' : t('ns_credential_b')}</button>
+          </div>
+        </div>}
+
+      <div className="sec"><h3>{t('evidence')}</h3><span className="note">{t('why')}</span></div>
+      {!prof ? <SkelCard /> : <div className="card" style={{ padding: '4px 16px' }}>
+        {prof.skills.map(s => <button key={s.skill_id} className="linkrow" onClick={() => openSkill(s.skill_id)}>
+          <span style={{ flex: 1 }}>{s.skill}<span className="meta">{({ seed: 'earlier attempts', items: 'adaptive tasks', task: 'written answer', interview: 'AI interview' })[s.why[0]?.source] || s.why[0]?.source}, {s.confidence} confidence</span></span>
+          <LevelDots level={s.level} /><Icon n="arrow" size={16} /></button>)}
+      </div>}
+      {prof?.integrity?.answers > 0 && <div className="card">
+        <div className="cap">Integrity</div>
+        <div className="row" style={{ marginTop: 6 }}><span className="tag">{prof.integrity.answers} answers</span>
+          <span className={'tag ' + (prof.integrity.fast_correct ? 'bad' : 'ok')}>{prof.integrity.fast_correct} very fast</span>
+          <span className={'tag ' + (prof.integrity.pasted ? 'bad' : 'ok')}>{prof.integrity.pasted} pasted</span>
+          <span className={'tag ' + (prof.integrity.tab_switches ? 'bad' : 'ok')}>{prof.integrity.tab_switches} tab switches</span></div>
+        <div className="note">{prof.integrity.note}</div></div>}
+
+      {list.length > 1 && <>
+        <div className="sec"><h3>{t('growth')}</h3><Spark points={totals} /></div>
+        <div className="card" style={{ padding: '4px 16px' }}>
+          {list.slice().reverse().map((c, i) => <button key={c.id} className="linkrow" onClick={() => show(c)}>
+            <span>{c.validFrom.slice(0, 10)}{i === 0 && <span className="tag ok" style={{ marginLeft: 6 }}>latest</span>}</span>
+            <span className="note">total {c.credentialSubject.skills.reduce((a, s) => a + s.level, 0)}, linked</span></button>)}
+        </div>
+        <div className="note">each credential carries the fingerprint of the one before it, so history can't be rewritten quietly</div>
+      </>}
+      {cred && <details className="card"><summary className="muted" style={{ cursor: 'pointer' }}>More</summary>
+        <div className="row" style={{ marginTop: 10 }}>
+          <button className="btn ghost sm" onClick={download}>Download JSON</button>
+          <button className="btn ghost sm" onClick={async () => { await api.revoke(cred.id); toast('Revoked') }}>Revoke this credential</button></div></details>}
+    </>
+  )
+}

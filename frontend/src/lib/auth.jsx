@@ -31,12 +31,14 @@ export const useAuth = () => useContext(AuthCtx)
 export function Guard({ role, children }) {
   const { user, ready } = useAuth()
   const router = useRouter()
+  const [mounted, setMounted] = useState(false)  // first client render must match the server (skeleton)
+  useEffect(() => setMounted(true), [])
   const wrong = ready && (!user || (role && user.role !== role))
   useEffect(() => {
     if (!wrong) return
     if (!user) router.replace(`/login?as=${role}`)
     else router.replace(user.role === 'recruiter' ? '/r' : '/l')
   }, [wrong])
-  if (!ready || wrong) return <p className="muted">Loading...</p>
+  if (!mounted || !ready || wrong) return <div className="skel" style={{ height: 160, borderRadius: 14 }} />
   return children
 }

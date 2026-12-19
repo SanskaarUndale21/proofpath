@@ -218,6 +218,10 @@ def present(item, lang, rng):
 
 
 # ---------------- code tracer (visual learning) ----------------
+# Which visual lab teaches which skill (single source for frontend links)
+LAB_FOR = {"S01": "loop_sum", "S06": "find_max", "S07": "loop_sum", "S05": "index", "S20": "dns",
+           "S23": "dns", "S22": "dns", "S04": "git"}
+
 TRACE_SNIPPETS = {
     "loop_sum": {"title": "Adding numbers in a loop", "skill": "S01", "params": {"n": (1, 8, 4), "k": (1, 5, 2)},
                  "code": "total = 0\nfor x in range({n}):\n    total = total + x * {k}\nprint(total)"},

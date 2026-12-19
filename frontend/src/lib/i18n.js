@@ -4,6 +4,27 @@ import { createContext, useContext } from 'react'
 
 export const STRINGS = {
   en: {
+    tHome: 'Home', tPath: 'Path', tProve: 'Prove', tProof: 'Proof', tMe: 'Me', tSearch: 'Search', tPipeline: 'Pipeline', tVerify: 'Verify', tAccount: 'Account',
+    or: 'or', min: 'min', close: 'Close', save: 'Save', saved: 'Saved', open: 'Open', done: 'Done', markDone: 'I finished this', back: 'Back',
+    ns_challenge_k: 'Start here', ns_challenge_t: 'Prove your first skill', ns_challenge_b: 'Start challenge',
+    ns_lesson_k: 'Biggest gap for your job', ns_lesson_kr: '{org} asked for this', ns_lesson_t: 'Today: learn {skill}', ns_lesson_b: 'Start lesson',
+    ns_reprove_k: 'You learned it. Now prove it', ns_reprove_t: 'Re-prove {skill}', ns_reprove_b: 'Prove it now',
+    ns_checkpoint_k: 'Week {week} done', ns_checkpoint_t: "Checkpoint: prove this week's skills", ns_checkpoint_b: 'Start checkpoint',
+    ns_credential_k: "You're ready", ns_credential_ks: 'Your skills grew since you signed', ns_credential_t: 'Sign your proof', ns_credential_b: 'Sign credential',
+    ns_interview_k: 'Next level', ns_interview_t: 'Practice a real interview', ns_interview_b: 'Start interview',
+    ns_share_k: 'Job ready', ns_share_t: 'Share your proof with employers', ns_share_b: 'Share',
+    readyFor: 'ready for', skillsMet: '{met} of {total} skills met', streak: '{n} day streak', thisWeek: 'this week',
+    yourSkills: 'Your skills', recentProof: 'Recent proof', signals: 'Recruiter signals', addedToPlan: 'Added to your plan',
+    credNone: 'Not signed yet', credSigned: 'Signed {date}', improvedSince: '{n} skills improved since you signed',
+    level: 'Level', need: 'Needed', notShown: 'Not shown yet', whyLevel: 'Why this level', learnIt: 'Learn it', openLab: 'Open visual lab',
+    reprove: 'Re-prove', prereq: 'Learn first', inWeek: 'In week {w} of your plan', askedBy: 'Asked by {org}', gapTag: 'gap', metTag: 'met',
+    whatChanged: 'What changed', noChange: 'No level change this time. Your evidence still counts.', next2: 'Next',
+    yourPath: 'Your path', checkpoint: 'Checkpoint', proveTitle: 'Prove what you can do', fullChallenge: 'Full skill challenge',
+    fullChallengeD: 'About 12 tasks that adapt to you, then one written answer', interviewD: 'Talk to an AI interviewer by voice or text',
+    quickCheck: 'Quick 3 minute check', quickCheckD: 'Pick a skill to re-prove', yourProof: 'Your proof', settings: 'Settings',
+    lessonTitle: 'Lesson', studyFor: 'Study for about {m} minutes', fromKit: 'Free resource from the curated list', keyIdeas: 'Try this while you learn',
+    reproveOffer: 'Prove it now?', reproveOfferD: 'A 3 minute check can raise your level while it is fresh.', later: 'Later',
+  
     heroA: 'Ability,', heroB: 'not paperwork,', heroC: 'gets you hired.',
     heroSub: 'Show what you can actually do in 20 minutes, in your language, on any phone. Get proof any employer can verify in seconds. No college name. No marks.',
     imLearner: "I'm a learner", imRecruiter: "I'm hiring", verifyCred: 'Verify a credential', fairness: 'Fairness',
@@ -19,6 +40,27 @@ export const STRINGS = {
     shortlist: 'Shortlist', notNow: 'Not now', invite: 'Invite', growth: 'Growth', evidence: 'Evidence',
   },
   hi: {
+    tHome: 'होम', tPath: 'रास्ता', tProve: 'साबित करें', tProof: 'सबूत', tMe: 'मैं', tSearch: 'खोजें', tPipeline: 'पाइपलाइन', tVerify: 'जाँचें', tAccount: 'खाता',
+    or: 'या', min: 'मिनट', close: 'बंद करें', save: 'सेव करें', saved: 'सेव हो गया', open: 'खोलें', done: 'हो गया', markDone: 'मैंने यह पूरा किया', back: 'वापस',
+    ns_challenge_k: 'यहाँ से शुरू करें', ns_challenge_t: 'अपना पहला कौशल साबित करें', ns_challenge_b: 'चैलेंज शुरू करें',
+    ns_lesson_k: 'आपकी नौकरी के लिए सबसे बड़ी कमी', ns_lesson_kr: '{org} ने यह माँगा है', ns_lesson_t: 'आज: {skill} सीखें', ns_lesson_b: 'पाठ शुरू करें',
+    ns_reprove_k: 'आपने सीख लिया, अब साबित करें', ns_reprove_t: '{skill} फिर से साबित करें', ns_reprove_b: 'अभी साबित करें',
+    ns_checkpoint_k: 'हफ़्ता {week} पूरा', ns_checkpoint_t: 'चेकपॉइंट: इस हफ़्ते के कौशल साबित करें', ns_checkpoint_b: 'चेकपॉइंट शुरू करें',
+    ns_credential_k: 'आप तैयार हैं', ns_credential_ks: 'साइन करने के बाद आपके कौशल बढ़े हैं', ns_credential_t: 'अपना सबूत साइन करें', ns_credential_b: 'क्रेडेंशियल साइन करें',
+    ns_interview_k: 'अगला स्तर', ns_interview_t: 'असली जैसा इंटरव्यू अभ्यास करें', ns_interview_b: 'इंटरव्यू शुरू करें',
+    ns_share_k: 'नौकरी के लिए तैयार', ns_share_t: 'नियोक्ताओं से अपना सबूत साझा करें', ns_share_b: 'साझा करें',
+    readyFor: 'तैयार', skillsMet: '{total} में से {met} कौशल पूरे', streak: '{n} दिन लगातार', thisWeek: 'इस हफ़्ते',
+    yourSkills: 'आपके कौशल', recentProof: 'हाल के सबूत', signals: 'भर्ती करने वालों के संकेत', addedToPlan: 'आपकी योजना में जोड़ा गया',
+    credNone: 'अभी साइन नहीं हुआ', credSigned: '{date} को साइन हुआ', improvedSince: 'साइन के बाद {n} कौशल बेहतर हुए',
+    level: 'स्तर', need: 'ज़रूरी', notShown: 'अभी दिखाया नहीं', whyLevel: 'यह स्तर क्यों', learnIt: 'सीखें', openLab: 'विज़ुअल लैब खोलें',
+    reprove: 'फिर से साबित करें', prereq: 'पहले सीखें', inWeek: 'आपकी योजना का हफ़्ता {w}', askedBy: '{org} ने माँगा', gapTag: 'कमी', metTag: 'पूरा',
+    whatChanged: 'क्या बदला', noChange: 'इस बार स्तर नहीं बदला। आपका सबूत फिर भी गिना जाता है।', next2: 'आगे',
+    yourPath: 'आपका रास्ता', checkpoint: 'चेकपॉइंट', proveTitle: 'दिखाइए आप क्या कर सकते हैं', fullChallenge: 'पूरा स्किल चैलेंज',
+    fullChallengeD: 'लगभग 12 काम जो आपके हिसाब से बदलते हैं, फिर एक लिखित जवाब', interviewD: 'AI इंटरव्यूअर से बोलकर या लिखकर बात करें',
+    quickCheck: '3 मिनट की जाँच', quickCheckD: 'फिर से साबित करने के लिए कौशल चुनें', yourProof: 'आपका सबूत', settings: 'सेटिंग्स',
+    lessonTitle: 'पाठ', studyFor: 'लगभग {m} मिनट पढ़ें', fromKit: 'चुनी हुई सूची से मुफ़्त संसाधन', keyIdeas: 'सीखते समय यह आज़माएँ',
+    reproveOffer: 'अभी साबित करें?', reproveOfferD: '3 मिनट की जाँच, याद ताज़ा रहते आपका स्तर बढ़ा सकती है।', later: 'बाद में',
+  
     heroA: 'काबिलियत,', heroB: 'कागज़ नहीं,', heroC: 'नौकरी दिलाती है।',
     heroSub: '20 मिनट में, अपनी भाषा में, किसी भी फ़ोन पर दिखाइए कि आप असल में क्या कर सकते हैं। ऐसा सबूत पाइए जिसे कोई भी नियोक्ता सेकंडों में जाँच सके। न कॉलेज का नाम, न अंक।',
     imLearner: 'मैं सीख रहा/रही हूँ', imRecruiter: 'मैं भर्ती करता/करती हूँ', verifyCred: 'क्रेडेंशियल जाँचें', fairness: 'निष्पक्षता',
@@ -34,6 +76,27 @@ export const STRINGS = {
     shortlist: 'शॉर्टलिस्ट', notNow: 'अभी नहीं', invite: 'बुलाएँ', growth: 'प्रगति', evidence: 'सबूत',
   },
   kn: {
+    tHome: 'ಮುಖಪುಟ', tPath: 'ದಾರಿ', tProve: 'ಸಾಬೀತು', tProof: 'ಪುರಾವೆ', tMe: 'ನಾನು', tSearch: 'ಹುಡುಕಿ', tPipeline: 'ಪೈಪ್‌ಲೈನ್', tVerify: 'ಪರಿಶೀಲಿಸಿ', tAccount: 'ಖಾತೆ',
+    or: 'ಅಥವಾ', min: 'ನಿಮಿಷ', close: 'ಮುಚ್ಚಿ', save: 'ಉಳಿಸಿ', saved: 'ಉಳಿಸಲಾಗಿದೆ', open: 'ತೆರೆಯಿರಿ', done: 'ಮುಗಿದಿದೆ', markDone: 'ನಾನು ಇದನ್ನು ಮುಗಿಸಿದೆ', back: 'ಹಿಂದೆ',
+    ns_challenge_k: 'ಇಲ್ಲಿಂದ ಶುರು ಮಾಡಿ', ns_challenge_t: 'ನಿಮ್ಮ ಮೊದಲ ಕೌಶಲ್ಯ ಸಾಬೀತುಪಡಿಸಿ', ns_challenge_b: 'ಸವಾಲು ಶುರು ಮಾಡಿ',
+    ns_lesson_k: 'ನಿಮ್ಮ ಕೆಲಸಕ್ಕೆ ದೊಡ್ಡ ಕೊರತೆ', ns_lesson_kr: '{org} ಇದನ್ನು ಕೇಳಿದ್ದಾರೆ', ns_lesson_t: 'ಇಂದು: {skill} ಕಲಿಯಿರಿ', ns_lesson_b: 'ಪಾಠ ಶುರು ಮಾಡಿ',
+    ns_reprove_k: 'ಕಲಿತಿದ್ದೀರಿ, ಈಗ ಸಾಬೀತುಪಡಿಸಿ', ns_reprove_t: '{skill} ಮತ್ತೆ ಸಾಬೀತುಪಡಿಸಿ', ns_reprove_b: 'ಈಗ ಸಾಬೀತುಪಡಿಸಿ',
+    ns_checkpoint_k: 'ವಾರ {week} ಮುಗಿದಿದೆ', ns_checkpoint_t: 'ಚೆಕ್‌ಪಾಯಿಂಟ್: ಈ ವಾರದ ಕೌಶಲ್ಯ ಸಾಬೀತುಪಡಿಸಿ', ns_checkpoint_b: 'ಚೆಕ್‌ಪಾಯಿಂಟ್ ಶುರು',
+    ns_credential_k: 'ನೀವು ಸಿದ್ಧರಿದ್ದೀರಿ', ns_credential_ks: 'ಸಹಿ ಮಾಡಿದ ನಂತರ ನಿಮ್ಮ ಕೌಶಲ್ಯ ಬೆಳೆದಿದೆ', ns_credential_t: 'ನಿಮ್ಮ ಪುರಾವೆಗೆ ಸಹಿ ಮಾಡಿ', ns_credential_b: 'ಪ್ರಮಾಣಪತ್ರಕ್ಕೆ ಸಹಿ',
+    ns_interview_k: 'ಮುಂದಿನ ಹಂತ', ns_interview_t: 'ನಿಜದಂತಹ ಸಂದರ್ಶನ ಅಭ್ಯಾಸ ಮಾಡಿ', ns_interview_b: 'ಸಂದರ್ಶನ ಶುರು',
+    ns_share_k: 'ಕೆಲಸಕ್ಕೆ ಸಿದ್ಧ', ns_share_t: 'ನಿಮ್ಮ ಪುರಾವೆಯನ್ನು ಉದ್ಯೋಗದಾತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ', ns_share_b: 'ಹಂಚಿಕೊಳ್ಳಿ',
+    readyFor: 'ಸಿದ್ಧ', skillsMet: '{total} ರಲ್ಲಿ {met} ಕೌಶಲ್ಯ ಪೂರ್ಣ', streak: '{n} ದಿನ ಸತತ', thisWeek: 'ಈ ವಾರ',
+    yourSkills: 'ನಿಮ್ಮ ಕೌಶಲ್ಯಗಳು', recentProof: 'ಇತ್ತೀಚಿನ ಪುರಾವೆ', signals: 'ನೇಮಕಾತಿದಾರರ ಸೂಚನೆಗಳು', addedToPlan: 'ನಿಮ್ಮ ಯೋಜನೆಗೆ ಸೇರಿಸಲಾಗಿದೆ',
+    credNone: 'ಇನ್ನೂ ಸಹಿ ಆಗಿಲ್ಲ', credSigned: '{date} ರಂದು ಸಹಿ', improvedSince: 'ಸಹಿಯ ನಂತರ {n} ಕೌಶಲ್ಯ ಸುಧಾರಿಸಿದೆ',
+    level: 'ಮಟ್ಟ', need: 'ಬೇಕಾದ್ದು', notShown: 'ಇನ್ನೂ ತೋರಿಸಿಲ್ಲ', whyLevel: 'ಈ ಮಟ್ಟ ಏಕೆ', learnIt: 'ಕಲಿಯಿರಿ', openLab: 'ದೃಶ್ಯ ಲ್ಯಾಬ್ ತೆರೆಯಿರಿ',
+    reprove: 'ಮತ್ತೆ ಸಾಬೀತು', prereq: 'ಮೊದಲು ಕಲಿಯಿರಿ', inWeek: 'ನಿಮ್ಮ ಯೋಜನೆಯ ವಾರ {w}', askedBy: '{org} ಕೇಳಿದ್ದಾರೆ', gapTag: 'ಕೊರತೆ', metTag: 'ಪೂರ್ಣ',
+    whatChanged: 'ಏನು ಬದಲಾಯಿತು', noChange: 'ಈ ಬಾರಿ ಮಟ್ಟ ಬದಲಾಗಿಲ್ಲ. ನಿಮ್ಮ ಪುರಾವೆ ಇನ್ನೂ ಎಣಿಕೆಯಾಗುತ್ತದೆ.', next2: 'ಮುಂದೆ',
+    yourPath: 'ನಿಮ್ಮ ದಾರಿ', checkpoint: 'ಚೆಕ್‌ಪಾಯಿಂಟ್', proveTitle: 'ನೀವು ಏನು ಮಾಡಬಲ್ಲಿರಿ ತೋರಿಸಿ', fullChallenge: 'ಪೂರ್ಣ ಕೌಶಲ್ಯ ಸವಾಲು',
+    fullChallengeD: 'ನಿಮಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗುವ ಸುಮಾರು 12 ಕೆಲಸಗಳು, ನಂತರ ಒಂದು ಬರಹದ ಉತ್ತರ', interviewD: 'AI ಸಂದರ್ಶಕರೊಂದಿಗೆ ಮಾತನಾಡಿ ಅಥವಾ ಬರೆಯಿರಿ',
+    quickCheck: '3 ನಿಮಿಷದ ಪರಿಶೀಲನೆ', quickCheckD: 'ಮತ್ತೆ ಸಾಬೀತುಪಡಿಸಲು ಕೌಶಲ್ಯ ಆಯ್ಕೆಮಾಡಿ', yourProof: 'ನಿಮ್ಮ ಪುರಾವೆ', settings: 'ಸೆಟ್ಟಿಂಗ್ಸ್',
+    lessonTitle: 'ಪಾಠ', studyFor: 'ಸುಮಾರು {m} ನಿಮಿಷ ಓದಿ', fromKit: 'ಆಯ್ದ ಪಟ್ಟಿಯಿಂದ ಉಚಿತ ಸಂಪನ್ಮೂಲ', keyIdeas: 'ಕಲಿಯುವಾಗ ಇದನ್ನು ಪ್ರಯತ್ನಿಸಿ',
+    reproveOffer: 'ಈಗ ಸಾಬೀತುಪಡಿಸುವಿರಾ?', reproveOfferD: 'ನೆನಪು ತಾಜಾ ಇರುವಾಗ 3 ನಿಮಿಷದ ಪರಿಶೀಲನೆ ನಿಮ್ಮ ಮಟ್ಟ ಏರಿಸಬಹುದು.', later: 'ನಂತರ',
+  
     heroA: 'ಸಾಮರ್ಥ್ಯ,', heroB: 'ಕಾಗದವಲ್ಲ,', heroC: 'ಕೆಲಸ ಕೊಡಿಸುತ್ತದೆ.',
     heroSub: '20 ನಿಮಿಷದಲ್ಲಿ, ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ, ಯಾವುದೇ ಫೋನ್‌ನಲ್ಲಿ ನೀವು ನಿಜವಾಗಿ ಏನು ಮಾಡಬಲ್ಲಿರಿ ಎಂದು ತೋರಿಸಿ. ಯಾವುದೇ ಉದ್ಯೋಗದಾತರು ಕ್ಷಣದಲ್ಲಿ ಪರಿಶೀಲಿಸಬಹುದಾದ ಪುರಾವೆ ಪಡೆಯಿರಿ. ಕಾಲೇಜು ಹೆಸರಿಲ್ಲ. ಅಂಕಗಳಿಲ್ಲ.',
     imLearner: 'ನಾನು ಕಲಿಯುವವನು', imRecruiter: 'ನಾನು ನೇಮಕ ಮಾಡುತ್ತೇನೆ', verifyCred: 'ಪ್ರಮಾಣಪತ್ರ ಪರಿಶೀಲಿಸಿ', fairness: 'ನ್ಯಾಯಸಮ್ಮತತೆ',
@@ -55,5 +118,9 @@ export const LangCtx = createContext({ lang: 'en', setLang: () => {} })
 export function useLang() { return useContext(LangCtx) }
 export function useT() {
   const { lang } = useContext(LangCtx)
-  return k => STRINGS[lang]?.[k] ?? STRINGS.en[k] ?? k
+  return (k, p) => {
+    let s = STRINGS[lang]?.[k] ?? STRINGS.en[k] ?? k
+    if (p) for (const [a, b] of Object.entries(p)) s = s.replaceAll('{' + a + '}', b ?? '')
+    return s
+  }
 }

@@ -55,16 +55,17 @@ def _openai(system, user):
 import base64
 import struct
 
-VOICE = {"openai": "nova"}
+# Voice per interviewer persona: (OpenAI voice, Gemini voice)
+VOICE = {"meera": ("nova", "Kore"), "kavya": ("shimmer", "Aoede"), "arjun": ("onyx", "Charon")}
 
 
-def tts(text: str, lang: str) -> tuple[bytes, str] | None:
+def tts(text: str, lang: str, persona: str = "meera") -> tuple[bytes, str] | None:
     """Returns (audio bytes, mime) or None (frontend then uses the browser's own voice)."""
     try:
         if config.OPENAI_API_KEY and config.LLM_PROVIDER == "openai":
             r = httpx.post("https://api.openai.com/v1/audio/speech",
                            headers={"Authorization": f"Bearer {config.OPENAI_API_KEY}"},
-                           json={"model": config.OPENAI_TTS_MODEL, "voice": VOICE["openai"], "input": text[:1500],
+                           json={"model": config.OPENAI_TTS_MODEL, "voice": VOICE.get(persona, VOICE["meera"])[0], "input": text[:1500],
                                  "instructions": "Warm, calm, encouraging Indian interviewer. Speak clearly and a little slowly."},
                            timeout=TIMEOUT)
             r.raise_for_status()
@@ -73,7 +74,7 @@ def tts(text: str, lang: str) -> tuple[bytes, str] | None:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_TTS_MODEL}:generateContent"
             body = {"contents": [{"parts": [{"text": "Say warmly and clearly, like a friendly interviewer: " + text[:1500]}]}],
                     "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
-                        "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": config.GEMINI_VOICE}}}}}
+                        "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE.get(persona, VOICE["meera"])[1] if persona != "meera" else config.GEMINI_VOICE}}}}}
             r = httpx.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=TIMEOUT)
             r.raise_for_status()
             pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])

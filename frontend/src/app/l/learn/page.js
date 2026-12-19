@@ -1,7 +1,10 @@
 'use client'
 // Visual playground: learn by watching and poking, not by reading MCQs.
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
+import { useAuth } from '@/lib/auth'
+import { Icon, Sheet, useUI } from '@/components/ui'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 
@@ -16,13 +19,21 @@ export default function Learn() {
   const t = useT()
   const q = useSearchParams()
   const [lab, setLab] = useState(q.get('lab') || 'loop_sum')
+  const skill = q.get('skill')
+  const { user } = useAuth()
+  const { toast } = useUI()
+  const [offer, setOffer] = useState(false)
+  async function finish() {
+    await api.progress(user.learner_id, { kind: 'lab', ref: lab, skill_id: skill, minutes: 10 })
+    toast('Lab marked done'); setOffer(true)
+  }
   return (
     <>
-      <div className="kicker">The playground</div>
+      <div className="closebar"><Link href={skill ? `/l/path?skill=${skill}` : '/l'} aria-label="Close"><Icon n="x" /></Link><span className="kicker">The playground</span></div>
       <h1>See it run. Change it. Watch what moves.</h1>
       <p className="muted">Each lab is tiny and works on slow data. Drag the sliders and step through the code line by line.</p>
       <div style={{ margin: '10px 0' }}>
-        {LABS.map(([id, name, s]) => <button key={id} className={'chip' + (lab === id ? ' on' : '')} onClick={() => setLab(id)}>{name} <span className="note" style={{ fontSize: 10 }}>{s}</span></button>)}
+        {LABS.map(([id, name, s]) => <button key={id} className={'chip' + (lab === id ? ' on' : '')} onClick={() => setLab(id)}>{name}</button>)}
       </div>
       <div className="card hot">
         {['loop_sum', 'odd_sum', 'find_max', 'count_words'].includes(lab) && <Tracer id={lab} key={lab} />}
@@ -30,6 +41,15 @@ export default function Learn() {
         {lab === 'dns' && <DnsTrip />}
         {lab === 'git' && <GitGraph />}
       </div>
+      <button className="btn block" style={{ minHeight: 52 }} onClick={finish}><Icon n="check" size={20} /> I finished this lab</button>
+      <Sheet open={offer} onClose={() => setOffer(false)} title="Prove it now?">
+        <h2 style={{ marginTop: 0 }}>Prove it now?</h2>
+        <p className="muted">A 3 minute check can raise your level while it is fresh.</p>
+        <div className="sheet-actions">
+          <Link className="btn" href={`/l/challenge?skill=${skill || ({ loop_sum: 'S01', odd_sum: 'S01', find_max: 'S06', count_words: 'S06', index: 'S05', dns: 'S20', git: 'S04' })[lab]}`}><Icon n="bolt" size={18} /> Prove it now</Link>
+          <Link className="btn ghost" href="/l">Later</Link>
+        </div>
+      </Sheet>
     </>
   )
 }
@@ -70,9 +90,9 @@ function Tracer({ id }) {
       </div>
       <input type="range" min="0" max={tr.steps.length - 1} value={i} onChange={e => { setPlay(false); setI(+e.target.value) }} />
       <div className="row">
-        <button className="btn ghost sm" onClick={() => setI(Math.max(0, i - 1))}>◀ back</button>
-        <button className="btn sm" onClick={() => { if (i >= tr.steps.length - 1) setI(0); setPlay(!play) }}>{play ? '❚❚ pause' : '▶ run'}</button>
-        <button className="btn ghost sm" onClick={() => setI(Math.min(tr.steps.length - 1, i + 1))}>step ▶</button>
+        <button className="btn ghost sm" onClick={() => setI(Math.max(0, i - 1))}>Back</button>
+        <button className="btn sm" onClick={() => { if (i >= tr.steps.length - 1) setI(0); setPlay(!play) }}><Icon n={play ? 'x' : 'play'} size={16} /> {play ? 'Pause' : 'Run'}</button>
+        <button className="btn ghost sm" onClick={() => setI(Math.min(tr.steps.length - 1, i + 1))}>Step</button>
         <span className="note">step {i + 1} / {tr.steps.length}</span>
       </div>
       <hr />
@@ -110,15 +130,15 @@ function IndexRace() {
       <input type="range" min="0" max={N - 1} value={target} onChange={e => setTarget(+e.target.value)} />
       <Row label="No index: full scan" hit={k => k <= scan} steps={Math.max(0, scan + 1)} />
       <Row label="With index: halve each time" hit={k => bin.includes(k)} steps={bin.length} />
-      <button className="btn sm" disabled={run} onClick={go}>▶ race</button>
-      <div className="note" style={{ marginTop: 8 }}>with 1 million rows: scan up to 1,000,000 looks · index about 20</div>
+      <button className="btn sm" disabled={run} onClick={go}><Icon n="play" size={16} /> Race</button>
+      <div className="note" style={{ marginTop: 8 }}>with 1 million rows: scan up to 1,000,000 looks, index about 20</div>
     </>
   )
 }
 
 function DnsTrip() {
-  const HOPS = [['📱', 'Your phone', 'asks: where is shop.in?'], ['🏠', 'Wi-Fi router', 'checks its cache'], ['🧭', 'DNS resolver', 'asks the root servers'],
-    ['🌐', '.in servers', 'point to shop.in\'s name server'], ['📒', 'Name server', 'answers: 103.21.4.8'], ['🖥', 'Web server', 'sends the page back']]
+  const HOPS = [['user', 'Your phone', 'asks: where is shop.in?'], ['home', 'Wi-Fi router', 'checks its cache'], ['search', 'DNS resolver', 'asks the root servers'],
+    ['path', '.in servers', 'point to shop.in\'s name server'], ['book', 'Name server', 'answers: 103.21.4.8'], ['screen', 'Web server', 'sends the page back']]
   const [k, setK] = useState(0)
   return (
     <>
@@ -126,12 +146,12 @@ function DnsTrip() {
       <div style={{ display: 'flex', gap: 6, overflowX: 'auto', padding: '10px 0' }}>
         {HOPS.map(([e, n, d], i) => (
           <div key={n} onClick={() => setK(i)} style={{ minWidth: 110, textAlign: 'center', padding: 10, borderRadius: 12, cursor: 'pointer', border: '1px solid ' + (i === k ? 'var(--ac)' : 'var(--line)'), background: i <= k ? 'var(--acbg)' : 'var(--s2)', transition: 'all .3s' }}>
-            <div style={{ fontSize: 28 }}>{e}</div><b style={{ fontSize: 13 }}>{n}</b></div>
+            <div style={{ color: 'var(--ac)', display: 'grid', placeItems: 'center', marginBottom: 4 }}><Icon n={e} size={26} /></div><b style={{ fontSize: 13 }}>{n}</b></div>
         ))}
       </div>
       <div className="caption">{HOPS[k][2]}</div>
-      <div className="row"><button className="btn ghost sm" onClick={() => setK(Math.max(0, k - 1))}>◀</button>
-        <button className="btn sm" onClick={() => setK((k + 1) % HOPS.length)}>next hop ▶</button></div>
+      <div className="row"><button className="btn ghost sm" onClick={() => setK(Math.max(0, k - 1))}><Icon n="back" size={16} /></button>
+        <button className="btn sm" onClick={() => setK((k + 1) % HOPS.length)}>Next hop</button></div>
       <div className="note" style={{ marginTop: 8 }}>IT support tip: if steps 1 to 4 fail, the site "doesn't open" even though the internet works</div>
     </>
   )
@@ -155,9 +175,9 @@ function GitGraph() {
           const pi = commits.indexOf(p)
           const m = c.merge && commits.slice(0, i).reverse().find(d => d.br === c.merge)
           return <g key={c.id}>
-            {p && <line x1={70 + pi * 56} y1={lane(p.br) * 44 + 26} x2={x} y2={y} stroke="var(--line2)" strokeWidth="2" />}
-            {m && <line x1={70 + commits.indexOf(m) * 56} y1={lane(m.br) * 44 + 26} x2={x} y2={y} stroke="var(--tx)" strokeWidth="2" strokeDasharray="4 3" />}
-            <circle cx={x} cy={y} r="9" fill={c.br === 'main' ? 'var(--ac)' : 'var(--mk)'} stroke="var(--tx)" strokeWidth="1.5" />
+            {p && <line x1={70 + pi * 56} y1={lane(p.br) * 44 + 26} x2={x} y2={y} style={{ stroke: 'var(--line2)' }} strokeWidth="2" />}
+            {m && <line x1={70 + commits.indexOf(m) * 56} y1={lane(m.br) * 44 + 26} x2={x} y2={y} style={{ stroke: 'var(--ac)' }} strokeWidth="2" strokeDasharray="4 3" />}
+            <circle cx={x} cy={y} r="9" fill={c.br === 'main' ? 'var(--ac)' : 'var(--info)'} />
           </g>
         })}
       </svg>

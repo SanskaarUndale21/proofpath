@@ -1,80 +1,81 @@
 'use client'
+// Learner Home: one next step, progress toward the job, skills, recent proof, recruiter signals, credential.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { api, getMeta, roleTitle } from '@/lib/api'
+import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import { Lvl, NeedMeter, Ring, Spark } from '@/components/Viz'
+import NextStep from '@/components/NextStep'
+import { Ring } from '@/components/Viz'
+import { Empty, Icon, SkelCard, SkillChip, useUI } from '@/components/ui'
 
-export default function Dashboard() {
+const SRC = { items: 'bolt', task: 'book', interview: 'mic' }
+
+export default function Home() {
   const t = useT()
-  const { user, refresh } = useAuth()
-  const lid = user.learner_id
-  const [fb, setFb] = useState(null), [prof, setProf] = useState(null), [meta, setMeta] = useState(null)
-  useEffect(() => {
-    api.feedback(lid).then(setFb); api.profile(lid).then(setProf); getMeta().then(setMeta)
-  }, [lid])
-  const L = user.learner || {}
-  async function changeRole(e) {
-    await api.patchLearner(lid, { target_role: e.target.value }); await refresh()
-    api.feedback(lid).then(setFb)
-  }
-  const total = prof?.history.map(h => Object.values(h.levels).reduce((a, b) => a + b, 0)) || []
-
+  const { user } = useAuth()
+  const { openSkill } = useUI()
+  const [h, setH] = useState(null), [err, setErr] = useState(false)
+  const load = () => { setErr(false); api.home(user.learner_id).then(setH).catch(() => setErr(true)) }
+  useEffect(load, [user.learner_id])
+  if (err) return <Empty title="Can't reach ProofPath" body="Check your connection." action={<button className="btn" onClick={load}>Retry</button>} />
+  if (!h) return <><SkelCard /><SkelCard /><SkelCard /></>
+  const s = h.streak
   return (
     <>
-      <div className="kicker">Welcome back</div>
-      <h1>{L.display_name}</h1>
-      <div className="grid2">
-        <div className="card hot">
-          <div className="row" style={{ alignItems: 'center' }}>
-            <Ring pct={fb?.ready_pct ?? 0} label={t('ready')} />
-            <div style={{ flex: 1, minWidth: 180 }}>
-              <label>{t('role')}</label>
-              <select value={L.target_role} onChange={changeRole}>
-                {meta?.roles.map(r => <option key={r.role_id} value={r.role_id}>{r.title}</option>)}
-              </select>
-              <p style={{ margin: 0 }}>{fb?.headline}</p>
-            </div>
-          </div>
-        </div>
-        <div className="card">
-          <div className="kicker">Do next</div>
-          <Link className="btn block" href="/l/challenge">⚡ {t('challenge')} <span style={{ opacity: .8 }}>· 10 min</span></Link>
-          <Link className="btn ghost block" style={{ marginTop: 8 }} href="/l/interview">🎙 {t('interview')} · 8 min</Link>
-          <div className="row" style={{ marginTop: 8 }}>
-            <Link className="btn ghost sm" style={{ flex: 1 }} href="/l/learn">{t('learn')}</Link>
-            <Link className="btn ghost sm" style={{ flex: 1 }} href="/l/map">{t('map')}</Link>
-            <Link className="btn ghost sm" style={{ flex: 1 }} href="/l/credential">{t('credential')}</Link>
+      <div className="hello">
+        <div style={{ flex: 1 }}><div className="kicker">{h.learner.role}</div><h1>{h.learner.name}</h1></div>
+        {s.days > 0 && <span className="streakpill"><Icon n="flame" size={16} />{t('streak', { n: s.days })}</span>}
+      </div>
+
+      <NextStep n={h.next} alt={h.next.kind !== 'challenge' && <Link className="alt" href="/l/prove">{t('or')} {t('proveTitle').toLowerCase()}</Link>} />
+
+      <div className="card progress">
+        <Ring pct={h.ready_pct} size={92} />
+        <div style={{ flex: 1 }}>
+          <b>{t('skillsMet', { met: h.met, total: h.total })}</b>
+          <div className="muted" style={{ fontSize: 13 }}>{t('readyFor')} {h.learner.role}</div>
+          <div className="row" style={{ marginTop: 8, gap: 8 }}>
+            <span className="wdots">{s.active_days.map((d, i) => <i key={i} className={d ? 'on' : ''} />)}</span>
+            <span className="note" style={{ fontSize: 11 }}>{s.week_minutes}/{s.goal_minutes} {t('min')} {t('thisWeek')}</span>
           </div>
         </div>
       </div>
 
-      {fb?.from_recruiters?.length > 0 && <>
-        <h2>{t('fromRecruiters')}</h2>
-        {fb.from_recruiters.map((r, i) => (
-          <div className="card" key={i}>
-            <div className="spread"><b>{r.org}</b><span className={'tag ' + (r.decision === 'not_now' ? 'bad' : 'ok')}>{r.decision.replace('_', ' ')}</span></div>
-            {r.reasons.length > 0 && <div style={{ marginTop: 6 }}>Work on: {r.reasons.map(x => <span key={x.skill_id} className="tag ac">{x.skill}</span>)}</div>}
-            {r.note && <p className="quote">{r.note}</p>}
+      <div className="sec"><h3>{t('yourSkills')}</h3><Link href="/l/path">{t('tPath')}</Link></div>
+      <div className="hscroll">{h.skills.map(x => <SkillChip key={x.skill_id} s={x} onOpen={openSkill} />)}</div>
+
+      {h.signals.length > 0 && <>
+        <div className="sec"><h3>{t('signals')}</h3></div>
+        {h.signals.map((g, i) => (
+          <div key={i} className="card" style={{ margin: '8px 0' }}>
+            <div className="spread"><b>{g.org}</b><span className={'tag ' + (g.decision === 'not_now' ? 'bad' : 'ok')}>{g.decision.replace('_', ' ')}</span></div>
+            {g.note && <div className="quote">{g.note}</div>}
+            {g.reasons.map((r, ri) => <button key={r.skill_id + ri} className="linkrow" onClick={() => openSkill(r.skill_id)}>
+              <span>{r.skill} <span className="tag ac">{t('addedToPlan')}</span></span><Icon n="arrow" size={16} /></button>)}
           </div>
         ))}
       </>}
 
-      <div className="spread"><h2>{t('results')}</h2>{total.length > 1 && <div className="row"><span className="muted">{t('growth')}</span><Spark points={total} /></div>}</div>
-      {!fb ? <p className="muted">{t('loading')}</p> : fb.skills.length === 0 ? <p className="muted">No evidence yet. Start the challenge.</p> :
-        <div className="grid">
-          {fb.skills.map(s => (
-            <div className="card" key={s.skill_id}>
-              <div className="spread"><b>{s.skill}</b><Lvl v={s.level} /></div>
-              <NeedMeter have={s.level} need={s.need} />
-              <div className="muted" style={{ marginTop: 8 }}>{s.tips[0]}</div>
-              {s.tips.slice(1).map(x => <div key={x} className="note" style={{ marginTop: 4 }}>{x}</div>)}
-              {s.went_well[0] && <div className="quote">"{s.went_well[0]}"</div>}
-            </div>
-          ))}
-        </div>}
-      <p><Link href="/l/results">{t('why')} →</Link></p>
+      {h.recent.length > 0 && <>
+        <div className="sec"><h3>{t('recentProof')}</h3><Link href="/l/proof">{t('tProof')}</Link></div>
+        {h.recent.map((e, i) => (
+          <button key={i} className="event" onClick={() => openSkill(e.skill_id)}>
+            <span className="ic"><Icon n={SRC[e.source] || 'check'} size={18} /></span>
+            <span style={{ flex: 1 }}>{e.skill} <span className="lvl" style={{ marginLeft: 6 }}>{e.level}</span><div className="sub">{e.source}, {e.at.slice(0, 10)}</div></span>
+          </button>
+        ))}
+      </>}
+
+      <div className="sec"><h3>{t('credential')}</h3></div>
+      <Link href="/l/proof" className="card" style={{ display: 'flex', gap: 12, alignItems: 'center', color: 'inherit', textDecoration: 'none' }}>
+        <span className="ic" style={{ color: h.credential ? 'var(--ok)' : 'var(--dim)' }}><Icon n="shield" size={28} /></span>
+        <span style={{ flex: 1 }}>
+          <b>{h.credential ? t('credSigned', { date: h.credential.issued_at.slice(0, 10) }) : t('credNone')}</b>
+          {h.credential?.stale && <div className="ac-t" style={{ fontSize: 13 }}>{t('improvedSince', { n: h.credential.improved.length })}</div>}
+        </span>
+        <Icon n="arrow" size={18} />
+      </Link>
     </>
   )
 }
