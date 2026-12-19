@@ -62,11 +62,44 @@ VOICE = {"meera": ("nova", "Kore"), "kavya": ("shimmer", "Aoede"), "arjun": ("on
 _tts_off_until = 0.0
 
 
+NEURAL = {  # (female, male) natural voices per language
+    "en": ("en-IN-NeerjaNeural", "en-IN-PrabhatNeural"),
+    "hi": ("hi-IN-SwaraNeural", "hi-IN-MadhurNeural"),
+    "kn": ("kn-IN-SapnaNeural", "kn-IN-GaganNeural"),
+}
+
+
+def _neural(text: str, lang: str, persona: str) -> tuple[bytes, str] | None:
+    """Microsoft neural voices through edge-tts: no key, real Hindi and Kannada voices, about 1 to 2 s.
+    Returns mp3 or None (then Gemini or OpenAI voice, then the device voice)."""
+    if not config.NEURAL_TTS:
+        return None
+    try:
+        import asyncio
+        import edge_tts
+        voice = NEURAL.get(lang, NEURAL["en"])[1 if persona == "arjun" else 0]
+
+        async def go():
+            buf = b""
+            com = edge_tts.Communicate(text[:1500], voice, rate="-4%")
+            async for ch in com.stream():
+                if ch["type"] == "audio":
+                    buf += ch["data"]
+            return buf
+        audio = asyncio.run(asyncio.wait_for(go(), 9))
+        return (audio, "audio/mpeg") if len(audio) > 500 else None
+    except Exception:
+        return None
+
+
 def tts(text: str, lang: str, persona: str = "meera") -> tuple[bytes, str] | None:
     """Returns (audio bytes, mime) or None (frontend then uses the device's own voice).
     After a quota or server error the cloud voice is skipped for a while so the room never waits on it."""
     global _tts_off_until
     import time
+    out = _neural(text, lang, persona)          # free natural Indian voices, fast; first choice
+    if out:
+        return out
     if time.time() < _tts_off_until:
         return None
     try:
@@ -117,3 +150,18 @@ def stt(audio_b64: str, mime: str, lang: str) -> str | None:
 def _wav(pcm: bytes, rate=24000) -> bytes:
     hdr = b"RIFF" + struct.pack("<I", 36 + len(pcm)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
     return hdr + b"data" + struct.pack("<I", len(pcm)) + pcm
+
+
+def read_document(b64: str, mime: str, prompt: str) -> dict | None:
+    """Gemini reads a PDF or image (certificate, offer letter, marksheet) and returns JSON. None without a key."""
+    if not config.GEMINI_API_KEY or config.LLM_PROVIDER == "openai":
+        return None
+    body = {"contents": [{"parts": [{"text": prompt}, {"inlineData": {"mimeType": mime.split(";")[0], "data": b64}}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODEL}:generateContent"
+        r = httpx.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=40)
+        r.raise_for_status()
+        return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+    except Exception:
+        return None

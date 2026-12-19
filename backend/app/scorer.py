@@ -9,7 +9,7 @@ FAIRNESS RULE: inputs are task_id, text, lang ONLY. Never pass name/college/gend
 """
 import re
 
-from . import llm
+from . import data, llm
 from .items import TASKS
 
 RUBRIC = """0 No attempt or no relevant content.
@@ -82,6 +82,10 @@ TASK_RULES = {
                      "ऑर्डर", "ग्राहक", "माप", "ಆರ್ಡರ್", "ಗ್ರಾಹಕ", "ಅಳತೆ"],
            "core": ["?", "who", "what", "how many", "which", "why", "कौन", "क्या", "कितने", "ಯಾರು", "ಏನು"]},
 }
+
+# Extra career fields: topic/core/trade-off words (EN + HI + KN) live with each task in content/tasks.json.
+for _tid, _t in data.content_tasks().items():
+    TASK_RULES[_tid] = _t["rules"]
 
 
 def _hits(text, words):

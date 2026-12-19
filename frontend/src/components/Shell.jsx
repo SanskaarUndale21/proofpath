@@ -10,8 +10,8 @@ import { Icon, Logo, Mark, ThemeToggle, UIProvider } from './ui'
 import Guide from './Guide'
 import SkillSheet from './SkillSheet'
 
-const LEARNER_TABS = [['/l', 'home', 'tHome'], ['/l/path', 'path', 'tPath'], ['/l/prove', 'bolt', 'tProve'], ['/l/proof', 'shield', 'tProof'], ['/l/me', 'user', 'tMe']]
-const RECRUITER_TABS = [['/r', 'search', 'tSearch'], ['/r/pipeline', 'cols', 'tPipeline'], ['/verify', 'check', 'tVerify'], ['/r/me', 'user', 'tAccount']]
+const LEARNER_TABS = [['/l', 'home', 'tHome'], ['/l/path', 'path', 'tPath'], ['/l/prove', 'bolt', 'tProve'], ['/l/feed', 'brief', 'tJobs'], ['/l/proof', 'shield', 'tProof'], ['/l/me', 'user', 'tMe']]
+const RECRUITER_TABS = [['/r/feed', 'brief', 'tJobs'], ['/r/jobs', 'list', 'tPosts'], ['/r', 'search', 'tSearch'], ['/r/pipeline', 'cols', 'tPipeline'], ['/verify', 'check', 'tVerify'], ['/r/me', 'user', 'tAccount']]
 const IMMERSIVE = ['/l/challenge', '/l/interview', '/l/lesson', '/l/learn']
 
 function LangPick() {

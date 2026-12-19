@@ -96,6 +96,11 @@ EASY = {
            "kn": "ನೀವೇ ಟೈಲರ್ ಎಂದುಕೊಳ್ಳಿ. ಪ್ರತಿದಿನ ಆ್ಯಪ್ ನಿಮಗಾಗಿ ಏನು ಮಾಡಬೇಕು?"},
 }
 
+# Extra career fields: follow-ups live with each task in content/tasks.json.
+for _tid, _task in data.content_tasks().items():
+    TWIST[_tid] = _task["twist"]
+    EASY[_tid] = _task["easy"]
+
 
 def _t(table, lang, **kw):
     s = table.get(lang) or table["en"]

@@ -13,7 +13,9 @@ def setup_module():
 def test_health_meta():
     assert client.get("/api/health").json()["ok"]
     m = client.get("/api/meta").json()
-    assert len(m["skills"]) == 32 and len(m["roles"]) == 8
+    ids = {x["id"] for x in m["skills"]}
+    assert {f"S{i:02d}" for i in range(1, 33)} <= ids  # the 32 kit skills, plus the extra career fields
+    assert {f"J{i:02d}" for i in range(1, 9)} <= {r["role_id"] for r in m["roles"]}
 
 
 def test_journey_and_tamper():

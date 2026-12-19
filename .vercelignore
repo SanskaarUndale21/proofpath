@@ -9,3 +9,5 @@ backend/tests
 docs
 *.pdf
 ps.txt
+mobile
+ps3_mock_kit/**/*.pdf

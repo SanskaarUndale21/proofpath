@@ -33,6 +33,14 @@ export default function Resume() {
     try { const r = await api.resume(lid, { text }); toast(`Found ${r.claims.length} skills`); setPaste(false); await load() }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
+  async function addDoc(file) {
+    setBusy(true); setErr('')
+    try {
+      if (file.size > 4e6) throw new Error('That file is over 4 MB. Upload a smaller PDF or photo.')
+      const r = await api.addProof(lid, { file_b64: await toB64(file), mime: file.type || 'application/pdf', filename: file.name })
+      toast(`Checked: ${BAND[r.report.band]?.[1] || r.report.band}`); await load()
+    } catch (e) { setErr(e.message) } finally { setBusy(false) }
+  }
   async function addRepo() {
     setBusy(true); setErr('')
     try { await api.addProject(lid, { url }); setUrl(''); await load() } catch (e) { setErr(e.message) } finally { setBusy(false) }
@@ -76,13 +84,22 @@ export default function Resume() {
         </div>
       </>}
 
-      <div className="sec"><h3>Projects</h3></div>
+      <div className="sec"><h3>Projects and proof</h3></div>
       <div className="card">
         <div className="row" style={{ flexWrap: 'nowrap' }}>
-          <input style={{ margin: 0 }} value={url} onChange={e => setUrl(e.target.value)} placeholder="github.com/you/your-project" />
+          <input style={{ margin: 0 }} value={url} onChange={e => setUrl(e.target.value)} placeholder="GitHub, Kaggle, live site, Behance, Play Store link" />
           <button className="btn" disabled={busy || url.length < 5} onClick={addRepo}>Check</button>
         </div>
-        <p className="note" style={{ margin: '8px 0 0' }}>We look at who wrote the code, over how many days, the README and the live demo. Then you answer three questions about your own code.</p>
+        <label className="btn ghost block" style={{ marginTop: 10, cursor: busy ? 'wait' : 'pointer' }}>
+          <Icon n="download" size={18} /> Upload a certificate, internship letter or report
+          <input type="file" accept=".pdf,image/*" hidden disabled={busy} onChange={e => e.target.files[0] && addDoc(e.target.files[0])} />
+        </label>
+        <details className="note" style={{ margin: '10px 0 0' }}><summary>How we verify</summary>
+          <p><b>GitHub:</b> who owns it, share of commits by you, how many days it was built over, README, live demo, and whether it is a common tutorial copy. Read through GitHub's public API.</p>
+          <p><b>Other links:</b> we open the page, check it is live, has real content and is not behind a login, then an AI model reads it to judge whether it shows hands-on work and names you. AI notes never decide alone.</p>
+          <p><b>Documents:</b> AI reads the name, issuer, date and certificate id, we open the issuer's verify link if there is one, look for signs of editing, and check no other account uploaded the same file.</p>
+          <p><b>Then you defend it:</b> three questions written from the work itself. A passed defense turns it into evidence recruiters can trust.</p>
+        </details>
       </div>
       {data.projects.length === 0 && <Empty title="No projects yet" body="Add a GitHub link above, or include it in your resume." />}
       {data.projects.map(p => <Project key={p.id} p={p} onDefend={() => setDefend(p)} />)}
@@ -100,7 +117,7 @@ function Project({ p, onDefend }) {
     <div className="card">
       <div className="spread">
         <div style={{ minWidth: 0 }}><b style={{ fontFamily: 'var(--serif)', fontSize: 19 }}>{p.repo}</b>
-          <div className="meta">{p.name}</div></div>
+          <div className="meta">{r.kind || 'GitHub repository'}{p.source === 'github' ? `, ${p.name}` : ''}</div></div>
         <div style={{ textAlign: 'right' }}><div className="big2">{r.score ?? 0}</div><span className={'tag ' + b[0]}>{b[1]}</span></div>
       </div>
       {r.description && <p className="muted" style={{ margin: '6px 0' }}>{r.description}</p>}
@@ -108,7 +125,7 @@ function Project({ p, onDefend }) {
         {(r.checks || []).map(c => (
           <div key={c.name} className={'check ' + (c.ok ? 'ok' : c.ok === null ? '' : 'bad')}>
             <span className="dot"><Icon n={c.ok ? 'tick' : c.ok === null ? 'help' : 'x'} size={14} /></span>
-            <div><b style={{ fontWeight: 600 }}>{c.name}</b><div className="muted">{c.detail}</div></div>
+            <div style={{ flex: 1 }}><b style={{ fontWeight: 600 }}>{c.name}</b> <span className="tag" style={{ fontSize: 11 }}>{c.by || 'GitHub'}</span><div className="muted">{c.detail}</div></div>
           </div>))}
       </div>
       {d?.score != null
@@ -116,7 +133,7 @@ function Project({ p, onDefend }) {
             <Icon n={p.status === 'defended' ? 'check' : 'alert'} /> {p.status === 'defended' ? `Defended, ${d.score} of 4. Added as evidence.` : `Defense ${d.score} of 4. Try again with more detail.`}</div>
         : null}
       {r.exists !== false && <button className={'btn block ' + (d?.score != null ? 'ghost' : '')} style={{ marginTop: 10 }} onClick={onDefend}>
-        <Icon n="mic" size={18} /> {d?.score != null ? 'Defend again' : 'Defend this project, 3 questions'}</button>}
+        <Icon n="mic" size={18} /> {d?.score != null ? 'Defend again' : 'Defend it, 3 questions'}</button>}
     </div>
   )
 }

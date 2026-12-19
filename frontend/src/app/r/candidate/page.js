@@ -65,7 +65,7 @@ export default function Candidate() {
       {c.projects?.length > 0 && <><div className="sec"><h3>Verified projects</h3><span className="muted">names hidden while blind</span></div>
         {c.projects.map((p, k) => (
           <div key={k} className="card">
-            <div className="spread"><b>Project {k + 1}</b><span className={'tag ' + (p.band === 'verified' ? 'ok' : p.band === 'unverified' ? 'bad' : 'ac')}>{p.band?.replace('_', ' ')} {p.score}/100</span></div>
+            <div className="spread"><b>{p.kind || `Project ${k + 1}`}</b><span className={'tag ' + (p.band === 'verified' ? 'ok' : p.band === 'unverified' ? 'bad' : 'ac')}>{p.band?.replace('_', ' ')} {p.score}/100</span></div>
             <div className="muted" style={{ fontSize: 14, margin: '4px 0' }}>{p.languages.join(', ')}. {p.commits} commits by the candidate over {p.days} days.{p.defense != null ? ` Defended ${p.defense}/4.` : ' Not defended yet.'}</div>
             <div className="row">{p.checks.map(ch => <span key={ch.name} className={'tag ' + (ch.ok ? 'ok' : ch.ok === null ? '' : 'bad')}><Icon n={ch.ok ? 'tick' : 'x'} size={12} /> {ch.name}</span>)}</div>
           </div>))}</>}

@@ -28,10 +28,20 @@ class Role(BaseModel):
     jd_text: str = ""
 
 
+class CareerField(BaseModel):
+    id: str
+    name: str
+    icon: str
+    description: str = ""
+    categories: list[str] = []
+    role_ids: list[str] = []
+
+
 class Meta(BaseModel):
     skills: list[Skill]
     roles: list[Role]
     langs: list[str]
+    fields: list[CareerField] = []
 
 
 # ---------- learners ----------
@@ -140,6 +150,7 @@ class AnswerResp(BaseModel):
     item: Optional[Item]
     progress: Progress
     done: bool
+    explain: Optional[str] = None  # how to solve the item just answered (field items)
 
 
 class Task(BaseModel):
