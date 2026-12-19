@@ -63,8 +63,6 @@ export default function Landing() {
       </section>
 
       <section className="lp-sec">
-        <h2 className="lp-h2">How proving works</h2>
-        <p className="lp-intro">What a learner does, step by step, and what decides each result.</p>
         <HowItWorks />
       </section>
 
