@@ -29,8 +29,13 @@ const P = {
   home: 'M3 11 12 3l9 8M5 10v10h14V10', refresh: 'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',
   target: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   chain: 'M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8',
+  sparkles: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z',
+  layers: 'M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
+  zap: 'M13 2 3 14h9l-1 8 10-12h-9z',
+  globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',
   file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',
 }
+export const ThemeCtx = createContext({ theme: 'light', setTheme: () => {} })
 export function Icon({ n, size, className, ...rest }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
@@ -41,7 +46,7 @@ export function Icon({ n, size, className, ...rest }) {
 export function Logo({ className = 'logo' }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#606C38" />
+      <rect width="32" height="32" rx="9" fill="#1A5E63" />
       <path d="M7 22c4 0 5-12 9-12s4 12 9 12" fill="none" stroke="#FEFAE0" strokeWidth="2.6" strokeLinecap="round" />
       <circle cx="25" cy="22" r="3" fill="#DDA15E" />
     </svg>
@@ -60,7 +65,7 @@ export function Meter({ level, need }) {
   )
 }
 
-export function Ring({ pct, size = 132, label }) {
+export function Ring({ pct, size = 150, label }) {
   const r = 54, c = 2 * Math.PI * r
   const [v, setV] = useState(0)
   useEffect(() => { const id = requestAnimationFrame(() => setV(pct)); return () => cancelAnimationFrame(id) }, [pct])

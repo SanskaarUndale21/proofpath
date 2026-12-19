@@ -1,8 +1,9 @@
 import React, { Component, Suspense, lazy, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter, Routes, Route, Link, useLocation } from 'react-router-dom'
+import { HashRouter, Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import { LangCtx, LANG_NAMES, useT } from './i18n'
-import { Icon, Logo, ToastProvider, PageSkeleton, Empty } from './ui'
+import { Icon, Logo, ToastProvider, PageSkeleton, Empty, ThemeCtx } from './ui'
+import { MotionRoot, ScrollBar, m, EASE } from './motion'
 import './styles.css'
 import Home from './pages/Home'
 
@@ -23,15 +24,16 @@ class Boundary extends Component {
   static getDerivedStateFromError(err) { return { err } }
   render() {
     if (!this.state.err) return this.props.children
-    return <Empty icon="alert" title="Something broke"><button className="btn" onClick={() => { this.setState({ err: null }); location.hash = '/' }}>Home</button></Empty>
+    return <div className="wrap page"><Empty icon="alert" title="Something broke"><button className="btn" onClick={() => { this.setState({ err: null }); location.hash = '/' }}>Home</button></Empty></div>
   }
 }
 
-function Shell({ theme, setTheme }) {
+function Shell() {
   const t = useT(), loc = useLocation()
   const { lang, setLang } = React.useContext(LangCtx)
+  const { theme, setTheme } = React.useContext(ThemeCtx)
   const [install, setInstall] = useState(null)
-  useEffect(() => { window.scrollTo(0, 0); document.getElementById('main')?.focus({ preventScroll: true }) }, [loc.pathname])
+  useEffect(() => { window.scrollTo(0, 0) }, [loc.pathname])
   useEffect(() => {
     const h = e => { e.preventDefault(); setInstall(e) }
     addEventListener('beforeinstallprompt', h)
@@ -39,10 +41,17 @@ function Shell({ theme, setTheme }) {
   }, [])
   return (
     <>
+      <ScrollBar />
       <a href="#main" className="skip" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>{t('skip')}</a>
       <header className="top">
-        <div className="top-in">
+        <div className="wrap top-in">
           <Link to="/" className="brand" aria-label="ProofPath"><Logo />ProofPath</Link>
+          <nav className="nav" aria-label="Main">
+            <NavLink to="/onboard" className={({ isActive }) => (isActive ? 'on' : '')}>{t('learner')}</NavLink>
+            <NavLink to="/recruiter" className={({ isActive }) => (isActive ? 'on' : '')}>{t('recruiter')}</NavLink>
+            <NavLink to="/verify" className={({ isActive }) => (isActive ? 'on' : '')}>{t('verify')}</NavLink>
+            <NavLink to="/fairness" className={({ isActive }) => (isActive ? 'on' : '')}>{t('fairness')}</NavLink>
+          </nav>
           {install && <button className="btn sm ghost" onClick={() => { install.prompt(); setInstall(null) }}><Icon n="download" />{t('install')}</button>}
           <div className="seg" role="group" aria-label={t('language')}>
             {Object.keys(LANG_NAMES).map(l => (
@@ -56,26 +65,31 @@ function Shell({ theme, setTheme }) {
       </header>
       <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
         <Boundary key={loc.pathname}>
-          <Suspense fallback={<PageSkeleton />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/onboard" element={<Onboard />} />
-              <Route path="/assess" element={<Assess />} />
-              <Route path="/results" element={<Results />} />
-              <Route path="/roadmap" element={<Roadmap />} />
-              <Route path="/credential" element={<Credential />} />
-              <Route path="/verify" element={<Verify />} />
-              <Route path="/verify/:cid" element={<Verify />} />
-              <Route path="/recruiter" element={<Recruiter />} />
-              <Route path="/fairness" element={<Fairness />} />
-              <Route path="*" element={<Empty icon="search" title={t('notFoundPage')}><Link className="btn" to="/">{t('goHome')}</Link></Empty>} />
-            </Routes>
-          </Suspense>
+          <m.div key={loc.pathname} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
+            <Suspense fallback={<div className="wrap page"><PageSkeleton /></div>}>
+              <Routes location={loc}>
+                <Route path="/" element={<Home />} />
+                <Route path="/onboard" element={<Onboard />} />
+                <Route path="/assess" element={<Assess />} />
+                <Route path="/results" element={<Results />} />
+                <Route path="/roadmap" element={<Roadmap />} />
+                <Route path="/credential" element={<Credential />} />
+                <Route path="/verify" element={<Verify />} />
+                <Route path="/verify/:cid" element={<Verify />} />
+                <Route path="/recruiter" element={<Recruiter />} />
+                <Route path="/fairness" element={<Fairness />} />
+                <Route path="*" element={<div className="wrap page"><Empty icon="search" title={t('notFoundPage')}><Link className="btn" to="/">{t('goHome')}</Link></Empty></div>} />
+              </Routes>
+            </Suspense>
+          </m.div>
         </Boundary>
       </main>
       <footer className="foot">
-        <div><Link to="/fairness">{t('fairness')}</Link><Link to="/verify">{t('verify')}</Link><Link to="/recruiter">{t('recruiter')}</Link></div>
-        <p style={{ marginTop: 10 }}>{t('footer')}</p>
+        <div className="wrap">
+          <div className="big">{t('tagline')}</div>
+          <div><Link to="/onboard">{t('learner')}</Link><Link to="/recruiter">{t('recruiter')}</Link><Link to="/verify">{t('verify')}</Link><Link to="/fairness">{t('fairness')}</Link></div>
+          <p className="small" style={{ opacity: .7 }}>{t('footer')}</p>
+        </div>
       </footer>
     </>
   )
@@ -89,13 +103,13 @@ function App() {
   useEffect(() => { document.documentElement.lang = lang }, [lang])
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#141A0C' : '#FEFAE0')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#07181A' : '#FEFAE0')
   }, [theme])
   return (
     <LangCtx.Provider value={{ lang, setLang }}>
-      <ToastProvider>
-        <HashRouter><Shell theme={theme} setTheme={setTheme} /></HashRouter>
-      </ToastProvider>
+      <ThemeCtx.Provider value={{ theme, setTheme }}>
+        <MotionRoot><ToastProvider><HashRouter><Shell /></HashRouter></ToastProvider></MotionRoot>
+      </ThemeCtx.Provider>
     </LangCtx.Provider>
   )
 }
