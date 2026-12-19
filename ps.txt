@@ -1,0 +1,15 @@
+Sl no 3: The Unproven Talent: Where Ability Waits to Be Seen
+ Problem Statement and Expected Solution
+Design an AI-powered platform that turns what a learner can actually do into verifiable proof of ability, and shows them the shortest path from where they are today to a real job.
+Minimum expected solution (one learner journey, end to end):
+Assess: give the learner at least one adaptive challenge (code, a case question, a voice explanation or a mini-project) that reveals skill instead of testing memory. It must work in English and at least one Indian language.
+Map the gap: compare the demonstrated skills against the requirements of a chosen job role and generate a personalised week-by-week learning roadmap using free resources.
+Make proof portable: produce a tamper-resistant skill profile or credential that an employer can open and verify in seconds, independent of college name or marks.
+Close the loop: give recruiters or institutions a view to discover learners by proven ability, and show how a learner's profile grows over time.
+Design priorities: works on low-end phones and patchy connectivity; designed against cheating and bias.
+Algorithmic directions (suggested, not mandatory): adaptive testing, NLP and LLMs for answer evaluation, speech recognition for voice answers, skill taxonomies and knowledge graphs for gap mapping, recommendation systems for roadmaps, and cryptographic signing or verifiable credentials for proof. Teams must justify their choices.
+Data and resources: Use sample job descriptions, public skill frameworks and mock learner profiles. No real personal data.
+Rules:
+A plain quiz app or an LLM chatbot will not be accepted. The solution must show how ability is assessed and how the proof is verified.
+Scoring must be explainable: the platform should show why a learner received a skill level.
+Bias and fairness handling must be addressed, even in a basic form.
