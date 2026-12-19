@@ -1,0 +1,113 @@
+"""Adaptive assessment session state machine. Owner: P1.
+
+Flow: start -> answer* (CAT on role skills that have items) -> tasks -> finish.
+Secret answers of served variants stay in sessions.state_json, never in responses.
+"""
+import random
+import uuid
+
+from . import config, data, db, irt, items
+
+PER_SKILL_MAX = {"S01": 8}  # Python has 25 items; others have 1 to 3
+DEFAULT_PER_SKILL = 3
+
+
+def _role_item_skills(role_id):
+    need = [s["skill_id"] for s in data.roles()[role_id]["required_skills"]]
+    have = {it["skill_id"] for it in data.item_bank().values()}
+    return [s for s in need if s in have]
+
+
+def _progress(state):
+    sk = {s: {"theta": v["theta"], "se": v["se"], "n": len(v["resp"])}
+          for s, v in state["skills"].items()}
+    return {"answered": state["answered"], "max": state["max"], "skills": sk}
+
+
+def _next_item(state, rng):
+    """Skill with largest SE still under its cap, then max-information item."""
+    open_skills = []
+    for s, v in state["skills"].items():
+        cap = PER_SKILL_MAX.get(s, DEFAULT_PER_SKILL)
+        pool = [it for it in data.item_bank().values()
+                if it["skill_id"] == s and it["id"] not in state["used"]]
+        if pool and len(v["resp"]) < cap and v["se"] > config.TARGET_SE:
+            open_skills.append((v["se"], s, pool))
+    if not open_skills or state["answered"] >= state["max"]:
+        return None
+    _, s, pool = max(open_skills, key=lambda x: x[0])
+    it = irt.pick_item(state["skills"][s]["theta"], pool)
+    public, secret = items.present(it, state["lang"], rng)
+    state["used"].append(it["id"])
+    state["current"] = {"item_id": it["id"], "skill_id": s, "b": it["b"], "answer": secret}
+    return public
+
+
+def _load(sid):
+    with db.conn() as c:
+        r = c.execute("SELECT * FROM sessions WHERE id=?", (sid,)).fetchone()
+    if not r:
+        raise KeyError("session not found")
+    return dict(r), db.loads(r["state_json"])
+
+
+def _save(sid, state, status="active"):
+    with db.conn() as c:
+        c.execute("UPDATE sessions SET state_json=?, status=? WHERE id=?",
+                  (db.dumps(state), status, sid))
+
+
+def start(learner_id, role_id, lang):
+    if role_id not in data.roles():
+        raise KeyError("unknown role")
+    sid = "s_" + uuid.uuid4().hex[:12]
+    rng = random.Random(sid)
+    skills = _role_item_skills(role_id)
+    state = {"lang": lang, "answered": 0, "max": config.MAX_ITEMS, "used": [],
+             "skills": {s: {"theta": 0.0, "se": 1.0, "resp": []} for s in skills},
+             "tasks": items.tasks_for_role(role_id), "task_scores": {}, "current": None}
+    item = _next_item(state, rng)
+    with db.conn() as c:
+        c.execute("INSERT INTO sessions VALUES(?,?,?,?,?,?,?)",
+                  (sid, learner_id, role_id, lang, db.dumps(state), "active", db.now()))
+    return {"session_id": sid, "item": item, "progress": _progress(state)}
+
+
+def answer(sid, ans):
+    row, state = _load(sid)
+    cur = state.get("current")
+    if not cur or cur["item_id"] != ans["item_id"]:
+        raise ValueError("item mismatch")
+    ok = items.check(ans["answer"], cur["answer"])
+    flags = {"fast": ok and 0 < ans.get("ms", 0) < config.FAST_MS,
+             "paste": bool(ans.get("paste")), "tab_switches": int(ans.get("tab_switches", 0))}
+    sk = state["skills"][cur["skill_id"]]
+    sk["resp"].append([cur["b"], int(ok)])
+    sk["theta"], sk["se"] = irt.eap(sk["resp"])
+    state["answered"] += 1
+    with db.conn() as c:
+        c.execute("INSERT INTO responses(session_id,item_id,skill_id,b,correct,ms,flags_json,created_at)"
+                  " VALUES(?,?,?,?,?,?,?,?)",
+                  (sid, cur["item_id"], cur["skill_id"], cur["b"], int(ok), ans.get("ms", 0),
+                   db.dumps(flags), db.now()))
+    rng = random.Random(sid + str(state["answered"]))
+    nxt = _next_item(state, rng)
+    if nxt is None:
+        state["current"] = None
+    _save(sid, state)
+    return {"correct": ok, "item": nxt, "progress": _progress(state), "done": nxt is None}
+
+
+def tasks(sid):
+    _, state = _load(sid)
+    return [items.task_public(p, state["lang"]) for p in state["tasks"]]
+
+
+def record_task(sid, task_id, score):
+    _, state = _load(sid)
+    state["task_scores"][task_id] = score
+    _save(sid, state)
+
+
+def session(sid):
+    return _load(sid)

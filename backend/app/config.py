@@ -1,0 +1,29 @@
+"""Settings from environment / .env (see .env.example)."""
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / ".env")
+
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").lower()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+
+DB_PATH = Path(os.getenv("DB_PATH", ROOT / "backend" / "proofpath.db"))
+KEYS_DIR = Path(os.getenv("KEYS_DIR", ROOT / "backend" / "keys"))
+PUBLIC_URL = os.getenv("PUBLIC_URL", "http://localhost:5173")
+ISSUER_NAME = "ProofPath (demo issuer)"
+
+MAX_ITEMS = int(os.getenv("MAX_ITEMS", "14"))
+TARGET_SE = float(os.getenv("TARGET_SE", "0.5"))
+FAST_MS = 3000  # correct answers faster than this get an integrity flag
+
+
+def llm_ready() -> bool:
+    if LLM_PROVIDER == "openai":
+        return bool(OPENAI_API_KEY)
+    return bool(GEMINI_API_KEY)

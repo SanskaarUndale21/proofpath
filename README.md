@@ -2,14 +2,29 @@
 
 CodeBharat 2026, PS 3: The Unproven Talent.
 
-AI platform that turns what a learner can actually do into verifiable proof of ability, and shows the shortest path to a real job.
+Turns what a learner can DO into a skill level with reasons, a signed credential an employer verifies in seconds, and a week by week path to a real job. Works in English, Hindi and Kannada, on basic phones.
 
-- Adaptive assessment (Rasch IRT, fresh code variants, open tasks scored on a rubric) in English, Hindi, Kannada
-- Gap map vs job role + week-by-week roadmap from free resources
-- Ed25519-signed, hash-chained skill credentials verifiable in seconds
-- Recruiter view: blind search by proven ability, growth over time
-- Fairness checks: probe pairs, scorer vs human agreement, item bias
+**Start here:** [PLAN.md](PLAN.md) then [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/TASKS.md](docs/TASKS.md).
 
-Stack: FastAPI + SQLite backend, React (Vite) PWA frontend. Data: `ps3_mock_kit/` (fictional only).
+## Features
+- Adaptive assessment (Rasch IRT) with fresh code variants + open tasks (case, explain, debug, bug report), text or voice
+- Explainable levels: every level shows the items, ability band and quoted lines behind it
+- Gap map vs job role + week by week roadmap from free resources (language, hours, data aware)
+- Ed25519 signed, hash chained credential with QR; verify in browser or server; edits fail
+- Recruiter blind search by proven ability; growth over time
+- Fairness report: probe pairs, agreement with human scores, item bias checks
 
-Work in progress.
+## Run
+```
+python -m venv .venv
+.venv/Scripts/pip install -r backend/requirements.txt
+cd backend && ../.venv/Scripts/python -m app.seed && cd ..
+.venv/Scripts/uvicorn app.main:app --reload --app-dir backend     # API  http://localhost:8000/docs
+cd frontend && npm install && npm run dev                         # App  http://localhost:5173
+```
+Optional: copy `.env.example` to `.env` and add `GEMINI_API_KEY` or `OPENAI_API_KEY`. Without a key the offline scorer is used.
+
+Tests: `cd backend && ../.venv/Scripts/python -m pytest -q`
+
+## Stack
+FastAPI, SQLite, cryptography (Ed25519) | React + Vite PWA, Web Speech API, WebCrypto | Data: `ps3_mock_kit/` (fictional only)

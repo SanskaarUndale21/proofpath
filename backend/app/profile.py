@@ -1,0 +1,85 @@
+"""Evidence -> explainable skill level. Owner: P1 (P2 reviews task evidence wording).
+
+Rules (from skills/levels.md: a level needs observed work):
+- Item evidence: theta -> level via irt.CUTS. Recall-only (mcq) evidence capped at 2.
+- Task evidence: rubric score 0..4 maps 1:1 to level.
+- Combined: max of (item level, task level) when both agree within 1,
+  else the lower one + flag for review (conservative, explainable).
+"""
+from . import data, db, irt
+
+RECALL_CAP = 2
+
+
+def evidence_from_session(learner_id, state):
+    """Turn a finished session into evidence rows. Returns list of dicts."""
+    rows = []
+    for s, v in state["skills"].items():
+        if not v["resp"]:
+            continue
+        n_ok = sum(c for _, c in v["resp"])
+        lvl = irt.theta_to_level(v["theta"], n_ok)
+        kinds = {data.item_bank()[i]["type"] for i in state["used"]
+                 if data.item_bank()[i]["skill_id"] == s}
+        capped = kinds == {"mcq"} and lvl > RECALL_CAP
+        if capped:
+            lvl = RECALL_CAP
+        hardest = max((b for b, c in v["resp"] if c), default=None)
+        detail = (f"{n_ok} of {len(v['resp'])} adaptive items correct, ability {v['theta']:+.2f} "
+                  f"(+/- {v['se']:.2f})" + (f", hardest solved difficulty {hardest:+.2f}" if hardest is not None else "")
+                  + (". Recall questions only, capped at level 2 until a task shows more" if capped else ""))
+        rows.append({"skill_id": s, "source": "items", "level": lvl,
+                     "detail": {"text": detail, "theta": v["theta"], "se": v["se"], "n": len(v["resp"])}})
+    from .items import TASKS
+    for tid, sc in state.get("task_scores", {}).items():
+        for s in TASKS[tid]["skills"]:
+            rows.append({"skill_id": s, "source": "task", "level": sc["score"],
+                         "detail": {"text": f"Task {tid}: rubric {sc['score']}/4. {sc.get('reason', '')}",
+                                    "quotes": sc.get("quotes", []), "scorer": sc.get("scorer")}})
+    with db.conn() as c:
+        for r in rows:
+            c.execute("INSERT INTO evidence(learner_id,skill_id,source,level,detail_json,created_at)"
+                      " VALUES(?,?,?,?,?,?)",
+                      (learner_id, r["skill_id"], r["source"], r["level"], db.dumps(r["detail"]), db.now()))
+    return rows
+
+
+def _combine(evs):
+    """evs: evidence rows (latest first per source). Returns (level, confidence)."""
+    latest = {}
+    for e in evs:
+        latest.setdefault(e["source"], e)
+    levels = [e["level"] for e in latest.values()]
+    if len(levels) == 1:
+        return levels[0], "medium" if latest.keys() == {"items"} else "low"
+    if max(levels) - min(levels) <= 1:
+        return max(levels), "high"
+    return min(levels), "low"
+
+
+def build(learner_id):
+    with db.conn() as c:
+        L = c.execute("SELECT * FROM learners WHERE id=?", (learner_id,)).fetchone()
+        if not L:
+            raise KeyError("learner not found")
+        evs = [dict(r) for r in c.execute(
+            "SELECT * FROM evidence WHERE learner_id=? ORDER BY id DESC", (learner_id,))]
+    by_skill = {}
+    for e in evs:
+        e["detail"] = db.loads(e["detail_json"])
+        by_skill.setdefault(e["skill_id"], []).append(e)
+    skills = []
+    for s, lst in sorted(by_skill.items()):
+        lvl, conf = _combine(lst)
+        why = [{"source": e["source"], "detail": e["detail"].get("text", ""), "level": e["level"],
+                "quotes": e["detail"].get("quotes", []), "at": e["created_at"]} for e in lst[:5]]
+        skills.append({"skill_id": s, "skill": data.skills()[s]["name"], "level": lvl,
+                       "confidence": conf, "summary": why[0]["detail"] if why else "", "why": why})
+    from . import credential
+    history = credential.history(learner_id)
+    return {"learner_id": learner_id, "display_name": L["display_name"],
+            "target_role": L["target_role"], "skills": skills, "history": history}
+
+
+def levels(learner_id):
+    return {s["skill_id"]: s["level"] for s in build(learner_id)["skills"]}

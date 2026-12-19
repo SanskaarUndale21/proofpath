@@ -1,0 +1,238 @@
+"""API contract. Source of truth for request/response shapes (see docs/API.md).
+Change here + docs/API.md in the same PR."""
+from typing import Literal, Optional
+
+from pydantic import BaseModel, Field
+
+Lang = Literal["en", "hi", "kn"]
+
+
+# ---------- meta ----------
+class Skill(BaseModel):
+    id: str
+    name: str
+    category: str
+    prereqs: list[str] = []
+    aliases: list[str] = []
+
+
+class RoleReq(BaseModel):
+    skill_id: str
+    min_level: int
+
+
+class Role(BaseModel):
+    role_id: str
+    title: str
+    required_skills: list[RoleReq]
+    jd_text: str = ""
+
+
+class Meta(BaseModel):
+    skills: list[Skill]
+    roles: list[Role]
+    langs: list[str]
+
+
+# ---------- learners ----------
+class NewLearner(BaseModel):
+    display_name: str = Field(min_length=1, max_length=40)
+    lang: Lang = "en"
+    target_role: str
+    weekly_hours: int = Field(default=6, ge=1, le=60)
+    connectivity: Literal["stable", "patchy", "daily data limit"] = "patchy"
+    device: str = "basic smartphone"
+
+
+class LearnerSummary(BaseModel):
+    learner_id: str
+    display_name: str
+    lang: str
+    target_role: str
+    device: str
+    connectivity: str
+
+
+class Evidence(BaseModel):
+    source: Literal["items", "task", "seed"]
+    detail: str
+    level: int
+    quotes: list[str] = []
+    at: str = ""
+
+
+class SkillLevel(BaseModel):
+    skill_id: str
+    skill: str
+    level: int = Field(ge=0, le=4)
+    confidence: Literal["low", "medium", "high"] = "low"
+    summary: str = ""
+    why: list[Evidence] = []
+
+
+class HistoryPoint(BaseModel):
+    at: str
+    levels: dict[str, int]
+
+
+class Profile(BaseModel):
+    learner_id: str
+    display_name: str
+    target_role: str
+    skills: list[SkillLevel]
+    history: list[HistoryPoint] = []
+
+
+# ---------- assessment ----------
+class StartReq(BaseModel):
+    learner_id: str
+    role_id: str
+    lang: Lang = "en"
+
+
+class Item(BaseModel):
+    item_id: str
+    skill_id: str
+    kind: Literal["predict_output", "mcq"]
+    head: str
+    code: Optional[str] = None
+    options: Optional[list[str]] = None
+
+
+class SkillProgress(BaseModel):
+    theta: float
+    se: float
+    n: int
+
+
+class Progress(BaseModel):
+    answered: int
+    max: int
+    skills: dict[str, SkillProgress] = {}
+
+
+class StartResp(BaseModel):
+    session_id: str
+    item: Optional[Item]
+    progress: Progress
+
+
+class Answer(BaseModel):
+    item_id: str
+    answer: str
+    ms: int = 0
+    paste: bool = False
+    tab_switches: int = 0
+
+
+class AnswerResp(BaseModel):
+    correct: bool
+    item: Optional[Item]
+    progress: Progress
+    done: bool
+
+
+class Task(BaseModel):
+    task_id: str
+    kind: str
+    skills: list[str]
+    prompt: str
+    code: Optional[str] = None
+
+
+class TaskAnswer(BaseModel):
+    task_id: str
+    text: str = Field(max_length=4000)
+    mode: Literal["text", "voice"] = "text"
+    lang: Lang = "en"
+    ms: int = 0
+    paste: bool = False
+
+
+class TaskScore(BaseModel):
+    score: int = Field(ge=0, le=4)
+    criteria: dict[str, bool] = {}
+    quotes: list[str] = []
+    reason: str = ""
+    scorer: str = "offline"
+    offline_score: Optional[int] = None
+    needs_review: bool = False
+
+
+# ---------- gap / roadmap ----------
+class GapRow(BaseModel):
+    skill_id: str
+    skill: str
+    have: int
+    need: int
+    status: Literal["met", "gap", "unassessed"]
+    prereq_of: list[str] = []
+
+
+class Gap(BaseModel):
+    role_id: str
+    ready_pct: int
+    rows: list[GapRow]
+
+
+class RoadmapItem(BaseModel):
+    resource_id: str
+    title: str
+    skill_id: str
+    minutes: int
+    language: str
+    data_use: str
+    why: str
+
+
+class Week(BaseModel):
+    week: int
+    minutes: int
+    items: list[RoadmapItem]
+    checkpoint: str = ""
+
+
+class Roadmap(BaseModel):
+    role_id: str
+    weeks: list[Week]
+
+
+# ---------- credentials ----------
+class VerifyReq(BaseModel):
+    credential: dict
+
+
+class Check(BaseModel):
+    name: str
+    ok: bool
+    detail: str = ""
+
+
+class VerifyResp(BaseModel):
+    valid: bool
+    checks: list[Check]
+
+
+# ---------- recruiter ----------
+class Search(BaseModel):
+    need_text: Optional[str] = None
+    skills: Optional[list[RoleReq]] = None
+    languages: Optional[list[str]] = None
+    blind: bool = True
+    limit: int = Field(default=20, ge=1, le=100)
+
+
+class Candidate(BaseModel):
+    learner_id: str
+    alias: str
+    match: float
+    skills: list[RoleReq]
+    languages: list[str] = []
+    growth: int = 0
+    credential_id: Optional[str] = None
+    display_name: Optional[str] = None  # only when blind=False
+
+
+class SearchResp(BaseModel):
+    parsed: dict
+    results: list[Candidate]
