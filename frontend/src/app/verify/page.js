@@ -1,0 +1,78 @@
+'use client'
+// Public verify page: anyone, no login. Checks run on this device where possible, then on the server.
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { api } from '@/lib/api'
+import { checkEvidence, checkSignature, unpackCredential } from '@/lib/verify'
+import { useT } from '@/lib/i18n'
+import { Lvl } from '@/components/Viz'
+
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+
+export default function Verify() {
+  const t = useT()
+  const q = useSearchParams()
+  const [cred, setCred] = useState(null), [checks, setChecks] = useState([]), [valid, setValid] = useState(null)
+  const [text, setText] = useState(''), [chain, setChain] = useState(null), [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    (async () => {
+      let c = null
+      if (q.get('c')) c = await unpackCredential(q.get('c')).catch(() => null)
+      else if (q.get('id')) c = await api.credential(q.get('id')).catch(() => null)
+      if (c) { setCred(c); setText(JSON.stringify(c, null, 2)); run(c) }
+    })()
+  }, [])
+
+  async function run(c) {
+    setBusy(true); setChecks([]); setValid(null); setChain(null)
+    const out = []
+    const push = async x => { out.push(x); setChecks([...out]); await sleep(260) }
+    const issuer = await api.issuer().catch(() => null)
+    const local = await checkSignature(c, issuer?.public_key_b64)
+    await push({ name: 'Signature (this device)', ok: local.ok !== false, detail: local.detail })
+    let server = null
+    try { server = await api.verify(c) } catch { await push({ name: 'Server', ok: null, detail: 'Offline: only on-device checks ran' }) }
+    if (server) for (const x of server.checks) await push({ name: x.name[0].toUpperCase() + x.name.slice(1), ok: x.ok, detail: x.detail })
+    try {
+      const ev = await api.evidence(c.id)
+      const e = await checkEvidence(c, ev)
+      await push({ name: 'Evidence (this device)', ok: e.ok, detail: e.detail })
+      setChain(await api.chain(c.id))
+    } catch { /* not in registry */ }
+    setValid(out.every(x => x.ok !== false)); setBusy(false)
+  }
+  function tamper() {
+    const c = JSON.parse(text)
+    c.credentialSubject.skills[0].level = Math.min(4, c.credentialSubject.skills[0].level + 2)
+    setText(JSON.stringify(c, null, 2)); setCred(c); run(c)
+  }
+  function runText() { try { const c = JSON.parse(text); setCred(c); run(c) } catch { setChecks([{ name: 'Format', ok: false, detail: 'Not valid JSON' }]); setValid(false) } }
+
+  return (
+    <div className="narrow">
+      <div className="kicker">{t('verifyCred')}</div>
+      <h1>Is this proof real?</h1>
+      <p className="muted">Scan the QR or paste the credential. No login. Most checks run right here on your device.</p>
+      {valid !== null && <div className={'banner ' + (valid ? 'ok' : 'bad')}>{valid ? '✓ ' + t('valid') : '✗ ' + t('invalid')}</div>}
+      {cred && <div className="card">
+        <div className="spread"><h2 style={{ margin: 0 }}>{cred.credentialSubject?.displayName}</h2><span className="note">{cred.validFrom?.slice(0, 10)}</span></div>
+        {cred.credentialSubject?.skills?.map(s => <div key={s.skill_id} className="spread" style={{ padding: '5px 0', borderBottom: '1px solid var(--line)' }}><span>{s.skill}</span><Lvl v={s.level} /></div>)}
+      </div>}
+      {checks.length > 0 && <div className="card">{checks.map((x, i) => (
+        <div key={i} className={'check ' + (x.ok === false ? 'bad' : 'ok')}><span className="dot">{x.ok === false ? '✗' : x.ok === null ? '·' : '✓'}</span>
+          <div><b>{x.name}</b><div className="muted">{x.detail}</div></div></div>))}
+        {busy && <div className="note">checking...</div>}</div>}
+      {chain?.length > 0 && <div className="card">
+        <div className="kicker">History chain</div>
+        {chain.map((h, i) => <div key={h.id} className="spread" style={{ padding: '4px 0' }}><span className="note">{h.at?.slice(0, 10)}</span>
+          <span>total level {Object.values(h.levels).reduce((a, b) => a + b, 0)} {i > 0 && <span className="ok-t">· linked ✓</span>}</span></div>)}
+      </div>}
+      <textarea style={{ fontFamily: 'var(--mono)', fontSize: 12, minHeight: 160 }} value={text} onChange={e => setText(e.target.value)} placeholder="Paste credential JSON" />
+      <div className="row">
+        <button className="btn" disabled={!text || busy} onClick={runText}>{t('check')}</button>
+        {cred && <button className="btn ghost" disabled={busy} onClick={tamper}>Try faking it: raise a level by 2</button>}
+      </div>
+    </div>
+  )
+}

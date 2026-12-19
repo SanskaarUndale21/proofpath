@@ -1,0 +1,70 @@
+// Calls to the backend. Shapes: docs/API.md.
+const BASE = '/api'
+
+export const store = {
+  get: k => JSON.parse(localStorage.getItem('pp_' + k) || 'null'),
+  set: (k, v) => localStorage.setItem('pp_' + k, JSON.stringify(v)),
+  del: k => localStorage.removeItem('pp_' + k),
+}
+
+async function req(method, path, body, raw) {
+  const tok = store.get('token')
+  const headers = {}
+  if (body) headers['Content-Type'] = 'application/json'
+  if (tok) headers.Authorization = 'Bearer ' + tok
+  const res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
+  if (raw) return res
+  if (!res.ok) {
+    let msg = res.statusText
+    try { msg = (await res.json()).detail || msg } catch { /* not json */ }
+    throw new Error(typeof msg === 'string' ? msg : JSON.stringify(msg))
+  }
+  return res.json()
+}
+
+export const api = {
+  health: () => req('GET', '/health'),
+  meta: () => req('GET', '/meta'),
+  stats: () => req('GET', '/stats'),
+  register: b => req('POST', '/auth/register', b),
+  login: b => req('POST', '/auth/login', b),
+  me: () => req('GET', '/auth/me'),
+  patchLearner: (id, b) => req('PATCH', `/learners/${id}`, b),
+  profile: id => req('GET', `/learners/${id}/profile`),
+  feedback: id => req('GET', `/learners/${id}/feedback`),
+  graph: (id, role) => req('GET', `/learners/${id}/graph${role ? `?role=${role}` : ''}`),
+  start: b => req('POST', '/assess/start', b),
+  answer: (sid, b) => req('POST', `/assess/${sid}/answer`, b),
+  tasks: sid => req('GET', `/assess/${sid}/tasks`),
+  task: (sid, b) => req('POST', `/assess/${sid}/task`, b),
+  finish: sid => req('POST', `/assess/${sid}/finish`),
+  ivStart: b => req('POST', '/interview/start', b),
+  ivAnswer: (id, b) => req('POST', `/interview/${id}/answer`, b),
+  ivFinish: id => req('POST', `/interview/${id}/finish`),
+  tts: b => req('POST', '/tts', b, true),
+  labs: () => req('GET', '/labs'),
+  trace: (id, params = {}) => req('GET', `/labs/trace/${id}?` + new URLSearchParams(params)),
+  gap: (id, role) => req('GET', `/learners/${id}/gap${role ? `?role=${role}` : ''}`),
+  roadmap: (id, role) => req('GET', `/learners/${id}/roadmap${role ? `?role=${role}` : ''}`),
+  issue: id => req('POST', `/learners/${id}/credential`),
+  credentials: id => req('GET', `/learners/${id}/credentials`),
+  credential: cid => req('GET', `/credentials/${encodeURIComponent(cid)}`),
+  evidence: cid => req('GET', `/credentials/${encodeURIComponent(cid)}/evidence`),
+  chain: cid => req('GET', `/credentials/${encodeURIComponent(cid)}/chain`),
+  revoke: cid => req('POST', `/credentials/${encodeURIComponent(cid)}/revoke`),
+  verify: credential => req('POST', '/verify', { credential }),
+  issuer: () => req('GET', '/issuer'),
+  queries: () => req('GET', '/recruiter/queries'),
+  search: b => req('POST', '/recruiter/search', b),
+  candidate: id => req('GET', `/recruiter/candidate/${id}`),
+  decide: b => req('POST', '/recruiter/feedback', b),
+  shortlist: () => req('GET', '/recruiter/shortlist'),
+  shortlistAdd: id => req('POST', `/recruiter/shortlist/${id}`),
+  fairness: () => req('GET', '/fairness/report'),
+}
+
+// cached meta (skills, roles)
+let _meta
+export const getMeta = () => (_meta ||= api.meta())
+export const skillName = (meta, id) => meta?.skills.find(s => s.id === id)?.name || id
+export const roleTitle = (meta, id) => meta?.roles.find(r => r.role_id === id)?.title || id

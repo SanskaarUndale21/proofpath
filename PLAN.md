@@ -125,7 +125,7 @@ Total 11 h with 1 h buffer. Should: voice, offline queue. Could: DIF chart.
 | No internet / LLM down | Offline rubric scorer (already default) |
 | Kannada speech recognition weak on phone | Typing always works |
 | Browser lacks Ed25519 WebCrypto | Server verify (already falls back) |
-| Venue blocks ports | Backend serves built frontend on one port (`frontend/dist`) |
+| Venue blocks ports | `next build && next start` on one port, /api rewritten to backend (BACKEND_URL) |
 | Merge conflicts at hour 8 | Strict file ownership, pull every 1 to 2 hours |
 
 ## 10. What we will NOT do (say it to judges)

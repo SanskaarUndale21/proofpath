@@ -13,7 +13,7 @@ Frontend (second terminal):
 ```
 cd frontend
 npm install
-npm run dev                      # http://localhost:5173, proxies /api to :8000
+npm run dev                      # http://localhost:5173, Next.js, rewrites /api to :8000 (BACKEND_URL to change)
 ```
 Tests: `.venv/Scripts/pytest backend/tests -q`
 

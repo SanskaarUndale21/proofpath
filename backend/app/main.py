@@ -7,7 +7,6 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import (assess, auth, config, credential, data, db, fairness, feedback, gap, interview, items, labs, llm,
@@ -394,7 +393,3 @@ def fairness_report():
     return fairness.report()
 
 
-# ---------- frontend (built) ----------
-DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
-if DIST.exists():
-    app.mount("/", StaticFiles(directory=DIST, html=True), name="web")

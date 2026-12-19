@@ -27,4 +27,4 @@ Optional: copy `.env.example` to `.env` and add `GEMINI_API_KEY` or `OPENAI_API_
 Tests: `cd backend && ../.venv/Scripts/python -m pytest -q`
 
 ## Stack
-FastAPI, SQLite, cryptography (Ed25519) | React + Vite PWA, Web Speech API, WebCrypto | Data: `ps3_mock_kit/` (fictional only)
+FastAPI, SQLite, cryptography (Ed25519) | Next.js 16 (App Router) + React 19 PWA, Web Speech API, WebCrypto | Data: `ps3_mock_kit/` (fictional only)
