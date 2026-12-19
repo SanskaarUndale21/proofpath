@@ -16,11 +16,11 @@ export function Ring({ pct = 0, size = 120, label }) {
   const r = 52, c = 2 * Math.PI * r
   return (
     <svg width={size} height={size} viewBox="0 0 120 120">
-      <circle cx="60" cy="60" r={r} stroke="#243352" strokeWidth="10" fill="none" />
-      <circle cx="60" cy="60" r={r} stroke="#E3B04B" strokeWidth="10" fill="none" strokeLinecap="round"
+      <circle cx="60" cy="60" r={r} stroke="var(--s3)" strokeWidth="10" fill="none" />
+      <circle cx="60" cy="60" r={r} stroke="var(--ac)" strokeWidth="10" fill="none" strokeLinecap="round"
         strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} transform="rotate(-90 60 60)" style={{ transition: 'stroke-dashoffset .6s' }} />
-      <text x="60" y="62" textAnchor="middle" fontSize="26" fontWeight="700" fill="#F3EFE6" fontFamily="Georgia, serif">{pct}%</text>
-      {label && <text x="60" y="82" textAnchor="middle" fontSize="10" fill="#A9B4C8">{label}</text>}
+      <text x="60" y="62" textAnchor="middle" fontSize="26" fontWeight="700" fill="var(--tx)" fontFamily="system-ui, sans-serif">{pct}%</text>
+      {label && <text x="60" y="82" textAnchor="middle" fontSize="10" fill="var(--mut)">{label}</text>}
     </svg>
   )
 }
@@ -31,13 +31,13 @@ export function Spark({ points = [], w = 160, h = 40 }) {
   const xy = points.map((p, i) => [i * (w - 8) / (points.length - 1) + 4, h - 4 - ((p - min) / (max - min || 1)) * (h - 8)])
   return (
     <svg width={w} height={h}>
-      <polyline points={xy.map(p => p.join(',')).join(' ')} fill="none" stroke="#E3B04B" strokeWidth="2" />
-      {xy.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" fill={i === xy.length - 1 ? '#E3B04B' : '#32466B'} />)}
+      <polyline points={xy.map(p => p.join(',')).join(' ')} fill="none" stroke="var(--ac)" strokeWidth="2" />
+      {xy.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" fill={i === xy.length - 1 ? 'var(--hl)' : 'var(--ac)'} />)}
     </svg>
   )
 }
 
-const COL = { met: '#5fd39a', gap: '#E3B04B', unassessed: '#7FB2FF', other: '#32466B' }
+const COL = { met: 'var(--ok)', gap: 'var(--hl)', unassessed: 'var(--info)', other: 'var(--line2)' }
 
 export function SkillGraph({ graph, showAll, onPick, picked }) {
   if (!graph) return null
@@ -59,17 +59,17 @@ export function SkillGraph({ graph, showAll, onPick, picked }) {
       {graph.edges.filter(e => ids.has(e.from) && ids.has(e.to)).map((e, i) => {
         const [x1, y1] = pos[e.from], [x2, y2] = pos[e.to]
         return <path key={i} d={`M${x1 + 14} ${y1} C${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2 - 14} ${y2}`}
-          stroke="#32466B" strokeWidth="1.5" fill="none" />
+          stroke="var(--line2)" strokeWidth="1.5" fill="none" />
       })}
       {nodes.map(n => {
         const [x, y] = pos[n.id]
         return (
           <g key={n.id} transform={`translate(${x},${y})`} style={{ cursor: 'pointer' }} onClick={() => onPick?.(n)}>
-            <circle r={picked === n.id ? 17 : 14} fill="#111A2E" stroke={COL[n.status]} strokeWidth={n.required ? 3 : 1.5}
+            <circle r={picked === n.id ? 17 : 14} fill="var(--s1)" stroke={COL[n.status]} strokeWidth={n.required ? 3 : 1.5}
               strokeDasharray={n.status === 'unassessed' ? '4 3' : undefined} />
             <text textAnchor="middle" y="4" fontSize="11" fontWeight="700" style={{ fill: COL[n.status] }}>{n.have}</text>
-            {order[n.id] && <g transform="translate(12,-14)"><circle r="8" fill="#E3B04B" />
-              <text textAnchor="middle" y="3.5" fontSize="9" fontWeight="700" style={{ fill: '#0B1220' }}>{order[n.id]}</text></g>}
+            {order[n.id] && <g transform="translate(12,-14)"><circle r="8" fill="var(--hl)" />
+              <text textAnchor="middle" y="3.5" fontSize="9" fontWeight="700" style={{ fill: 'var(--onhl)' }}>{order[n.id]}</text></g>}
             <text textAnchor="middle" y="28" fontSize="10.5">{n.name.length > 18 ? n.name.slice(0, 17) + '…' : n.name}</text>
           </g>
         )
@@ -83,7 +83,7 @@ export function GraphLegend() {
     <div className="legend">
       <span><i style={{ background: COL.met }} />met</span><span><i style={{ background: COL.gap }} />gap</span>
       <span><i style={{ background: COL.unassessed }} />not shown yet</span><span><i style={{ background: COL.other }} />not needed</span>
-      <span><i style={{ background: '#E3B04B' }} />numbers = learning order</span>
+      <span><i style={{ background: 'var(--hl)' }} />numbers = learning order</span>
     </div>
   )
 }

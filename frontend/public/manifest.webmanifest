@@ -3,7 +3,7 @@
   "short_name": "ProofPath",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0f5132",
+  "background_color": "#F7F6F2",
+  "theme_color": "#0F5BD8",
   "icons": []
 }
