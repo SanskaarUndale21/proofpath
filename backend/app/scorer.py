@@ -59,8 +59,8 @@ def offline_score(task_id: str, text: str, lang: str = "en") -> dict:
 SYSTEM = f"""You are an assessor. Score the learner's answer on this rubric:
 {RUBRIC}
 Answers may be in English, Hindi or Kannada. Judge only the thinking.
-Return JSON: {{"score": 0-4, "criteria": {{"correct": bool, "reason_or_example": bool,
-"tradeoff_or_check": bool, "could_teach": bool}}, "quotes": [up to 2 exact phrases copied from the answer],
+Return JSON: {{"score": 0-4, "criteria": {{"relevant": bool, "example": bool, "reasoning": bool,
+"tradeoff_or_check": bool}}, "quotes": [up to 2 exact phrases copied from the answer],
 "reason": "one sentence in English explaining the score"}}"""
 
 

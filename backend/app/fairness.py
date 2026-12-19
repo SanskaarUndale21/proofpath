@@ -45,15 +45,80 @@ def agreement(use_llm=False):
             "rows": rows}
 
 
+def _abilities():
+    """Ability per mock learner from ALL their past attempts (Rasch EAP)."""
+    from . import irt
+    bank = data.item_bank()
+    per = defaultdict(list)
+    for a in data.past_attempts():
+        per[a["learner_id"]].append((bank[a["item_id"]]["b"], a["correct"]))
+    return {lid: irt.eap(r)[0] for lid, r in per.items()}
+
+
 def dif():
-    """TODO(P2): Mantel-Haenszel per item: group = college tier (Tier 1 vs Tier 3),
-    strata = ability band from all other items. Flag |log OR| > 0.64 with n >= 20."""
-    return []
+    """Item bias check (Mantel-Haenszel). Group: Tier 1 vs Tier 3 college.
+    Strata: ability band. ETS delta = -2.35 ln(OR_MH); |delta| >= 1.5 with n >= 20 is flagged.
+    Small samples (~40 answers per item) => treat as a screen, not a verdict."""
+    import math
+    L = data.learners()
+    th = _abilities()
+    band = lambda t: 0 if t < -0.5 else 1 if t < 0.5 else 2
+    cells = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0]))  # item -> band -> [ref1, ref0, foc1, foc0]
+    for a in data.past_attempts():
+        tier = L[a["learner_id"]]["college_tier"]
+        if tier not in ("Tier 1", "Tier 3"):
+            continue
+        c = cells[a["item_id"]][band(th[a["learner_id"]])]
+        idx = (0 if a["correct"] else 1) + (0 if tier == "Tier 1" else 2)
+        c[idx] += 1
+    out = []
+    for iid, bands in sorted(cells.items()):
+        num = den = n = 0
+        for r1, r0, f1, f0 in bands.values():
+            t = r1 + r0 + f1 + f0
+            n += t
+            if t:
+                num += r1 * f0 / t
+                den += r0 * f1 / t
+        if num and den:
+            delta = round(-2.35 * math.log(num / den), 2)
+        else:
+            delta = None
+        out.append({"item_id": iid, "skill_id": data.item_bank()[iid]["skill_id"], "n": n, "delta": delta,
+                    "flag": bool(delta is not None and abs(delta) >= 1.5 and n >= 20)})
+    return out
 
 
 def claimed_vs_proven():
-    """TODO(P2): for seeded mock learners, % of claimed skills with proven level < 2."""
-    return {}
+    """Claims are not proof: compare claimed skills with levels proven on past attempts,
+    and check whether marks or college tier predict measured ability."""
+    from . import irt
+    L = data.learners()
+    bank = data.item_bank()
+    per = defaultdict(lambda: defaultdict(list))
+    for a in data.past_attempts():
+        it = bank[a["item_id"]]
+        per[a["learner_id"]][it["skill_id"]].append((it["b"], a["correct"]))
+    claimed = proven = 0
+    for lid, skills in per.items():
+        for s, resp in skills.items():
+            if s in L[lid]["claimed_skills"]:
+                claimed += 1
+                t, _ = irt.eap(resp)
+                proven += irt.theta_to_level(t, sum(c for _, c in resp)) >= 2
+    th = _abilities()
+    xs = [L[l]["marks_percent"] for l in th]
+    ys = [th[l] for l in th]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    r = cov / ((sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys)) ** 0.5 or 1)
+    by_tier = defaultdict(list)
+    for l in th:
+        by_tier[L[l]["college_tier"]].append(th[l])
+    return {"claimed_skill_checks": claimed, "claimed_and_proven_pct": round(100 * proven / max(claimed, 1)),
+            "marks_vs_ability_r": round(r, 2),
+            "mean_ability_by_tier": {k: round(sum(v) / len(v), 2) for k, v in sorted(by_tier.items())},
+            "note": "Ability from adaptive item model on mock attempts. Low r means marks are a weak proxy."}
 
 
 def report():

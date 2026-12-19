@@ -35,7 +35,8 @@ def evidence_from_session(learner_id, state):
         for s in TASKS[tid]["skills"]:
             rows.append({"skill_id": s, "source": "task", "level": sc["score"],
                          "detail": {"text": f"Task {tid}: rubric {sc['score']}/4. {sc.get('reason', '')}",
-                                    "quotes": sc.get("quotes", []), "scorer": sc.get("scorer")}})
+                                    "quotes": sc.get("quotes", []), "scorer": sc.get("scorer"),
+                                    "criteria": sc.get("criteria", {})}})
     with db.conn() as c:
         for r in rows:
             c.execute("INSERT INTO evidence(learner_id,skill_id,source,level,detail_json,created_at)"

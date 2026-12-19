@@ -12,6 +12,9 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+OPENAI_TTS_MODEL = os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts")
+GEMINI_TTS_MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
+GEMINI_VOICE = os.getenv("GEMINI_VOICE", "Kore")
 
 DATABASE_URL = os.getenv("DATABASE_URL", "")  # Supabase Postgres; empty = local SQLite
 DB_PATH = Path(os.getenv("DB_PATH", ROOT / "backend" / "proofpath.db"))
