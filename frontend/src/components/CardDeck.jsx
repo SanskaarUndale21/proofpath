@@ -77,7 +77,10 @@ function Verify() {
 const CARDS = [[-2, Interview], [-1, Evidence], [0, Credential], [1, Growth], [2, Verify]]
 
 export default function CardDeck() {
-  const reduce = useReducedMotion()
+  const rm = useReducedMotion()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const reduce = mounted && rm  // server and first client render must match
   const [hover, setHover] = useState(false), [pinned, setPinned] = useState(false), [cheat, setCheat] = useState(false)
   const open = hover || pinned
   const ref = useRef(null)

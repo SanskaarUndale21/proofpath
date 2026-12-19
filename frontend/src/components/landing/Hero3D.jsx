@@ -26,9 +26,10 @@ export const INTRO_END = 3.4
 function readColors() {
   const cs = getComputedStyle(document.documentElement)
   const g = (n, d) => cs.getPropertyValue(n).trim() || d
+  // Marker: ink coin, lime face, ink tick; nodes turn lime when proven. Solid hex tokens only (three.js cannot parse rgba).
   return {
-    ac: g('--ac', '#4a3dc4'), ac2: g('--ac2', '#3f33b0'), acbg: g('--acbg', '#ebe9fb'),
-    s1: g('--s1', '#ffffff'), line2: g('--line2', '#c7cec6'), ok: g('--ok', '#157a5a'), mut: g('--mut', '#56606a'),
+    ac: g('--tx', '#121211'), plate: g('--mk', '#D4FF3A'), onmk: g('--onmk', '#121211'),
+    s1: g('--s1', '#F9F6EE'), line2: g('--line2', '#B3AC97'), ok: g('--mk', '#D4FF3A'), link: g('--tx', '#121211'),
   }
 }
 
@@ -69,26 +70,26 @@ function SealFace({ c, tickRef, capRefs, flip }) {
     <group rotation={[0, flip ? Math.PI : 0, 0]}>
       <mesh position={[0, 0, 0.135]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[1.36, 1.36, 0.02, 48]} />
-        <meshStandardMaterial color={c.acbg} roughness={0.85} />
+        <meshBasicMaterial color={c.plate} />
       </mesh>
       <mesh position={[0, 0, 0.15]}>
         <torusGeometry args={[1.48, 0.1, 10, 72]} />
-        <meshStandardMaterial color={c.ac} roughness={0.45} metalness={0.15} />
+        <meshToonMaterial color={c.ac} />
       </mesh>
       {dashes.map(([x, y, a], i) => (
         <mesh key={i} position={[x, y, 0.16]} rotation={[0, 0, a + Math.PI / 2]}>
           <boxGeometry args={[0.1, 0.045, 0.05]} />
-          <meshStandardMaterial color={c.ac} roughness={0.5} />
+          <meshBasicMaterial color={c.onmk} />
         </mesh>
       ))}
       <group position={[0, 0, 0.2]}>
         <mesh ref={tickRef} geometry={tick.geo}>
-          <meshStandardMaterial color={c.ac} roughness={0.4} metalness={0.15} />
+          <meshBasicMaterial color={c.onmk} />
         </mesh>
         {tick.pts.map((p, i) => (
           <mesh key={i} position={p} ref={el => { capRefs.current[i] = el; if (el) el.userData.fr = tick.fr[i] }}>
             <sphereGeometry args={[0.12, 12, 8]} />
-            <meshStandardMaterial color={c.ac} roughness={0.4} metalness={0.15} />
+            <meshBasicMaterial color={c.onmk} />
           </mesh>
         ))}
       </group>
@@ -107,14 +108,14 @@ function Scene({ ctl, reduced, onReady, labelRefs }) {
   const ready = useRef(false)
   const tmp = useMemo(() => new THREE.Vector3(), [])
 
-  const col = useMemo(() => ({ un: new THREE.Color(c.line2), ok: new THREE.Color(c.ok), node: new THREE.Color(c.s1) }), [c])
+  const col = useMemo(() => ({ un: new THREE.Color(c.line2), ok: new THREE.Color(c.ok), link: new THREE.Color(c.link), node: new THREE.Color(c.s1) }), [c])
 
   const nodes = useMemo(() => FIELDS.map((f, i) => {
     const a = (i / N) * Math.PI * 2 + 0.3
     return { ...f, pos: new THREE.Vector3(Math.cos(a) * R, Math.sin(a) * R, 0), inner: new THREE.Vector3(Math.cos(a) * INNER, Math.sin(a) * INNER, 0) }
   }), [])
 
-  const nodeMats = useMemo(() => nodes.map(() => new THREE.MeshStandardMaterial({ roughness: 0.5, flatShading: true })), [nodes])
+  const nodeMats = useMemo(() => nodes.map(() => new THREE.MeshToonMaterial()), [nodes])
 
   const lineObj = useMemo(() => {
     const g = new THREE.BufferGeometry()
@@ -173,7 +174,7 @@ function Scene({ ctl, reduced, onReady, labelRefs }) {
       tmp2.copy(n.pos).lerp(n.inner, a)
       pos.setXYZ(i * 2, n.pos.x, n.pos.y, 0)
       pos.setXYZ(i * 2 + 1, tmp2.x, tmp2.y, 0)
-      tmpC.copy(col.un).lerp(col.ok, k)
+      tmpC.copy(col.un).lerp(col.link, k)
       colr.setXYZ(i * 2, tmpC.r, tmpC.g, tmpC.b)
       colr.setXYZ(i * 2 + 1, tmpC.r, tmpC.g, tmpC.b)
       const el = labelRefs.current[i]
@@ -216,7 +217,7 @@ function Scene({ ctl, reduced, onReady, labelRefs }) {
         <group ref={seal}>
           <mesh rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[1.62, 1.62, 0.26, 64]} />
-            <meshStandardMaterial color={c.ac} roughness={0.5} metalness={0.1} />
+            <meshToonMaterial color={c.ac} />
           </mesh>
           <SealFace c={c} tickRef={tickA} capRefs={capsA} />
           <SealFace c={c} tickRef={tickB} capRefs={capsB} flip />
@@ -228,7 +229,8 @@ function Scene({ ctl, reduced, onReady, labelRefs }) {
             {nodes.map((n, i) => (
               <group key={n.id} position={n.pos}>
                 <mesh ref={el => (nodeRefs.current[i] = el)} material={nodeMats[i]}>
-                  <icosahedronGeometry args={[0.15, 0]} />
+                  <boxGeometry args={[0.27, 0.27, 0.27]} />
+                  <lineSegments geometry={EDGES}><lineBasicMaterial color={c.ac} /></lineSegments>
                 </mesh>
               </group>
             ))}
@@ -238,6 +240,7 @@ function Scene({ ctl, reduced, onReady, labelRefs }) {
     </>
   )
 }
+const EDGES = new THREE.EdgesGeometry(new THREE.BoxGeometry(0.27, 0.27, 0.27))
 const tmp2 = new THREE.Vector3()
 const tmpC = new THREE.Color()
 

@@ -321,3 +321,9 @@ html[lang="hi"] .herocenter .display, html[lang="kn"] .herocenter .display { fon
 .spin { border-top-color: var(--tx); }
 .cv-node, .cv-part, .cv-search, .cv-select, .cv-root .react-flow__controls { border-radius: 4px; border-color: var(--tx); }
 .cv-node { border-width: 1.5px; }
+
+/* 3D proof seal (landing): square, inked labels to match the stamp look. .lp-gl prefix beats landing.css load order */
+.lp-gl .lp-node { border-radius: 4px; border: 1.5px solid var(--tx); background: var(--s1); color: var(--tx); font-weight: 700; }
+.lp-gl .lp-node[data-p] { background: var(--mk); color: var(--onmk); border-color: var(--tx); }
+.lp-gl .lp-node[data-p] svg { color: var(--onmk); }
+.lp-stage-cap { font-weight: 600; color: var(--mut); }
