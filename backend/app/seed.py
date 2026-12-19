@@ -9,6 +9,13 @@ from collections import defaultdict
 from . import credential, data, db, irt, profile
 
 LANG = {"English": "en", "Hindi": "hi", "Kannada": "kn"}
+# Demo accounts (mock data only; test PINs for the demo)
+DEMO_ACCOUNTS = [
+    {"role": "learner", "handle": "asha", "pin": "1234", "learner_id": "L031"},
+    {"role": "learner", "handle": "imran", "pin": "1234", "learner_id": "L032"},
+    {"role": "recruiter", "handle": "rao", "pin": "1234", "org": "Rao Softworks (demo)"},
+    {"role": "recruiter", "handle": "menon", "pin": "1234", "org": "College placement cell (demo)"},
+]
 SNAPSHOTS = [(7, "2026-10-01T10:00:00Z"), (14, "2026-12-01T10:00:00Z")]
 
 
@@ -48,6 +55,11 @@ def run(reset=True):
                                db.dumps({"text": f"{sum(x for _, x in resp)} of {len(resp)} items correct, "
                                                  f"ability {th:+.2f} (+/- {se:.2f}), simulated history"}), at))
             credential.issue(profile.build(lid), issued_at=at)
+    from . import auth
+    with db.conn() as c:
+        c.executemany("DELETE FROM users WHERE handle=?", [(a["handle"],) for a in DEMO_ACCOUNTS])
+    for a in DEMO_ACCOUNTS:
+        auth.create_user(a["role"], a["handle"], a["pin"], a.get("learner_id"), a.get("org"))
     return len(by_l)
 
 

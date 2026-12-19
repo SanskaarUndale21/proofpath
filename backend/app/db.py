@@ -21,7 +21,7 @@ TABLES = [
     ("evidence", """id {AUTO}, learner_id TEXT, skill_id TEXT, source TEXT,
       level INT, detail_json TEXT, created_at TEXT"""),
     ("credentials", """id TEXT PRIMARY KEY, learner_id TEXT, hash TEXT, prev_hash TEXT, json TEXT,
-      created_at TEXT, revoked INT DEFAULT 0"""),
+      created_at TEXT, revoked INT DEFAULT 0, evidence_json TEXT"""),
     ("users", """id TEXT PRIMARY KEY, role TEXT, handle TEXT UNIQUE, pin_hash TEXT,
       learner_id TEXT, org TEXT, created_at TEXT"""),
     ("tokens", """token TEXT PRIMARY KEY, user_id TEXT, created_at TEXT"""),
@@ -92,6 +92,8 @@ def init_db():
             have = {r[1] for r in c.execute("PRAGMA table_info(credentials)")}
             if "revoked" not in have:
                 c.execute("ALTER TABLE credentials ADD COLUMN revoked INT DEFAULT 0")
+            if "evidence_json" not in have:
+                c.execute("ALTER TABLE credentials ADD COLUMN evidence_json TEXT")
         for sql in INDEXES:
             c.execute(sql)
 

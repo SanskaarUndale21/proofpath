@@ -5,15 +5,15 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
-from . import assess, config, credential, data, db, fairness, gap, items, profile, recruiter, scorer
-from .schemas import (Answer, AnswerResp, Gap, LearnerSummary, Meta, NewLearner, Profile, Roadmap,
-                      Search, SearchResp, StartReq, StartResp, Task, TaskAnswer, TaskScore, VerifyReq,
-                      VerifyResp)
-
+from . import (assess, auth, config, credential, data, db, fairness, feedback, gap, interview, items, labs, llm,
+               profile, recruiter, scorer)
+from .schemas import (Answer, AnswerResp, Gap, LearnerSummary, Meta, NewLearner, Profile, Roadmap, Search,
+                      SearchResp, StartReq, StartResp, Task, TaskAnswer, TaskScore, VerifyReq, VerifyResp)
 
 
 @asynccontextmanager
@@ -23,7 +23,7 @@ async def lifespan(_app):
     yield
 
 
-app = FastAPI(title="ProofPath API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="ProofPath API", version="0.2.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
@@ -32,47 +32,10 @@ def _404(fn, *a, **kw):
         return fn(*a, **kw)
     except KeyError as e:
         raise HTTPException(404, str(e))
+    except PermissionError as e:
+        raise HTTPException(403, str(e))
     except ValueError as e:
         raise HTTPException(400, str(e))
-
-
-# ---------- meta ----------
-@app.get("/api/health")
-def health():
-    return {"ok": True, "llm_provider": config.LLM_PROVIDER, "llm_ready": config.llm_ready()}
-
-
-@app.get("/api/meta", response_model=Meta)
-def meta():
-    return {"skills": list(data.skills().values()), "roles": list(data.roles().values()),
-            "langs": items.LANGS}
-
-
-# ---------- learners ----------
-@app.get("/api/learners/demo", response_model=list[LearnerSummary])
-def demo_learners():
-    with db.conn() as c:
-        rows = c.execute("SELECT * FROM learners WHERE is_mock=1 ORDER BY id").fetchall()
-    return [{"learner_id": r["id"], "display_name": r["display_name"], "lang": r["lang"],
-             "target_role": r["target_role"], "device": r["device"], "connectivity": r["connectivity"]}
-            for r in rows]
-
-
-@app.post("/api/learners")
-def new_learner(b: NewLearner):
-    if b.target_role not in data.roles():
-        raise HTTPException(400, "unknown role")
-    lid = "u_" + uuid.uuid4().hex[:10]
-    with db.conn() as c:
-        c.execute("INSERT INTO learners VALUES(?,?,?,?,?,?,?,?,?,?)",
-                  (lid, b.display_name, b.lang, b.target_role, b.weekly_hours, b.connectivity,
-                   b.device, 0, "{}", db.now()))
-    return {"learner_id": lid}
-
-
-@app.get("/api/learners/{lid}/profile", response_model=Profile)
-def get_profile(lid: str):
-    return _404(profile.build, lid)
 
 
 def _learner(lid):
@@ -81,6 +44,137 @@ def _learner(lid):
     if not r:
         raise HTTPException(404, "learner not found")
     return dict(r)
+
+
+# ---------- meta ----------
+@app.get("/api/health")
+def health():
+    return {"ok": True, "llm_provider": config.LLM_PROVIDER, "llm_ready": config.llm_ready(),
+            "db": "postgres" if db.is_pg() else "sqlite"}
+
+
+@app.get("/api/meta", response_model=Meta)
+def meta():
+    return {"skills": list(data.skills().values()), "roles": list(data.roles().values()), "langs": items.LANGS}
+
+
+@app.get("/api/stats")
+def stats():
+    with db.conn() as c:
+        n = lambda q: list(c.execute(q).fetchone().values())[0] if db.is_pg() else c.execute(q).fetchone()[0]
+        return {"learners": n("SELECT COUNT(*) FROM learners"), "credentials": n("SELECT COUNT(*) FROM credentials"),
+                "skills": len(data.skills()), "roles": len(data.roles()), "items": len(items.all_items())}
+
+
+# ---------- auth ----------
+class Register(BaseModel):
+    role: str = Field(pattern="^(learner|recruiter)$")
+    handle: str = Field(min_length=3, max_length=30, pattern=r"^[A-Za-z0-9_.-]+$")
+    pin: str = Field(min_length=4, max_length=8, pattern=r"^\d+$")
+    display_name: str = ""
+    lang: str = "en"
+    target_role: str = "J01"
+    weekly_hours: int = 6
+    connectivity: str = "patchy"
+    device: str = "basic smartphone"
+    org: str = ""
+
+
+class Login(BaseModel):
+    handle: str
+    pin: str
+
+
+@app.post("/api/auth/register")
+def register(b: Register):
+    lid = None
+    if b.role == "learner":
+        nl = NewLearner(display_name=b.display_name or b.handle, lang=b.lang if b.lang in items.LANGS else "en",
+                        target_role=b.target_role, weekly_hours=b.weekly_hours,
+                        connectivity=b.connectivity if b.connectivity in ("stable", "patchy", "daily data limit") else "patchy",
+                        device=b.device)
+        lid = new_learner(nl)["learner_id"]
+    _404(auth.create_user, b.role, b.handle, b.pin, lid, b.org or None)
+    tok, user = auth.login(b.handle, b.pin)
+    return {"token": tok, "user": user}
+
+
+@app.post("/api/auth/login")
+def login(b: Login):
+    try:
+        tok, user = auth.login(b.handle, b.pin)
+    except PermissionError as e:
+        raise HTTPException(401, str(e))
+    return {"token": tok, "user": user}
+
+
+@app.get("/api/auth/me")
+def me(u=Depends(auth.current_user)):
+    out = dict(u)
+    if u["learner_id"]:
+        L = _learner(u["learner_id"])
+        out["learner"] = {k: L[k] for k in ("display_name", "lang", "target_role", "weekly_hours", "connectivity", "device")}
+    return out
+
+
+# ---------- learners ----------
+@app.get("/api/learners/demo", response_model=list[LearnerSummary])
+def demo_learners():
+    with db.conn() as c:
+        rows = c.execute("SELECT * FROM learners WHERE is_mock=1 ORDER BY id").fetchall()
+    return [{"learner_id": r["id"], "display_name": r["display_name"], "lang": r["lang"],
+             "target_role": r["target_role"], "device": r["device"], "connectivity": r["connectivity"]} for r in rows]
+
+
+@app.post("/api/learners")
+def new_learner(b: NewLearner):
+    if b.target_role not in data.roles():
+        raise HTTPException(400, "unknown role")
+    lid = "u_" + uuid.uuid4().hex[:10]
+    with db.conn() as c:
+        c.execute("INSERT INTO learners(id,display_name,lang,target_role,weekly_hours,connectivity,device,is_mock,meta_json,created_at)"
+                  " VALUES(?,?,?,?,?,?,?,?,?,?)",
+                  (lid, b.display_name, b.lang, b.target_role, b.weekly_hours, b.connectivity, b.device, 0, "{}", db.now()))
+    return {"learner_id": lid}
+
+
+class LearnerPatch(BaseModel):
+    target_role: str | None = None
+    lang: str | None = None
+    weekly_hours: int | None = None
+    connectivity: str | None = None
+
+
+@app.patch("/api/learners/{lid}")
+def patch_learner(lid: str, b: LearnerPatch, u=Depends(auth.current_user)):
+    if u["learner_id"] != lid:
+        raise HTTPException(403, "not your profile")
+    if b.target_role and b.target_role not in data.roles():
+        raise HTTPException(400, "unknown role")
+    with db.conn() as c:
+        for k, v in b.model_dump(exclude_none=True).items():
+            c.execute(f"UPDATE learners SET {k}=? WHERE id=?", (v, lid))
+    return {"ok": True}
+
+
+@app.get("/api/learners/{lid}/profile", response_model=Profile)
+def get_profile(lid: str):
+    return _404(profile.build, lid)
+
+
+@app.get("/api/learners/{lid}/feedback")
+def get_feedback(lid: str):
+    _learner(lid)
+    return feedback.learner_feedback(lid)
+
+
+@app.get("/api/learners/{lid}/graph")
+def get_graph(lid: str, role: str | None = None):
+    L = _learner(lid)
+    role = role or L["target_role"]
+    if role not in data.roles():
+        raise HTTPException(400, "unknown role")
+    return gap.graph(profile.levels(lid), role)
 
 
 # ---------- assessment ----------
@@ -105,8 +199,7 @@ def assess_task(sid: str, b: TaskAnswer):
     row, state = _404(assess.session, sid)
     if b.task_id not in state["tasks"]:
         raise HTTPException(400, "task not in this session")
-    # Only task id, text and language reach the scorer. No identity.
-    s = scorer.score(b.task_id, b.text, b.lang)
+    s = scorer.score(b.task_id, b.text, b.lang)  # only task id, text, language. No identity.
     assess.record_task(sid, b.task_id, s)
     return s
 
@@ -119,6 +212,70 @@ def assess_finish(sid: str):
         state["current"] = None
         assess._save(sid, state, status="done")
     return profile.build(row["learner_id"])
+
+
+# ---------- AI interview ----------
+class IvStart(BaseModel):
+    learner_id: str
+    role_id: str | None = None
+    lang: str = "en"
+
+
+class IvAnswer(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+    mode: str = "text"
+    ms: int = 0
+
+
+@app.post("/api/interview/start")
+def interview_start(b: IvStart):
+    L = _learner(b.learner_id)
+    role = b.role_id or L["target_role"]
+    return _404(interview.start, b.learner_id, role, b.lang if b.lang in items.LANGS else "en", L["display_name"])
+
+
+@app.post("/api/interview/{iid}/answer")
+def interview_answer(iid: str, b: IvAnswer):
+    return _404(interview.answer, iid, b.text, b.mode, b.ms)
+
+
+@app.post("/api/interview/{iid}/finish")
+def interview_finish(iid: str):
+    _404(interview.finish, iid)
+    return _404(interview.transcript, iid)
+
+
+@app.get("/api/interview/{iid}")
+def interview_get(iid: str):
+    return _404(interview.transcript, iid)
+
+
+class Speak(BaseModel):
+    text: str = Field(min_length=1, max_length=1500)
+    lang: str = "en"
+
+
+@app.post("/api/tts")
+def tts(b: Speak):
+    """Avatar voice. 204 = no cloud voice configured; the browser speaks instead."""
+    out = llm.tts(b.text, b.lang)
+    if not out:
+        return Response(status_code=204)
+    audio, mime = out
+    return Response(content=audio, media_type=mime)
+
+
+# ---------- visual learning labs ----------
+@app.get("/api/labs")
+def labs_list():
+    return [{"id": k, "title": v["title"], "skill": v["skill"]} for k, v in labs.TRACE_SNIPPETS.items()]
+
+
+@app.get("/api/labs/trace/{snippet}")
+def labs_trace(snippet: str, a: int | None = None, b: int | None = None, c: int | None = None,
+               n: int | None = None, k: int | None = None):
+    params = {x: v for x, v in dict(a=a, b=b, c=c, n=n, k=k).items() if v is not None}
+    return _404(labs.trace, snippet, params)
 
 
 # ---------- gap / roadmap ----------
@@ -163,6 +320,24 @@ def get_credential(cid: str):
     return c
 
 
+@app.get("/api/credentials/{cid}/evidence")
+def get_evidence(cid: str):
+    e = credential.evidence(cid)
+    if e is None:
+        raise HTTPException(404, "credential not found")
+    return e
+
+
+@app.get("/api/credentials/{cid}/chain")
+def get_chain(cid: str):
+    return credential.chain(cid)
+
+
+@app.post("/api/credentials/{cid}/revoke")
+def revoke(cid: str, u=Depends(auth.require("learner"))):
+    return _404(credential.revoke, cid, u["learner_id"])
+
+
 @app.post("/api/verify", response_model=VerifyResp)
 def verify(b: VerifyReq):
     return credential.verify(b.credential)
@@ -178,6 +353,39 @@ def recruiter_queries():
 def recruiter_search(b: Search):
     skills = [s.model_dump() for s in b.skills] if b.skills else None
     return recruiter.search(b.need_text, skills, b.languages, b.blind, b.limit)
+
+
+@app.get("/api/recruiter/candidate/{lid}")
+def recruiter_candidate(lid: str):
+    _learner(lid)
+    return recruiter.candidate(lid)
+
+
+class Decision(BaseModel):
+    learner_id: str
+    decision: str
+    reasons: list[str] = []
+    note: str = ""
+
+
+@app.post("/api/recruiter/feedback")
+def recruiter_feedback(b: Decision, u=Depends(auth.require("recruiter"))):
+    _learner(b.learner_id)
+    return _404(feedback.give, b.learner_id, u, b.decision, b.reasons, b.note)
+
+
+@app.get("/api/recruiter/shortlist")
+def shortlist(u=Depends(auth.require("recruiter"))):
+    with db.conn() as c:
+        return [r["learner_id"] for r in c.execute("SELECT DISTINCT learner_id FROM shortlist WHERE recruiter_id=?", (u["id"],))]
+
+
+@app.post("/api/recruiter/shortlist/{lid}")
+def shortlist_add(lid: str, u=Depends(auth.require("recruiter"))):
+    _learner(lid)
+    with db.conn() as c:
+        c.execute("INSERT INTO shortlist(recruiter_id,learner_id,created_at) VALUES(?,?,?)", (u["id"], lid, db.now()))
+    return {"ok": True}
 
 
 # ---------- fairness ----------

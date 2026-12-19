@@ -78,8 +78,16 @@ def build(learner_id):
                        "confidence": conf, "summary": why[0]["detail"] if why else "", "why": why})
     from . import credential
     history = credential.history(learner_id)
+    with db.conn() as c:
+        fl = [db.loads(r["flags_json"]) for r in c.execute(
+            "SELECT r.flags_json FROM responses r JOIN sessions s ON s.id=r.session_id WHERE s.learner_id=?", (learner_id,))]
+    integrity = {"answers": len(fl), "fast_correct": sum(bool(f.get("fast")) for f in fl),
+                 "pasted": sum(bool(f.get("paste")) for f in fl),
+                 "tab_switches": sum(int(f.get("tab_switches", 0)) for f in fl),
+                 "note": "Flags inform, they never auto-fail. Slow phones and patchy data are not penalised."}
     return {"learner_id": learner_id, "display_name": L["display_name"],
-            "target_role": L["target_role"], "skills": skills, "history": history}
+            "target_role": L["target_role"], "skills": skills, "history": history,
+            "integrity": integrity}
 
 
 def levels(learner_id):

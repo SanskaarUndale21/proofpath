@@ -74,9 +74,35 @@ def search(need_text=None, skills=None, languages=None, blind=True, limit=20):
                     "languages": sorted(spoken - {"English"}) + ["English"],
                     "display_name": None if blind else L["display_name"]})
     out.sort(key=lambda x: (-x["match"], -x["_tie"], x["learner_id"]))
+    from . import credential
+    for i, o in enumerate(out[:limit]):
+        h = credential.history(o["learner_id"])
+        ids = [r["skill_id"] for r in reqs]
+        if len(h) >= 2:
+            o["growth"] = sum(h[-1]["levels"].get(s, 0) for s in ids) - sum(h[0]["levels"].get(s, 0) for s in ids)
+        o["credential_id"] = credential.latest_id(o["learner_id"])
     for i, o in enumerate(out):
         o.pop("_tie")
         o["alias"] = f"Candidate {i + 1}"
     no_evidence = [r["skill_id"] for r in reqs if r["skill_id"] not in evidence_seen]
     return {"parsed": {"skills": reqs, "languages": langs}, "results": out[:limit],
             "no_proof_yet_for": no_evidence}
+
+
+def candidate(lid):
+    """Blind candidate view: proven skills with evidence, growth, credential, interview summary.
+    No name, gender, college or marks."""
+    from . import credential, interview
+    prof = profile.build(lid)
+    with db.conn() as c:
+        L = c.execute("SELECT lang, target_role FROM learners WHERE id=?", (lid,)).fetchone()
+        iv = c.execute("SELECT id FROM interviews WHERE learner_id=? AND status='done' ORDER BY created_at DESC LIMIT 1",
+                       (lid,)).fetchone()
+    talk = None
+    if iv:
+        t = interview.transcript(iv["id"])
+        talk = [{"question": x["question"], "answer": x["answer"], "score": x["score"], "move": x["move"]}
+                for x in t["turns"]]
+    return {"learner_id": lid, "languages": sorted({CODE_OF.get(L["lang"], L["lang"]), "English"}),
+            "target_role": L["target_role"], "skills": prof["skills"], "history": prof["history"],
+            "integrity": prof.get("integrity", {}), "credential_id": credential.latest_id(lid), "interview": talk}

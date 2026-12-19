@@ -54,7 +54,7 @@ class LearnerSummary(BaseModel):
 
 
 class Evidence(BaseModel):
-    source: Literal["items", "task", "seed"]
+    source: Literal["items", "task", "seed", "interview"]
     detail: str
     level: int
     quotes: list[str] = []
@@ -81,6 +81,7 @@ class Profile(BaseModel):
     target_role: str
     skills: list[SkillLevel]
     history: list[HistoryPoint] = []
+    integrity: dict = {}
 
 
 # ---------- assessment ----------
@@ -229,11 +230,18 @@ class Search(BaseModel):
     limit: int = Field(default=20, ge=1, le=100)
 
 
+class CandSkill(BaseModel):
+    skill_id: str
+    min_level: int
+    level: int = 0
+    met: bool = False
+
+
 class Candidate(BaseModel):
     learner_id: str
     alias: str
     match: float
-    skills: list[RoleReq]
+    skills: list[CandSkill]
     languages: list[str] = []
     growth: int = 0
     credential_id: Optional[str] = None
@@ -243,3 +251,4 @@ class Candidate(BaseModel):
 class SearchResp(BaseModel):
     parsed: dict
     results: list[Candidate]
+    no_proof_yet_for: list[str] = []
