@@ -14,7 +14,7 @@ export default function Avatar({ open = 0, state = 'idle', size = 220 }) {
             <stop offset="0" stopColor="#D9A17A" /><stop offset="1" stopColor="#b47652" />
           </radialGradient>
           <linearGradient id="kurta" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#2F5FB3" /><stop offset="1" stopColor="#1E3F7A" />
+            <stop offset="0" stopColor="#2A2A27" /><stop offset="1" stopColor="#0B0B0A" />
           </linearGradient>
           <clipPath id="circle"><circle cx="100" cy="100" r="98" /></clipPath>
         </defs>
@@ -25,7 +25,7 @@ export default function Avatar({ open = 0, state = 'idle', size = 220 }) {
           <ellipse cx="100" cy="88" rx="50" ry="56" fill="#1B1210" />
           {/* shoulders */}
           <path d="M28 200 C34 160 64 146 100 146 C136 146 166 160 172 200 Z" fill="url(#kurta)" />
-          <path d="M86 147 L100 168 L114 147" fill="none" stroke="#e8b04a" strokeWidth="2.5" />
+          <path d="M86 147 L100 168 L114 147" fill="none" stroke="#D4FF3A" strokeWidth="2.5" />
           {/* neck */}
           <path d="M86 128 h28 v22 c-8 6 -20 6 -28 0 z" fill="#b47652" />
           {/* face */}
@@ -35,7 +35,7 @@ export default function Avatar({ open = 0, state = 'idle', size = 220 }) {
           {/* ears + earrings */}
           <ellipse cx="62" cy="98" rx="5" ry="8" fill="#b47652" />
           <ellipse cx="138" cy="98" rx="5" ry="8" fill="#b47652" />
-          <circle cx="62" cy="110" r="2.6" fill="#e8b04a" /><circle cx="138" cy="110" r="2.6" fill="#e8b04a" />
+          <circle cx="62" cy="110" r="2.6" fill="#D4FF3A" /><circle cx="138" cy="110" r="2.6" fill="#D4FF3A" />
           {/* brows */}
           <path d={`M78 ${80 + browLift} q8 -5 16 0`} stroke="#2a1a14" strokeWidth="2.6" fill="none" strokeLinecap="round" />
           <path d={`M106 ${80 + browLift} q8 -5 16 0`} stroke="#2a1a14" strokeWidth="2.6" fill="none" strokeLinecap="round" />

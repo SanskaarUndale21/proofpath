@@ -19,7 +19,7 @@ export default function CredentialPage() {
     setCred(c)
     const packed = await packCredential(c)
     const url = packed.length < 1700 ? `${location.origin}/verify?c=${packed}` : `${location.origin}/verify?id=${encodeURIComponent(c.id)}`
-    setLink(url); setQr(await QRCode.toDataURL(url, { margin: 1, width: 280, color: { dark: '#151A26', light: '#FFFFFF' } }))
+    setLink(url); setQr(await QRCode.toDataURL(url, { margin: 1, width: 280, color: { dark: '#121211', light: '#F9F6EE' } }))
   }
   async function load() { const l = await api.credentials(lid); setList(l); if (l.length) show(l[l.length - 1]) }
   useEffect(() => { load() }, [])

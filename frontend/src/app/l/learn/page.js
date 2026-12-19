@@ -156,8 +156,8 @@ function GitGraph() {
           const m = c.merge && commits.slice(0, i).reverse().find(d => d.br === c.merge)
           return <g key={c.id}>
             {p && <line x1={70 + pi * 56} y1={lane(p.br) * 44 + 26} x2={x} y2={y} stroke="var(--line2)" strokeWidth="2" />}
-            {m && <line x1={70 + commits.indexOf(m) * 56} y1={lane(m.br) * 44 + 26} x2={x} y2={y} stroke="var(--hl)" strokeWidth="2" strokeDasharray="4 3" />}
-            <circle cx={x} cy={y} r="9" fill={c.br === 'main' ? 'var(--ac)' : 'var(--hl)'} />
+            {m && <line x1={70 + commits.indexOf(m) * 56} y1={lane(m.br) * 44 + 26} x2={x} y2={y} stroke="var(--tx)" strokeWidth="2" strokeDasharray="4 3" />}
+            <circle cx={x} cy={y} r="9" fill={c.br === 'main' ? 'var(--ac)' : 'var(--mk)'} stroke="var(--tx)" strokeWidth="1.5" />
           </g>
         })}
       </svg>

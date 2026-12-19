@@ -32,12 +32,12 @@ export function Spark({ points = [], w = 160, h = 40 }) {
   return (
     <svg width={w} height={h}>
       <polyline points={xy.map(p => p.join(',')).join(' ')} fill="none" stroke="var(--ac)" strokeWidth="2" />
-      {xy.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" fill={i === xy.length - 1 ? 'var(--hl)' : 'var(--ac)'} />)}
+      {xy.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" fill={i === xy.length - 1 ? 'var(--mk)' : 'var(--ac)'} stroke="var(--tx)" strokeWidth="1.5" />)}
     </svg>
   )
 }
 
-const COL = { met: 'var(--ok)', gap: 'var(--hl)', unassessed: 'var(--info)', other: 'var(--line2)' }
+const COL = { met: 'var(--ok)', gap: 'var(--warn)', unassessed: 'var(--dim)', other: 'var(--line2)' }
 
 export function SkillGraph({ graph, showAll, onPick, picked }) {
   if (!graph) return null
@@ -68,8 +68,8 @@ export function SkillGraph({ graph, showAll, onPick, picked }) {
             <circle r={picked === n.id ? 17 : 14} fill="var(--s1)" stroke={COL[n.status]} strokeWidth={n.required ? 3 : 1.5}
               strokeDasharray={n.status === 'unassessed' ? '4 3' : undefined} />
             <text textAnchor="middle" y="4" fontSize="11" fontWeight="700" style={{ fill: COL[n.status] }}>{n.have}</text>
-            {order[n.id] && <g transform="translate(12,-14)"><circle r="8" fill="var(--hl)" />
-              <text textAnchor="middle" y="3.5" fontSize="9" fontWeight="700" style={{ fill: 'var(--onhl)' }}>{order[n.id]}</text></g>}
+            {order[n.id] && <g transform="translate(12,-14)"><circle r="8" fill="var(--mk)" stroke="var(--tx)" strokeWidth="1.5" />
+              <text textAnchor="middle" y="3.5" fontSize="9" fontWeight="700" style={{ fill: 'var(--onmk)' }}>{order[n.id]}</text></g>}
             <text textAnchor="middle" y="28" fontSize="10.5">{n.name.length > 18 ? n.name.slice(0, 17) + '…' : n.name}</text>
           </g>
         )
@@ -83,7 +83,7 @@ export function GraphLegend() {
     <div className="legend">
       <span><i style={{ background: COL.met }} />met</span><span><i style={{ background: COL.gap }} />gap</span>
       <span><i style={{ background: COL.unassessed }} />not shown yet</span><span><i style={{ background: COL.other }} />not needed</span>
-      <span><i style={{ background: 'var(--hl)' }} />numbers = learning order</span>
+      <span><i style={{ background: 'var(--mk)' }} />numbers = learning order</span>
     </div>
   )
 }
