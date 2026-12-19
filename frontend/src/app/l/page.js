@@ -40,7 +40,7 @@ export default function Dashboard() {
         </div>
         <div className="card">
           <div className="kicker">Do next</div>
-          <Link className="btn block" href="/l/challenge">⚡ {t('challenge')} <span style={{ opacity: .8 }}>· 10 min</span></Link>
+          <Link className="btn block" href="/l/challenge">⚡ {t('challenge')} <span className="muted" style={{ color: '#0B1220' }}>· 10 min</span></Link>
           <Link className="btn ghost block" style={{ marginTop: 8 }} href="/l/interview">🎙 {t('interview')} · 8 min</Link>
           <div className="row" style={{ marginTop: 8 }}>
             <Link className="btn ghost sm" style={{ flex: 1 }} href="/l/learn">{t('learn')}</Link>
