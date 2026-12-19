@@ -223,6 +223,9 @@ class IvStart(BaseModel):
     learner_id: str
     role_id: str | None = None
     lang: str = "en"
+    persona: str = "meera"
+    length: str = "standard"
+    style: str = "standard"
 
 
 class IvAnswer(BaseModel):
@@ -235,7 +238,8 @@ class IvAnswer(BaseModel):
 def interview_start(b: IvStart):
     L = _learner(b.learner_id)
     role = b.role_id or L["target_role"]
-    return _404(interview.start, b.learner_id, role, b.lang if b.lang in items.LANGS else "en", L["display_name"])
+    return _404(interview.start, b.learner_id, role, b.lang if b.lang in items.LANGS else "en", L["display_name"],
+                b.persona, b.length, b.style)
 
 
 @app.post("/api/interview/{iid}/answer")
@@ -257,12 +261,13 @@ def interview_get(iid: str):
 class Speak(BaseModel):
     text: str = Field(min_length=1, max_length=1500)
     lang: str = "en"
+    persona: str = "meera"
 
 
 @app.post("/api/tts")
 def tts(b: Speak):
     """Avatar voice. 204 = no cloud voice configured; the browser speaks instead."""
-    out = llm.tts(b.text, b.lang)
+    out = llm.tts(b.text, b.lang, b.persona)
     if not out:
         return Response(status_code=204)
     audio, mime = out
