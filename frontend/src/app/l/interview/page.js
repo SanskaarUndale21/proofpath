@@ -6,7 +6,7 @@ import { api } from '@/lib/api'
 import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import Avatar, { PERSONAS } from '@/components/Avatar'
-import { useListener, useSpeaker } from '@/components/voice'
+import { MIC_ERR, pickVoice, unlockAudio, useListener, useSpeaker } from '@/components/voice'
 import Delta from '@/components/Delta'
 import { Icon } from '@/components/ui'
 import { useProctor } from '@/components/proctor'
@@ -66,6 +66,7 @@ function Lobby({ cfg, setCfg, onEnter }) {
           <div className="note">Face checks run on your phone. Video never leaves it and is never scored. Without the camera the interview is marked unverified for employers.</div>
         </div>
       </div>
+      <DeviceCheck persona={cfg.persona} />
       <div className="card">
         <h3 style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Icon n="lock" size={18} /> Interview rules</h3>
         <p className="muted" style={{ margin: '4px 0 8px' }}>To keep results fair for everyone, the room watches for help from outside. Nothing fails you automatically: an employer sees a short integrity note next to your answers.</p>
@@ -76,7 +77,7 @@ function Lobby({ cfg, setCfg, onEnter }) {
           <li><Icon n="face" size={16} /> With the camera on: no face, a second face, or looking away for long is noted.</li>
         </ul>
       </div>
-      <button className="btn block" style={{ marginTop: 12, fontSize: 18 }} onClick={() => { document.documentElement.requestFullscreen?.().catch(() => {}); onEnter() }}>I agree, enter the interview room</button>
+      <button className="btn block" style={{ marginTop: 12, fontSize: 18 }} onClick={() => { unlockAudio(); document.documentElement.requestFullscreen?.().catch(() => {}); onEnter() }}>I agree, enter the interview room</button>
       <div className="note" style={{ marginTop: 8 }}>use headphones for best results, works on 2G with typing mode</div>
     </>
   )
@@ -205,6 +206,7 @@ function Room({ cfg, onDone, onLeave }) {
         <textarea value={mic.text} placeholder={useMic ? (state === 'listening' ? 'Speak now. Your words appear here; edit if needed.' : 'Wait for the question…') : 'Type your answer'}
           onKeyDown={pr.inputProps.onKeyDown} onBeforeInput={pr.inputProps.onBeforeInput}
           onChange={e => { if (!typeAt.current) typeAt.current = Date.now(); pr.inputProps.onInputLen(e.target.value.length); mic.setText(e.target.value) }} />
+        <MicStatus mic={mic} useMic={useMic} speaking={voice.speaking} noVoice={voice.noVoice} />
         {silence > 900 && <div className="autosend"><i style={{ width: Math.min(100, (silence - 900) / (AUTO - 900) * 100) + '%' }} /></div>}
       </div>
 
@@ -308,6 +310,44 @@ function ProctorBar({ pr, cam }) {
       <span className={'pchip ' + face[0]}><Icon n="face" size={13} /> {face[1]}</span>
       <span className={'pchip ' + (focus ? 'warn' : 'ok')}><Icon n="screen" size={13} /> {focus} focus {focus === 1 ? 'change' : 'changes'}</span>
       <span className={'pchip ' + (flags ? 'warn' : 'ok')}><Icon n="alert" size={13} /> {flags} other {flags === 1 ? 'flag' : 'flags'}</span>
+    </div>
+  )
+}
+
+function MicStatus({ mic, useMic, speaking, noVoice }) {
+  if (mic.error) return <div className="micline bad"><Icon n="micoff" size={15} /> {MIC_ERR[mic.error]}</div>
+  if (noVoice) return <div className="micline"><Icon n="cc" size={15} /> This phone has no voice for this language, so read the captions.</div>
+  if (!useMic) return null
+  if (speaking) return <div className="micline"><Icon n="sound" size={15} /> Interviewer is speaking. The mic turns on when they finish.</div>
+  if (!mic.on) return <div className="micline"><Icon n="mic" size={15} /> Mic is off. Tap the mic button to answer by voice.</div>
+  return (
+    <div className={'micline ' + (mic.hearing ? 'ok' : '')}>
+      <span className={'eq' + (mic.hearing ? ' live' : '')}><i /><i /><i /><i /></span>
+      {mic.hearing ? 'Hearing you' : 'Listening. Start speaking.'}{mic.mode === 'server' ? ' Text appears after each pause.' : ''}
+    </div>
+  )
+}
+
+// Lets the learner hear the interviewer and test the mic before entering. Fixes most "nothing works" reports.
+function DeviceCheck({ persona }) {
+  const { lang } = useLang()
+  const voice = useSpeaker(lang, persona), mic = useListener(lang)
+  const [vname, setVname] = useState('')
+  useEffect(() => { pickVoice(lang, persona === 'arjun' ? 'm' : 'f').then(v => setVname(v ? v.name : '')) }, [lang, persona])
+  const sample = { en: 'Hello. Can you hear me clearly?', hi: 'नमस्ते। क्या आप मुझे साफ़ सुन पा रहे हैं?', kn: 'ನಮಸ್ಕಾರ. ನನ್ನ ಧ್ವನಿ ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸುತ್ತಿದೆಯೇ?' }[lang]
+  return (
+    <div className="card">
+      <h3 style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Icon n="sound" size={18} /> Check your sound and mic</h3>
+      <div className="row" style={{ marginTop: 8 }}>
+        <button className="btn ghost sm" disabled={voice.speaking} onClick={() => { unlockAudio(); voice.say(sample) }}><Icon n="play" size={16} /> {voice.speaking ? 'Playing' : 'Play interviewer voice'}</button>
+        {mic.supported ? <button className={'btn sm ' + (mic.on ? '' : 'ghost')} onClick={() => { if (mic.on) mic.stop(); else { mic.reset(); mic.start() } }}>
+          <Icon n={mic.on ? 'micoff' : 'mic'} size={16} /> {mic.on ? 'Stop mic test' : 'Test mic'}</button> : <span className="muted">Voice answers are not supported in this browser. You can type.</span>}
+      </div>
+      <p className="note" style={{ margin: '8px 0 0' }}>{vname ? `Voice: ${vname}` : 'No device voice found for this language; captions will be shown.'}</p>
+      {(mic.on || mic.text || mic.error) && <div style={{ marginTop: 8 }}>
+        <MicStatus mic={mic} useMic speaking={false} />
+        {mic.text && <div className="quote">{mic.text}</div>}
+      </div>}
     </div>
   )
 }

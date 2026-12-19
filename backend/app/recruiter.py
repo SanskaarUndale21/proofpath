@@ -92,7 +92,7 @@ def search(need_text=None, skills=None, languages=None, blind=True, limit=20):
 def candidate(lid):
     """Blind candidate view: proven skills with evidence, growth, credential, interview summary.
     No name, gender, college or marks."""
-    from . import credential, interview
+    from . import claims, credential, interview
     prof = profile.build(lid)
     with db.conn() as c:
         L = c.execute("SELECT lang, target_role FROM learners WHERE id=?", (lid,)).fetchone()
@@ -107,4 +107,6 @@ def candidate(lid):
     return {"learner_id": lid, "languages": sorted({CODE_OF.get(L["lang"], L["lang"]), "English"}),
             "target_role": L["target_role"], "skills": prof["skills"], "history": prof["history"],
             "integrity": prof.get("integrity", {}), "credential_id": credential.latest_id(lid), "interview": talk,
-            "proctor": proctor}
+            "proctor": proctor, "projects": claims.blind_projects(lid),
+            "claims": [{"skill": c["skill"], "claimed_level": c["claimed_level"], "proven_level": c["proven_level"], "status": c["status"]}
+                       for c in claims.claims_status(lid)]}

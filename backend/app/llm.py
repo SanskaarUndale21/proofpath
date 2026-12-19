@@ -59,8 +59,16 @@ import struct
 VOICE = {"meera": ("nova", "Kore"), "kavya": ("shimmer", "Aoede"), "arjun": ("onyx", "Charon")}
 
 
+_tts_off_until = 0.0
+
+
 def tts(text: str, lang: str, persona: str = "meera") -> tuple[bytes, str] | None:
-    """Returns (audio bytes, mime) or None (frontend then uses the browser's own voice)."""
+    """Returns (audio bytes, mime) or None (frontend then uses the device's own voice).
+    After a quota or server error the cloud voice is skipped for a while so the room never waits on it."""
+    global _tts_off_until
+    import time
+    if time.time() < _tts_off_until:
+        return None
     try:
         if config.OPENAI_API_KEY and config.LLM_PROVIDER == "openai":
             r = httpx.post("https://api.openai.com/v1/audio/speech",
@@ -75,13 +83,35 @@ def tts(text: str, lang: str, persona: str = "meera") -> tuple[bytes, str] | Non
             body = {"contents": [{"parts": [{"text": "Say warmly and clearly, like a friendly interviewer: " + text[:1500]}]}],
                     "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                         "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE.get(persona, VOICE["meera"])[1] if persona != "meera" else config.GEMINI_VOICE}}}}}
-            r = httpx.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=TIMEOUT)
+            r = httpx.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=8)
+            if r.status_code == 429 or r.status_code >= 500:
+                _tts_off_until = time.time() + 60
             r.raise_for_status()
             pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
             return _wav(pcm), "audio/wav"
     except Exception:
         return None
     return None
+
+
+def stt(audio_b64: str, mime: str, lang: str) -> str | None:
+    """Transcribe a short answer clip with Gemini. Returns None when no key or on failure."""
+    if not config.GEMINI_API_KEY:
+        return None
+    name = {"en": "English (Indian accent)", "hi": "Hindi (may mix English)", "kn": "Kannada (may mix English)"}.get(lang, "the spoken language")
+    body = {"contents": [{"parts": [
+        {"text": f"Transcribe this interview answer spoken in {name}. Write exactly what was said in the original script, "
+                 "no translation, no commentary. If there is no speech, return an empty string."},
+        {"inlineData": {"mimeType": mime.split(";")[0], "data": audio_b64}}]}],
+        "generationConfig": {"temperature": 0}}
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODEL}:generateContent"
+        r = httpx.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=TIMEOUT)
+        r.raise_for_status()
+        parts = r.json()["candidates"][0]["content"].get("parts", [])
+        return " ".join(p.get("text", "") for p in parts).strip().strip('"')
+    except Exception:
+        return None
 
 
 def _wav(pcm: bytes, rate=24000) -> bytes:

@@ -81,8 +81,12 @@ export function useProctor({ active, videoRef, camera }) {
       if (document.hidden) { hiddenAt = Date.now(); bump('tab_hidden'); setLocked('hidden') }
       else if (hiddenAt) { bump('hidden_s', Math.round((Date.now() - hiddenAt) / 1000), null); hiddenAt = 0 }
     }
-    const onBlur = () => { if (!document.hidden) { blurAt = Date.now(); bump('blur') } }
-    const onFocus = () => { if (blurAt) { bump('blur_s', Math.round((Date.now() - blurAt) / 1000), null); blurAt = 0 } }
+    const onBlur = () => { if (!document.hidden) blurAt = Date.now() }
+    const onFocus = () => {
+      if (!blurAt) return
+      const ms = Date.now() - blurAt; blurAt = 0
+      if (ms > 1500) { bump('blur_s', Math.round(ms / 1000), null); bump('blur') }   // brief blips (permission prompts) are ignored
+    }
     const onFs = () => { if (!document.fullscreenElement && document.fullscreenEnabled) { bump('fs_exits'); setLocked('fullscreen') } }
     const block = k => e => { e.preventDefault(); bump(k) }
     const onPaste = block('paste_blocked'), onCopy = block('copy_blocked'), onCut = block('copy_blocked')
@@ -126,7 +130,7 @@ export function useProctor({ active, videoRef, camera }) {
       if (detect && v && v.readyState >= 2) {
         try {
           const fs = await detect(v)
-          if (fs.length === 0) { noFace += 0.5; if (noFace >= 1) { c.current.no_face_s += 0.5; setFace('none'); if (noFace === 3) bump('no_face_s', 0, 'no_face') } }
+          if (fs.length === 0) { noFace += 0.5; if (noFace >= 5) { c.current.no_face_s += 0.5; setFace('none'); if (noFace === 5) bump('no_face_s', 0, 'no_face') } }   // 5 s grace: low light, a glance away
           else { noFace = 0 }
           if (fs.length > 1) { if (!multiOn) { multiOn = true; bump('multi_face') } setFace('multi') } else multiOn = false
           if (fs.length === 1) {

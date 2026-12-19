@@ -1,119 +1,238 @@
 'use client'
-// Voice: interviewer speech (cloud TTS with audio-driven lip sync, else browser voice) + speech recognition.
-import { useEffect, useRef, useState } from 'react'
+// Voice for the interview room.
+// Speaker: the device's own voices are primary (fast, free, offline; Edge and Android ship natural Indian voices).
+//   Cloud voice is used only while the server has quota, and switches itself off on failure.
+//   Text is spoken sentence by sentence with a watchdog, because Chrome can stop long utterances without firing onend.
+// Listener: Web Speech recognition where available (Chrome, Edge, Safari); otherwise record and transcribe on the server.
+//   Each recognition session is a fresh object so a late 'end' from an old session can never kill the new one.
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '@/lib/api'
 import { SPEECH_LANG } from '@/lib/i18n'
 
-let ctx
+let ctx = null
 const audioCtx = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)())
-const MALE = /(male|ravi|hemant|prabhat|madhur|rishi|david|mark|guy|daniel|george|james)/i
-const FEMALE = /(female|heera|kalpana|swara|neerja|veena|lekha|sapna|zira|aria|samantha|google)/i
+let cloudOffUntil = 0
 
-function pickVoice(lang, gender) {
-  const vs = window.speechSynthesis?.getVoices() || []
-  const want = SPEECH_LANG[lang]
-  const pool = [vs.filter(v => v.lang === want), vs.filter(v => v.lang?.startsWith(lang)),
-    lang !== 'en' ? vs.filter(v => v.lang === 'hi-IN') : [], vs.filter(v => v.lang === 'en-IN'), vs.filter(v => v.lang?.startsWith('en'))]
-    .find(p => p.length) || []
-  const rx = gender === 'm' ? MALE : FEMALE
-  return pool.find(v => rx.test(v.name)) || pool[0]
+// Call from a click handler (a user gesture) before the room opens, or the first question plays silently.
+export function unlockAudio() {
+  try {
+    const ac = audioCtx(); ac.resume()
+    const b = ac.createBuffer(1, 1, 22050), s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0)
+  } catch { /* no web audio */ }
+  try {
+    const u = new SpeechSynthesisUtterance(' '); u.volume = 0; window.speechSynthesis?.speak(u)
+  } catch { /* no speech synthesis */ }
+}
+
+const sentences = text => (text.match(/[^.!?।]+[.!?।]*\s*/g) || [text]).map(s => s.trim()).filter(Boolean)
+  .reduce((acc, s) => { if (acc.length && acc[acc.length - 1].length < 40) acc[acc.length - 1] += ' ' + s; else acc.push(s); return acc }, [])
+
+function loadVoices() {
+  return new Promise(res => {
+    const ss = window.speechSynthesis; if (!ss) return res([])
+    const v = ss.getVoices(); if (v.length) return res(v)
+    const done = () => res(ss.getVoices())
+    ss.addEventListener?.('voiceschanged', done, { once: true }); setTimeout(done, 1500)
+  })
+}
+
+const MALE = /(male|ravi|hemant|prabhat|madhur|rishi|gagan|david|mark|guy|daniel|george|james|arjun|kumar)/i
+const FEMALE = /(female|heera|kalpana|swara|neerja|veena|lekha|sapna|zira|aria|samantha|jenny|sonia)/i
+// Best voice for a language: exact locale, then natural/neural voices, then Google, then gender.
+export async function pickVoice(lang, gender) {
+  const vs = await loadVoices(), want = SPEECH_LANG[lang], base = want.split('-')[0]
+  let best = null, top = -1
+  for (const v of vs) {
+    const l = (v.lang || '').replace('_', '-')
+    let s = l === want ? 100 : l.startsWith(base) ? 70 : lang === 'en' && l.startsWith('en') ? (l === 'en-GB' ? 45 : 40) : -1
+    if (s < 0) continue
+    if (/natural|neural|online|premium|enhanced/i.test(v.name)) s += 40
+    if (/google/i.test(v.name)) s += 20
+    if ((gender === 'm' ? MALE : FEMALE).test(v.name)) s += 15
+    else if ((gender === 'm' ? FEMALE : MALE).test(v.name)) s -= 10
+    if (/compact|espeak/i.test(v.name)) s -= 30
+    if (s > top) { top = s; best = v }
+  }
+  return best
 }
 
 export function useSpeaker(lang, persona = 'meera') {
-  const [open, setOpen] = useState(0)
-  const [wide, setWide] = useState(.5)
-  const [speaking, setSpeaking] = useState(false)
-  const raf = useRef(0), cur = useRef(null)
-  useEffect(() => () => { cancelAnimationFrame(raf.current); window.speechSynthesis?.cancel(); cur.current?.pause?.() }, [])
+  const [open, setOpen] = useState(0), [wide, setWide] = useState(.5), [speaking, setSpeaking] = useState(false)
+  const [noVoice, setNoVoice] = useState(false)
+  const raf = useRef(0), src = useRef(null), stopped = useRef(false)
   const gender = persona === 'arjun' ? 'm' : 'f'
+  useEffect(() => () => { cancelAnimationFrame(raf.current); window.speechSynthesis?.cancel(); try { src.current?.stop() } catch { } }, [])
 
-  async function speak(text) {
-    setSpeaking(true)
-    try {
-      const res = await api.tts({ text, lang, persona })
-      if (res.status === 200) {
-        const url = URL.createObjectURL(await res.blob())
-        const a = new Audio(url); cur.current = a
-        const ac = audioCtx(); await ac.resume()
-        const s = ac.createMediaElementSource(a)
-        const an = ac.createAnalyser(); an.fftSize = 1024
-        s.connect(an); an.connect(ac.destination)
-        const td = new Uint8Array(an.fftSize), fd = new Uint8Array(an.frequencyBinCount)
-        let sm = 0
-        const tick = () => {
-          an.getByteTimeDomainData(td); an.getByteFrequencyData(fd)
-          let e = 0; for (const v of td) e += ((v - 128) / 128) ** 2
-          const lvl = Math.min(1, Math.sqrt(e / td.length) * 5.5)
-          sm = sm * .45 + lvl * .55
-          let lo = 0, hi = 0
-          for (let i = 2; i < 40; i++) lo += fd[i]
-          for (let i = 40; i < 160; i++) hi += fd[i]
-          setOpen(sm); setWide(Math.min(1, (hi / 120) / ((lo / 38) + 1) * 1.6))
-          raf.current = requestAnimationFrame(tick)
-        }
-        tick()
-        await new Promise(r => { a.onended = r; a.onerror = r; a.play().catch(r) })
-        return
-      }
-    } catch { /* fall back to browser voice */ }
-    await new Promise(resolve => {
-      if (!window.speechSynthesis) return setTimeout(resolve, Math.min(9000, text.length * 55))
-      const u = new SpeechSynthesisUtterance(text)
-      const v = pickVoice(lang, gender); if (v) u.voice = v
-      u.lang = v?.lang || SPEECH_LANG[lang]; u.rate = .97; u.pitch = gender === 'm' ? .85 : 1.05
-      let t0 = performance.now(), wordAt = 0
-      const tick = () => {
-        const t = (performance.now() - t0) / 1000
-        const env = wordAt ? Math.max(.25, 1 - (performance.now() - wordAt) / 1000 * 1.4) : 1
-        setOpen(env * (.2 + .6 * Math.abs(Math.sin(t * 10.5)) * (.6 + .4 * Math.sin(t * 2.7))))
-        setWide(.5 + .3 * Math.sin(t * 3.3))
-        raf.current = requestAnimationFrame(tick)
-      }
-      u.onstart = () => { t0 = performance.now(); tick() }
-      u.onboundary = () => { wordAt = performance.now() }
-      u.onend = u.onerror = resolve
-      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u)
-    })
+  async function cloud(parts) {
+    if (Date.now() < cloudOffUntil) return false
+    const ac = audioCtx(); await ac.resume()
+    const fetchOne = async t => {
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 7000)
+      try {
+        const r = await api.tts({ text: t, lang, persona }, ctl.signal)
+        if (r.status !== 200) throw new Error('no cloud voice')
+        return await ac.decodeAudioData(await r.arrayBuffer())
+      } finally { clearTimeout(to) }
+    }
+    const jobs = parts.map(fetchOne)   // fetch all sentences at once, play in order
+    let first
+    try { first = await jobs[0] } catch { cloudOffUntil = Date.now() + 120000; jobs.forEach(j => j.catch(() => {})); return false }
+    const an = ac.createAnalyser(); an.fftSize = 1024; an.connect(ac.destination)
+    const td = new Uint8Array(an.fftSize), fd = new Uint8Array(an.frequencyBinCount)
+    let sm = 0
+    const tick = () => {
+      an.getByteTimeDomainData(td); an.getByteFrequencyData(fd)
+      let e = 0; for (const v of td) e += ((v - 128) / 128) ** 2
+      sm = sm * .45 + Math.min(1, Math.sqrt(e / td.length) * 5.5) * .55
+      let lo = 0, hi = 0; for (let i = 2; i < 40; i++) lo += fd[i]; for (let i = 40; i < 160; i++) hi += fd[i]
+      setOpen(sm); setWide(Math.min(1, (hi / 120) / ((lo / 38) + 1) * 1.6))
+      raf.current = requestAnimationFrame(tick)
+    }
+    tick()
+    for (let i = 0; i < jobs.length && !stopped.current; i++) {
+      let buf
+      try { buf = i === 0 ? first : await jobs[i] } catch { cloudOffUntil = Date.now() + 120000; await device(parts.slice(i)); break }
+      await new Promise(res => { const s = ac.createBufferSource(); s.buffer = buf; s.connect(an); s.onended = res; src.current = s; s.start() })
+    }
+    return true
   }
-  async function say(text) {
-    try { await speak(text) } finally { cancelAnimationFrame(raf.current); setOpen(0); setSpeaking(false) }
+
+  async function device(parts) {
+    const ss = window.speechSynthesis
+    const v = await pickVoice(lang, gender)
+    if (!ss || (!v && lang !== 'en')) { setNoVoice(true); await new Promise(r => setTimeout(r, Math.min(9000, parts.join(' ').length * 60))); return }
+    let wordAt = 0, t0 = performance.now()
+    const tick = () => {
+      const t = (performance.now() - t0) / 1000
+      const env = wordAt ? Math.max(.25, 1 - (performance.now() - wordAt) / 1000 * 1.4) : 1
+      setOpen(env * (.2 + .6 * Math.abs(Math.sin(t * 10.5)) * (.6 + .4 * Math.sin(t * 2.7)))); setWide(.5 + .3 * Math.sin(t * 3.3))
+      raf.current = requestAnimationFrame(tick)
+    }
+    tick()
+    for (const p of parts) {
+      if (stopped.current) break
+      await new Promise(resolve => {
+        const u = new SpeechSynthesisUtterance(p)
+        if (v) u.voice = v
+        u.lang = v?.lang || SPEECH_LANG[lang]; u.rate = lang === 'en' ? 1 : .95; u.pitch = gender === 'm' ? .9 : 1.05
+        const guard = setTimeout(resolve, 2500 + p.length * 95)   // watchdog: never hang the room
+        u.onboundary = () => { wordAt = performance.now() }
+        u.onend = u.onerror = () => { clearTimeout(guard); resolve() }
+        ss.speak(u)
+      })
+    }
   }
-  const stop = () => { window.speechSynthesis?.cancel(); cur.current?.pause?.(); cancelAnimationFrame(raf.current); setOpen(0); setSpeaking(false) }
-  return { say, stop, open, wide, speaking }
+
+  const say = useCallback(async text => {
+    stopped.current = false; setSpeaking(true)
+    window.speechSynthesis?.cancel()
+    const parts = sentences(text)
+    try { if (!(await cloud(parts))) await device(parts) }
+    catch { /* never block the interview on audio */ }
+    finally { cancelAnimationFrame(raf.current); setOpen(0); setSpeaking(false) }
+  }, [lang, persona])
+  const stop = () => { stopped.current = true; window.speechSynthesis?.cancel(); try { src.current?.stop() } catch { } cancelAnimationFrame(raf.current); setOpen(0); setSpeaking(false) }
+  return { say, stop, open, wide, speaking, noVoice }
 }
 
+const blobToB64 = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(b) })
+
 export function useListener(lang) {
-  const [SR, setSR] = useState(null)
-  useEffect(() => { const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (R) setSR(() => R) }, [])
-  const [text, setText] = useState('')
-  const [on, setOn] = useState(false)
-  const [lastAt, setLastAt] = useState(0)
-  const [firstAt, setFirstAt] = useState(0)
-  const rec = useRef(null), base = useRef(''), want = useRef(false), textRef = useRef('')
-  useEffect(() => { textRef.current = text }, [text])
-  function start() {
-    if (!SR || want.current) return
-    want.current = true
-    const r = new SR(); r.lang = SPEECH_LANG[lang]; r.interimResults = true; r.continuous = true
+  const [mode, setMode] = useState(null)          // 'browser' | 'server' | null (no mic support)
+  const [text, setTextS] = useState(''), [on, setOn] = useState(false), [hearing, setHearing] = useState(false)
+  const [lastAt, setLastAt] = useState(0), [firstAt, setFirstAt] = useState(0), [error, setError] = useState(null), [level, setLevel] = useState(0)
+  const textRef = useRef(''), want = useRef(false), rec = useRef(null), base = useRef(''), sess = useRef(0)
+  const media = useRef(null), mr = useRef(null), vad = useRef(0)
+
+  useEffect(() => {
+    const R = window.SpeechRecognition || window.webkitSpeechRecognition
+    setMode(R ? 'browser' : (window.MediaRecorder && navigator.mediaDevices?.getUserMedia) ? 'server' : null)
+  }, [])
+  const setText = t => { textRef.current = t; setTextS(t) }
+
+  function startBrowser() {
+    const R = window.SpeechRecognition || window.webkitSpeechRecognition
+    const id = ++sess.current
+    const r = new R(); r.lang = SPEECH_LANG[lang]; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1
     base.current = textRef.current ? textRef.current + ' ' : ''
+    r.onsoundstart = r.onspeechstart = () => { if (id === sess.current) setHearing(true) }
+    r.onspeechend = () => { if (id === sess.current) setHearing(false) }
     r.onresult = e => {
+      if (id !== sess.current) return
       let fin = '', mid = ''
       for (const res of e.results) (res.isFinal ? (fin += res[0].transcript + ' ') : (mid += res[0].transcript))
-      const now = Date.now()
-      setFirstAt(f => f || now); setLastAt(now)
-      setText((base.current + fin + mid).trim())
+      const now = Date.now(); setFirstAt(f => f || now); setLastAt(now); setHearing(true)
+      setText((base.current + fin + mid).replace(/\s+/g, ' ').trim())
     }
-    // Chrome ends recognition after silence; restart while the mic should stay on, keeping what was said
+    r.onerror = e => {
+      if (id !== sess.current) return
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { want.current = false; setError('blocked'); setOn(false) }
+      else if (e.error === 'audio-capture') { want.current = false; setError('nomic'); setOn(false) }
+      else if (e.error === 'network' || e.error === 'language-not-supported') { setMode('server'); sess.current++; setTimeout(() => want.current && startServer(), 100) }
+      // 'no-speech' and 'aborted' are normal: onend restarts
+    }
     r.onend = () => {
-      if (!want.current) return setOn(false)
-      base.current = textRef.current ? textRef.current + ' ' : ''
-      try { r.start() } catch { want.current = false; setOn(false) }
+      if (id !== sess.current) return             // a stale session: ignore
+      setHearing(false)
+      if (want.current) setTimeout(() => { if (want.current && id === sess.current) startBrowser() }, 250)
+      else setOn(false)
     }
-    r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { want.current = false; setOn(false) } }
-    rec.current = r; r.start(); setOn(true)
+    rec.current = r
+    try { r.start(); setOn(true); setError(null) } catch { setTimeout(() => want.current && id === sess.current && startBrowser(), 400) }
   }
-  const stop = () => { want.current = false; rec.current?.stop(); setOn(false) }
-  const reset = () => { setText(''); textRef.current = ''; setFirstAt(0); setLastAt(0); base.current = '' }
-  useEffect(() => () => { want.current = false; rec.current?.abort?.() }, [])
-  return { supported: !!SR, text, setText, on, start, stop, reset, lastAt, firstAt }
+
+  // Server mode: record, detect pauses by loudness, send each phrase for transcription.
+  async function startServer() {
+    const id = ++sess.current
+    try {
+      media.current ||= await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+    } catch (e) { want.current = false; setError(e.name === 'NotFoundError' ? 'nomic' : 'blocked'); setOn(false); return }
+    const ac = audioCtx(); await ac.resume()
+    const srcN = ac.createMediaStreamSource(media.current), an = ac.createAnalyser(); an.fftSize = 512; srcN.connect(an)
+    const td = new Uint8Array(an.fftSize)
+    const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported?.(m)) || ''
+    let chunks = [], spoke = false, quietSince = 0
+    const begin = () => { chunks = []; spoke = false; const m = new MediaRecorder(media.current, mime ? { mimeType: mime } : {}); m.ondataavailable = e => e.data.size && chunks.push(e.data); m.onstop = flush; mr.current = m; m.start(250) }
+    const flush = async () => {
+      const blob = new Blob(chunks, { type: mr.current?.mimeType || mime || 'audio/webm' })
+      if (spoke && blob.size > 2000) {
+        try {
+          const { text: t } = await api.stt({ audio_b64: await blobToB64(blob), mime: blob.type, lang })
+          if (t) { const now = Date.now(); setFirstAt(f => f || now); setLastAt(now); setText(((textRef.current ? textRef.current + ' ' : '') + t).trim()) }
+        } catch { setError('server') }
+      }
+      if (want.current && id === sess.current) begin()
+    }
+    const loop = () => {
+      if (id !== sess.current) return
+      an.getByteTimeDomainData(td); let e = 0; for (const v of td) e += ((v - 128) / 128) ** 2
+      const lvl = Math.min(1, Math.sqrt(e / td.length) * 6); setLevel(lvl)
+      const now = Date.now()
+      if (lvl > .08) { spoke = true; quietSince = 0; setHearing(true); setLastAt(now) }
+      else { setHearing(false); if (spoke && !quietSince) quietSince = now; if (spoke && quietSince && now - quietSince > 1400 && mr.current?.state === 'recording') { quietSince = 0; mr.current.stop() } }
+      vad.current = requestAnimationFrame(loop)
+    }
+    begin(); loop(); setOn(true); setError(null)
+  }
+
+  function start() {
+    if (!mode || want.current) return
+    want.current = true
+    mode === 'browser' ? startBrowser() : startServer()
+  }
+  function stop() {
+    want.current = false; sess.current++
+    try { rec.current?.abort() } catch { }
+    if (mr.current?.state === 'recording') mr.current.stop()
+    cancelAnimationFrame(vad.current); setOn(false); setHearing(false); setLevel(0)
+  }
+  const reset = () => { setText(''); setFirstAt(0); setLastAt(0); base.current = '' }
+  useEffect(() => () => { want.current = false; sess.current++; try { rec.current?.abort() } catch { } cancelAnimationFrame(vad.current); media.current?.getTracks().forEach(t => t.stop()) }, [])
+  return { supported: !!mode, mode, text, setText, on, start, stop, reset, lastAt, firstAt, error, hearing, level }
+}
+
+export const MIC_ERR = {
+  blocked: 'Microphone is blocked. Tap the lock icon in the address bar, allow the microphone, then tap the mic button again. Or type your answer.',
+  nomic: 'No microphone found. Plug one in or type your answer.',
+  server: 'Could not turn speech into text just now. Try again or type your answer.',
 }

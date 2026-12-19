@@ -7,12 +7,12 @@ export const store = {
   del: k => localStorage.removeItem('pp_' + k),
 }
 
-async function req(method, path, body, raw) {
+async function req(method, path, body, raw, signal) {
   const tok = store.get('token')
   const headers = {}
   if (body) headers['Content-Type'] = 'application/json'
   if (tok) headers.Authorization = 'Bearer ' + tok
-  const res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
+  const res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined, signal })
   if (raw) return res
   if (!res.ok) {
     let msg = res.statusText
@@ -41,7 +41,13 @@ export const api = {
   ivStart: b => req('POST', '/interview/start', b),
   ivAnswer: (id, b) => req('POST', `/interview/${id}/answer`, b),
   ivFinish: id => req('POST', `/interview/${id}/finish`),
-  tts: b => req('POST', '/tts', b, true),
+  tts: (b, signal) => req('POST', '/tts', b, true, signal),
+  stt: b => req('POST', '/stt', b),
+  resume: (lid, b) => req('POST', `/learners/${lid}/resume`, b),
+  claims: lid => req('GET', `/learners/${lid}/claims`),
+  addProject: (lid, b) => req('POST', `/learners/${lid}/projects`, b),
+  defenseStart: pid => req('POST', `/projects/${pid}/defense/start`),
+  defenseAnswer: (pid, answers) => req('POST', `/projects/${pid}/defense/answer`, { answers }),
   labs: () => req('GET', '/labs'),
   trace: (id, params = {}) => req('GET', `/labs/trace/${id}?` + new URLSearchParams(params)),
   gap: (id, role) => req('GET', `/learners/${id}/gap${role ? `?role=${role}` : ''}`),
