@@ -82,6 +82,7 @@ class Profile(BaseModel):
     skills: list[SkillLevel]
     history: list[HistoryPoint] = []
     integrity: dict = {}
+    delta: dict | None = None
 
 
 # ---------- assessment ----------
@@ -89,6 +90,7 @@ class StartReq(BaseModel):
     learner_id: str
     role_id: str
     lang: Lang = "en"
+    skills: list[str] | None = None  # re-prove mode: short check on these skills
 
 
 class Item(BaseModel):
@@ -191,6 +193,8 @@ class RoadmapItem(BaseModel):
     language: str
     data_use: str
     why: str
+    done: bool = False
+    requested_by: str | None = None
 
 
 class Week(BaseModel):

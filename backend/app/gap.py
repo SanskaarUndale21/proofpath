@@ -28,7 +28,7 @@ def _row(sid, have, need, prereq_of=None, levels=None):
             "status": status, "prereq_of": prereq_of or []}
 
 
-def roadmap(gap: dict, lang="en", weekly_hours=6, connectivity="patchy") -> dict:
+def roadmap(gap: dict, lang="en", weekly_hours=6, connectivity="patchy", priority=None, done=None) -> dict:
     """Greedy packer. TODO(P3): topological sort, multi-level steps, smarter fallbacks."""
     pref = LANG_NAME.get(lang, "English")
     low_data = connectivity != "stable"
@@ -42,8 +42,17 @@ def roadmap(gap: dict, lang="en", weekly_hours=6, connectivity="patchy") -> dict
             depth[s] = 1 + max((dep(p) for p in sk[s]["prereqs"]), default=-1)
         return depth[s]
 
+    priority = priority or {}  # {skill_id: org} asked by recruiters
+    done = done or set()
+    rows = {r["skill_id"]: r for r in gap["rows"]}
+    for sid, org in priority.items():  # recruiter asks first; stretch one level if already met
+        r = rows.get(sid)
+        have = r["have"] if r else 0
+        top = max(r["need"] if r else 1, min(4, have + 1)) if not r or r["status"] == "met" else r["need"]
+        for lvl in range(have + 1, top + 1):
+            queue.append((sid, lvl))
     for r in sorted(gap["rows"], key=lambda r: dep(r["skill_id"])):  # prerequisites first
-        if r["status"] == "met":
+        if r["status"] == "met" or r["skill_id"] in priority:
             continue
         for lvl in range(r["have"] + 1, r["need"] + 1):
             queue.append((r["skill_id"], lvl))
@@ -63,6 +72,9 @@ def roadmap(gap: dict, lang="en", weekly_hours=6, connectivity="patchy") -> dict
             item = {"resource_id": "practice", "title": f"Practice task: {data.skills()[sid]['name']} level {lvl}",
                     "skill_id": sid, "minutes": 60, "language": pref, "data_use": "low",
                     "why": "No free resource in kit, use ProofPath practice task"}
+        item["done"] = item["resource_id"] in done
+        if sid in priority:
+            item["requested_by"] = priority[sid]
         if cur["items"] and cur["minutes"] + item["minutes"] > budget:
             weeks.append(cur)
             cur = {"week": len(weeks) + 1, "minutes": 0, "items": [], "checkpoint": ""}

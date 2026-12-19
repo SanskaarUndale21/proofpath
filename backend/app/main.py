@@ -9,8 +9,8 @@ from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import (assess, auth, config, credential, data, db, fairness, feedback, gap, interview, items, labs, llm,
-               profile, recruiter, scorer)
+from . import (assess, auth, config, credential, data, db, fairness, feedback, gap, interview, items, journey, labs,
+               llm, profile, recruiter, scorer)
 from .schemas import (Answer, AnswerResp, Gap, LearnerSummary, Meta, NewLearner, Profile, Roadmap, Search,
                       SearchResp, StartReq, StartResp, Task, TaskAnswer, TaskScore, VerifyReq, VerifyResp)
 
@@ -185,7 +185,8 @@ def get_graph(lid: str, role: str | None = None):
 @app.post("/api/assess/start", response_model=StartResp)
 def assess_start(b: StartReq):
     _learner(b.learner_id)
-    return _404(assess.start, b.learner_id, b.role_id, b.lang)
+    before = profile.levels(b.learner_id) if b.skills else None
+    return _404(assess.start, b.learner_id, b.role_id, b.lang, b.skills, before)
 
 
 @app.post("/api/assess/{sid}/answer", response_model=AnswerResp)
@@ -211,11 +212,16 @@ def assess_task(sid: str, b: TaskAnswer):
 @app.post("/api/assess/{sid}/finish", response_model=Profile)
 def assess_finish(sid: str):
     row, state = _404(assess.session, sid)
+    lid = row["learner_id"]
     if row["status"] != "done":
-        profile.evidence_from_session(row["learner_id"], state)
+        snap = journey.snapshot(lid)
+        profile.evidence_from_session(lid, state)
         state["current"] = None
+        state["delta"] = journey.delta(lid, snap)
         assess._save(sid, state, status="done")
-    return profile.build(row["learner_id"])
+    out = profile.build(lid)
+    out["delta"] = state.get("delta")
+    return out
 
 
 # ---------- AI interview ----------
@@ -249,8 +255,13 @@ def interview_answer(iid: str, b: IvAnswer):
 
 @app.post("/api/interview/{iid}/finish")
 def interview_finish(iid: str):
+    row, st = _404(interview._load, iid)
+    snap = journey.snapshot(row["learner_id"]) if row["status"] != "done" else None
     _404(interview.finish, iid)
-    return _404(interview.transcript, iid)
+    out = _404(interview.transcript, iid)
+    if snap:
+        out["delta"] = journey.delta(row["learner_id"], snap)
+    return out
 
 
 @app.get("/api/interview/{iid}")
@@ -300,8 +311,43 @@ def get_gap(lid: str, role: str | None = None):
 @app.get("/api/learners/{lid}/roadmap", response_model=Roadmap)
 def get_roadmap(lid: str, role: str | None = None):
     L = _learner(lid)
-    g = get_gap(lid, role)
-    return gap.roadmap(g, L["lang"], L["weekly_hours"] or 6, L["connectivity"] or "patchy")
+    if role and role != L["target_role"]:
+        g = get_gap(lid, role)
+        return gap.roadmap(g, L["lang"], L["weekly_hours"] or 6, L["connectivity"] or "patchy")
+    return journey.plan(lid, L)[1]  # includes recruiter asks + finished lessons
+
+
+# ---------- journey (Home, Skill sheet, progress) ----------
+def _owner(lid, u):
+    if u["role"] != "learner" or u["learner_id"] != lid:
+        raise HTTPException(403, "not your profile")
+
+
+@app.get("/api/learners/{lid}/home")
+def get_home(lid: str, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    return _404(journey.home, lid)
+
+
+@app.get("/api/learners/{lid}/skills/{sid}")
+def get_skill(lid: str, sid: str):
+    _learner(lid)
+    return _404(journey.skill, lid, sid)
+
+
+class Progress(BaseModel):
+    kind: str
+    ref: str | None = None
+    skill_id: str | None = None
+    minutes: int = 0
+
+
+@app.post("/api/learners/{lid}/progress")
+def post_progress(lid: str, b: Progress, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    if b.skill_id and b.skill_id not in data.skills():
+        raise HTTPException(400, "unknown skill")
+    return _404(journey.record, lid, b.kind, b.ref, b.skill_id, b.minutes)
 
 
 # ---------- credentials ----------
@@ -394,6 +440,66 @@ def shortlist_add(lid: str, u=Depends(auth.require("recruiter"))):
     _learner(lid)
     with db.conn() as c:
         c.execute("INSERT INTO shortlist(recruiter_id,learner_id,created_at) VALUES(?,?,?)", (u["id"], lid, db.now()))
+    return {"ok": True}
+
+
+STAGES = ("shortlisted", "interview", "hired", "not_now")
+
+
+class Stage(BaseModel):
+    learner_id: str
+    stage: str
+    reasons: list[str] = []
+    note: str = ""
+    query: str = ""
+
+
+@app.get("/api/recruiter/pipeline")
+def pipeline_list(u=Depends(auth.require("recruiter"))):
+    with db.conn() as c:
+        rows = [dict(r) for r in c.execute("SELECT learner_id, stage, query, updated_at FROM pipeline WHERE recruiter_id=? "
+                                           "ORDER BY updated_at DESC", (u["id"],))]
+    out = []
+    for r in rows:
+        lv = profile.levels(r["learner_id"])
+        top = sorted(lv.items(), key=lambda x: -x[1])[:3]
+        out.append({**r, "top": [{"skill_id": s, "skill": data.skills()[s]["name"], "level": v} for s, v in top],
+                    "credential_id": credential.latest_id(r["learner_id"])})
+    return out
+
+
+@app.post("/api/recruiter/pipeline")
+def pipeline_move(b: Stage, u=Depends(auth.require("recruiter"))):
+    if b.stage not in STAGES:
+        raise HTTPException(400, "bad stage")
+    _learner(b.learner_id)
+    with db.conn() as c:
+        ex = c.execute("SELECT id FROM pipeline WHERE recruiter_id=? AND learner_id=?", (u["id"], b.learner_id)).fetchone()
+        if ex:
+            c.execute("UPDATE pipeline SET stage=?, updated_at=? WHERE id=?", (b.stage, db.now(), ex["id"]))
+        else:
+            c.execute("INSERT INTO pipeline(recruiter_id,learner_id,stage,query,updated_at) VALUES(?,?,?,?,?)",
+                      (u["id"], b.learner_id, b.stage, b.query[:300], db.now()))
+    feedback.give(b.learner_id, u, b.stage, b.reasons, b.note)  # the learner sees the decision + reason skills
+    return {"ok": True, "stage": b.stage}
+
+
+class SavedSearch(BaseModel):
+    need_text: str = Field(min_length=3, max_length=300)
+
+
+@app.get("/api/recruiter/searches")
+def searches(u=Depends(auth.require("recruiter"))):
+    with db.conn() as c:
+        return [dict(r) for r in c.execute("SELECT id, need_text, created_at FROM saved_searches WHERE recruiter_id=? "
+                                           "ORDER BY created_at DESC", (u["id"],))]
+
+
+@app.post("/api/recruiter/searches")
+def search_save(b: SavedSearch, u=Depends(auth.require("recruiter"))):
+    with db.conn() as c:
+        if not c.execute("SELECT id FROM saved_searches WHERE recruiter_id=? AND need_text=?", (u["id"], b.need_text)).fetchone():
+            c.execute("INSERT INTO saved_searches(recruiter_id,need_text,created_at) VALUES(?,?,?)", (u["id"], b.need_text, db.now()))
     return {"ok": True}
 
 

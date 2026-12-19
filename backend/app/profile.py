@@ -28,12 +28,22 @@ def evidence_from_session(learner_id, state):
         detail = (f"{n_ok} of {len(v['resp'])} adaptive items correct, ability {v['theta']:+.2f} "
                   f"(+/- {v['se']:.2f})" + (f", hardest solved difficulty {hardest:+.2f}" if hardest is not None else "")
                   + (". Recall questions only, capped at level 2 until a task shows more" if capped else ""))
+        if state.get("mode") == "reprove" and s in state.get("before", {}):
+            prev = state["before"][s]  # a 3 item check confirms or raises; drops at most 1, only if nothing correct
+            lvl = max(lvl, prev - 1) if n_ok == 0 else max(lvl, prev)
+            detail_extra = f" Re-prove check (was level {prev})."
+        else:
+            detail_extra = ""
         rows.append({"skill_id": s, "source": "items", "level": lvl,
-                     "detail": {"text": detail, "theta": v["theta"], "se": v["se"], "n": len(v["resp"])}})
+                     "detail": {"text": detail + detail_extra, "theta": v["theta"], "se": v["se"], "n": len(v["resp"])}})
     from .items import TASKS
     for tid, sc in state.get("task_scores", {}).items():
         for s in TASKS[tid]["skills"]:
-            rows.append({"skill_id": s, "source": "task", "level": sc["score"],
+            lv = sc["score"]
+            if state.get("mode") == "reprove" and s in state.get("before", {}):
+                prev = state["before"][s]
+                lv = max(lv, prev - 1) if lv == 0 else max(lv, prev)
+            rows.append({"skill_id": s, "source": "task", "level": lv,
                          "detail": {"text": f"Task {tid}: rubric {sc['score']}/4. {sc.get('reason', '')}",
                                     "quotes": sc.get("quotes", []), "scorer": sc.get("scorer"),
                                     "criteria": sc.get("criteria", {})}})

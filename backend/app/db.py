@@ -30,10 +30,14 @@ TABLES = [
     ("feedback", """id {AUTO}, learner_id TEXT, from_user TEXT, org TEXT, decision TEXT,
       reasons_json TEXT, note TEXT, created_at TEXT"""),
     ("shortlist", """id {AUTO}, recruiter_id TEXT, learner_id TEXT, created_at TEXT"""),
+    ("progress", """id {AUTO}, learner_id TEXT, kind TEXT, ref TEXT, skill_id TEXT, minutes INT, created_at TEXT"""),
+    ("pipeline", """id {AUTO}, recruiter_id TEXT, learner_id TEXT, stage TEXT, query TEXT, updated_at TEXT"""),
+    ("saved_searches", """id {AUTO}, recruiter_id TEXT, need_text TEXT, created_at TEXT"""),
 ]
 INDEXES = ["CREATE INDEX IF NOT EXISTS ev_learner ON evidence(learner_id)",
            "CREATE INDEX IF NOT EXISTS cr_learner ON credentials(learner_id)",
-           "CREATE INDEX IF NOT EXISTS fb_learner ON feedback(learner_id)"]
+           "CREATE INDEX IF NOT EXISTS fb_learner ON feedback(learner_id)",
+           "CREATE INDEX IF NOT EXISTS pr_learner ON progress(learner_id)"]
 
 
 def is_pg():
