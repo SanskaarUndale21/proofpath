@@ -18,7 +18,7 @@ const ICONS = { home: House, path: Route, bolt: Zap, shield: ShieldCheck, user: 
   next: ChevronRight, award: Award, compass: Compass, clock: Clock, gem: Gem, layers: Layers }
 export const Icon = ({ n, size = 22 }) => { const C = ICONS[n] || CircleHelp; return <C size={size} strokeWidth={1.75} aria-hidden="true" /> }
 
-// The mark: a violet attestation stamp. Ring, inner ring, and a rising path that ends in a tick.
+// The mark: an attestation stamp. Ring, inner ring, and a rising path that ends in a tick.
 export const Mark = ({ size = 28 }) => (
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="mark">
     <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" strokeWidth="2" />

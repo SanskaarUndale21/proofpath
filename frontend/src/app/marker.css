@@ -1,7 +1,7 @@
 /* Theme overlay on top of globals.css (loaded after it in layout.js).
    Dark first, in the spirit of Linear and Vercel: near-black surfaces, 1px hairlines, 6px corners,
    compact controls, no shadows, no gradients on components, hover = a slightly lighter surface.
-   ONE accent (violet) used sparingly: primary buttons, focus ring, selection, active nav.
+   ONE accent (terracotta) used sparingly: primary buttons, focus ring, selection, active nav.
    Green only for verified / proven / success, amber only for in progress, red only for errors. Light theme is the same system inverted.
    Token names are kept (--mk is the accent tint, --onmk the text on it) so every screen picks this up. */
 
@@ -9,9 +9,9 @@
   --bg: #0A0A0B; --s1: #111113; --s2: #18181B; --s3: #232327;
   --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
   --tx: #EDEDEF; --mut: #8B8B93; --dim: #7C7C86; --faint: #5C5C66;
-  --ac: #8B7CF6; --ac2: #9D90F8; --acb: #8B7CF6; --acb2: #9D90F8; --onac: #FFFFFF; --acbg: rgba(139,124,246,.14); --ring: rgba(139,124,246,.5);
-  --mk: rgba(139,124,246,.14); --onmk: #B9AFFA; --mkbg: rgba(139,124,246,.07);
-  --ok: #3DDC97; --okbg: rgba(61,220,151,.10); --okmark: #3DDC97; --warn: #F5A524; --warnbg: rgba(245,165,36,.11); --mari: #F5A524; --bad: #F2555A; --badbg: rgba(242,85,90,.11); --info: #8B8B93;
+  --ac: #D97757; --ac2: #E08A6D; --acb: #D97757; --acb2: #E08A6D; --onac: #0A0A0B; --acbg: rgba(217,119,87,.14); --ring: rgba(217,119,87,.5);
+  --mk: rgba(217,119,87,.14); --onmk: #E8A58A; --mkbg: rgba(217,119,87,.07);
+  --ok: #3DDC97; --okbg: rgba(61,220,151,.10); --okmark: #3DDC97; --warn: #D4B106; --warnbg: rgba(212,177,6,.12); --mari: #D4B106; --bad: #F2555A; --badbg: rgba(242,85,90,.11); --info: #8B8B93;
   --code-bg: #0E0E10; --code-tx: #EDEDEF;
   --hover: rgba(255,255,255,.04); --hover2: rgba(255,255,255,.07);
   --shadow: none; --hard: none;
@@ -22,9 +22,9 @@
   --bg: #FFFFFF; --s1: #FAFAFA; --s2: #F4F4F5; --s3: #E4E4E7;
   --line: #EAEAEA; --line2: #D9D9DE;
   --tx: #0A0A0B; --mut: #5F5F68; --dim: #6B6B73; --faint: #A1A1AA;
-  --ac: #6E56CF; --ac2: #6E56CF; --acb: #6E56CF; --acb2: #5B45B8; --onac: #FFFFFF; --acbg: rgba(110,86,207,.09); --ring: rgba(110,86,207,.45);
-  --mk: rgba(110,86,207,.10); --onmk: #5B45B8; --mkbg: rgba(110,86,207,.05);
-  --ok: #0B7F4F; --okbg: rgba(15,157,99,.08); --okmark: #0F9D63; --warn: #A86500; --warnbg: rgba(245,165,36,.12); --mari: #E09412; --bad: #D93036; --badbg: rgba(217,48,54,.08); --info: #5F5F68;
+  --ac: #A94F30; --ac2: #8F4228; --acb: #A94F30; --acb2: #8F4228; --onac: #FFFFFF; --acbg: rgba(193,95,60,.09); --ring: rgba(193,95,60,.45);
+  --mk: rgba(193,95,60,.09); --onmk: #A94F30; --mkbg: rgba(193,95,60,.05);
+  --ok: #0B7F4F; --okbg: rgba(15,157,99,.08); --okmark: #0F9D63; --warn: #8A7300; --warnbg: rgba(212,177,6,.12); --mari: #C9A800; --bad: #D93036; --badbg: rgba(217,48,54,.08); --info: #5F5F68;
   --code-bg: #F4F4F5; --code-tx: #0A0A0B;
   --hover: rgba(0,0,0,.03); --hover2: rgba(0,0,0,.05);
   --shadow: none; --hard: none;
@@ -33,7 +33,7 @@
 }
 :root {
   --sans: var(--f-body), var(--f-deva), var(--f-kn), system-ui, "Nirmala UI", sans-serif;
-  --display: var(--sans); --serif: var(--sans);
+  --display: var(--sans); --serif: var(--sans); --ed: var(--f-serif), Georgia, "Times New Roman", serif;
   --mono: var(--sans);
   --code: var(--f-mono), ui-monospace, Consolas, monospace;
   --r: 6px; --rc: 6px;
@@ -170,14 +170,14 @@ tr.pick td { background: var(--mkbg); }
 
 /* interview room: always dark */
 .room { --bg: #0A0A0B; --tx: #EDEDEF; --mut: #8B8B93; --dim: #7C7C86; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14); --s1: #111113; --s2: #18181B; --s3: #232327;
-  --ac: #8B7CF6; --ac2: #9D90F8; --acb: #8B7CF6; --acb2: #9D90F8; --acbg: rgba(139,124,246,.14); --onac: #FFFFFF; --mk: rgba(139,124,246,.14); --onmk: #B9AFFA; --ring: rgba(139,124,246,.5); --hover2: rgba(255,255,255,.07); background: #0A0A0B; color-scheme: dark; }
+  --ac: #D97757; --ac2: #E08A6D; --acb: #D97757; --acb2: #E08A6D; --acbg: rgba(217,119,87,.14); --onac: #0A0A0B; --mk: rgba(217,119,87,.14); --onmk: #E8A58A; --ring: rgba(217,119,87,.5); --hover2: rgba(255,255,255,.07); background: #0A0A0B; color-scheme: dark; }
 .tile { border: 1px solid var(--line2); border-radius: 8px; }
-.tile.speaking { box-shadow: 0 0 0 1px #8B7CF6; border-color: #8B7CF6; }
-.status.speaking i { background: #8B7CF6; } .status.listening i { background: #F5A524; }
+.tile.speaking { box-shadow: 0 0 0 1px #D97757; border-color: #D97757; }
+.status.speaking i { background: #D97757; } .status.listening i { background: #D4B106; }
 .rbtn { border: 1px solid var(--line2); }
-.rbtn.on { background: #8B7CF6; border-color: #8B7CF6; color: #FFFFFF; }
-.pick.on { border-color: #8B7CF6; box-shadow: 0 0 0 1px #8B7CF6; }
-.cc .tagline { color: #B9AFFA; }
+.rbtn.on { background: #D97757; border-color: #D97757; color: #0A0A0B; }
+.pick.on { border-color: #D97757; box-shadow: 0 0 0 1px #D97757; }
+.cc .tagline { color: #E8A58A; }
 .proctor-alert { background: #2A1214; border-color: #F2555A; }
 .rules svg { color: var(--tx); }
 
@@ -350,3 +350,44 @@ pre.mini { margin: 4px 0; font-size: 15px; line-height: 1.9; } .mini .ln { displ
 @media (min-width: 1200px) { .homewide .homeside .ledger { display: block; } html .homewide .nexthero .cont h2 { font-size: 24px; } }
 html .cont h2 { font-size: 21px; }
 html .tile2 .mini { flex: 1 0 auto; }
+
+/* Home pages (learner /l and recruiter /r): dark atmosphere, faint static glow, serif page title,
+   and the next step card as the hero of the page. */
+body:has(.homewide, .rx-wide .pt-grid)::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 640px; pointer-events: none;
+  background: radial-gradient(ellipse 46% 80% at 42% -10%, rgba(217,119,87,.13), rgba(217,119,87,.035) 45%, transparent 72%); }
+[data-theme="light"] body:has(.homewide, .rx-wide .pt-grid)::before { background: radial-gradient(ellipse 46% 80% at 42% -10%, rgba(193,95,60,.08), transparent 70%); }
+html .hello { margin: 8px 0 22px; }
+html .hello h1, html .rx-wide:has(.pt-grid) .rk-head h1 { font: 400 clamp(40px, 5.2vw, 60px)/1 var(--ed); letter-spacing: -.015em; margin: 0; }
+html[lang="hi"] .hello h1, html[lang="kn"] .hello h1, html[lang="hi"] .rx-wide:has(.pt-grid) .rk-head h1, html[lang="kn"] .rx-wide:has(.pt-grid) .rk-head h1 { font: 600 clamp(26px, 3.4vw, 36px)/1.2 var(--sans); }
+html .hello-sub, html .rx-wide:has(.pt-grid) .rk-sub { margin-top: 8px; color: var(--mut); font-size: 15px; }
+html .rx-wide:has(.pt-grid) .rk-head { margin-bottom: 22px; }
+html .homewide .nexthero { position: relative; border: 1px solid rgba(217,119,87,.35); border-radius: 10px; padding: clamp(20px, 3vw, 32px);
+  background: linear-gradient(180deg, rgba(217,119,87,.08), rgba(217,119,87,0) 55%), var(--s1);
+  box-shadow: 0 0 0 1px rgba(217,119,87,.08), 0 18px 60px -20px rgba(217,119,87,.35); }
+[data-theme="light"] .homewide .nexthero { border-color: rgba(193,95,60,.3); background: linear-gradient(180deg, rgba(193,95,60,.06), transparent 55%), var(--s1); box-shadow: 0 18px 50px -24px rgba(193,95,60,.35); }
+html .homewide .nexthero .cont h2 { font: 400 clamp(30px, 3.6vw, 44px)/1.05 var(--ed); letter-spacing: -.01em; margin: 6px 0 8px; }
+html[lang="hi"] .homewide .nexthero .cont h2, html[lang="kn"] .homewide .nexthero .cont h2 { font: 600 24px/1.3 var(--sans); }
+html .homewide .nexthero .btn:not(.ghost) { min-height: 44px; font-size: 15px; box-shadow: 0 8px 26px -8px rgba(217,119,87,.6); }
+html .homewide .card, html .rx-wide:has(.pt-grid) .pt-sec, html .rx-wide:has(.pt-grid) .rk-stat { border-color: var(--line); }
+html .homewide .homeside > * + * { margin-top: 0; }
+/* older inline ink borders on cards read as hairlines too */
+.card[style*="solid var(--tx)"] { border: 1px solid var(--line) !important; }
+html .homewide .nexthero > .btn.block { display: inline-flex; width: auto; padding: 0 22px; }
+html .homewide .hm-invite { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 20px; padding: 16px 18px; margin: 0 0 14px;
+  background: var(--s1); border: 1px solid var(--line2); border-left: 2px solid var(--ac); border-radius: 8px; color: var(--tx); }
+html .homewide .hm-invite b { font-weight: 600; font-size: 15px; color: var(--tx); }
+html .homewide .hm-invite span { grid-column: 1; color: var(--mut); }
+html .homewide .hm-invite .btn { grid-column: 2; grid-row: 1 / span 2; width: auto; margin: 0; }
+@media (max-width: 640px) { html .homewide .hm-invite { grid-template-columns: 1fr; } html .homewide .hm-invite .btn { grid-column: 1; grid-row: auto; margin-top: 10px; } }
+
+/* Page titles everywhere: editorial serif for the one big headline per page. hi / kn keep the sans face. */
+html h1:not(.lp-h) { font: 400 clamp(32px, 3.6vw, 44px)/1.08 var(--ed); letter-spacing: -.01em; }
+html[lang="hi"] h1:not(.lp-h), html[lang="kn"] h1:not(.lp-h) { font: 600 clamp(24px, 2.8vw, 30px)/1.3 var(--sans); letter-spacing: 0; }
+html h1:not(.lp-h) em { font-style: italic; color: var(--mut); }
+
+/* forms: browser autofill keeps the theme surface */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus { -webkit-text-fill-color: var(--tx); caret-color: var(--tx);
+  -webkit-box-shadow: 0 0 0 1000px var(--s2) inset; box-shadow: 0 0 0 1000px var(--s2) inset; transition: background-color 9999s; }
+.codebox { align-items: stretch; }
+.codebox input { margin: 0; min-height: 56px; }
+.codebox .btn { min-height: 56px; height: auto; padding: 0 24px; }

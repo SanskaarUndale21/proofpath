@@ -212,7 +212,7 @@ export function Pathway({ path, track, onFocus }) {
           return (
             <Link key={'iv' + ui} href={modeHref('interview', { role: u.role_id })} className={'ivnode lift' + cls}>
               <TrackIcon icon="mic" on={u.done} />
-              <span style={{ flex: 1 }}><b style={{ font: '800 16px var(--display)' }}>{t('m_interview')}</b>
+              <span style={{ flex: 1 }}><b style={{ font: '600 16px var(--display)' }}>{t('m_interview')}</b>
                 <span className="mini" style={{ display: 'block', color: 'inherit', opacity: .8 }}>{u.done ? t('trk.ivDone') : t('trk.ivFor', { n: u.minutes, role: t.p(path.role) })}</span></span>
               <Icon n={u.open || u.done ? 'arrow' : 'lock'} size={18} />
             </Link>

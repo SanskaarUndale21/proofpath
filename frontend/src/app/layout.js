@@ -1,11 +1,12 @@
 import './globals.css'
 import './marker.css' // theme overlay (dark first, Linear / Vercel style): see marker.css
 import './tracks.css' // P3 tracks, pathway, modes and XP (theme tokens only)
-import { Geist, Geist_Mono, Noto_Sans_Devanagari, Noto_Sans_Kannada } from 'next/font/google'
+import { Geist, Geist_Mono, DM_Serif_Display, Noto_Sans_Devanagari, Noto_Sans_Kannada } from 'next/font/google'
 import Shell from '@/components/Shell'
 
 const body = Geist({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--f-body', display: 'swap' })
 const mono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--f-mono', display: 'swap' })
+const serif = DM_Serif_Display({ subsets: ['latin'], weight: ['400'], style: ['normal', 'italic'], variable: '--f-serif', display: 'swap' })
 const deva = Noto_Sans_Devanagari({ subsets: ['devanagari'], weight: ['400', '500', '600'], variable: '--f-deva', display: 'swap', preload: false })
 const kn = Noto_Sans_Kannada({ subsets: ['kannada'], weight: ['400', '500', '600'], variable: '--f-kn', display: 'swap', preload: false })
 
@@ -21,7 +22,7 @@ const themeScript = `try{var t=localStorage.getItem('pp_theme')||'dark';document
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={[body.variable, mono.variable, deva.variable, kn.variable].join(' ')}>
+    <html lang="en" suppressHydrationWarning className={[body.variable, mono.variable, serif.variable, deva.variable, kn.variable].join(' ')}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body><Shell>{children}</Shell></body>
     </html>

@@ -1,18 +1,18 @@
-/* ProofPath. An attested document: cool paper, blue-black ink, violet stamp.
+/* ProofPath. An attested document: base tokens; app/marker.css carries the current theme.
    Green = proven, amber-brown = gap. One display face, one text face with Devanagari and Kannada. */
 :root, [data-theme="light"] {
   --bg: #eef1ee; --s1: #ffffff; --s2: #f4f6f3; --line: #dde2dc; --line2: #c7cec6;
   --tx: #182028; --mut: #56606a; --dim: #7c858d;
-  --ac: #4a3dc4; --ac2: #3f33b0; --acbg: #ebe9fb; --onac: #ffffff;
+  --ac: #A94F30; --ac2: #8F4228; --acbg: #F8EBE5; --onac: #ffffff;
   --ok: #157a5a; --okbg: #e2f3ec; --warn: #a65a0c; --warnbg: #fbeedd; --bad: #b8322c; --badbg: #fbe7e5; --info: #1f6fb2;
   --code-bg: #f4f6f3; --code-tx: #182028;
   --shadow: 0 1px 2px rgba(24,32,40,.06);
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #11152b; --s1: #181d38; --s2: #20264a; --line: #2a3158; --line2: #3a4272;
+  --bg: #0A0A0B; --s1: #111113; --s2: #18181B; --line: #232327; --line2: #2E2E33;
   --tx: #e9ebf5; --mut: #a7adc9; --dim: #7d84a6;
-  --ac: #a197ff; --ac2: #b9b1ff; --acbg: #2a2a5c; --onac: #13123a;
+  --ac: #D97757; --ac2: #E08A6D; --acbg: #2A120A; --onac: #0A0A0B;
   --ok: #52c99f; --okbg: #183a3b; --warn: #f0a85f; --warnbg: #3a2c24; --bad: #ff7a72; --badbg: #3d2131; --info: #7cb8ff;
   --code-bg: #0d1124; --code-tx: #dfe3f5;
   --shadow: none;
@@ -273,7 +273,7 @@ tr.tap { cursor: pointer; } tr.tap:hover td { background: var(--s2); } tr.pick t
 .blink { animation: blink 4.5s infinite; transform-origin: center; transform-box: fill-box; }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
 
-.room { --tx: #EDEDEF; --mut: #8B8B93; --dim: #7C7C86; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14); --s1: #111113; --s2: #18181B; --ac: #8B7CF6; --ac2: #9D90F8; --acbg: rgba(139,124,246,.14); --onac: #FFFFFF;
+.room { --tx: #EDEDEF; --mut: #8B8B93; --dim: #7C7C86; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14); --s1: #111113; --s2: #18181B; --ac: #D97757; --ac2: #E08A6D; --acbg: rgba(217,119,87,.14); --onac: #0A0A0B;
   position: fixed; inset: 0; z-index: 60; background: #0c0e18; display: grid; grid-template-rows: auto auto 1fr auto auto; color: var(--tx); }
 .room-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .room-top .who b { font: 600 18px var(--serif); } .room-top .who span { color: var(--mut); font-size: 13px; }
@@ -281,7 +281,7 @@ tr.tap { cursor: pointer; } tr.tap:hover td { background: var(--s2); } tr.pick t
 .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
 .status.speaking i { background: var(--ac); animation: pulse 1s infinite; }
 .status.listening i { background: #3DDC97; animation: pulse 1.4s infinite; }
-.status.thinking i { background: #F5A524; }
+.status.thinking i { background: #D4B106; }
 .timer { font-size: 14px; color: var(--mut); }
 .room-stage { position: relative; overflow: hidden; display: grid; place-items: center; padding: 10px; min-height: 0; }
 .tile { position: relative; width: min(100%, 980px); height: 100%; max-height: 100%; border-radius: 6px; overflow: hidden; border: 1px solid var(--line2); background: #000; }
@@ -316,7 +316,7 @@ tr.tap { cursor: pointer; } tr.tap:hover td { background: var(--s2); } tr.pick t
 /* proctoring */
 .proctor-bar { display: flex; gap: 6px; align-items: center; padding: 6px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--mut); flex-wrap: wrap; }
 .proctor-bar .pchip { display: inline-flex; gap: 5px; align-items: center; padding: 2px 9px; border-radius: 6px; background: var(--s2); }
-.proctor-bar .pchip.ok { color: #3DDC97; } .proctor-bar .pchip.warn { color: #F5A524; background: #2A1F0C; } .proctor-bar .pchip.bad { color: #F2555A; background: #2A1214; }
+.proctor-bar .pchip.ok { color: #3DDC97; } .proctor-bar .pchip.warn { color: #D4B106; background: #2A1F0C; } .proctor-bar .pchip.bad { color: #F2555A; background: #2A1214; }
 .proctor-alert { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5; background: #2A1214; color: #FFD9DA; border: 1px solid #F2555A; padding: 8px 14px; border-radius: 6px; font-size: 14px; display: flex; gap: 8px; align-items: center; max-width: 92%; }
 .lockscreen { position: absolute; inset: 0; z-index: 8; background: rgba(8,9,16,.94); display: grid; place-items: center; text-align: center; padding: 20px; }
 .lockscreen > div { max-width: 420px; }

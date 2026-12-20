@@ -62,7 +62,7 @@ function Verified() {
   return (
     <div className="scr" style={{ display: 'grid', placeItems: 'center', textAlign: 'center', gap: 6 }}>
       <div className="seal3 inline"><span>{t('hiw.verified')}</span><small>Ed25519 ✓</small></div>
-      <b style={{ font: '900 22px var(--display)' }}>{t('hiw.validIn', { s: 2.1 })}</b>
+      <b style={{ font: '600 22px var(--display)' }}>{t('hiw.validIn', { s: 2.1 })}</b>
       <span className="muted" style={{ fontSize: 14 }}>{t('hiw.turnsRed')}</span>
     </div>
   )
