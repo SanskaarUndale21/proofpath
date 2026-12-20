@@ -39,7 +39,7 @@ html:has(.lp), body:has(.lp) { overflow-x: clip; }
 .orbit.still .ob-stage { position: relative; top: 0; height: min(760px, calc(100svh - 64px)); }
 
 .ob-dome { position: absolute; left: 50%; top: var(--domey, 120%); width: var(--dome, 1200px); height: var(--dome, 1200px);
-  transform: translate(-50%, -50%); border-radius: 50%; background: #111827; transition: opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); }
+  transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--ac) 22%, var(--s1)), var(--s1) 55%, var(--bg)); box-shadow: 0 0 120px color-mix(in srgb, var(--ac) 18%, transparent); transition: opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); }
 [data-theme="dark"] .ob-dome { background: var(--s2); box-shadow: inset 0 0 0 2px var(--line2); }
 .ob-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ob-ring text { font: 600 40px var(--display); letter-spacing: .04em; fill: var(--ac); }

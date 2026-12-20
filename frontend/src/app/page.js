@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import CardDeck from '@/components/CardDeck'
+import FieldOrbit from '@/components/landing/FieldOrbit'
 import CredSample from '@/components/landing/CredSample'
 import Fluid from '@/components/landing/Fluid'
 import { Icon } from '@/components/ui'
@@ -56,6 +57,15 @@ export default function Landing() {
       </section>
 
       <Flow />
+
+      <section className="lp-sec">
+        <div className="lp-head">
+          <h2 className="lp-h2"><MarkText text={t('land.talentHm')} mark={t('land.talentHmk')} /></h2>
+          <p className="lp-intro">{t('land.talentIntro')}</p>
+        </div>
+        <FieldOrbit user={user} />
+        <div className="lp-cta left"><Link className="btn" href={learnHref}>{t('land.proveSkill')}</Link></div>
+      </section>
 
       <section className="lp-sec lp-bento">
         <article className="lp-box">
