@@ -1,6 +1,7 @@
 'use client'
 // Home building blocks: "Needs your attention" (at most 5 rows from /api/hire/home today) and one card per open job with
 // plain counts and one next step.
+import CountUp from '@/components/viz/CountUp'
 import Link from 'next/link'
 import { useT } from '@/lib/i18n'
 import { Icon } from '@/components/ui'
@@ -62,7 +63,7 @@ export function JobCards({ jobs }) {
             <div className="rs-counts">
               {[['new', b.new], ['shortlisted', b.shortlisted], ['interview', b.interview], ['offer', b.offer]].map(([k, v]) => (
                 <Link key={k} href={`/r/job?id=${j.id}&b=${k}`} className={'rs-count' + (v ? '' : ' zero') + (k === 'new' && v ? ' hot' : '')}>
-                  <b>{t.num(v)}</b><span>{t('rs.cnt.' + k)}</span></Link>))}
+                  <b><CountUp value={v} /></b><span>{t('rs.cnt.' + k)}</span></Link>))}
             </div>
             <Link href={go.href} className={'btn' + (b.new ? '' : ' ghost') + ' rs-jobgo'}>{go.label} <Icon n="arrow" size={16} /></Link>
           </article>

@@ -220,7 +220,7 @@ html .rs-score b { font: 400 30px/1 var(--ed); letter-spacing: -.01em; }
   html .linkrow { min-height: 52px; }
   /* sticky primary action above the tab bar */
   .vz-sticky { position: sticky; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 5; padding: 10px 0; margin: 0 -2px;
-    background: linear-gradient(180deg, transparent, var(--bg) 30%); }
+    background: linear-gradient(180deg, transparent, var(--bg) 14px); }
 }
 
 /* ---------- page transitions (cross document, where supported) ---------- */
@@ -264,3 +264,9 @@ html .rs-row { align-items: center; padding-top: 12px; padding-bottom: 12px; }
 .vz-qrframe.cs-qr svg { width: 68px; height: 68px; border-radius: 2px; }
 @media (max-width: 520px) { .cs-sealbox .vz-seal { display: none; } }
 @media (min-width: 521px) { .cs-sealbox .cred-st { display: none; } }
+/* recruiter home job counts: serif numerals */
+html .rs-count b { font: 400 28px/1 var(--ed); letter-spacing: -.01em; }
+html .rs-count { transition: box-shadow .2s ease, transform .2s ease; }
+html .rs-count:hover { box-shadow: var(--shadow-2); transform: translateY(-1px); }
+html .rs-count b span { font: inherit; color: inherit; display: inline; margin: 0; }
+html .rs-count b .vz-sr { position: absolute; }
