@@ -10,13 +10,25 @@ export const store = {
 // Supabase sessions refresh their token; auth.jsx registers a source that always returns the current one.
 let tokenSource = null
 export const setTokenSource = fn => { tokenSource = fn }
+// current bearer token (for the realtime speech socket, which cannot send headers)
+export const authToken = async () => (tokenSource && await tokenSource().catch(() => null)) || store.get('token')
 
 export async function req(method, path, body, raw, signal) {
   const tok = (tokenSource && await tokenSource().catch(() => null)) || store.get('token')
   const headers = {}
   if (body) headers['Content-Type'] = 'application/json'
   if (tok) headers.Authorization = 'Bearer ' + tok
-  const res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined, signal })
+  // Retry reads on a network error or a server hiccup (cold start, busy instance), so a page never goes blank on one slow call
+  let res, tries = method === 'GET' ? 4 : 1
+  for (let i = 0; ; i++) {
+    try {
+      res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined, signal })
+      if (res.status < 500 || i >= tries - 1) break
+    } catch (e) {
+      if (signal?.aborted || i >= tries - 1) throw e
+    }
+    await new Promise(r => setTimeout(r, 400 * (i + 1)))
+  }
   if (raw) return res
   if (!res.ok) {
     let msg = res.statusText, body = null
