@@ -1,10 +1,10 @@
 'use client'
 import { useEffect, useState } from 'react'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import CardDeck from '@/components/CardDeck'
-import FieldOrbit from '@/components/landing/FieldOrbit'
 import CredSample from '@/components/landing/CredSample'
 import Fluid from '@/components/landing/Fluid'
 import { Icon } from '@/components/ui'
@@ -12,6 +12,8 @@ import { TitrationDemo } from '@/components/landing/Sections'
 import JourneyStack from '@/components/landing/JourneyStack'
 import LandingFX, { MarkText } from '@/components/landing/LandingFX'
 import { Flow, Marquee, Results } from '@/components/landing/Bold'
+
+const FieldOrbit = dynamic(() => import('@/components/landing/FieldOrbit'), { ssr: false, loading: () => <div className="orbit-ph" /> })
 
 export default function Landing() {
   const t = useT()
@@ -63,13 +65,15 @@ export default function Landing() {
         <div className="deckwrap"><CardDeck /></div>
       </section>
 
-      <section className="lp-sec" id="fields">
+      <section className="lp-sec" id="fields" aria-labelledby="ob-h">
         <div className="lp-head">
-          <h2 className="lp-h2"><MarkText text={t('land.talentHm')} mark={t('land.talentHmk')} /></h2>
+          <div>
+            <p className="lp-eb">{t('lp2.ob.eb')}</p>
+            <h2 className="lp-h2" id="ob-h"><MarkText text={t('lp2.ob.h')} mark={t('lp2.ob.hm')} /></h2>
+          </div>
           <p className="lp-intro">{t('land.talentIntro')}</p>
         </div>
         <FieldOrbit user={user} />
-        <div className="lp-cta left"><Link className="btn" href={learnHref}>{t('land.proveSkill')}</Link></div>
       </section>
 
       <section className="lp-sec lp-bento">

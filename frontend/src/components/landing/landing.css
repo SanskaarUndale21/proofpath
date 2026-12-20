@@ -330,3 +330,5 @@ html[lang="hi"] .lp-h2 em, html[lang="kn"] .lp-h2 em { font-style: normal; }
   .lp-hero .lp-chip, .lp-hero .lp-h span, .lp-hero .lp-rule, .lp-hero .lp-sub, .lp-hero .lp-cta, .lp-hero .lp-trust, .lp-hero .lp-credwrap, .lp-hero .cred-sq.on, .lp-cue i::after { animation: none; }
   .bx-mq { height: auto; padding: 12px 0; }
 }
+.orbit-ph { height: calc(100svh + 10 * 22svh); }
+@media (max-width: 699px) { .orbit-ph { height: min(640px, calc(100svh - 64px)); } }
