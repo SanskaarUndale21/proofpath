@@ -2,10 +2,11 @@
    Reveals run once per section, transform and opacity only, and stay static under prefers-reduced-motion. */
 
 /* ---------- terracotta marquee band ---------- */
-.bx-mq { margin: clamp(56px, 8vw, 96px) calc(50% - 50vw) 0; width: 100vw; overflow: hidden; background: var(--band); color: var(--onband);
-  border-block: 1px solid var(--band-line); padding: 18px 0; }
-.bx-mq-track { display: flex; width: max-content; animation: bx-mq 46s linear infinite; }
-.bx-mq:hover .bx-mq-track { animation-play-state: paused; }
+.bx-mq { margin: 0 calc(50% - 50vw); height: 64px; box-sizing: border-box; display: flex; align-items: center; width: 100vw; overflow: hidden; background: var(--band); color: var(--onband);
+  border-block: 1px solid var(--band-line); padding: 0; }
+@media (max-width: 699px) { .bx-mq { height: 52px; } }
+.bx-mq-track { display: flex; width: max-content; animation: bx-mq 40s linear infinite; }
+.bx-mq:focus-within .bx-mq-track, .bx-mq:focus .bx-mq-track, .bx-mq:hover .bx-mq-track { animation-play-state: paused; }
 .bx-mq-row { display: flex; flex: none; }
 .bx-mq-i { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; padding: 0 0 0 28px; font: 400 clamp(22px, 2.6vw, 32px)/1 var(--ed); letter-spacing: -.005em; }
 html[lang="hi"] .bx-mq-i, html[lang="kn"] .bx-mq-i { font: 600 clamp(18px, 2vw, 24px)/1.2 var(--sans); }

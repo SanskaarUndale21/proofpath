@@ -2,8 +2,10 @@
 // the /how page (how.*) and the fairness report (fair.*). Every key must exist in en, hi and kn.
 // phrases: exact English text produced by the backend by fixed rules, shown to users, mapped to hi and kn (used by t.p(text)).
 // patterns: [regex, { hi, kn }] for backend text with numbers inside, $1 style groups allowed.
+import lp2 from './landing2'
 const m = {
   en: {
+    ...lp2.en,
     // landing page
     'land.eb.fields': "Fields", 'land.eb.iv': "Interview", 'land.eb.lab': "Experiment lab", 'land.eb.fair': "Fairness", 'land.ch.iv1': "Voice or typing", 'land.ch.iv2': "Asks about your own work", 'land.ch.iv3': "English, Hindi, Kannada", 'land.ch.lab1': "Real readings", 'land.ch.lab2': "Every step logged", 'land.ch.lab3': "Works on a phone", 'land.win.iv': "interview room", 'land.win.lab': "titration bench",
     'land.eb.deck': "Behind the credential", 'land.deckHm': "Five cards, {m}", 'land.deckHmk': "one record.", 'land.deckP': "The credential sits on top of the interview, the evidence, the growth line and the employer check. Hover or tap to spread them.", 'land.eb.jobs': "Openings", 'land.jobsHm': "See open jobs {m}", 'land.jobsHmk': "and internships.", 'land.jobsP': "Roles from employers who test before they hire. Apply with the levels you have already proven, and they see the evidence, not a keyword match.", 'land.ivTry': "Practice an interview", 'land.chip': "Credential register online", 'land.l1': "Skill, tested.", 'land.l2': "Evidence, kept.", 'land.l3': "Proof, signed.",
@@ -252,6 +254,7 @@ const m = {
   },
 
   hi: {
+    ...lp2.hi,
     'land.eb.fields': "क्षेत्र", 'land.eb.iv': "इंटरव्यू", 'land.eb.lab': "प्रयोग लैब", 'land.eb.fair': "निष्पक्षता", 'land.ch.iv1': "बोलकर या लिखकर", 'land.ch.iv2': "आपके अपने काम पर सवाल", 'land.ch.iv3': "अंग्रेज़ी, हिन्दी, कन्नड़", 'land.ch.lab1': "असली रीडिंग", 'land.ch.lab2': "हर कदम दर्ज", 'land.ch.lab3': "फ़ोन पर चलता है", 'land.win.iv': "इंटरव्यू रूम", 'land.win.lab': "टाइट्रेशन बेंच",
     'land.eb.deck': "क्रेडेंशियल के पीछे", 'land.deckHm': "पाँच कार्ड, {m}", 'land.deckHmk': "एक रिकॉर्ड।", 'land.deckP': "क्रेडेंशियल के नीचे इंटरव्यू, सबूत, प्रगति और नियोक्ता की जाँच रखी है। फैलाने के लिए माउस ले जाएँ या टैप करें।", 'land.eb.jobs': "नौकरियाँ", 'land.jobsHm': "खुली नौकरियाँ {m}", 'land.jobsHmk': "और इंटर्नशिप देखें।", 'land.jobsP': "उन नियोक्ताओं की भूमिकाएँ जो भर्ती से पहले जाँचते हैं। अपने साबित स्तरों के साथ आवेदन करें, वे सबूत देखते हैं, कीवर्ड नहीं।", 'land.ivTry': "इंटरव्यू का अभ्यास करें", 'land.chip': "क्रेडेंशियल रजिस्टर चालू", 'land.l1': "कौशल, जाँचा हुआ।", 'land.l2': "सबूत, सहेजा हुआ।", 'land.l3': "प्रमाण, हस्ताक्षरित।",
     'land.kicker': "कौशल जाँच और क्रेडेंशियल रजिस्टर", 'land.h1': "असली काम पर जाँचे गए कौशल, और एक हस्ताक्षरित रिकॉर्ड जिसे कोई भी जाँच सकता है।",
@@ -490,6 +493,7 @@ const m = {
   },
 
   kn: {
+    ...lp2.kn,
     'land.eb.fields': "ಕ್ಷೇತ್ರಗಳು", 'land.eb.iv': "ಸಂದರ್ಶನ", 'land.eb.lab': "ಪ್ರಯೋಗ ಲ್ಯಾಬ್", 'land.eb.fair': "ನ್ಯಾಯಸಮ್ಮತತೆ", 'land.ch.iv1': "ಮಾತು ಅಥವಾ ಟೈಪಿಂಗ್", 'land.ch.iv2': "ನಿಮ್ಮ ಸ್ವಂತ ಕೆಲಸದ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ", 'land.ch.iv3': "ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ, ಕನ್ನಡ", 'land.ch.lab1': "ನಿಜವಾದ ರೀಡಿಂಗ್", 'land.ch.lab2': "ಪ್ರತಿ ಹಂತ ದಾಖಲು", 'land.ch.lab3': "ಫೋನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ", 'land.win.iv': "ಸಂದರ್ಶನ ಕೊಠಡಿ", 'land.win.lab': "ಟೈಟ್ರೇಶನ್ ಬೆಂಚ್",
     'land.eb.deck': "ಪ್ರಮಾಣಪತ್ರದ ಹಿಂದೆ", 'land.deckHm': "ಐದು ಕಾರ್ಡ್, {m}", 'land.deckHmk': "ಒಂದು ದಾಖಲೆ.", 'land.deckP': "ಪ್ರಮಾಣಪತ್ರದ ಕೆಳಗೆ ಸಂದರ್ಶನ, ಪುರಾವೆ, ಬೆಳವಣಿಗೆ ಮತ್ತು ಉದ್ಯೋಗದಾತರ ಪರಿಶೀಲನೆ ಇವೆ. ಹರಡಲು ಮೌಸ್ ತನ್ನಿ ಅಥವಾ ಟ್ಯಾಪ್ ಮಾಡಿ.", 'land.eb.jobs': "ಉದ್ಯೋಗಗಳು", 'land.jobsHm': "ತೆರೆದ ಉದ್ಯೋಗಗಳು {m}", 'land.jobsHmk': "ಮತ್ತು ಇಂಟರ್ನ್‌ಶಿಪ್ ನೋಡಿ.", 'land.jobsP': "ನೇಮಕಕ್ಕೆ ಮೊದಲು ಪರೀಕ್ಷಿಸುವ ಉದ್ಯೋಗದಾತರ ಹುದ್ದೆಗಳು. ನೀವು ಈಗಾಗಲೇ ಸಾಬೀತುಪಡಿಸಿದ ಮಟ್ಟಗಳೊಂದಿಗೆ ಅರ್ಜಿ ಹಾಕಿ, ಅವರು ಕೀವರ್ಡ್ ಅಲ್ಲ, ಪುರಾವೆ ನೋಡುತ್ತಾರೆ.", 'land.ivTry': "ಸಂದರ್ಶನ ಅಭ್ಯಾಸ ಮಾಡಿ", 'land.chip': "ಪ್ರಮಾಣಪತ್ರ ನೋಂದಣಿ ಚಾಲನೆಯಲ್ಲಿದೆ", 'land.l1': "ಕೌಶಲ, ಪರೀಕ್ಷಿತ.", 'land.l2': "ಪುರಾವೆ, ಸಂಗ್ರಹಿತ.", 'land.l3': "ಪ್ರಮಾಣ, ಸಹಿ ಸಹಿತ.",
     'land.kicker': "ಕೌಶಲ ಪರೀಕ್ಷೆ ಮತ್ತು ಪ್ರಮಾಣಪತ್ರ ನೋಂದಣಿ", 'land.h1': "ನಿಜವಾದ ಕೆಲಸದ ಮೇಲೆ ಪರೀಕ್ಷಿಸಿದ ಕೌಶಲಗಳು, ಯಾರು ಬೇಕಾದರೂ ಪರಿಶೀಲಿಸಬಹುದಾದ ಸಹಿ ಇರುವ ದಾಖಲೆ.",

@@ -24,7 +24,7 @@ export default function LandingFX() {
   useEffect(() => {
     if (reducedMotion() || typeof IntersectionObserver === 'undefined') return
     const secs = [...document.querySelectorAll('.lp > .lp-sec, .lp > .lp-end, .lp > .bx-ember')]
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.18, rootMargin: '0px 0px -8% 0px' })
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0, rootMargin: '0px 0px -18% 0px' })
     secs.forEach(s => { s.classList.add('lp-rv'); io.observe(s) })
     return () => io.disconnect()
   }, [])

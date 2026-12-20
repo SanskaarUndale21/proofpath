@@ -1,0 +1,77 @@
+// Landing page v2 strings (lp2.*), merged into public.js. Every key exists in en, hi and kn.
+// Demo content that must stay in its own script (the language proof answers) is fixed per tab, not per UI language.
+const en = {
+  'lp2.hero.sub': 'HireUp tests each skill on a short task, keeps the evidence and signs the result. An employer checks it in seconds with a 9 digit code.',
+  'lp2.hero.t1': 'English, हिन्दी, ಕನ್ನಡ', 'lp2.hero.t2': 'Works on a basic phone', 'lp2.hero.t3': 'Free for learners', 'lp2.hero.cue': 'See the problem',
+  // S5 journey stack
+  'lp2.st.eb': 'How it works', 'lp2.st.h': 'One journey, {m}', 'lp2.st.hm': 'five steps.', 'lp2.st.intro': 'From a claim to a job. Each step leaves evidence.',
+  'lp2.st.step': 'Step {n} of 5',
+  'lp2.st.1.n': 'Learn', 'lp2.st.1.h': 'Start from where you are.', 'lp2.st.1.b': 'Upload a resume or pick a job. HireUp maps the gap and builds a week by week path from free resources, sized to your hours, your language and your data plan.',
+  'lp2.st.1.c1': 'Gap map', 'lp2.st.1.c2': 'Free resources', 'lp2.st.1.c3': 'Notes for 76 skills', 'lp2.st.1.l': 'See a sample path',
+  'lp2.st.2.n': 'Prove', 'lp2.st.2.h': 'A short task, not a quiz.', 'lp2.st.2.b': 'The test adapts to you and stops when your level is stable. Numbers change on every attempt, so answers cannot be shared.',
+  'lp2.st.2.c1': '13.9 questions, not 30 (simulation)', 'lp2.st.2.c2': 'Text or voice', 'lp2.st.2.c3': 'Every level says why', 'lp2.st.2.l': 'Prove a skill',
+  'lp2.st.3.n': 'Interview', 'lp2.st.3.h': 'An interviewer that listens.', 'lp2.st.3.b': 'Anna reads your resume and asks about the work you claim. Each follow-up comes from what you just said.',
+  'lp2.st.3.c1': 'Voice or typing', 'lp2.st.3.c2': 'Asks about your own work', 'lp2.st.3.c3': 'English, Hindi, Kannada', 'lp2.st.3.l': 'Practice an interview',
+  'lp2.st.4.n': 'Credential', 'lp2.st.4.h': 'Signed, with a 9 digit code.', 'lp2.st.4.b': 'Proven levels go into an Ed25519 signed credential with a QR. Change one byte and the signature fails.',
+  'lp2.st.4.c1': 'Checked in the browser', 'lp2.st.4.c2': 'Hash chained history', 'lp2.st.4.c3': 'PDF and QR', 'lp2.st.4.l': 'Verify one now',
+  'lp2.st.5.n': 'Job', 'lp2.st.5.h': 'Ranked on proof.', 'lp2.st.5.b': 'Recruiters see proven levels first, with the evidence behind each one. If you are not selected, you get the reason and what to learn next.',
+  'lp2.st.5.c1': 'Blind by default', 'lp2.st.5.c2': 'Reason with every rejection', 'lp2.st.5.l': 'See open jobs',
+  'lp2.alt.path': 'HireUp path page on a phone: the five step journey with Learn active and the jobs that are close',
+  'lp2.alt.proof': 'HireUp proof page on a phone: a signed credential with the verified seal and the Ed25519 key',
+  'lp2.alt.rjob': 'HireUp recruiter job page: applicants ranked by proof with blind codes',
+  'lp2.alt.kn': 'HireUp test on a phone, in Kannada',
+  // M3 M4 M5 demos
+  'lp2.m5.s1': 'Troubleshooting', 'lp2.m5.s2': 'SQL', 'lp2.m5.s3': 'Python', 'lp2.m5.s4': 'Networking', 'lp2.m5.s5': 'Written English', 'lp2.m5.w1': 'Week 1', 'lp2.m5.w2': 'Week 2', 'lp2.m5.t': 'target', 'lp2.m5.cap': 'Your gap, mapped to a weekly plan',
+  'lp2.m4.lv': 'Level {n}', 'lp2.m4.lock': 'Level 3, stable after 14 questions', 'lp2.m4.run': 'Fixed test, still running to 30', 'lp2.m4.cap': '13.9 questions on average, not 30. Simulation.',
+  'lp2.m3.code': 'Verify code', 'lp2.m3.cap': 'Signed when the level is stable',
+}
+
+const hi = {
+  'lp2.hero.sub': 'HireUp हर कौशल को एक छोटे काम पर जाँचता है, सबूत रखता है और नतीजे पर हस्ताक्षर करता है। नियोक्ता 9 अंकों के कोड से सेकंडों में इसे जाँच लेता है।',
+  'lp2.hero.t1': 'English, हिन्दी, ಕನ್ನಡ', 'lp2.hero.t2': 'साधारण फ़ोन पर चलता है', 'lp2.hero.t3': 'सीखने वालों के लिए मुफ़्त', 'lp2.hero.cue': 'समस्या देखें',
+  'lp2.st.eb': 'यह कैसे काम करता है', 'lp2.st.h': 'एक सफ़र, {m}', 'lp2.st.hm': 'पाँच कदम।', 'lp2.st.intro': 'दावे से नौकरी तक। हर कदम सबूत छोड़ता है।',
+  'lp2.st.step': 'कदम {n} / 5',
+  'lp2.st.1.n': 'सीखें', 'lp2.st.1.h': 'जहाँ हैं, वहीं से शुरू करें।', 'lp2.st.1.b': 'रेज़्यूमे अपलोड करें या कोई नौकरी चुनें। HireUp कमी को पहचानता है और मुफ़्त संसाधनों से हफ़्ते दर हफ़्ते का रास्ता बनाता है, आपके समय, भाषा और डेटा प्लान के हिसाब से।',
+  'lp2.st.1.c1': 'कमी का नक्शा', 'lp2.st.1.c2': 'मुफ़्त संसाधन', 'lp2.st.1.c3': '76 कौशलों के नोट्स', 'lp2.st.1.l': 'एक नमूना रास्ता देखें',
+  'lp2.st.2.n': 'साबित करें', 'lp2.st.2.h': 'एक छोटा काम, क्विज़ नहीं।', 'lp2.st.2.b': 'टेस्ट आपके हिसाब से बदलता है और स्तर स्थिर होते ही रुक जाता है। हर बार संख्याएँ बदलती हैं, इसलिए जवाब बाँटे नहीं जा सकते।',
+  'lp2.st.2.c1': '30 नहीं, 13.9 सवाल (सिमुलेशन)', 'lp2.st.2.c2': 'लिखकर या बोलकर', 'lp2.st.2.c3': 'हर स्तर का कारण', 'lp2.st.2.l': 'कौशल साबित करें',
+  'lp2.st.3.n': 'इंटरव्यू', 'lp2.st.3.h': 'एक इंटरव्यूअर जो सुनता है।', 'lp2.st.3.b': 'Anna आपका रेज़्यूमे पढ़ती है और आपके बताए काम के बारे में पूछती है। हर अगला सवाल आपकी अभी कही बात से आता है।',
+  'lp2.st.3.c1': 'बोलकर या लिखकर', 'lp2.st.3.c2': 'आपके अपने काम पर सवाल', 'lp2.st.3.c3': 'अंग्रेज़ी, हिन्दी, कन्नड़', 'lp2.st.3.l': 'इंटरव्यू का अभ्यास करें',
+  'lp2.st.4.n': 'क्रेडेंशियल', 'lp2.st.4.h': 'हस्ताक्षरित, 9 अंकों के कोड के साथ।', 'lp2.st.4.b': 'साबित स्तर एक Ed25519 हस्ताक्षरित क्रेडेंशियल में QR के साथ जाते हैं। एक बाइट बदलें और हस्ताक्षर फ़ेल हो जाता है।',
+  'lp2.st.4.c1': 'ब्राउज़र में जाँच', 'lp2.st.4.c2': 'हैश से जुड़ा इतिहास', 'lp2.st.4.c3': 'PDF और QR', 'lp2.st.4.l': 'अभी एक जाँचें',
+  'lp2.st.5.n': 'नौकरी', 'lp2.st.5.h': 'सबूत पर रैंक।', 'lp2.st.5.b': 'रिक्रूटर पहले साबित स्तर देखते हैं, हर एक के पीछे के सबूत के साथ। चुने न जाने पर आपको कारण और आगे क्या सीखना है, यह मिलता है।',
+  'lp2.st.5.c1': 'शुरू से नाम छिपे', 'lp2.st.5.c2': 'हर अस्वीकृति के साथ कारण', 'lp2.st.5.l': 'खुली नौकरियाँ देखें',
+  'lp2.alt.path': 'फ़ोन पर HireUp का रास्ता पेज: पाँच कदम का सफ़र, सीखें चालू, और पास की नौकरियाँ',
+  'lp2.alt.proof': 'फ़ोन पर HireUp का प्रूफ़ पेज: सत्यापित मुहर और Ed25519 कुंजी वाला हस्ताक्षरित क्रेडेंशियल',
+  'lp2.alt.rjob': 'HireUp रिक्रूटर नौकरी पेज: छिपे कोड के साथ सबूत से रैंक किए आवेदक',
+  'lp2.alt.kn': 'फ़ोन पर कन्नड़ में HireUp टेस्ट',
+  'lp2.m5.s1': 'ट्रबलशूटिंग', 'lp2.m5.s2': 'SQL', 'lp2.m5.s3': 'Python', 'lp2.m5.s4': 'नेटवर्किंग', 'lp2.m5.s5': 'लिखित अंग्रेज़ी', 'lp2.m5.w1': 'हफ़्ता 1', 'lp2.m5.w2': 'हफ़्ता 2', 'lp2.m5.t': 'लक्ष्य', 'lp2.m5.cap': 'आपकी कमी, हफ़्तेवार योजना में',
+  'lp2.m4.lv': 'स्तर {n}', 'lp2.m4.lock': 'स्तर 3, 14 सवालों के बाद स्थिर', 'lp2.m4.run': 'तय टेस्ट, अब भी 30 तक चल रहा', 'lp2.m4.cap': 'औसतन 13.9 सवाल, 30 नहीं। सिमुलेशन।',
+  'lp2.m3.code': 'सत्यापन कोड', 'lp2.m3.cap': 'स्तर स्थिर होने पर हस्ताक्षर',
+}
+
+const kn = {
+  'lp2.hero.sub': 'HireUp ಪ್ರತಿ ಕೌಶಲವನ್ನು ಒಂದು ಚಿಕ್ಕ ಕೆಲಸದ ಮೇಲೆ ಪರೀಕ್ಷಿಸುತ್ತದೆ, ಪುರಾವೆ ಇಡುತ್ತದೆ ಮತ್ತು ಫಲಿತಾಂಶಕ್ಕೆ ಸಹಿ ಹಾಕುತ್ತದೆ. ಉದ್ಯೋಗದಾತರು 9 ಅಂಕಿಯ ಕೋಡ್‌ನಿಂದ ಕ್ಷಣಗಳಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತಾರೆ.',
+  'lp2.hero.t1': 'English, हिन्दी, ಕನ್ನಡ', 'lp2.hero.t2': 'ಸಾಮಾನ್ಯ ಫೋನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ', 'lp2.hero.t3': 'ಕಲಿಯುವವರಿಗೆ ಉಚಿತ', 'lp2.hero.cue': 'ಸಮಸ್ಯೆ ನೋಡಿ',
+  'lp2.st.eb': 'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ', 'lp2.st.h': 'ಒಂದು ಪಯಣ, {m}', 'lp2.st.hm': 'ಐದು ಹಂತಗಳು.', 'lp2.st.intro': 'ಹೇಳಿಕೆಯಿಂದ ಉದ್ಯೋಗದವರೆಗೆ. ಪ್ರತಿ ಹಂತ ಪುರಾವೆ ಬಿಡುತ್ತದೆ.',
+  'lp2.st.step': 'ಹಂತ {n} / 5',
+  'lp2.st.1.n': 'ಕಲಿಯಿರಿ', 'lp2.st.1.h': 'ನೀವು ಇರುವಲ್ಲಿಂದಲೇ ಶುರು.', 'lp2.st.1.b': 'ರೆಸ್ಯೂಮೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಒಂದು ಉದ್ಯೋಗ ಆರಿಸಿ. HireUp ಕೊರತೆಯನ್ನು ಗುರುತಿಸಿ ಉಚಿತ ಸಂಪನ್ಮೂಲಗಳಿಂದ ವಾರವಾರದ ದಾರಿ ಕಟ್ಟುತ್ತದೆ, ನಿಮ್ಮ ಸಮಯ, ಭಾಷೆ ಮತ್ತು ಡೇಟಾ ಪ್ಲಾನ್‌ಗೆ ತಕ್ಕಂತೆ.',
+  'lp2.st.1.c1': 'ಕೊರತೆಯ ನಕ್ಷೆ', 'lp2.st.1.c2': 'ಉಚಿತ ಸಂಪನ್ಮೂಲಗಳು', 'lp2.st.1.c3': '76 ಕೌಶಲಗಳ ಟಿಪ್ಪಣಿ', 'lp2.st.1.l': 'ಮಾದರಿ ದಾರಿ ನೋಡಿ',
+  'lp2.st.2.n': 'ಸಾಬೀತು', 'lp2.st.2.h': 'ಚಿಕ್ಕ ಕೆಲಸ, ಕ್ವಿಜ್ ಅಲ್ಲ.', 'lp2.st.2.b': 'ಪರೀಕ್ಷೆ ನಿಮಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗುತ್ತದೆ ಮತ್ತು ಮಟ್ಟ ಸ್ಥಿರವಾದಾಗ ನಿಲ್ಲುತ್ತದೆ. ಪ್ರತಿ ಸಲ ಸಂಖ್ಯೆಗಳು ಬದಲಾಗುತ್ತವೆ, ಹಾಗಾಗಿ ಉತ್ತರ ಹಂಚಲು ಆಗದು.',
+  'lp2.st.2.c1': '30 ಅಲ್ಲ, 13.9 ಪ್ರಶ್ನೆಗಳು (ಸಿಮ್ಯುಲೇಶನ್)', 'lp2.st.2.c2': 'ಬರಹ ಅಥವಾ ಧ್ವನಿ', 'lp2.st.2.c3': 'ಪ್ರತಿ ಮಟ್ಟಕ್ಕೂ ಕಾರಣ', 'lp2.st.2.l': 'ಕೌಶಲ ಸಾಬೀತುಪಡಿಸಿ',
+  'lp2.st.3.n': 'ಸಂದರ್ಶನ', 'lp2.st.3.h': 'ಕೇಳಿಸಿಕೊಳ್ಳುವ ಸಂದರ್ಶಕಿ.', 'lp2.st.3.b': 'Anna ನಿಮ್ಮ ರೆಸ್ಯೂಮೆ ಓದಿ ನೀವು ಹೇಳಿದ ಕೆಲಸದ ಬಗ್ಗೆ ಕೇಳುತ್ತಾರೆ. ಪ್ರತಿ ಮುಂದಿನ ಪ್ರಶ್ನೆ ನೀವು ಈಗ ಹೇಳಿದ್ದರಿಂದ ಬರುತ್ತದೆ.',
+  'lp2.st.3.c1': 'ಮಾತು ಅಥವಾ ಟೈಪಿಂಗ್', 'lp2.st.3.c2': 'ನಿಮ್ಮ ಸ್ವಂತ ಕೆಲಸದ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ', 'lp2.st.3.c3': 'ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ, ಕನ್ನಡ', 'lp2.st.3.l': 'ಸಂದರ್ಶನ ಅಭ್ಯಾಸ ಮಾಡಿ',
+  'lp2.st.4.n': 'ಪ್ರಮಾಣಪತ್ರ', 'lp2.st.4.h': 'ಸಹಿ ಸಹಿತ, 9 ಅಂಕಿಯ ಕೋಡ್ ಜೊತೆ.', 'lp2.st.4.b': 'ಸಾಬೀತಾದ ಮಟ್ಟಗಳು QR ಇರುವ Ed25519 ಸಹಿ ಪ್ರಮಾಣಪತ್ರಕ್ಕೆ ಹೋಗುತ್ತವೆ. ಒಂದು ಬೈಟ್ ಬದಲಿಸಿದರೂ ಸಹಿ ವಿಫಲವಾಗುತ್ತದೆ.',
+  'lp2.st.4.c1': 'ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಪರಿಶೀಲನೆ', 'lp2.st.4.c2': 'ಹ್ಯಾಶ್ ಸರಪಳಿಯ ಇತಿಹಾಸ', 'lp2.st.4.c3': 'PDF ಮತ್ತು QR', 'lp2.st.4.l': 'ಈಗಲೇ ಒಂದನ್ನು ಪರಿಶೀಲಿಸಿ',
+  'lp2.st.5.n': 'ಉದ್ಯೋಗ', 'lp2.st.5.h': 'ಪುರಾವೆಯ ಮೇಲೆ ರ‍್ಯಾಂಕ್.', 'lp2.st.5.b': 'ನೇಮಕಾತಿದಾರರು ಮೊದಲು ಸಾಬೀತಾದ ಮಟ್ಟಗಳನ್ನು, ಪ್ರತಿಯೊಂದರ ಹಿಂದಿನ ಪುರಾವೆಯೊಂದಿಗೆ ನೋಡುತ್ತಾರೆ. ಆಯ್ಕೆಯಾಗದಿದ್ದರೆ ಕಾರಣ ಮತ್ತು ಮುಂದೆ ಏನು ಕಲಿಯಬೇಕು ಎಂಬುದು ಸಿಗುತ್ತದೆ.',
+  'lp2.st.5.c1': 'ಮೊದಲಿನಿಂದ ಹೆಸರು ಮರೆ', 'lp2.st.5.c2': 'ಪ್ರತಿ ತಿರಸ್ಕಾರಕ್ಕೂ ಕಾರಣ', 'lp2.st.5.l': 'ತೆರೆದ ಉದ್ಯೋಗಗಳನ್ನು ನೋಡಿ',
+  'lp2.alt.path': 'ಫೋನ್‌ನಲ್ಲಿ HireUp ದಾರಿ ಪುಟ: ಐದು ಹಂತದ ಪಯಣ, ಕಲಿಯಿರಿ ಸಕ್ರಿಯ, ಹತ್ತಿರದ ಉದ್ಯೋಗಗಳು',
+  'lp2.alt.proof': 'ಫೋನ್‌ನಲ್ಲಿ HireUp ಪುರಾವೆ ಪುಟ: ದೃಢೀಕೃತ ಮುದ್ರೆ ಮತ್ತು Ed25519 ಕೀ ಇರುವ ಸಹಿ ಪ್ರಮಾಣಪತ್ರ',
+  'lp2.alt.rjob': 'HireUp ನೇಮಕಾತಿ ಉದ್ಯೋಗ ಪುಟ: ಮರೆ ಕೋಡ್‌ಗಳೊಂದಿಗೆ ಪುರಾವೆಯಿಂದ ರ‍್ಯಾಂಕ್ ಆದ ಅರ್ಜಿದಾರರು',
+  'lp2.alt.kn': 'ಫೋನ್‌ನಲ್ಲಿ ಕನ್ನಡದಲ್ಲಿ HireUp ಪರೀಕ್ಷೆ',
+  'lp2.m5.s1': 'ಟ್ರಬಲ್‌ಶೂಟಿಂಗ್', 'lp2.m5.s2': 'SQL', 'lp2.m5.s3': 'Python', 'lp2.m5.s4': 'ನೆಟ್‌ವರ್ಕಿಂಗ್', 'lp2.m5.s5': 'ಲಿಖಿತ ಇಂಗ್ಲಿಷ್', 'lp2.m5.w1': 'ವಾರ 1', 'lp2.m5.w2': 'ವಾರ 2', 'lp2.m5.t': 'ಗುರಿ', 'lp2.m5.cap': 'ನಿಮ್ಮ ಕೊರತೆ, ವಾರದ ಯೋಜನೆಯಲ್ಲಿ',
+  'lp2.m4.lv': 'ಮಟ್ಟ {n}', 'lp2.m4.lock': 'ಮಟ್ಟ 3, 14 ಪ್ರಶ್ನೆಗಳ ನಂತರ ಸ್ಥಿರ', 'lp2.m4.run': 'ನಿಗದಿತ ಪರೀಕ್ಷೆ, ಇನ್ನೂ 30ರವರೆಗೆ', 'lp2.m4.cap': 'ಸರಾಸರಿ 13.9 ಪ್ರಶ್ನೆಗಳು, 30 ಅಲ್ಲ. ಸಿಮ್ಯುಲೇಶನ್.',
+  'lp2.m3.code': 'ಪರಿಶೀಲನಾ ಕೋಡ್', 'lp2.m3.cap': 'ಮಟ್ಟ ಸ್ಥಿರವಾದಾಗ ಸಹಿ',
+}
+
+export default { en, hi, kn }

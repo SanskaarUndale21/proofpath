@@ -37,6 +37,8 @@
   --mono: var(--sans);
   --code: var(--f-mono), ui-monospace, Consolas, monospace;
   --r: 6px; --rc: 6px;
+  --e-out: cubic-bezier(.2,.8,.2,1); --e-inout: cubic-bezier(.65,0,.35,1); --e-stamp: cubic-bezier(.3,1.6,.5,1);
+  --d1: 180ms; --d2: 320ms; --d3: 600ms; --d4: 900ms;
 }
 html[lang="hi"] { --sans: var(--f-deva), var(--f-body), system-ui, "Nirmala UI", sans-serif; }
 html[lang="kn"] { --sans: var(--f-kn), var(--f-body), system-ui, "Nirmala UI", sans-serif; }

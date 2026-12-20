@@ -284,11 +284,49 @@ html[lang="hi"] .lp-h2 em, html[lang="kn"] .lp-h2 em { font-style: normal; }
 @media (min-width: 1080px) {
   .lp-fx::after { background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 35%, transparent) 0%, color-mix(in srgb, var(--bg) 18%, transparent) 38%, transparent 62%); }
 }
-.lp-sec { margin-top: clamp(80px, 10vw, 140px); }
+.lp-sec { margin-top: clamp(72px, 9vw, 128px); }
 .lp-fair p.lp-eb { font: 500 11.5px/1 var(--code); letter-spacing: .14em; color: var(--mut); max-width: none; margin: 0 0 18px; }
 @media (min-width: 860px) {
   .lp-fair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; column-gap: 56px; align-items: start; }
   .lp-fair .lp-eb { grid-column: 1; grid-row: 1; }
   .lp-fair .lp-h2 { grid-column: 1; grid-row: 2; margin: 0; }
   .lp-fair > p:not(.lp-eb) { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+}
+
+/* ===== v2 hero: centred, trust row, scroll cue, load sequence ===== */
+.lp-hero { min-height: calc(100svh - 61px); padding: clamp(28px, 5vw, 56px) 0 clamp(36px, 5vw, 64px); box-sizing: border-box; align-content: center; }
+@media (min-width: 1080px) { .lp-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 568px); } .lp-credwrap { max-width: 568px; justify-self: end; width: 100%; } }
+.lp-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 0; margin: 22px 0 0; padding: 0; list-style: none; font: 500 12px/1.2 var(--code); color: var(--mut); }
+.lp-trust li { padding: 0 14px; border-left: 1px solid var(--line2); }
+.lp-trust li:first-child { border-left: 0; padding-left: 0; }
+@media (min-width: 1080px) { .lp-trust { justify-content: flex-start; } }
+.lp-cue { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 8px;
+  font: 500 11px/1 var(--code); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); text-decoration: none; }
+.lp-cue i { position: relative; width: 1px; height: 40px; background: var(--line2); overflow: hidden; }
+.lp-cue i::after { content: ""; position: absolute; left: -2px; top: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--ac); animation: lp-cue 1.8s var(--e-inout) infinite; }
+@keyframes lp-cue { from { transform: translateY(-6px); } to { transform: translateY(42px); } }
+@media (min-width: 1080px) and (min-height: 760px) { .lp-cue { display: flex; } }
+.lp-cue:hover { color: var(--tx); }
+/* load sequence (runs once, transform and opacity only) */
+@keyframes lp-up { from { opacity: 0; transform: translateY(var(--rise, 12px)); } to { opacity: 1; transform: none; } }
+@keyframes lp-card { from { opacity: 0; transform: translateY(20px) rotate(1.5deg); } to { opacity: 1; transform: none; } }
+@keyframes lp-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.lp-hero .lp-chip { animation: lp-up var(--d2) var(--e-out) both; }
+.lp-hero .lp-h span { --rise: 24px; animation: lp-up var(--d3) var(--e-out) both; animation-delay: 80ms; }
+.lp-hero .lp-h span:nth-child(2) { animation-delay: 170ms; } .lp-hero .lp-h span:nth-child(3) { animation-delay: 260ms; }
+.lp-hero .lp-rule { transform-origin: left; animation: lp-draw var(--d3) var(--e-out) 420ms both; }
+.lp-hero .lp-sub { animation: lp-up var(--d3) var(--e-out) 520ms both; }
+.lp-hero .lp-cta { animation: lp-up var(--d3) var(--e-out) 580ms both; }
+.lp-hero .lp-trust { animation: lp-up var(--d3) var(--e-out) 640ms both; }
+.lp-hero .lp-credwrap { animation: lp-card var(--d4) var(--e-out) 300ms both; }
+.lp-hero .cred-sq.on { animation: lp-fill var(--d2) var(--e-out) both; }
+.lp-hero tr:nth-child(1) .cred-sq.on { animation-delay: 900ms; } .lp-hero tr:nth-child(2) .cred-sq.on { animation-delay: 1020ms; } .lp-hero tr:nth-child(3) .cred-sq.on { animation-delay: 1140ms; }
+@keyframes lp-fill { from { background: transparent; border-color: var(--line2); transform: scale(.6); } to { transform: none; } }
+.cred-code-btn { all: unset; cursor: pointer; border-bottom: 1px dashed var(--line2); }
+.cred-code-btn:hover { border-color: var(--ac); }
+.cred-code-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+#problem, #insight, #journey, #verify, #fields, #recruiters, #results, #learners, #fair { scroll-margin-top: 88px; }
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero .lp-chip, .lp-hero .lp-h span, .lp-hero .lp-rule, .lp-hero .lp-sub, .lp-hero .lp-cta, .lp-hero .lp-trust, .lp-hero .lp-credwrap, .lp-hero .cred-sq.on, .lp-cue i::after { animation: none; }
+  .bx-mq { height: auto; padding: 12px 0; }
 }

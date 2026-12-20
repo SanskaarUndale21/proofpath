@@ -1,0 +1,16 @@
+/* Device frames: phone (390:844) and laptop (16:10). No 3D perspective on screenshots. */
+.dv-phone { position: relative; width: 300px; max-width: 100%; aspect-ratio: 390 / 844; box-sizing: content-box; padding: 8px; border-radius: 36px; background: #17171A;
+  border: 1px solid var(--line2); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8), 0 40px 90px -50px rgba(217,119,87,.45); }
+[data-theme="light"] .dv-phone { background: #E4E4E7; box-shadow: 0 30px 70px -36px rgba(0,0,0,.35), 0 40px 90px -50px rgba(193,95,60,.4); }
+.dv-pill { position: absolute; z-index: 2; top: 16px; left: 50%; width: 72px; height: 6px; margin-left: -36px; border-radius: 6px; background: #0A0A0B; opacity: .9; }
+.dv-screen { width: 100%; height: 100%; border-radius: 28px; overflow: hidden; background: #0A0A0B; }
+.dv-screen img, .dv-lscreen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.dv-laptop { width: 100%; max-width: 680px; }
+.dv-lscreen { aspect-ratio: 16 / 10; padding: 10px; border-radius: 12px 12px 0 0; background: #17171A; border: 1px solid var(--line2); border-bottom: 0;
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.8), 0 40px 90px -50px rgba(217,119,87,.45); overflow: hidden; }
+.dv-lscreen picture { display: block; height: 100%; border-radius: 3px; overflow: hidden; }
+[data-theme="light"] .dv-lscreen { background: #E4E4E7; }
+.dv-base { position: relative; height: 14px; width: 108%; margin-left: -4%; border-radius: 0 0 12px 12px; background: linear-gradient(#232327, #111113); }
+.dv-base i { position: absolute; left: 50%; top: 0; width: 90px; height: 5px; margin-left: -45px; border-radius: 0 0 6px 6px; background: #0A0A0B; }
+[data-theme="light"] .dv-base { background: linear-gradient(#E4E4E7, #C9C9CF); }
+[data-theme="light"] .dv-base i { background: #B4B4BB; }

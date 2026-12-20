@@ -8,17 +8,17 @@ import { FileText, FlaskConical, ShieldCheck, BriefcaseBusiness } from 'lucide-r
 import { useT } from '@/lib/i18n'
 import CountUp from '@/components/viz/CountUp'
 import { useInView } from '@/components/viz/motion'
-import { FIELDS } from './fields'
+import { ORBIT } from './fields'
 import { Words } from './LandingFX'
 import './bold.css'
 
 export function Marquee() {
   const t = useT()
-  const row = FIELDS.map(f => (
-    <span key={f.id} className="bx-mq-i"><f.Icon size={18} aria-hidden="true" />{t('land.f.' + f.id + '.name')}<i aria-hidden="true" /></span>
+  const row = ORBIT.map(f => (
+    <span key={f.id} className="bx-mq-i"><f.Icon size={18} aria-hidden="true" />{t('land.ob.' + f.id + '.name')}<i aria-hidden="true" /></span>
   ))
   return (
-    <section className="bx-mq" aria-label={t('vz.l.marquee')}>
+    <section className="bx-mq" aria-label={t('vz.l.marquee')} tabIndex={0}>
       <div className="bx-mq-track">
         <div className="bx-mq-row">{row}</div>
         <div className="bx-mq-row" aria-hidden="true">{row}</div>

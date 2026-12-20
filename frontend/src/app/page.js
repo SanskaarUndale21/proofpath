@@ -8,7 +8,8 @@ import FieldOrbit from '@/components/landing/FieldOrbit'
 import CredSample from '@/components/landing/CredSample'
 import Fluid from '@/components/landing/Fluid'
 import { Icon } from '@/components/ui'
-import { InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
+import { TitrationDemo } from '@/components/landing/Sections'
+import JourneyStack from '@/components/landing/JourneyStack'
 import LandingFX, { MarkText } from '@/components/landing/LandingFX'
 import { Flow, Marquee, Results } from '@/components/landing/Bold'
 
@@ -35,17 +36,23 @@ export default function Landing() {
             <span className="a">{t('land.l3')}</span>
           </h1>
           <div className="lp-rule" aria-hidden="true" />
-          <p className="lp-sub">{t('land.sub')}</p>
+          <p className="lp-sub">{t('lp2.hero.sub')}</p>
           <div className="lp-cta">
             <Link className="btn lp-go" href={hireHref}>{t('imRecruiter')} <Icon n="arrow" size={16} /></Link>
             <Link className="btn lp-white" href={learnHref}>{t('imLearner')}</Link>
             <Link className="lp-textlink" href={home || '/verify'}>{home ? t('dashboard') : t('verifyCred')}</Link>
           </div>
+          <ul className="lp-trust"><li>{t('lp2.hero.t1')}</li><li>{t('lp2.hero.t2')}</li><li>{t('lp2.hero.t3')}</li></ul>
         </div>
         <div className="lp-credwrap"><CredSample /></div>
+        <a className="lp-cue" href="#problem"><i aria-hidden="true" />{t('lp2.hero.cue')}</a>
       </section>
 
       <Marquee />
+
+      <Flow />
+
+      <JourneyStack />
 
       <section className="lp-sec lp-deck">
         <div className="lp-head center">
@@ -56,9 +63,7 @@ export default function Landing() {
         <div className="deckwrap"><CardDeck /></div>
       </section>
 
-      <Flow />
-
-      <section className="lp-sec">
+      <section className="lp-sec" id="fields">
         <div className="lp-head">
           <h2 className="lp-h2"><MarkText text={t('land.talentHm')} mark={t('land.talentHmk')} /></h2>
           <p className="lp-intro">{t('land.talentIntro')}</p>
@@ -83,17 +88,6 @@ export default function Landing() {
       </section>
 
       <Results />
-
-      <section className="lp-sec lp-feat">
-        <div className="lp-feat-t">
-          <p className="lp-eb">{t('land.eb.iv')}</p>
-          <h2 className="lp-h2"><MarkText text={t('land.ivHm')} mark={t('land.ivHmk')} /></h2>
-          <p className="lp-intro">{t('land.ivP')}</p>
-          <ul className="lp-chips"><li>{t('land.ch.iv1')}</li><li>{t('land.ch.iv2')}</li><li>{t('land.ch.iv3')}</li></ul>
-          <Link className="btn ghost" href={learnHref}>{t('land.ivTry')} <Icon n="arrow" size={16} /></Link>
-        </div>
-        <div className="lp-win"><div className="lp-win-bar" aria-hidden="true"><i /><i /><i /><span>{t('land.win.iv')}</span></div><InterviewDemo /></div>
-      </section>
 
       <section className="lp-sec lp-jobs lp-box">
         <div>
