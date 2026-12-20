@@ -182,7 +182,7 @@ function Room({ cfg, onDone, onLeave }) {
   const pr = useProctor({ active: true, videoRef, camera: !!stream, identityRef: iv?.interview_id || null })
 
   useEffect(() => {
-    const h = setInterval(() => { setSecs(Math.round((Date.now() - t0.current) / 1000)); setNow(Date.now()) }, 250)
+    const h = setInterval(() => { setSecs(Math.round((Date.now() - t0.current) / 1000)); setNow(Date.now()) }, 500)
     const to = setTimeout(() => avatarP.current.resolve('timeout'), 14000)   // never wait forever for the face
     return () => { clearInterval(h); clearTimeout(to); voice.stop() }
   }, [])
@@ -203,7 +203,8 @@ function Room({ cfg, onDone, onLeave }) {
     mic.stop()
     await voice.say(text)
     qEndAt.current = Date.now(); typeAt.current = 0
-    if (useMicRef.current) { mic.reset(); mic.start() }
+    // short gap so the mic does not catch the tail of the interviewer's voice from the speakers
+    if (useMicRef.current) { mic.reset(); setTimeout(() => { if (useMicRef.current) mic.start() }, 450) }
   }
 
   useEffect(() => {
@@ -258,7 +259,10 @@ function Room({ cfg, onDone, onLeave }) {
 
   // barge-in: the candidate starts talking (or typing) while the interviewer speaks -> the interviewer stops
   const interrupt = () => { if (voice.speaking) { voiceLog('interrupted'); voice.stop() } }
-  useBargeIn(voice.speaking && useMic && !busy, interrupt)
+  // Voice barge-in is off by default: on speakers the mic hears the interviewer's own voice and cut her off
+  // mid-sentence (voice cutting, frozen video, mic flipping on and off). Typing or the mic button still interrupt.
+  const bargeOk = typeof window !== 'undefined' && localStorage.getItem('pp_bargein') === '1'
+  useBargeIn(bargeOk && voice.speaking && useMic && !busy, interrupt)
 
   // auto-send after a pause in speech
   const silence = useMic && mic.on && mic.text && mic.lastAt && !voice.speaking && !busy ? now - mic.lastAt : 0
@@ -335,7 +339,7 @@ function Room({ cfg, onDone, onLeave }) {
 
       <div className="ivr-ctl">
         {mic.supported && <button title={typing ? 'Answer by voice' : muted ? 'Unmute' : 'Mute'} aria-label="Microphone" className={'ivr-btn ' + (typing ? '' : muted ? 'off' : mic.on ? 'on' : '')}
-          onClick={() => { if (typing) { setTyping(false); setMuted(false); setTimeout(() => mic.start(), 0) } else { setMuted(!muted); if (muted) setTimeout(() => mic.start(), 0) } }}>
+          onClick={() => { if (voice.speaking && !typing && !muted) { interrupt(); setTimeout(() => mic.start(), 300); return } if (typing) { setTyping(false); setMuted(false); setTimeout(() => mic.start(), 0) } else { setMuted(!muted); if (muted) setTimeout(() => mic.start(), 0) } }}>
           <Icon n={muted || typing ? 'micoff' : 'mic'} size={20} /><span>{typing ? 'Voice' : muted ? 'Unmute' : 'Mute'}</span></button>}
         <button title="Camera" aria-label="Camera" className={'ivr-btn ' + (camOn ? '' : 'off')} onClick={() => setCamOn(!camOn)}><Icon n={camOn ? 'cam' : 'camoff'} size={20} /><span>Camera</span></button>
         <button title="Captions" aria-label="Captions" className={'ivr-btn ' + (cc ? 'on' : '')} onClick={() => setCc(!cc)}><Icon n="cc" size={20} /><span>Captions</span></button>
@@ -371,7 +375,7 @@ function ProctorBar({ pr, cam }) {
 function MicStatus({ mic, useMic, speaking }) {
   if (mic.error) return <div className="micline bad"><Icon n="micoff" size={15} /> {MIC_ERR[mic.error]}</div>
   if (!useMic) return null
-  if (speaking) return <div className="micline"><Icon n="sound" size={15} /> Interviewer is speaking. Start talking or typing to interrupt.</div>
+  if (speaking) return <div className="micline"><Icon n="sound" size={15} /> Interviewer is speaking. Tap the mic or start typing to answer now.</div>
   if (!mic.on) return <div className="micline"><Icon n="mic" size={15} /> Mic is off. Tap the mic button to answer by voice.</div>
   return (
     <div className={'micline ' + (mic.hearing ? 'ok' : '')}>
