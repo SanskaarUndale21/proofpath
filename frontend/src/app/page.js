@@ -4,10 +4,12 @@ import Link from 'next/link'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import HeroSeal from '@/components/landing/HeroSeal'
 import CardDeck from '@/components/CardDeck'
 import HowItWorks from '@/components/HowItWorks'
-import { HireSequence, FieldList, InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
+import { InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
+import HireScroll from '@/components/landing/HireScroll'
+import FieldOrbit from '@/components/landing/FieldOrbit'
+import LandingFX, { MarkText, Tape } from '@/components/landing/LandingFX'
 
 export default function Landing() {
   const t = useT()
@@ -20,6 +22,7 @@ export default function Landing() {
 
   return (
     <div className="lp">
+      <LandingFX />
       <section className="lp-hero">
         <h1 className="lp-h">
           <span>{t('land.h1a')}</span>
@@ -38,21 +41,20 @@ export default function Landing() {
         </p>
       </section>
 
-      <HeroSeal />
-
       <section className="deckwrap"><CardDeck /></section>
 
-      <section className="lp-sec">
-        <h2 className="lp-h2">{t('land.hireH')}</h2>
-        <p className="lp-intro">{t('land.hireIntro')}</p>
-        <HireSequence />
-        {s && <p className="lp-note">{t('land.demoNote', { a: s.learners, b: s.credentials, c: s.items })}</p>}
-      </section>
+      <Tape />
+
+      <div className="lp-sec">
+        <HireScroll note={s && t('land.demoNote', { a: s.learners, b: s.credentials, c: s.items })} />
+      </div>
 
       <section className="lp-sec">
-        <h2 className="lp-h2">{t('land.talentH')}</h2>
+        <div className="lp-head">
+        <h2 className="lp-h2"><MarkText text={t('land.talentHm')} mark={t('land.talentHmk')} /></h2>
         <p className="lp-intro">{t('land.talentIntro')}</p>
-        <FieldList />
+        </div>
+        <FieldOrbit user={user} />
         <div className="lp-cta left"><Link className="lp-pill fill" href={learnHref}>{t('land.proveSkill')}</Link></div>
       </section>
 
@@ -61,13 +63,13 @@ export default function Landing() {
       </section>
 
       <section className="grid2 lp-sec">
-        <div className="card hot">
+        <div className="card hot" data-tilt>
           <div className="kicker">{t('land.forLearners')}</div>
           <h2>{t('land.phoneH')}</h2>
           <p className="muted">{t('land.phoneP')}</p>
           <Link className="btn block" href={learnHref}>{t('imLearner')}</Link>
         </div>
-        <div className="card">
+        <div className="card" data-tilt>
           <div className="kicker">{t('land.forRecruiters')}</div>
           <h2>{t('land.searchH')}</h2>
           <p className="muted">{t('land.searchP')}</p>
@@ -77,27 +79,28 @@ export default function Landing() {
 
       <section className="lp-sec lp-two">
         <div>
-          <h2 className="lp-h2 sm">{t('land.ivH')}</h2>
+          <h2 className="lp-h2 sm"><MarkText text={t('land.ivHm')} mark={t('land.ivHmk')} /></h2>
           <p className="lp-intro">{t('land.ivP')}</p>
           <InterviewDemo />
           <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/feed">{t('land.seeJobs')}</Link></p>
         </div>
         <div>
-          <h2 className="lp-h2 sm">{t('land.labH')}</h2>
+          <h2 className="lp-h2 sm"><MarkText text={t('land.labHm')} mark={t('land.labHmk')} /></h2>
           <p className="lp-intro">{t('land.labP')}</p>
           <TitrationDemo />
           <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/l/canvas">{t('land.openCanvas')}</Link></p>
         </div>
       </section>
 
-      <section className="lp-sec lp-fair">
+      <section className="lp-sec lp-fair lp-head">
+        <h2 className="lp-h2 sm"><MarkText text={t('land.fairHm')} mark={t('land.fairHmk')} /></h2>
         <p>
           {t('land.fairP')} <Link href="/fairness">{t('land.fairLink')}</Link>
         </p>
       </section>
 
       <section className="lp-end">
-        <h2 className="lp-h lp-h-end"><span>{t('land.endH')}</span></h2>
+        <h2 className="lp-h lp-h-end"><span><MarkText text={t('land.endHm')} mark={t('land.endHmk')} /></span></h2>
         <div className="lp-cta">
           <Link className="lp-pill fill" href={hireHref}>{t('imRecruiter')}</Link>
           <Link className="lp-pill" href={learnHref}>{t('imLearner')}</Link>

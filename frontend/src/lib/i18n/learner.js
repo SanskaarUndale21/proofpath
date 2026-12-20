@@ -5,7 +5,7 @@
 const m = {
   en: {
     // home
-    'home.hi': 'Hi {name}', 'home.invited': '{org} invited you to interview for {title}',
+    'home.takeCheck': 'Take the checkpoint', 'home.modeNow': '{m} now', 'home.seeWhole': 'see the whole pathway', 'home.contLine': '{met} of {total} skills ready for {role}, {pct}%', 'home.progressAria': 'Your progress', 'home.mins': ', {n} min', 'path.roleSkills': 'role skills', 'path.allSkills': 'all skills', 'path.viewPathway': 'Pathway', 'path.viewMap': 'Skill map', 'path.viewPlan': 'Week plan', 'path.trkReady': '{a} of {b} skills ready for {role}', 'path.otherTracks': 'Other tracks:', 'path.viewsAria': 'Path views', 'home.hi': 'Hi {name}', 'home.invited': '{org} invited you to interview for {title}',
     'home.inviteNote': 'Your proof score: {s}. The interview uses your own projects and resume.', 'home.startInterview': 'Start the interview',
     'home.readyJob': 'Ready for the job', 'home.leaderboard': 'Leaderboard', 'home.seeRoad': 'See your road',
     'home.skillsReady': '{met} of {total} skills ready', 'home.allMet': 'You meet every skill this job asks for.',
@@ -63,7 +63,7 @@ const m = {
     // prove
     'prove.annaAlt': 'Anna Brooks, AI interviewer', 'prove.ivTime': '5 to 15 min', 'prove.canvas': 'Experiment canvas',
     'prove.canvasD': 'Build a circuit, a titration, a loan or a program and watch it run step by step, side by side.',
-    'prove.resume': 'Back up your resume', 'prove.resumeD': 'Upload your resume and GitHub projects. We check each claim and project, then you prove them.',
+    'prove.resumeMeta': 'PDF, text or a GitHub link', 'prove.resume': 'Back up your resume', 'prove.resumeD': 'Upload your resume and GitHub projects. We check each claim and project, then you prove them.',
     'prove.priority': 'Asked by a recruiter',
     // rank
     'rank.part.skills': 'Skills', 'rank.part.projects': 'Projects', 'rank.part.interview': 'Interview',
@@ -114,7 +114,7 @@ const m = {
     'integ.note': 'Signals are for a human to review. They never change scores and never fail anyone automatically.',
   },
   hi: {
-    'home.hi': 'नमस्ते {name}', 'home.invited': '{org} ने आपको {title} के इंटरव्यू के लिए बुलाया है',
+    'home.takeCheck': 'चेकपॉइंट दें', 'home.modeNow': 'अभी {m}', 'home.seeWhole': 'पूरा रास्ता देखें', 'home.contLine': '{role} के लिए {total} में से {met} कौशल तैयार, {pct}%', 'home.progressAria': 'आपकी प्रगति', 'home.mins': ', {n} मिनट', 'path.roleSkills': 'नौकरी के कौशल', 'path.allSkills': 'सभी कौशल', 'path.viewPathway': 'रास्ता', 'path.viewMap': 'कौशल नक्शा', 'path.viewPlan': 'हफ़्ते की योजना', 'path.trkReady': '{role} के लिए {b} में से {a} कौशल तैयार', 'path.otherTracks': 'दूसरे ट्रैक:', 'path.viewsAria': 'रास्ते के दृश्य', 'home.hi': 'नमस्ते {name}', 'home.invited': '{org} ने आपको {title} के इंटरव्यू के लिए बुलाया है',
     'home.inviteNote': 'आपका सबूत स्कोर: {s}। इंटरव्यू आपके अपने प्रोजेक्ट और रिज़्यूमे से होगा।', 'home.startInterview': 'इंटरव्यू शुरू करें',
     'home.readyJob': 'नौकरी की तैयारी', 'home.leaderboard': 'लीडरबोर्ड', 'home.seeRoad': 'अपना रास्ता देखें',
     'home.skillsReady': '{total} में से {met} कौशल तैयार', 'home.allMet': 'इस नौकरी के सारे कौशल आपके पास हैं।',
@@ -167,7 +167,7 @@ const m = {
     'me.note': 'आपकी योजना, पाठ और संसाधन इनके हिसाब से बदल जाते हैं', 'me.verifyYou': 'पुष्टि करें कि यह आप हैं', 'me.never': 'हम कभी आपका कॉलेज, अंक या लिंग नहीं पूछते',
     'prove.annaAlt': 'Anna Brooks, AI इंटरव्यूअर', 'prove.ivTime': '5 से 15 मिनट', 'prove.canvas': 'प्रयोग कैनवस',
     'prove.canvasD': 'सर्किट, टाइट्रेशन, लोन या प्रोग्राम बनाएँ और उसे कदम दर कदम, साथ-साथ चलते देखें।',
-    'prove.resume': 'अपने रिज़्यूमे को सबूत दें', 'prove.resumeD': 'अपना रिज़्यूमे और GitHub प्रोजेक्ट डालें। हम हर दावा और प्रोजेक्ट जाँचते हैं, फिर आप उन्हें साबित करते हैं।',
+    'prove.resumeMeta': 'PDF, टेक्स्ट या GitHub लिंक', 'prove.resume': 'अपने रिज़्यूमे को सबूत दें', 'prove.resumeD': 'अपना रिज़्यूमे और GitHub प्रोजेक्ट डालें। हम हर दावा और प्रोजेक्ट जाँचते हैं, फिर आप उन्हें साबित करते हैं।',
     'prove.priority': 'भर्ती करने वाले ने माँगा',
     'rank.part.skills': 'कौशल', 'rank.part.projects': 'प्रोजेक्ट', 'rank.part.interview': 'इंटरव्यू',
     'rank.rowSub': '{req} में से {met} कौशल', 'rank.badges': '{n} बैज', 'rank.badges_one': '{n} बैज', 'rank.gainWeek': 'इस हफ़्ते +{n}',
@@ -210,7 +210,7 @@ const m = {
     'integ.note': 'ये संकेत किसी इंसान के देखने के लिए हैं। ये कभी स्कोर नहीं बदलते और किसी को अपने आप फ़ेल नहीं करते।',
   },
   kn: {
-    'home.hi': 'ನಮಸ್ಕಾರ {name}', 'home.invited': '{org} ನಿಮ್ಮನ್ನು {title} ಸಂದರ್ಶನಕ್ಕೆ ಕರೆದಿದ್ದಾರೆ',
+    'home.takeCheck': 'ಚೆಕ್‌ಪಾಯಿಂಟ್ ತೆಗೆದುಕೊಳ್ಳಿ', 'home.modeNow': 'ಈಗ {m}', 'home.seeWhole': 'ಪೂರ್ತಿ ದಾರಿ ನೋಡಿ', 'home.contLine': '{role} ಗೆ {total} ರಲ್ಲಿ {met} ಕೌಶಲ ಸಿದ್ಧ, {pct}%', 'home.progressAria': 'ನಿಮ್ಮ ಪ್ರಗತಿ', 'home.mins': ', {n} ನಿಮಿಷ', 'path.roleSkills': 'ಕೆಲಸದ ಕೌಶಲಗಳು', 'path.allSkills': 'ಎಲ್ಲಾ ಕೌಶಲಗಳು', 'path.viewPathway': 'ದಾರಿ', 'path.viewMap': 'ಕೌಶಲ ನಕ್ಷೆ', 'path.viewPlan': 'ವಾರದ ಯೋಜನೆ', 'path.trkReady': '{role} ಗೆ {b} ರಲ್ಲಿ {a} ಕೌಶಲ ಸಿದ್ಧ', 'path.otherTracks': 'ಇತರ ಟ್ರ್ಯಾಕ್‌ಗಳು:', 'path.viewsAria': 'ದಾರಿಯ ನೋಟಗಳು', 'home.hi': 'ನಮಸ್ಕಾರ {name}', 'home.invited': '{org} ನಿಮ್ಮನ್ನು {title} ಸಂದರ್ಶನಕ್ಕೆ ಕರೆದಿದ್ದಾರೆ',
     'home.inviteNote': 'ನಿಮ್ಮ ಪುರಾವೆ ಅಂಕ: {s}. ಸಂದರ್ಶನ ನಿಮ್ಮದೇ ಪ್ರಾಜೆಕ್ಟ್ ಮತ್ತು ರೆಸ್ಯೂಮೆ ಆಧರಿಸಿದೆ.', 'home.startInterview': 'ಸಂದರ್ಶನ ಶುರು ಮಾಡಿ',
     'home.readyJob': 'ಕೆಲಸಕ್ಕೆ ಸಿದ್ಧತೆ', 'home.leaderboard': 'ಲೀಡರ್‌ಬೋರ್ಡ್', 'home.seeRoad': 'ನಿಮ್ಮ ದಾರಿ ನೋಡಿ',
     'home.skillsReady': '{total} ರಲ್ಲಿ {met} ಕೌಶಲ್ಯ ಸಿದ್ಧ', 'home.allMet': 'ಈ ಕೆಲಸಕ್ಕೆ ಬೇಕಾದ ಎಲ್ಲಾ ಕೌಶಲ್ಯ ನಿಮ್ಮಲ್ಲಿದೆ.',
@@ -263,7 +263,7 @@ const m = {
     'me.note': 'ನಿಮ್ಮ ಯೋಜನೆ, ಪಾಠ ಮತ್ತು ಸಂಪನ್ಮೂಲಗಳು ಇವುಗಳಿಗೆ ತಕ್ಕಂತೆ ಬದಲಾಗುತ್ತವೆ', 'me.verifyYou': 'ಇದು ನೀವೇ ಎಂದು ದೃಢೀಕರಿಸಿ', 'me.never': 'ನಿಮ್ಮ ಕಾಲೇಜು, ಅಂಕ ಅಥವಾ ಲಿಂಗವನ್ನು ನಾವು ಎಂದೂ ಕೇಳುವುದಿಲ್ಲ',
     'prove.annaAlt': 'Anna Brooks, AI ಸಂದರ್ಶಕಿ', 'prove.ivTime': '5 ರಿಂದ 15 ನಿಮಿಷ', 'prove.canvas': 'ಪ್ರಯೋಗ ಕ್ಯಾನ್ವಾಸ್',
     'prove.canvasD': 'ಸರ್ಕ್ಯೂಟ್, ಟೈಟ್ರೇಶನ್, ಸಾಲ ಅಥವಾ ಪ್ರೋಗ್ರಾಂ ಮಾಡಿ, ಅದು ಹಂತ ಹಂತವಾಗಿ ಓಡುವುದನ್ನು ಪಕ್ಕಪಕ್ಕದಲ್ಲಿ ನೋಡಿ.',
-    'prove.resume': 'ನಿಮ್ಮ ರೆಸ್ಯೂಮೆಗೆ ಪುರಾವೆ ಕೊಡಿ', 'prove.resumeD': 'ನಿಮ್ಮ ರೆಸ್ಯೂಮೆ ಮತ್ತು GitHub ಪ್ರಾಜೆಕ್ಟ್ ಹಾಕಿ. ನಾವು ಪ್ರತಿ ಹೇಳಿಕೆ ಮತ್ತು ಪ್ರಾಜೆಕ್ಟ್ ಪರಿಶೀಲಿಸುತ್ತೇವೆ, ನಂತರ ನೀವು ಸಾಬೀತುಪಡಿಸುತ್ತೀರಿ.',
+    'prove.resumeMeta': 'PDF, ಪಠ್ಯ ಅಥವಾ GitHub ಲಿಂಕ್', 'prove.resume': 'ನಿಮ್ಮ ರೆಸ್ಯೂಮೆಗೆ ಪುರಾವೆ ಕೊಡಿ', 'prove.resumeD': 'ನಿಮ್ಮ ರೆಸ್ಯೂಮೆ ಮತ್ತು GitHub ಪ್ರಾಜೆಕ್ಟ್ ಹಾಕಿ. ನಾವು ಪ್ರತಿ ಹೇಳಿಕೆ ಮತ್ತು ಪ್ರಾಜೆಕ್ಟ್ ಪರಿಶೀಲಿಸುತ್ತೇವೆ, ನಂತರ ನೀವು ಸಾಬೀತುಪಡಿಸುತ್ತೀರಿ.',
     'prove.priority': 'ನೇಮಕಾತಿದಾರರು ಕೇಳಿದ್ದಾರೆ',
     'rank.part.skills': 'ಕೌಶಲ್ಯ', 'rank.part.projects': 'ಪ್ರಾಜೆಕ್ಟ್', 'rank.part.interview': 'ಸಂದರ್ಶನ',
     'rank.rowSub': '{req} ರಲ್ಲಿ {met} ಕೌಶಲ್ಯ', 'rank.badges': '{n} ಬ್ಯಾಡ್ಜ್', 'rank.badges_one': '{n} ಬ್ಯಾಡ್ಜ್', 'rank.gainWeek': 'ಈ ವಾರ +{n}',

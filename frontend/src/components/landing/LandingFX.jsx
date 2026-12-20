@@ -6,17 +6,26 @@
 //  - .lp-tape strips slide with the scroll (no autoplay: they move only when the page moves)
 // Pointer effects run only with a mouse; with reduced motion only the static parts remain.
 import { useEffect } from 'react'
+import { useT } from '@/lib/i18n'
 import './motion.css'
 
 export function Mark({ children }) { return <span className="lp-mark">{children}</span> }
+// A translated heading with one marked phrase: text has a {m} slot, mark is the phrase that goes there.
+export function MarkText({ text, mark }) {
+  const [a, b = ''] = String(text).split('{m}')
+  return <>{a}<Mark>{mark}</Mark>{b}</>
+}
 
+// entries starting with 'land.' are translation keys; the rest (skill names, scores) stay as written
 const TAPE = [
-  ['Python', '3/4', 'signed'], ['GST and Indian taxation', '2/4', 'verified offline'], ['Titration end point', 'hit', 'proven on canvas'],
-  ['Phishing triage', '3 of 3 caught', 'signed'], ['Medical coding', '2/4', 'signed'], ['Contract clause', 'flagged', 'proven'],
-  ['Cable sizing', '4 mm²', 'correct'], ['SQL', '3/4', 'signed'], ['Amplifier fault', 'stage 2', 'found'],
+  ['Python', '3/4', 'land.tape.signed'], ['land.tape.gst', '2/4', 'land.tape.verOff'], ['land.tape.titr', 'land.tape.hit', 'land.tape.canvas'],
+  ['land.tape.phish', 'land.tape.caught', 'land.tape.signed'], ['land.tape.med', '2/4', 'land.tape.signed'], ['land.tape.clause', 'land.tape.flagged', 'land.tape.proven'],
+  ['land.tape.cable', '4 mm²', 'land.tape.correct'], ['SQL', '3/4', 'land.tape.signed'], ['land.tape.amp', 'land.tape.stage2', 'land.tape.found'],
 ]
 export function Tape() {
-  const row = TAPE.map(([a, b, c], i) => <span key={i}>{a} <em>{b}</em> <b>{c}</b></span>)
+  const t = useT()
+  const x = v => v.startsWith('land.') ? t(v) : v
+  const row = TAPE.map(([a, b, c], i) => <span key={i}>{x(a)} <em>{x(b)}</em> <b>{x(c)}</b></span>)
   return (
     <div className="lp-tape" aria-hidden="true">
       <div className="lp-tape-row">{row}{row}</div>

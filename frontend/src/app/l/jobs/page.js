@@ -43,23 +43,23 @@ function Jobs() {
       {err && <div className="banner bad"><Icon n="alert" /> {err} {/resume/i.test(err) && <Link className="btn sm" href="/l/resume">{t('jobs.addResume')}</Link>}</div>}
 
       {apps.length > 0 && <><div className="sec"><h3>{t('jobs.yourApps')}</h3></div>
-        {apps.map(a => (
-          <Link key={a.id} className="card listrow" href={`/l/applications?id=${a.id}`} style={{ padding: 14, margin: '8px 0' }}>
+        <div className="wlist">{apps.map(a => (
+          <Link key={a.id} className="card listrow" href={`/l/applications?id=${a.id}`} style={{ padding: 14, margin: 0 }}>
             <div style={{ flex: 1, textAlign: 'left', minWidth: 0 }}><b>{a.job.title}</b><div className="muted">{a.job.org}{a.job.location ? `, ${a.job.location}` : ''}</div></div>
             <div style={{ textAlign: 'right' }}><div className="big2">{a.report.proof_score}</div><span className="tag">{t(STAGE(a.stage))}</span></div>
-          </Link>))}
+          </Link>))}</div>
         <Link className="linkbtn" href="/l/applications">{t('ma.seeAll')}</Link></>}
 
       <div className="sec"><h3>{t('jobs.open')}</h3><span className="muted">{jobs.length}</span></div>
       {jobs.length === 0 && <Empty title={t('jobs.none')} body={t('jobs.noneBody')} />}
-      {jobs.map(j => (
+      <div className="wlist">{jobs.map(j => (
         <div key={j.id} id={'job-' + j.id} className="card" style={j.id === want ? { outline: '3px solid var(--mk)', outlineOffset: 2 } : undefined}>
           {j.id === want && !applied.has(j.id) && <div className="kicker" style={{ marginBottom: 6 }}>{t('ma.link.here')}</div>}
           <div className="spread"><div><b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>{j.title}</b><div className="muted">{j.org}{j.location ? `, ${j.location}` : ''}</div></div>
             {applied.has(j.id) ? <span className="tag ok">{t('jobs.applied')}</span> : <button className="btn sm" disabled={!!busy} onClick={() => apply(j)}>{busy === j.id ? t('jobs.checking') : t('jobs.apply')}</button>}</div>
           <p className="muted" style={{ margin: '8px 0' }}>{j.description.slice(0, 180)}</p>
           <div className="row">{j.skills.map(s => <span key={s.skill_id} className="chip">{s.name} {s.min_level}+</span>)}</div>
-        </div>))}
+        </div>))}</div>
 
       <Sheet open={!!open} onClose={() => setOpen(null)} title={t('jobs.application')}>
         {open && <><h2 style={{ marginTop: 0 }}>{open.job.title}</h2><p className="muted" style={{ marginTop: -8 }}>{t('jobs.status', { org: open.job.org, stage: t(STAGE(open.stage)) })}</p>

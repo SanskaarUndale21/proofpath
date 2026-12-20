@@ -392,3 +392,9 @@ a.plain, a.plain:hover { color: inherit; text-decoration: none; background: none
 .sl-ctl { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .sl-ctl .btn { width: 44px; height: 44px; padding: 0; justify-content: center; font: 800 20px var(--sans); flex: none; }
 .sl-range { flex: 1; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none !important; accent-color: var(--tx); height: 30px; }
+
+/* Home side panel: readiness card and section heads fit the 360px rail */
+.homeside .sec { flex-wrap: wrap; gap: 4px 12px; }
+.homeside .hm-ready { align-items: flex-start; }
+.homeside .hm-ready .b { min-width: 0; }
+.homeside .hm-week { flex-wrap: wrap; }

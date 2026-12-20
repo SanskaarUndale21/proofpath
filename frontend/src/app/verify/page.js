@@ -60,7 +60,9 @@ export default function Verify() {
   function runText() { try { const c = JSON.parse(text); setCred(c); run(c) } catch { setChecks([{ k: 'format', name: 'Format', ok: false, detail: 'Not valid JSON' }]); setValid(false) } }
 
   return (
-    <div className="narrow">
+    <div className="narrow widen">
+      <div className="split">
+      <div className="split-main">
       <div className="kicker">{t('verifyCred')}</div>
       <h1>{t('verify.title')}</h1>
       <p className="muted">{t('verify.lede')}</p>
@@ -84,10 +86,14 @@ export default function Verify() {
         {chain.map((h, i) => <div key={h.id} className="spread" style={{ padding: '4px 0' }}><span className="note" style={{ whiteSpace: 'nowrap' }}>{t.date(h.at)}</span>
           <span>{t('verify.totalLevel', { n: Object.values(h.levels).reduce((a, b) => a + b, 0) })} {i > 0 && <span className="ok-t">{t('verify.linkedPrev')}</span>}</span></div>)}
       </div>}
+      </div>
+      <aside className="split-side stick">
       {cred && <div className="row"><button className="btn ghost" disabled={busy} onClick={tamper}>{t('verify.fake')}</button></div>}
       <details className="card" style={{ marginTop: 12 }}><summary className="muted" style={{ cursor: 'pointer' }}>{t('verify.advanced')}</summary>
         <textarea style={{ fontFamily: 'var(--mono)', fontSize: 12, minHeight: 160, marginTop: 10 }} value={text} onChange={e => setText(e.target.value)} placeholder={t('verify.rawPh')} />
         <button className="btn ghost sm" disabled={!text || busy} onClick={runText}>{t('check')}</button></details>
+      </aside>
+      </div>
     </div>
   )
 }

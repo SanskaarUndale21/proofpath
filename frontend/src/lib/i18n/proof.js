@@ -262,6 +262,7 @@ const K = [
   ['proof.latest', 'latest', 'नया', 'ಇತ್ತೀಚಿನದು'],
   ['proof.totalLinked', 'total {n}, linked', 'कुल {n}, जुड़ा हुआ', 'ಒಟ್ಟು {n}, ಜೋಡಿಸಲಾಗಿದೆ'],
   ['proof.chainNote', "each credential carries the fingerprint of the one before it, so history can't be rewritten quietly", 'हर क्रेडेंशियल में पिछले वाले की पहचान होती है, इसलिए इतिहास चुपचाप बदला नहीं जा सकता', 'ಪ್ರತಿ ಪ್ರಮಾಣಪತ್ರವು ಹಿಂದಿನದರ ಗುರುತು ಹೊಂದಿರುತ್ತದೆ, ಆದ್ದರಿಂದ ಇತಿಹಾಸವನ್ನು ಗುಟ್ಟಾಗಿ ಬದಲಿಸಲು ಆಗುವುದಿಲ್ಲ'],
+  ['proof.history', 'Credential history', 'प्रमाणपत्र का इतिहास', 'ಪ್ರಮಾಣಪತ್ರದ ಇತಿಹಾಸ'],
   ['proof.more', 'More', 'और', 'ಇನ್ನಷ್ಟು'],
   ['proof.revoke', 'Revoke this credential', 'यह क्रेडेंशियल रद्द करें', 'ಈ ಪ್ರಮಾಣಪತ್ರ ರದ್ದುಮಾಡಿ'],
   ['proof.revoked', 'Revoked', 'रद्द हो गया', 'ರದ್ದಾಗಿದೆ'],

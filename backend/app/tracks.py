@@ -207,7 +207,7 @@ def _next_node(path):
         for n in u["nodes"]:
             if not n["done"] and n.get("available", True):
                 return {"kind": n["kind"], "skill_id": u["skill_id"], "skill": u["skill"], "title": n["title"],
-                        "minutes": n["minutes"]}
+                        "variant": n.get("variant"), "minutes": n["minutes"]}
     return None
 
 
@@ -311,7 +311,10 @@ def hub(lid):
             "continue": {"track": act, "next": nxt, "ready_pct": path["ready_pct"] if path else 0,
                          "met": path["met"] if path else 0, "total": path["total"] if path else 0} if act else None,
             "mine": mine, "recommended": recs, "explore": tracks_, "signals": h["signals"], "credential": h["credential"],
-            "next": h["next"]}
+            "next": h["next"],
+            # Home readiness card, recent proof and plan (same as /home, so Home needs one call)
+            "ready_pct": h.get("ready_pct", 0), "met": h.get("met", 0), "total": h.get("total", 0),
+            "plan": h.get("plan"), "recent": h.get("recent", [])}
 
 
 def recommendations(lid, h, tracks_, path, nxt):

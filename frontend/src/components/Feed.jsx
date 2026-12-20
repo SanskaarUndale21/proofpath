@@ -57,7 +57,7 @@ export default function Feed() {
         <button key={k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{t(l)}</button>)}</div>
 
       {d.posts.length === 0 && <Empty title={t('feed.empty')} body={rec ? t('rc.feed.emptyRec') : t('feed.emptyLearner')} />}
-      {d.posts.map(p => (
+      <div className="wlist">{d.posts.map(p => (
         <article key={p.id} className="post">
           <header>
             <span className="avatar-i">{(p.org || p.author || '?').slice(0, 1)}</span>
@@ -82,7 +82,7 @@ export default function Feed() {
             {p.job && p.mine && <Link className="btn sm ghost" href={`/r/job?id=${p.job_id}`}>{t('rc.feed.applicants')}</Link>}
             {p.job && !user && <Link className="btn sm" href="/login">{t('feed.loginToApply')}</Link>}
           </footer>
-        </article>))}
+        </article>))}</div>
       </>}
 
       {rec && <Compose open={compose} onClose={() => setCompose(false)} onDone={() => { setCompose(false); load() }} />}

@@ -56,6 +56,8 @@ export default function Resume() {
       <h1>{t('resume.title')}</h1>
       <p className="lede" style={{ marginTop: -6 }}>{t('resume.lede')}</p>
 
+      <div className="split">
+      <aside className="split-side stick">
       <div className="card hot">
         <h3>{data.resume ? t('resume.update') : t('resume.add')}</h3>
         <p className="muted" style={{ margin: '0 0 10px' }}>{t('resume.addSub')}</p>
@@ -72,22 +74,6 @@ export default function Resume() {
         {certs.length > 0 && <div className="note" style={{ marginTop: 10 }}>
           <b>{t('resume.certsHead')}</b> {certs.join('; ')}. {t('resume.certsBody')}</div>}
       </div>
-
-      {st.length > 0 && <>
-        <div className="sec"><h3>{t('resume.claims')}</h3><span className="muted">{t('resume.provenOf', { a: st.filter(c => c.status === 'proven').length, b: st.length })}</span></div>
-        <div className="card" style={{ padding: '4px 16px' }}>
-          {st.map(c => (
-            <div key={c.skill_id} className="claim">
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <b>{c.skill}</b> <span className={'tag ' + STATUS[c.status]}>{t('resume.st.' + c.status)}</span>
-                <div className="meta" title={c.line}>"{c.line.slice(0, 90)}"</div>
-                <div className="muted" style={{ fontSize: 13 }}>{t('resume.claimedLine', { c: c.claimed_level, p: c.proven_level ?? t('resume.none') })}</div>
-              </div>
-              {c.status !== 'proven' && <Link className="btn sm" href={`/l/challenge?skill=${c.skill_id}`}>{t('resume.proveIt')}</Link>}
-            </div>
-          ))}
-        </div>
-      </>}
 
       <div className="sec"><h3>{t('resume.projHead')}</h3></div>
       <div className="card">
@@ -106,8 +92,28 @@ export default function Resume() {
           <p><b>{t('resume.howDefend')}</b> {t('resume.howDefendB')}</p>
         </details>
       </div>
+      </aside>
+      <div className="split-main">
+      {st.length > 0 && <>
+        <div className="sec"><h3>{t('resume.claims')}</h3><span className="muted">{t('resume.provenOf', { a: st.filter(c => c.status === 'proven').length, b: st.length })}</span></div>
+        <div className="card" style={{ padding: '4px 16px' }}>
+          {st.map(c => (
+            <div key={c.skill_id} className="claim">
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <b>{c.skill}</b> <span className={'tag ' + STATUS[c.status]}>{t('resume.st.' + c.status)}</span>
+                <div className="meta" title={c.line}>"{c.line.slice(0, 90)}"</div>
+                <div className="muted" style={{ fontSize: 13 }}>{t('resume.claimedLine', { c: c.claimed_level, p: c.proven_level ?? t('resume.none') })}</div>
+              </div>
+              {c.status !== 'proven' && <Link className="btn sm" href={`/l/challenge?skill=${c.skill_id}`}>{t('resume.proveIt')}</Link>}
+            </div>
+          ))}
+        </div>
+      </>}
+
       {data.projects.length === 0 && <Empty title={t('resume.noProj.t')} body={t('resume.noProj.b')} />}
       {data.projects.map(p => <Project key={p.id} p={p} onDefend={() => setDefend(p)} />)}
+      </div>
+      </div>
 
       <Defense p={defend} onClose={() => setDefend(null)} onDone={() => { setDefend(null); load() }} />
     </>

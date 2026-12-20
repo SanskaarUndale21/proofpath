@@ -5,7 +5,7 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { api, getMeta } from '@/lib/api'
+import { api, getMeta, roleTitle } from '@/lib/api'
 import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { PERSONAS } from '@/components/Avatar'
@@ -395,6 +395,10 @@ function MicStatus({ mic, useMic, speaking }) {
 function Debrief({ res, persona, onAgain, job }) {
   const t = useT()
   const P = PERSONAS[persona]
+  const { user } = useAuth()
+  const roleQ = useSearchParams().get('role')
+  const [meta, setMeta] = useState(null)
+  useEffect(() => { getMeta().then(setMeta).catch(() => {}) }, [])
   const log = res?.log || [], fin = res?.fin || {}, elapsed = res?.elapsed || 0
   if (!log.length) return <div className="narrow"><h1>{t('iv.noAnswers')}</h1><button className="btn" onClick={onAgain}>{t('c.tryAgain')}</button></div>
   // per topic the final rubric score is the combined one (last turn on that topic)
@@ -417,10 +421,51 @@ function Debrief({ res, persona, onAgain, job }) {
   const weakest = [...cats].sort((a, b) => a.score - b.score)[0]
   const rework = [...Object.values(byTopic)].sort((a, b) => a.score - b.score)[0]
   const best = [...log].sort((a, b) => b.score - a.score)[0]
+  const crit = k => { const l = tr(t, 'iv.cr.', k, CRIT[k]); return l[0].toUpperCase() + l.slice(1) }
+  // rubric hit rate per criterion, across the answers where it was judged
+  const rubric = Object.keys(CRIT).map(k => {
+    const judged = log.filter(x => x.criteria && k in x.criteria), hit = judged.filter(x => x.criteria[k]).length
+    return { k, hit, n: judged.length, rate: judged.length ? hit / judged.length : null }
+  }).filter(r => r.n)
+  const avgWords = Math.round(words / log.length)
+  const hedge100 = +(100 * log.reduce((a, x) => a + (x.hedges || 0), 0) / Math.max(words, 1)).toFixed(1)
+  // improvement plan: rubric gaps first (they move your score), then delivery habits
+  const plan = []
+  rubric.filter(r => r.rate < 0.6).sort((a, b) => a.rate - b.rate).forEach(r => plan.push({
+    title: tr(t, 'iv.tip.', r.k, TIP[r.k]), why: `${t('iv.missingIn', { a: r.n - r.hit, n: r.n })} ${t('iv.why.' + r.k)}`, ex: t('iv.fr.' + r.k) }))
+  if (avgWords < 35) plan.push({ title: t('iv.p.more'), why: t('iv.p.moreW', { n: avgWords }), ex: t('iv.p.moreX') })
+  if (think > 15) plan.push({ title: t('iv.p.fast'), why: t('iv.p.fastW', { n: think }), ex: t('iv.p.fastX') })
+  if (fill100 > 4) plan.push({ title: t('iv.p.fill'), why: t('iv.p.fillW', { n: fill100 }), ex: t('iv.p.fillX') })
+  if (hedge100 > 3) plan.push({ title: t('iv.p.hedge'), why: t('iv.p.hedgeW', { n: hedge100 }), ex: t('iv.p.hedgeX') })
+  if (wpm && (wpm < 90 || wpm > 170)) plan.push({ title: t(wpm > 170 ? 'iv.p.slow' : 'iv.p.pace'), why: t('iv.p.paceW', { n: wpm }), ex: t('iv.p.paceX') })
+  if (!plan.length) plan.push({ title: t('iv.p.deeper'), why: t('iv.p.deeperW'), ex: t('iv.p.deeperX') })
+  const strengths = [
+    ...rubric.filter(r => r.rate >= 0.7).map(r => t('iv.s.crit', { c: crit(r.k), a: r.hit, n: r.n })),
+    ...(fill100 <= 2 ? [t('iv.s.fewFill')] : []), ...(think <= 8 ? [t('iv.s.quick')] : []),
+    ...(avgWords >= 60 ? [t('iv.s.full', { n: avgWords })] : []), ...(best.score >= 3 ? [t('iv.s.strong', { n: best.score })] : []),
+  ]
+  const who = user?.learner?.display_name || user?.display_name || user?.handle || ''
+  const roleId = roleQ || user?.learner?.target_role
+  const forWhat = job?.job?.title || (roleId ? roleTitle(meta, roleId) : '')
+  const today = new Date().toISOString().slice(0, 10)
+  function downloadPdf() {
+    document.querySelectorAll('details.card').forEach(d => { d.open = true })
+    const old = document.title
+    document.title = t('iv.rep.file', { who, date: today }).replace(/\s+/g, ' ').trim() // default file name when saving as PDF
+    const back = () => { document.title = old; window.removeEventListener('afterprint', back) }
+    window.addEventListener('afterprint', back)
+    window.print()
+  }
 
   return (
     <div className="iv-debrief">
-      <div className="closebar"><Link href="/l" aria-label={t('close')}><Icon n="x" /></Link><span className="kicker">{t('iv.debrief')}</span></div>
+      <div className="closebar"><Link href="/l" aria-label={t('close')}><Icon n="x" /></Link><span className="kicker">{t('iv.debrief')}</span>
+        <button className="btn sm" style={{ marginLeft: 'auto' }} onClick={downloadPdf}><Icon n="download" size={16} /> {t('iv.pdf')}</button></div>
+      <div className="report-head">
+        <div className="note">{t('iv.rep.kicker')}</div>
+        <h1>{who || t('iv.rep.learner')}{forWhat ? `, ${forWhat}` : ''}</h1>
+        <div className="note">{t('iv.rep.meta', { date: today, name: P.name, role: tr(t, 'avatar.role.', persona, P.role), n: log.length, time: fmt(elapsed) })}</div>
+      </div>
       {job && <div className="banner ok" style={{ marginBottom: 12 }}><Icon n="send" /> {t('iv.sentTo', { org: job.job.org, title: job.job.title })} <Link href="/l/feed">{t('iv.seeStatus')}</Link></div>}
       <header className="iv-dhead">
         <img src={P.photo} alt="" />
@@ -461,6 +506,33 @@ function Debrief({ res, persona, onAgain, job }) {
         </div>
       </section>
 
+      <h2 style={{ marginTop: 22 }}>{t('iv.planH')}</h2>
+      <p className="muted" style={{ marginTop: 0 }}>{t('iv.planSub', { n: Math.min(plan.length, 3) })}</p>
+      <div className="plan">
+        {plan.slice(0, 3).map((x, i) => <div key={i} className="planitem"><div><b>{x.title}</b><div className="pwhy">{x.why}</div><div className="ex">{t('iv.try', { x: x.ex })}</div></div></div>)}
+      </div>
+
+      <section className="iv-cards" style={{ marginTop: 12 }}>
+        <div className="card">
+          <div className="iv-label">{t('iv.rubricAcross')}</div>
+          <ul className="rubric">
+            {rubric.map(r => (
+              <li key={r.k}><span>{crit(r.k)}</span>
+                <div className={'pbar' + (r.rate >= 0.7 ? ' good' : '')} role="img" aria-label={t('iv.rubricN', { a: r.hit, n: r.n })}><i style={{ width: Math.round(100 * r.rate) + '%' }} /></div>
+                <span className="fig">{t('iv.rubricN', { a: r.hit, n: r.n })}</span></li>
+            ))}
+          </ul>
+          <div className="note" style={{ marginTop: 6 }}>{t('iv.rubricFoot')}</div>
+        </div>
+        <div className="card">
+          <div className="iv-label">{t('iv.wentWell')}</div>
+          {strengths.length ? <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>{strengths.map((x, i) => <li key={i} style={{ margin: '4px 0' }}>{x}</li>)}</ul>
+            : <p className="muted">{t('iv.wellNone')}</p>}
+          {plan.length > 3 && <><div className="iv-label" style={{ marginTop: 12 }}>{t('iv.alsoWork')}</div>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>{plan.slice(3).map((x, i) => <li key={i} style={{ margin: '4px 0' }}>{x.title}</li>)}</ul></>}
+        </div>
+      </section>
+
       {fin.delta && <div className="card" style={{ marginTop: 12 }}><Delta d={fin.delta} /></div>}
       {fin.integrity && <div className="card"><h3>{t('iv.integrityNote')}</h3><IntegrityGrid g={fin.integrity} /></div>}
 
@@ -475,6 +547,9 @@ function Debrief({ res, persona, onAgain, job }) {
             <div>{Object.entries(CRIT).map(([k, l]) => x.criteria && k in x.criteria &&
               <span key={k} className={'tag ' + (x.criteria[k] ? 'ok' : 'bad')}><Icon n={x.criteria[k] ? 'tick' : 'x'} size={13} /> {tr(t, 'iv.cr.', k, l)}</span>)}</div>
             {x.reason && <p className="note">{t('iv.rubric')} {x.reason}</p>}
+            {x.score < 4 && <div className="improve"><b>{t('iv.reach', { n: x.score + 1 })}</b>
+              {missing(x).length ? missing(x).slice(0, 2).map(k => <div key={k}>{tr(t, 'iv.tip.', k, TIP[k])} {t('iv.fr.' + k)}</div>)
+                : <div>{x.words < 35 ? t('iv.reachMore') : t('iv.reachNum')}</div>}</div>}
             <p className="note"><b>{t('iv.then')}</b> {tr(t, 'iv.mv.', x.move, MOVE[x.move] || x.move)}. {x.why}{x.by === 'agent' ? t('iv.liveP') : ''}</p>
           </li>
         ))}
@@ -482,6 +557,7 @@ function Debrief({ res, persona, onAgain, job }) {
       <div className="row" style={{ marginTop: 12 }}>
         <Link className="btn" href="/l">{t('tHome')}</Link>
         <button className="btn ghost" onClick={onAgain}>{t('iv.again')}</button>
+        <button className="btn ghost" onClick={downloadPdf}><Icon n="download" size={18} /> {t('iv.pdf')}</button>
       </div>
     </div>
   )

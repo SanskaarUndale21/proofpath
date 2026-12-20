@@ -4,16 +4,12 @@
 // step plays a small visual once it is reached. On phones, or with reduced motion, it is a vertical list and
 // each visual plays when it scrolls into view (or is shown finished).
 import { useEffect, useRef, useState } from 'react'
-import { Mark } from './LandingFX'
+import { useT } from '@/lib/i18n'
+import { MarkText } from './LandingFX'
 import './motion.css'
 
-const STEPS = [
-  ['Apply with a resume', 'Candidates apply the way they already do. Nothing new to learn, no long forms.', 'Resume'],
-  ['Keywords are read, not trusted', 'The resume tells us which skills to test. A keyword never moves anyone up the list on its own.', 'Keywords'],
-  ['Skills are proven', 'A 10 minute adaptive challenge in English, Hindi or Kannada, then a short spoken interview that follows up on the answers.', 'Proof'],
-  ['Projects and certificates are verified', 'GitHub repos are opened and read, live links are checked, certificates are matched to their issuer. Then the candidate defends the work.', 'Verify'],
-  ['The shortlist is ranked by proof', 'Recruiters see proven levels with the evidence behind each one. Names and colleges stay hidden until a candidate agrees.', 'Shortlist'],
-]
+// text keys: land.hire{n}h / land.hire{n}p (shared with Sections.jsx) and land.hs.s{n} for the rail label
+const STEPS = [1, 2, 3, 4, 5].map(n => [`land.hire${n}h`, `land.hire${n}p`, `land.hs.s${n}`])
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 
 function VResume() {
@@ -28,17 +24,19 @@ function VResume() {
   )
 }
 function VKeywords() {
+  const t = useT()
   return (
     <div className="v-kw">
-      <div className="v-chips">{['Python', 'SQL', 'Excel', 'Team player', 'Leadership', 'Fast learner'].map((k, i) =>
+      <div className="v-chips">{['Python', 'SQL', 'Excel', t('land.hs.kTeam'), t('land.hs.kLead'), t('land.hs.kFast')].map((k, i) =>
         <span key={k} style={{ '--d': i }}>{k}</span>)}</div>
-      <div className="v-stamp">Read, not trusted</div>
-      <div className="v-arrow">so we test Python and SQL</div>
+      <div className="v-stamp">{t('land.hs.readNot')}</div>
+      <div className="v-arrow">{t('land.hs.soTest')}</div>
     </div>
   )
 }
 function VProof() {
-  const rows = [['Python', 3], ['SQL', 2], ['Debugging', 3]]
+  const t = useT()
+  const rows = [['Python', 3], ['SQL', 2], [t('land.hs.debug'), 3]]
   return (
     <div className="v-proof">
       {rows.map(([n, l], r) => (
@@ -51,19 +49,21 @@ function VProof() {
   )
 }
 function VVerify() {
-  const rows = ['Repo owned by the candidate', '214 commits over 38 days', 'Live demo opens', 'Certificate matches the issuer']
+  const t = useT()
+  const rows = [1, 2, 3, 4].map(n => t('land.hs.v' + n))
   return <ul className="v-checks">{rows.map((r, i) => <li key={r} style={{ '--d': i }}><i aria-hidden="true" />{r}</li>)}</ul>
 }
 function VRank() {
+  const t = useT()
   // keyword order A B C D, proof order C A D B
   const rows = [['A', 92, 41, 1], ['B', 88, 22, 3], ['C', 61, 87, 0], ['D', 55, 63, 2]]
   return (
     <div className="v-rank">
-      <div className="v-rank-h"><span className="k">Keyword order</span><span className="p">Ranked by proof</span></div>
+      <div className="v-rank-h"><span className="k">{t('land.hs.kwOrder')}</span><span className="p">{t('land.hs.byProof')}</span></div>
       <div className="v-rank-list">
         {rows.map(([c, kw, pr, to], from) => (
           <div key={c} className={'v-rrow' + (to === 0 ? ' top' : '')} style={{ '--from': from, '--to': to }}>
-            <b>Candidate {c}</b><span className="k">{kw}% keywords</span><span className="p">{pr} proof</span>
+            <b>{t('land.hs.cand', { c })}</b><span className="k">{t('land.hs.kwPct', { n: kw })}</span><span className="p">{t('land.hs.proofN', { n: pr })}</span>
           </div>))}
       </div>
     </div>
@@ -72,6 +72,7 @@ function VRank() {
 const VIS = [VResume, VKeywords, VProof, VVerify, VRank]
 
 export default function HireScroll({ note }) {
+  const t = useT()
   const sec = useRef(null), stage = useRef(null), track = useRef(null)
   const [flat, setFlat] = useState(false)
   const [at, setAt] = useState(-1)
@@ -124,20 +125,20 @@ export default function HireScroll({ note }) {
     <section ref={sec} className={'hs' + (flat ? ' flat' : '')} style={{ '--n': STEPS.length }}>
       <div ref={stage} className="hs-stage">
         <div className="hs-head">
-          <h2 className="lp-h2">How a <Mark>hire</Mark> happens</h2>
+          <h2 className="lp-h2"><MarkText text={t('land.hireHm')} mark={t('land.hireHmk')} /></h2>
           <div>
-            <p className="lp-intro">A keyword match tells you someone wrote a word. ProofPath checks whether they can do the work.</p>
+            <p className="lp-intro">{t('land.hireIntro')}</p>
             {note && <p className="lp-note">{note}</p>}
           </div>
         </div>
 
         {!flat && (
-          <ol className="hs-rail" aria-label="Steps">
+          <ol className="hs-rail" aria-label={t('land.hs.steps')}>
             <span className="hs-rail-fill" aria-hidden="true" />
             {STEPS.map(([h, , short], i) => (
               <li key={h} className={(i <= at ? 'done' : '') + (i === at ? ' cur' : '')}>
-                <button type="button" onClick={() => jump(i)} aria-label={`Step ${i + 1}: ${h}`}>
-                  <span className="n">{String(i + 1).padStart(2, '0')}</span><span className="t">{short}</span>
+                <button type="button" onClick={() => jump(i)} aria-label={t('land.hs.stepAria', { n: i + 1, h: t(h) })}>
+                  <span className="n">{String(i + 1).padStart(2, '0')}</span><span className="t">{t(short)}</span>
                 </button>
               </li>))}
           </ol>
@@ -149,8 +150,8 @@ export default function HireScroll({ note }) {
               const V = VIS[i]
               return (
                 <li key={h} data-i={i} className={'hs-card' + (seen.has(i) ? ' seen' : '') + (i === at ? ' cur' : '') + (i === STEPS.length - 1 ? ' last' : '')}>
-                  <div className="hs-top"><span className="hs-n">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3></div>
-                  <p>{p}</p>
+                  <div className="hs-top"><span className="hs-n">{String(i + 1).padStart(2, '0')}</span><h3>{t(h)}</h3></div>
+                  <p>{t(p)}</p>
                   <div className="hs-vis" aria-hidden="true"><V /></div>
                 </li>)
             })}
