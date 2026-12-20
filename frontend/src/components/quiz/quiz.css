@@ -1,0 +1,84 @@
+/* Spoken question stage, visuals, watermark and the away blur. marker.css variables only. */
+.qg-stage { position: relative; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.qg-stage.text { padding-top: 2px; }
+.qg-textnote { font-size: 12px; color: var(--mut); margin: 0 0 8px; }
+.qg-screen { position: relative; border: 1px solid var(--line2); border-radius: var(--r); background: var(--s1); min-height: 210px;
+  display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: center; padding: 12px 12px 46px; overflow: hidden; }
+.qg-stage.audio .qg-screen { grid-template-columns: 1fr; }
+.qg-face { width: 112px; height: 112px; border-radius: 50%; overflow: hidden; background: var(--s2); border: 2px solid var(--line2); transition: border-color .2s; }
+.qg-face.talk { border-color: var(--ac); }
+.qg-visual { min-width: 0; display: flex; justify-content: center; }
+.qg-vis { width: 100%; max-width: 420px; height: auto; display: block; }
+.qg-bar { fill: var(--ac); opacity: .85; }
+.qg-vt { fill: var(--tx); font: 600 11px var(--code); }
+.qg-vl { fill: var(--mut); font: 10px var(--code); }
+.qg-th { stroke: var(--warn); stroke-dasharray: 5 4; stroke-width: 1.5; }
+.qg-pl { fill: none; stroke: var(--ac); stroke-width: 2.4; stroke-linejoin: round; }
+.qg-pt circle { fill: var(--s1); stroke: var(--ac); stroke-width: 2; }
+.qg-pt circle.on { fill: var(--ac); }
+.qg-pt.tap, .qg-vis .tap { cursor: pointer; }
+.qg-pt.tap:focus-visible circle, .qg-vis .tap:focus-visible rect { outline: none; stroke: var(--tx); }
+.qg-wire { fill: none; stroke: var(--mut); stroke-width: 2; }
+.qg-batt { fill: var(--s3); stroke: var(--tx); }
+.qg-res { fill: var(--s2); stroke: var(--ac); stroke-width: 2; }
+.qg-res.on { fill: var(--acbg); stroke-width: 3; }
+.qg-meter { fill: var(--code-bg); stroke: var(--line2); }
+.qg-mt { fill: var(--ok); font: 600 11px var(--code); }
+.qg-type { margin: 0; width: 100%; max-height: 220px; overflow: auto; background: var(--code-bg); color: var(--code-tx); font-family: var(--code);
+  font-size: 14px; padding: 10px 12px; border-radius: var(--r); white-space: pre-wrap; }
+.qg-caret { display: inline-block; width: 7px; height: 1em; background: var(--ac); vertical-align: text-bottom; margin-left: 1px; animation: qgblink 1s steps(2) infinite; }
+@keyframes qgblink { 50% { opacity: 0; } }
+.qg-tbl { width: 100%; overflow-x: auto; }
+.qg-tbl table { font-family: var(--code); font-size: 12px; }
+.qg-in { animation: qgin .35s ease both; }
+@keyframes qgin { from { opacity: 0; transform: translateY(4px); } }
+.qg-log { width: 100%; max-height: 220px; overflow: auto; background: var(--code-bg); border-radius: var(--r); padding: 6px; font: 12px/1.5 var(--code); }
+.qg-ll { padding: 2px 6px; border-radius: 4px; white-space: nowrap; color: var(--code-tx); }
+.qg-ll.bad { color: var(--bad); }
+.qg-ll.tap { cursor: pointer; }
+.qg-ll.tap:hover { background: var(--hover2); }
+.qg-ll.pick { background: var(--acbg); outline: 1px solid var(--ac); }
+.qg-bits { font: 600 20px var(--code); display: grid; gap: 6px; }
+.qg-bits b { display: inline-block; width: 28px; color: var(--mut); }
+.qg-bit { display: inline-block; width: 26px; text-align: center; border: 1px solid var(--line2); border-radius: 4px; margin-right: 4px; transition: opacity .3s; }
+.qg-bit.one { color: var(--ac); }
+.qg-pulse { display: flex; gap: 4px; align-items: center; height: 90px; }
+.qg-pulse i { width: 6px; height: 70px; background: var(--ac); opacity: .7; border-radius: 3px; transition: transform .08s linear; transform-origin: center; }
+.qg-cap { position: absolute; left: 10px; right: 10px; bottom: 8px; text-align: center; min-height: 28px; pointer-events: none; }
+.qg-cap span { display: inline-block; background: rgba(0,0,0,.78); color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 15px; animation: qgcap 1.1s ease both; }
+@keyframes qgcap { 0% { opacity: 0; transform: translateY(6px); } 15% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: .85; } }
+.qg-play { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; z-index: 3; }
+.qg-ctrl { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; }
+.qg-state { font-size: 13px; color: var(--mut); }
+.qg-state.on { color: var(--ac); }
+.qg-ctrl .btn.on { border-color: var(--ac); color: var(--ac); }
+.qg-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.qg-opt { display: flex; align-items: center; gap: 10px; min-height: 56px; text-align: left; }
+.qg-opt b { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--acbg); color: var(--ac); font-size: 16px; }
+.qg-opt span { font-family: var(--code); font-size: 14px; overflow-wrap: anywhere; }
+/* watermark: faint, drifting, never blocks taps */
+.qg-wm { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.qg-wm span { position: absolute; white-space: nowrap; font: 600 13px var(--code); color: var(--tx); opacity: .07; transform: rotate(-18deg); animation: qgdrift 26s linear infinite; }
+.qg-wm .a { top: 12%; left: -10%; }
+.qg-wm .b { top: 48%; left: 20%; animation-delay: -9s; }
+.qg-wm .c { top: 80%; left: -30%; animation-delay: -17s; }
+@keyframes qgdrift { from { translate: 0 0; } 50% { translate: 55% 14px; } to { translate: 0 0; } }
+/* question hidden while the window is not in front */
+.qg-guard { position: relative; }
+.qg-guard.qg-away > .card { filter: blur(16px); }
+.qg-awaymsg { position: absolute; inset: 0; display: grid; place-items: center; z-index: 5; text-align: center; padding: 20px; color: var(--tx); font-weight: 600; }
+.qg-sets { display: grid; gap: 10px; margin: 12px 0; }
+.qg-set { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.qg-set input { margin-top: 4px; accent-color: var(--ac); }
+.qg-set span { display: grid; gap: 2px; }
+.qg-set small { color: var(--mut); }
+.qg-spoken { position: relative; }
+@media (max-width: 560px) {
+  .qg-screen { grid-template-columns: 1fr; justify-items: center; }
+  .qg-face { width: 84px; height: 84px; }
+  .qg-opts { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .qg-wm span, .qg-in, .qg-cap span { animation: none; } }
+.qg-stage input, .qg-stage textarea { user-select: text; -webkit-user-select: text; }
+.qg-details { margin: 0 0 8px; }
+.qg-details summary { cursor: pointer; }

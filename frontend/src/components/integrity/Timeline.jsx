@@ -92,6 +92,7 @@ export function IntegrityTimeline({ s, viewer = 'learner', onReview, blind, allO
                 {e.source === 'server' && <span className="ig-src">{t('ig.server')}</span>}
               </div>
               {detailText(t, e.details) && <div className="ig-d">{detailText(t, e.details)}</div>}
+              {t.has('ig.why.' + e.type) && <div className="ig-d">{t('ig.why.' + e.type)}</div>}
               {e.review && <div className={'ig-rvd ' + e.review.status}>{t('ig.rv.by', { s: t('ig.rv.' + e.review.status), by: e.review.by || '', at: t.dateTime(e.review.at) })}{e.review.note ? `: ${e.review.note}` : ''}</div>}
               {viewer === 'recruiter' && onReview && BIG.includes(e.severity) && <Review e={e} onReview={onReview} />}
             </div>

@@ -39,15 +39,21 @@ TYPES = {
     "copy", "context_menu", "devtools", "devtools_open", "split_screen", "multi_screen", "no_face", "multi_face", "look_away",
     "camera_off", "camera_virtual", "camera_frozen", "camera_looped", "face_mismatch", "voice_background", "bulk_insert",
     "robotic_typing", "fast_answer", "dom_injected", "offline",
+    # spoken questions and accessibility (always info: never counted)
+    "captions_used", "replay", "text_mode", "a11y_mode",
+    # camera in full mode, or in a quiz with consent
+    "phone_in_frame", "head_down_idle", "camera_covered",
 }
+NEVER_COUNTED = {"captions_used", "replay", "text_mode", "a11y_mode"}
 # Server side types (derived at read time, never accepted from the browser)
-DERIVED = {"similar_answer", "llm_like", "device_change", "ip_change", "concurrent_session", "impossible_timing"}
+DERIVED = {"similar_answer", "llm_like", "device_change", "ip_change", "concurrent_session", "impossible_timing", "timing_pattern"}
 
 SEV_POINTS = {"info": 0, "low": 1, "medium": 3, "high": 6}
 PER_TYPE_CAP = 3
 RISK_REVIEW, RISK_HIGH = 4, 12
 DETAIL_KEYS = {"chars", "words", "secs", "cps", "wpm", "tag", "host", "w", "h", "where", "brand", "count", "mode", "consent", "device",
-               "screen", "cores", "mem", "touch", "item", "similarity", "confidence", "why", "faces", "reason", "late", "level"}
+               "screen", "cores", "mem", "touch", "item", "similarity", "confidence", "why", "faces", "reason", "late", "level",
+               "score", "glances", "idle_s", "resume_s", "budget", "pattern"}
 
 FORMULA = ("Each flagged event has points by severity: low 1, medium 3, high 6. Each kind of event counts at most "
            f"{PER_TYPE_CAP} times. Events a reviewer marked fine count 0. Under {RISK_REVIEW} points: clear. "
@@ -66,8 +72,16 @@ LIMITS = ("Not detectable from a web page: a remote desktop or screen sharing ap
 def severity(typ, dur=None, d=None, nth=1):
     d = d or {}
     dur = float(dur or 0)
-    if typ in ("session_start", "session_end", "offline", "context_menu"):
+    if typ in ("session_start", "session_end", "offline", "context_menu") or typ in NEVER_COUNTED:
         return "info"
+    if typ == "phone_in_frame":
+        return "low" if dur < 3 else "medium"
+    if typ == "head_down_idle":
+        return "low"
+    if typ == "camera_covered":
+        return "info" if dur < 5 else "low"
+    if typ == "timing_pattern":
+        return "low"
     if typ == "tab_away":
         return "info" if dur < 3 else "low" if dur < 30 else "medium"
     if typ == "window_blur":

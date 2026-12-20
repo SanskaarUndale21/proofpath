@@ -2,8 +2,13 @@
 // Renders every challenge kind. Answers go to the server; keys never reach the phone.
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '@/lib/i18n'
+import Visual from './quiz/Visual'
 
-export default function ItemView({ item, busy, onAnswer, onPaste }) {
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
+const SHORT = 18   // spoken mode: an option this short is shown on its button, longer ones only as a letter
+
+// spoken: the question is read aloud by QuestionStage, so the head text is not shown and options are letter buttons.
+export default function ItemView({ item, busy, onAnswer, onPaste, spoken = false }) {
   const t = useT()
   const [val, setVal] = useState('')
   const [placed, setPlaced] = useState([])
@@ -15,17 +20,30 @@ export default function ItemView({ item, busy, onAnswer, onPaste }) {
   return (
     <div>
       <div className="spread"><span className="kicker">{kindLabel}</span><span className="tag">{item.skill_id}</span></div>
-      <h2 style={{ marginTop: 8 }}>{item.head}</h2>
+      {!spoken && <h2 style={{ marginTop: 8 }}>{item.head}</h2>}
 
       {item.kind === 'predict_output' && <>
-        <pre>{item.code}</pre>
+        {!spoken && item.code && <pre>{item.code}</pre>}
         <input inputMode="text" autoComplete="off" value={val} onChange={e => setVal(e.target.value)} onPaste={onPaste}
           placeholder={t('answer')} onKeyDown={e => e.key === 'Enter' && val && onAnswer(val)} />
         <button className="btn block" disabled={!val || busy} onClick={() => onAnswer(val)}>{t('next')}</button>
       </>}
 
-      {item.kind === 'mcq' && item.options.map(o =>
+      {item.kind === 'mcq' && !spoken && item.options.map(o =>
         <button key={o} className="opt" disabled={busy} onClick={() => onAnswer(o)}>{o}</button>)}
+      {item.kind === 'mcq' && spoken && <div className="qg-opts" role="group" aria-label={t('qg.optsA')}>
+        {item.options.map((o, i) =>
+          <button key={o} className="opt qg-opt" disabled={busy} onClick={() => onAnswer(o)} aria-label={`${LETTERS[i]}. ${o}`}>
+            <b>{LETTERS[i]}</b>{o.length <= SHORT && <span>{o}</span>}</button>)}
+      </div>}
+
+      {(item.kind === 'livechart' || item.kind === 'livelog' || item.kind === 'hotspot') && <>
+        <p className="muted">{t('qg.tapPick')}</p>
+        <Visual spec={item.visual} k={item.item_id + (item.variant || '')} onPick={setPick} pick={pick} />
+        <button className="btn block" style={{ marginTop: 12 }} disabled={pick === null || busy} onClick={() => onAnswer(String(pick))}>{t('check')}</button>
+      </>}
+
+      {item.kind === 'fixline' && <FixLine key={item.item_id + (item.variant || '')} item={item} busy={busy} onAnswer={onAnswer} t={t} />}
 
       {item.kind === 'parsons' && <>
         <p className="muted">{t('order')}</p>
@@ -80,6 +98,26 @@ export default function ItemView({ item, busy, onAnswer, onPaste }) {
       {item.kind === 'slider' && <SliderItem key={item.item_id + item.given} item={item} busy={busy} onAnswer={onAnswer} t={t} />}
     </div>
   )
+}
+
+// Tap the broken line, then retype it in the small editor. Answer "line|new text"; the server checks it.
+function FixLine({ item, busy, onAnswer, t }) {
+  const [pick, setPick] = useState(null), [txt, setTxt] = useState('')
+  return <>
+    <div className="card" style={{ margin: '8px 0' }}>
+      <div className="ok-t">{t('item.expected', { x: String(item.expected ?? '') })}</div>
+      <div className="bad-t">{t('item.actual', { x: String(item.actual ?? '') })}</div>
+    </div>
+    <div className="code" style={{ padding: 6 }}>
+      {item.lines.map((l, i) => pick === i
+        ? <div key={i} className="codeline pick"><span className="n">{i + 1}</span>
+          <input className="qg-fix" autoFocus value={txt} onChange={e => setTxt(e.target.value)} spellCheck={false} autoComplete="off"
+            aria-label={t('qg.fixA', { n: i + 1 })} style={{ fontFamily: 'var(--code)', flex: 1, minWidth: 0 }} /></div>
+        : <div key={i} className="codeline tap" onClick={() => { setPick(i); setTxt(l.trim()) }}><span className="n">{i + 1}</span><span style={{ whiteSpace: 'pre' }}>{l}</span></div>)}
+    </div>
+    <p className="note">{pick === null ? t('tapLine') : t('qg.fixHow')}</p>
+    <button className="btn block" disabled={pick === null || !txt.trim() || busy} onClick={() => onAnswer(`${pick}|${txt}`)}>{t('check')}</button>
+  </>
 }
 
 // Drag cards into buckets. Pointer events, so it works with touch and mouse; tapping a card then a bucket

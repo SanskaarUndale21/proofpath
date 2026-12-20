@@ -12,6 +12,10 @@ import { MyIntegrity } from '@/components/integrity/Timeline'
 import Build from './Build'
 import { Explain, Fix, Flow, Order, Predict, PredictReveal } from './Tasks'
 import { words } from './strings'
+import { useT } from '@/lib/i18n'
+import QuestionStage from '@/components/quiz/QuestionStage'
+import { usePrefs } from '@/components/quiz/prefs'
+import { useGuard } from '@/components/quiz/useGuard'
 
 const KIND_ICON = { build: Hammer, flow: Workflow, order: ListOrdered, predict: Gauge, fix: Wrench, explain: MessageSquareText }
 const qKey = sid => 'pp_iq_' + sid
@@ -37,8 +41,9 @@ function localPick(sess, doneIds, log) {
   return left[0].task_id
 }
 
-export default function Interactive({ sess, lang, learnerId, focus, onDone }) {
-  const w = words(lang)
+export default function Interactive({ sess, lang, learnerId, focus, onDone, emit, handle }) {
+  const w = words(lang), t = useT()
+  const prefs = usePrefs()
   const { openSkill } = useUI()
   const byId = useRef(Object.fromEntries(sess.tasks.map(t => [t.task_id, t]))).current
   const [cur, setCur] = useState(sess.first), [know, setKnow] = useState(sess.know), [prog, setProg] = useState(sess.progress)
@@ -46,6 +51,8 @@ export default function Interactive({ sess, lang, learnerId, focus, onDone }) {
   const [queue, setQueue] = useState(() => readQ(sess.session_id)), [offlineNote, setOfflineNote] = useState(false)
   const [done, setDone] = useState([]), [log, setLog] = useState([]), [nextId, setNextId] = useState(null), [end, setEnd] = useState(null)
   const shown = useRef(Date.now()), pasted = useRef(false), tabs = useRef(0), runs = useRef(0)
+  const guard = useGuard(!end)
+  useEffect(() => { guard.reset() }, [cur]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const h = () => { if (document.hidden) tabs.current++ }
@@ -78,7 +85,9 @@ export default function Interactive({ sess, lang, learnerId, focus, onDone }) {
 
   async function submit(answer, buildRuns) {
     const task = byId[cur]
-    const body = { task_id: cur, answer, ms: Date.now() - shown.current, paste: pasted.current, tab_switches: tabs.current, runs: buildRuns ?? runs.current }
+    const g = guard.snapshot()
+    const body = { task_id: cur, answer, ms: g.ms, paste: pasted.current, tab_switches: tabs.current, runs: buildRuns ?? runs.current,
+      idle_ms: g.idle_ms, away_ms: g.away_ms, resume_ms: g.resume_ms, delivery: prefs.delivery }
     setBusy(true); setErr('')
     const doneNow = [...done, cur], logNow = [...log, { task_id: cur, kind: task.kind, skill: task.skills.find(s => sess.order.includes(s)) || task.skill_id }]
     setDone(doneNow); setLog(logNow)
@@ -122,23 +131,29 @@ export default function Interactive({ sess, lang, learnerId, focus, onDone }) {
       <div className="meter"><i style={{ width: pct + '%' }} /></div>
       <KnowStrip know={know} w={w} />
       {queue.length > 0 && <p className="ic-offline"><CloudOff size={16} /> {queue.length} {w.pending}. {navigator.onLine ? w.sending : w.savedOffline}</p>}
+      <div className={'qg-guard' + (guard.away && !result ? ' qg-away' : '')}>
+      {guard.away && !result && <div className="qg-awaymsg" role="status">{t('qg.away')}</div>}
       <section className={'card ic-card' + (result ? '' : ' hot')} aria-live="polite">
         <div className="spread">
           <span className="kicker"><Ic size={14} /> {w.kinds[task.kind]}</span>
           <span className="ic-meta"><span className="ic-diff" aria-label={`${w.difficulty} ${task.difficulty} ${w.of} 4`}>{[1, 2, 3, 4].map(i => <i key={i} className={i <= task.difficulty ? 'on' : ''} />)}</span> {done.length + (result ? 0 : 1)}/{prog.max}</span>
         </div>
         <h2 className="ic-title">{task.title}</h2>
-        <p className="ic-prompt">{task.prompt}</p>
-        {!result && <div key={cur}>
+        {result ? <p className="ic-prompt">{task.prompt}</p> : null}
+        {!result && <QuestionStage key={cur} item={{ item_id: cur, kind: 'task', head: task.prompt }} lang={lang} delivery={prefs.delivery}
+          hearing={prefs.hearing} handle={handle} emit={emit} onDelivered={guard.delivered}>
+        {prefs.delivery === 'text' && <p className="ic-prompt">{task.prompt}</p>}
+        <div key={cur}>
           {task.kind === 'build' && <Build {...common} />}
           {task.kind === 'flow' && <Flow {...common} />}
           {task.kind === 'order' && <Order {...common} />}
           {task.kind === 'predict' && <Predict {...common} />}
           {task.kind === 'fix' && <Fix {...common} />}
           {task.kind === 'explain' && <Explain {...common} />}
-        </div>}
+        </div></QuestionStage>}
         {result && <Result r={result} kind={task.kind} w={w} offlineNote={offlineNote} />}
       </section>
+      </div>
       {result && <button className="btn block ic-next" disabled={busy} onClick={next}>{nextId ? w.next : w.finish}</button>}
       {err && <p className="bad-t">{err}</p>}
     </div>

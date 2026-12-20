@@ -1,5 +1,7 @@
 // Integrity timeline and rules (ig.*): event names, severities, summaries, review and appeal, the rules screen.
 // Used by components/integrity (learner debrief, reports, recruiter Trust, Interview and Technical tabs). No em dashes.
+import qg from './quizguard'
+
 const EV = {
   en: {
     session_start: 'Session started', session_end: 'Session ended', tab_away: 'Left the tab', window_blur: 'Another window had focus',
@@ -205,4 +207,5 @@ const phrases = {
   'We hear talking in the background. This is noted for review.': { hi: 'पीछे से बातचीत सुनाई दे रही है। यह समीक्षा के लिए नोट है।', kn: 'ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಮಾತು ಕೇಳಿಸುತ್ತಿದೆ. ಇದನ್ನು ಪರಿಶೀಲನೆಗೆ ಗಮನಿಸಲಾಗಿದೆ.' },
 }
 
-export default { en, hi, kn, phrases }
+// spoken questions and quiz guard strings (qg.*) live in quizguard.js
+export default { en: { ...en, ...qg.en }, hi: { ...hi, ...qg.hi }, kn: { ...kn, ...qg.kn }, phrases }

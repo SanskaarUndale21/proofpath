@@ -11,7 +11,10 @@ import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import ItemView from '@/components/ItemView'
 import Delta from '@/components/Delta'
-import { useListener } from '@/components/voice'
+import { unlockAudio, useListener } from '@/components/voice'
+import QuestionStage, { DeliverySettings } from '@/components/quiz/QuestionStage'
+import { usePrefs } from '@/components/quiz/prefs'
+import { useGuard } from '@/components/quiz/useGuard'
 import { Icon, Skel } from '@/components/ui'
 import Interactive, { KINDS } from '@/components/challenge/Interactive'
 import { words } from '@/components/challenge/strings'
@@ -29,9 +32,10 @@ function Gated() {
 }
 
 // Light integrity recorder for a session that runs inside another component (the interactive challenge)
-function Recorder({ kind, sid }) {
+// children: render function that receives the recorder's emit (spoken prompts log captions and replays into it)
+function Recorder({ kind, sid, children }) {
   const t = useT(), ig = useIntegrity({ kind, sessionId: sid, mode: 'light' })
-  return ig.alert ? <div className="note" role="status" style={{ margin: '0 0 8px' }}>{t.p(ig.alert)}</div> : null
+  return <>{ig.alert ? <div className="note" role="status" style={{ margin: '0 0 8px' }}>{t.p(ig.alert)}</div> : null}{children?.(ig.emit)}</>
 }
 
 function Challenge() {
@@ -46,7 +50,7 @@ function Challenge() {
   useEffect(() => { if (focus && user && !sim && !task) begin() }, [user]) // eslint-disable-line react-hooks/exhaustive-deps
 
   async function begin() {
-    if (mode === 'quiz') { setQuiz(true); return }
+    if (mode === 'quiz') { unlockAudio(); setQuiz(true); return }
     setBusy(true); setErr('')
     try {
       // every task of the session comes down now, so a weak signal later does not stop the challenge
@@ -64,7 +68,7 @@ function Challenge() {
   // Sandbox simulations and case questions run on the adaptive item engine (sort, slider, open task)
   if (sim || task) return user ? <Quiz focus={focus} sim={sim} task={task} track={track} autostart /> : <Skel h={120} />
   if (quiz) return <Quiz focus={focus} autostart />
-  if (sess) return <>{close}<Recorder kind="challenge" sid={sess.session_id} /><Interactive sess={sess} lang={lang} learnerId={user.learner_id} focus={focus} /></>
+  if (sess) return <>{close}<Recorder kind="challenge" sid={sess.session_id}>{emit => <Interactive sess={sess} lang={lang} learnerId={user.learner_id} focus={focus} emit={emit} handle={user.handle} />}</Recorder></>
 
   return (
     <>{close}
@@ -99,6 +103,10 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
   const shown = useRef(0), pasted = useRef(false), tabs = useRef(0)
   const mic = useListener(lang)
   const ig = useIntegrity({ kind: sim || task ? 'sandbox' : 'challenge', sessionId: sess?.session_id || null, mode: 'light', active: !delta })
+  const prefs = usePrefs(), guard = useGuard(!!sess && !delta)
+  const spoken = prefs.delivery !== 'text'
+  useEffect(() => { if (sess && prefs.ready && prefs.delivery === 'text') ig.emit('text_mode', { d: { reason: 'chosen' } }) }, [sess?.session_id, prefs.ready]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { guard.reset() }, [item?.item_id, item?.variant, ti, tasks]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     getMeta().then(setMeta)
@@ -117,7 +125,8 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
       if (!s.item) { const ts = await api.tasks(s.session_id); if (ts.length) setTasks(ts); else await end(s.session_id) }
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
-  const meta_ = () => ({ ms: Date.now() - shown.current, paste: pasted.current })
+  // timing from when the question was fully delivered, plus idle and away time (review flags only, never the score)
+  const meta_ = () => ({ ...guard.snapshot(), paste: pasted.current, delivery: prefs.delivery, hearing: prefs.hearing, extra_time: prefs.extra })
   async function end(sid) {
     const out = await api.finish(sid)
     if (!sim && !task) // sandbox runs are recorded by the server when they finish
@@ -165,17 +174,25 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
         {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? w.correctHarder : w.notQuite}
           {last && gain > 0 && <span className="xpchip xppop">{t('xp.plus', { n: gain })}</span>}</span>}
       </div>
+      <details className="qg-details"><summary className="note">{t('qg.setH')}</summary><DeliverySettings prefs={prefs} emit={ig.emit} /></details>
+      <div className={'qg-guard' + (guard.away ? ' qg-away' : '')}>
+      {guard.away && <div className="qg-awaymsg" role="status">{t('qg.away')}</div>}
       <div className="card">
-        {item ? <ItemView key={item.item_id} item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} />
-          : tasks ? <>
+        {item ? <QuestionStage key={item.item_id + (item.variant || '')} item={item} lang={lang} delivery={prefs.delivery} hearing={prefs.hearing}
+            handle={user?.handle} emit={ig.emit} onDelivered={guard.delivered}>
+            <ItemView key={item.item_id} item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} spoken={spoken} />
+          </QuestionStage>
+          : tasks ? <QuestionStage key={tasks[ti].task_id} item={{ item_id: tasks[ti].task_id, kind: 'task', head: tasks[ti].prompt, code: tasks[ti].code }}
+            lang={lang} delivery={prefs.delivery} hearing={prefs.hearing} handle={user?.handle} emit={ig.emit} onDelivered={guard.delivered}>
             <div className="kicker">{w.showThinking.replace('{i}', ti + 1).replace('{n}', tasks.length)}</div>
-            <h2>{tasks[ti].prompt}</h2>
-            {tasks[ti].code && <pre>{tasks[ti].code}</pre>}
+            {!spoken && <h2>{tasks[ti].prompt}</h2>}
+            {!spoken && tasks[ti].code && <pre>{tasks[ti].code}</pre>}
             <textarea value={mic.text} onChange={e => mic.setText(e.target.value)} onPaste={() => (pasted.current = true)} placeholder={t('answer')} />
             {mic.supported && <button className="btn ghost block" onClick={mic.on ? mic.stop : mic.start}><Icon n="mic" size={18} /> {mic.on ? t('stop') : t('speak')}</button>}
             <div className="note">{w.anyLang}</div>
             <button className="btn block" style={{ marginTop: 10 }} disabled={!mic.text.trim() || busy} onClick={submitTask}>{busy ? t('loading') : t('submit')}</button>
-          </> : <Skel h={120} />}
+          </QuestionStage> : <Skel h={120} />}
+      </div>
       </div>
       {ig.alert && <div className="note" role="status" style={{ marginTop: 8 }}>{t.p(ig.alert)}</div>}
       {err && <p className="bad-t">{err}</p>}

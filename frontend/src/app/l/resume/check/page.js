@@ -11,6 +11,9 @@ import { useAuth } from '@/lib/auth'
 import { useLang, useT } from '@/lib/i18n'
 import ItemView from '@/components/ItemView'
 import { useListener } from '@/components/voice'
+import QuestionStage, { DeliverySettings } from '@/components/quiz/QuestionStage'
+import { usePrefs } from '@/components/quiz/prefs'
+import { useGuard } from '@/components/quiz/useGuard'
 import { Icon, Skel } from '@/components/ui'
 import { IntegrityGate } from '@/components/integrity/Timeline'
 import { useIntegrity } from '@/components/integrity/useIntegrity'
@@ -21,10 +24,6 @@ export default function Page() {
   return <Suspense fallback={<Skel h={120} />}><IntegrityGate mode="light" back="/l/resume/verified"><Check /></IntegrityGate></Suspense>
 }
 
-function Recorder({ sid }) {
-  const t = useT(), ig = useIntegrity({ kind: 'challenge', sessionId: sid, mode: 'light' })
-  return ig.alert ? <div className="note" role="status" style={{ margin: '0 0 8px' }}>{t.p(ig.alert)}</div> : null
-}
 
 function Check() {
   const t = useT(), { lang } = useLang(), q = useSearchParams(), router = useRouter(), { user } = useAuth()
@@ -34,6 +33,12 @@ function Check() {
   const shown = useRef(0), pasted = useRef(false), tabs = useRef(0), started = useRef(false)
   const mic = useListener(lang)
   const lv = n => t('rv.lv.' + n)
+  const ig = useIntegrity({ kind: 'challenge', sessionId: sess?.session_id || null, mode: 'light', active: !ending })
+  const prefs = usePrefs(), guard = useGuard(!!sess && !ending)
+  const spoken = prefs.delivery !== 'text'
+  useEffect(() => { if (sess && prefs.ready && prefs.delivery === 'text') ig.emit('text_mode', { d: { reason: 'chosen' } }) }, [sess?.session_id, prefs.ready]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { guard.reset() }, [item?.item_id, item?.variant, ti, tasks]) // eslint-disable-line react-hooks/exhaustive-deps
+  const timing = () => ({ ...guard.snapshot(), delivery: prefs.delivery, hearing: prefs.hearing, extra_time: prefs.extra })
 
   useEffect(() => {
     const h = () => { if (document.hidden) tabs.current++ }
@@ -64,7 +69,7 @@ function Check() {
   async function onAnswer(v) {
     setBusy(true)
     try {
-      const r = await api.answer(sess.session_id, { item_id: item.item_id, answer: v, ms: Date.now() - shown.current, paste: pasted.current, tab_switches: tabs.current })
+      const r = await api.answer(sess.session_id, { item_id: item.item_id, answer: v, ...timing(), paste: pasted.current, tab_switches: tabs.current })
       setLast(r.correct); setProg(r.progress); pasted.current = false
       setTimeout(() => setLast(null), 1100)
       setItem(r.item); shown.current = Date.now()
@@ -74,7 +79,7 @@ function Check() {
   async function submitTask() {
     setBusy(true)
     try {
-      await api.task(sess.session_id, { task_id: tasks[ti].task_id, text: mic.text, lang, mode: mic.firstAt ? 'voice' : 'text', ms: Date.now() - shown.current, paste: pasted.current })
+      await api.task(sess.session_id, { task_id: tasks[ti].task_id, text: mic.text, lang, mode: mic.firstAt ? 'voice' : 'text', ...timing(), paste: pasted.current })
       mic.stop(); mic.reset(); pasted.current = false; shown.current = Date.now()
       if (ti + 1 < tasks.length) setTi(ti + 1)
       else await end(sess.session_id)
@@ -93,7 +98,7 @@ function Check() {
   return (
     <>
       {close}
-      <Recorder sid={sess.session_id} />
+      {ig.alert && <div className="note" role="status" style={{ margin: '0 0 8px' }}>{t.p(ig.alert)}</div>}
       <ol className="rv-steps">
         {plan.map((x, i) => {
           const st = item ? (i < idx ? 'done' : i === idx ? 'now' : '') : 'done'
@@ -108,16 +113,24 @@ function Check() {
         <span className="muted">{prog ? t('rv.v.items', { n: prog.answered }) : ''}</span>
         {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? t('rv.c.right') : t('rv.c.wrong')}</span>}
       </div>
+      <details className="qg-details"><summary className="note">{t('qg.setH')}</summary><DeliverySettings prefs={prefs} emit={ig.emit} /></details>
+      <div className={'qg-guard' + (guard.away ? ' qg-away' : '')}>
+      {guard.away && <div className="qg-awaymsg" role="status">{t('qg.away')}</div>}
       <div className="card">
-        {item ? <ItemView key={item.item_id} item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} />
-          : tasks ? <>
+        {item ? <QuestionStage key={item.item_id + (item.variant || '')} item={item} lang={lang} delivery={prefs.delivery} hearing={prefs.hearing}
+            handle={user?.handle} emit={ig.emit} onDelivered={guard.delivered}>
+            <ItemView key={item.item_id} item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} spoken={spoken} />
+          </QuestionStage>
+          : tasks ? <QuestionStage key={tasks[ti].task_id} item={{ item_id: tasks[ti].task_id, kind: 'task', head: tasks[ti].prompt, code: tasks[ti].code }}
+            lang={lang} delivery={prefs.delivery} hearing={prefs.hearing} handle={user?.handle} emit={ig.emit} onDelivered={guard.delivered}>
             <div className="kicker">{t('rv.c.task')}</div>
-            <h2>{tasks[ti].prompt}</h2>
-            {tasks[ti].code && <pre>{tasks[ti].code}</pre>}
+            {!spoken && <h2>{tasks[ti].prompt}</h2>}
+            {!spoken && tasks[ti].code && <pre>{tasks[ti].code}</pre>}
             <textarea value={mic.text} onChange={e => mic.setText(e.target.value)} onPaste={() => (pasted.current = true)} placeholder={t('answer')} />
             {mic.supported && <button className="btn ghost block" onClick={mic.on ? mic.stop : mic.start}><Icon n="mic" size={18} /> {mic.on ? t('stop') : t('speak')}</button>}
             <button className="btn block" style={{ marginTop: 10 }} disabled={!mic.text.trim() || busy} onClick={submitTask}>{busy ? t('loading') : t('submit')}</button>
-          </> : <Skel h={120} />}
+          </QuestionStage> : <Skel h={120} />}
+      </div>
       </div>
       {err && <p className="bad-t">{err}</p>}
     </>
