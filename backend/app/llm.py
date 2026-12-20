@@ -141,10 +141,13 @@ def stt(audio_b64: str, mime: str, lang: str) -> str | None:
     """Transcribe a short answer clip with Gemini. Returns None when no key or on failure."""
     if not config.GEMINI_API_KEY:
         return None
-    name = {"en": "English (Indian accent)", "hi": "Hindi (may mix English)", "kn": "Kannada (may mix English)"}.get(lang, "the spoken language")
+    name = {"en": "English with an Indian accent", "hi": "Hindi, often mixed with English", "kn": "Kannada, often mixed with English"}.get(lang, "English or an Indian language")
     body = {"contents": [{"parts": [
-        {"text": f"Transcribe this interview answer spoken in {name}. Write exactly what was said in the original script, "
-                 "no translation, no commentary. If there is no speech, return an empty string."},
+        {"text": f"You are a speech-to-text engine. The clip is a candidate answering a job interview question, most likely in {name}. "
+                 "Write down exactly the words spoken, verbatim, in the language actually spoken: English words in English (Latin script), "
+                 "Hindi in Devanagari, Kannada in Kannada script. Never translate, never summarise, never answer or add words. "
+                 "Technical terms (SQL, Python, API, GitHub) stay as spoken. If the audio is silence, noise or unclear, return an empty string. "
+                 "Output only the transcript."},
         {"inlineData": {"mimeType": mime.split(";")[0], "data": audio_b64}}]}],
         "generationConfig": {"temperature": 0}}
     try:

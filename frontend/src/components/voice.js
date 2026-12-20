@@ -216,7 +216,7 @@ export function useListener(lang) {
     r.onsoundstart = r.onspeechstart = () => {
       if (id !== sess.current) return
       setHearing(true)
-      if (!browserOk.current && !heardAt.current) { heardAt.current = Date.now(); voiceLog('mic-sound'); setTimeout(fallback, 5000) }
+      if (!browserOk.current && !heardAt.current) { heardAt.current = Date.now(); voiceLog('mic-sound'); setTimeout(fallback, 9000) }
     }
     r.onspeechend = () => { if (id === sess.current) setHearing(false) }
     r.onresult = e => {
@@ -258,9 +258,9 @@ export function useListener(lang) {
             if (browserOk.current || !want.current || modeRef.current !== 'browser') return
             an.getByteTimeDomainData(td); let e = 0; for (const v of td) e += ((v - 128) / 128) ** 2
             const now = performance.now(), lvl = Math.min(1, Math.sqrt(e / td.length) * 6)
-            if (lvl > .1) talk += now - last
+            if (lvl > .18) talk += now - last
             last = now
-            if (talk > 2500) { fallback('speech heard, no words from browser'); return }
+            if (talk > 6000) { fallback('speech heard, no words from browser'); return }
             requestAnimationFrame(tick)
           }
           tick()
@@ -287,12 +287,12 @@ export function useListener(lang) {
     let chunks = [], spoke = false, quietSince = 0, frames = 0, committed = '', inflight = false, lastPeek = 0, phrase = 0
     // live text while the person is still talking: send what they said so far every ~1.5 s
     const peek = async () => {
-      if (inflight || !spoke || chunks.length < 4) return
+      if (inflight || !spoke || chunks.length < 8) return
       inflight = true; lastPeek = Date.now(); const ph = phrase
       try {
         const blob = new Blob(chunks, { type: mr.current?.mimeType || mime || 'audio/webm' })
         const { text: t } = await api.stt({ audio_b64: await blobToB64(blob), mime: blob.type, lang: langRef.current })
-        if (t && id === sess.current && ph === phrase) setText(((committed ? committed + ' ' : '') + t).trim())
+        if (t && id === sess.current && ph === phrase && t.split(/\s+/).length <= chunks.length * 1.2) setText(((committed ? committed + ' ' : '') + t).trim())
       } catch { } finally { inflight = false }
     }
     const begin = () => { phrase++; committed = textRef.current || ''; chunks = []; spoke = false; const m = new MediaRecorder(media.current, mime ? { mimeType: mime } : {}); m.ondataavailable = e => e.data.size && chunks.push(e.data); m.onstop = flush; mr.current = m; m.start(250) }

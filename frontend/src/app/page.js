@@ -13,9 +13,10 @@ import LandingFX, { MarkText, Tape } from '@/components/landing/LandingFX'
 
 export default function Landing() {
   const t = useT()
-  const { user } = useAuth()
-  const [s, setS] = useState(null)
-  useEffect(() => { api.stats().then(setS).catch(() => {}) }, [])
+  const { user: who } = useAuth()
+  const [s, setS] = useState(null), [ready, setReady] = useState(false)
+  useEffect(() => { setReady(true); api.stats().then(setS).catch(() => {}) }, [])
+  const user = ready ? who : null   // server render has no login: match it on first paint, then show the user's links
   const learnHref = user?.role === 'learner' ? '/l' : '/login?as=learner'
   const hireHref = user?.role === 'recruiter' ? '/r' : '/login?as=recruiter'
   const home = user ? (user.role === 'recruiter' ? '/r' : '/l') : null

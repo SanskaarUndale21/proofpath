@@ -173,7 +173,8 @@ function Room({ cfg, onDone, onLeave }) {
   const [avatar, setAvatar] = useState('connecting')   // connecting | ready | failed
   const avatarP = useRef(null)
   if (!avatarP.current) { let r; avatarP.current = new Promise(x => { r = x }); avatarP.current.resolve = r }
-  const mic = useListener(lang)
+  const [speak, setSpeak] = useState(() => { try { return localStorage.getItem('pp_speak') || lang } catch { return lang } })
+  const mic = useListener(speak)
   const [iv, setIv] = useState(null), [q, setQ] = useState(null), [caption, setCaption] = useState('')
   const [plan, setPlan] = useState([]), [why, setWhy] = useState(null), [showWhy, setShowWhy] = useState(false)
   const [busy, setBusy] = useState(false), [cc, setCc] = useState(true), [muted, setMuted] = useState(false), [camOn, setCamOn] = useState(cfg.cam)
@@ -337,7 +338,13 @@ function Room({ cfg, onDone, onLeave }) {
           placeholder={t(useMic ? (state === 'listening' ? 'iv.phSpeak' : 'iv.phWait') : 'iv.typeAnswer')}
           onKeyDown={e => { pr.inputProps.onKeyDown(e); if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) send() }} onBeforeInput={pr.inputProps.onBeforeInput}
           onChange={e => { interrupt(); if (!typeAt.current) typeAt.current = Date.now(); pr.inputProps.onInputLen(e.target.value.length); mic.setText(e.target.value) }} />
-        <MicStatus mic={mic} useMic={useMic} speaking={voice.speaking} />
+        <div className="ivr-microw">
+          <MicStatus mic={mic} useMic={useMic} speaking={voice.speaking} />
+          {useMic && <label className="ivr-speak">{t('iv.speakIn')}
+            <select value={speak} onChange={e => { const v = e.target.value; setSpeak(v); try { localStorage.setItem('pp_speak', v) } catch { } if (mic.on) { mic.stop(); setTimeout(() => mic.start(), 250) } }}>
+              <option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option>
+            </select></label>}
+        </div>
         {silence > 900 && <div className="autosend"><i style={{ width: Math.min(100, (silence - 900) / (AUTO - 900) * 100) + '%' }} /></div>}
       </div>
 

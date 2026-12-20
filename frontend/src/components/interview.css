@@ -169,3 +169,7 @@
   .iv-score { grid-column: 1 / -1; text-align: left; }
   .iv-cards { grid-template-columns: 1fr; }
 }
+
+.ivr-microw { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ivr-speak { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mut); margin: 0; }
+.ivr-speak select { width: auto; margin: 0; padding: 4px 8px; font-size: 13px; height: 30px; }
