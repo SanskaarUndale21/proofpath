@@ -28,6 +28,9 @@ export function AuthProvider({ children }) {
 
 export const useAuth = () => useContext(AuthCtx)
 
+// Where each role lands after sign in (admin: ops console).
+export const homeFor = role => (role === 'recruiter' ? '/r' : role === 'admin' ? '/admin' : '/l')
+
 export function Guard({ role, children }) {
   const { user, ready } = useAuth()
   const router = useRouter()
@@ -37,7 +40,7 @@ export function Guard({ role, children }) {
   useEffect(() => {
     if (!wrong) return
     if (!user) router.replace(`/login?as=${role}`)
-    else router.replace(user.role === 'recruiter' ? '/r' : '/l')
+    else router.replace(homeFor(user.role))
   }, [wrong])
   if (!mounted || !ready || wrong) return <div className="skel" style={{ height: 160, borderRadius: 14 }} />
   return children

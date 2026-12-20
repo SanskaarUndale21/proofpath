@@ -11,6 +11,8 @@ import Screening from '@/components/Screening'
 import { my } from '@/lib/api_comms'
 import AppList from '@/components/learner/apps/AppList'
 import NextAction from '@/components/learner/apps/NextAction'
+import VerifiedBadge from '@/components/ops/VerifiedBadge'
+import { useVerifiedOrgs } from '@/lib/api_ops'
 
 const KIND = k => 'feed.kind.' + k
 const STAGE = s => 'ma.stage.' + s
@@ -19,6 +21,7 @@ const ago = (t, iso) => { const m = (Date.now() - new Date(iso)) / 6e4; return m
 
 export default function Feed() {
   const t = useT()
+  const verified = useVerifiedOrgs()
   const { user } = useAuth()
   const [d, setD] = useState(null), [kind, setKind] = useState(''), [err, setErr] = useState('')
   const [compose, setCompose] = useState(false), [applyTo, setApplyTo] = useState(null)
@@ -61,7 +64,7 @@ export default function Feed() {
         <article key={p.id} className="post">
           <header>
             <span className="avatar-i">{(p.org || p.author || '?').slice(0, 1)}</span>
-            <div style={{ flex: 1, minWidth: 0 }}><b>{p.org || p.author}</b><div className="muted">{t(KIND(p.kind))}, {ago(t, p.created_at)}</div></div>
+            <div style={{ flex: 1, minWidth: 0 }}><b>{p.org || p.author}</b>{p.org && verified.has(p.org) && <VerifiedBadge />}<div className="muted">{t(KIND(p.kind))}, {ago(t, p.created_at)}</div></div>
             <span className={'tag ' + (p.kind === 'internship' ? 'ac' : p.kind === 'job' ? 'ok' : '')}>{t(KIND(p.kind))}</span>
           </header>
           <h2>{p.title}</h2>

@@ -15,9 +15,11 @@ export async function req(method, path, body, raw, signal) {
   const res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined, signal })
   if (raw) return res
   if (!res.ok) {
-    let msg = res.statusText
-    try { msg = (await res.json()).detail || msg } catch { /* not json */ }
-    throw new Error(typeof msg === 'string' ? msg : JSON.stringify(msg))
+    let msg = res.statusText, body = null
+    try { body = await res.json(); msg = body.detail || msg } catch { /* not json */ }
+    const err = new Error(typeof msg === 'string' ? msg : JSON.stringify(msg))
+    err.status = res.status; err.body = body; err.code = body?.code   // e.g. 402 plan_limit, 429 rate_limited
+    throw err
   }
   return res.json()
 }

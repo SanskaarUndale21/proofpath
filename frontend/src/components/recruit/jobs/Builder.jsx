@@ -17,6 +17,7 @@ import ProxyWarning, { ImpactPreview, proxyValid } from './ProxyWarning'
 import { JobStatus, placeText } from './JobCard'
 import '../pipeline/pipeline.css'
 import './jobs.css'
+import UpgradePrompt from '@/components/ops/UpgradePrompt'
 
 const STEPS = ['basics', 'skills', 'rules', 'proof', 'review']
 const WKEYS = ['skills', 'projects', 'certificates', 'interview']
@@ -78,6 +79,7 @@ export default function Builder({ job }) {
   }, [])
   const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [saved, setSaved] = useState(job ? job.updated_at || '' : '')
   const [changeReason, setChangeReason] = useState('')
+  const [plan, setPlan] = useState(null)   // 402 plan_limit from billing: show the upgrade prompt instead of a bare error
   const [impact, setImpact] = useState(null), [impLoading, setImpLoading] = useState(false)
   const orig = useRef(job ? criteria(fromJob(job, t)) : null)
   const applicants = job?.applicants || 0
@@ -148,7 +150,13 @@ export default function Builder({ job }) {
       orig.current = criteria(f)
       setSaved(new Date().toISOString())
       return r
-    } catch (e) { setErr(e.message); throw e } finally { setBusy(false) }
+    } catch (e) {
+      if (e.code === 'plan_limit') {
+        setPlan(e.body)
+        if (!id && e.body?.job_id) { setId(e.body.job_id); setStatus('draft'); window.history.replaceState(null, '', `/r/jobs/edit?id=${e.body.job_id}&step=${step + 1}`) }
+      } else setErr(e.message)
+      throw e
+    } finally { setBusy(false) }
   }
 
   function go(n) {
@@ -411,6 +419,7 @@ export default function Builder({ job }) {
           <div className="pj-mobstep">{t('rj.b.stepOf', { n: step + 1, m: 5 })}: {t('rj.step.' + STEPS[step])}</div>
           {panes[step]}
           {err && <p className="bad-t" role="alert">{err}</p>}
+          <UpgradePrompt info={plan} onClose={() => setPlan(null)} />
           <div className="pj-nav">
             {step > 0 ? <button type="button" className="btn ghost" onClick={() => go(step - 1)}>{t('rj.b.back')}</button> : <span />}
             {step < 4 && <button type="button" className="btn" disabled={busy} onClick={next}>{t('rj.b.next')}</button>}

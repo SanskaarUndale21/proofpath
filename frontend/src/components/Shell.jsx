@@ -5,7 +5,9 @@ import { Suspense, useContext, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LangCtx, useT } from '@/lib/i18n'
-import { AuthProvider, useAuth } from '@/lib/auth'
+import { AuthProvider, homeFor, useAuth } from '@/lib/auth'
+import { trackPage } from '@/lib/api_ops'
+import { initSentry } from '@/lib/sentry'
 import { Icon, Logo, Mark, ThemeToggle, UIProvider } from './ui'
 import Guide from './Guide'
 import LegalFooter from './legal/LegalFooter'
@@ -39,7 +41,7 @@ function PublicNav() {
       <Link href="/" aria-label={t('shell.home')}><Logo /></Link>
       <div className="links" style={{ flexWrap: 'nowrap', gap: 4 }}>
         <span className="hide-sm">{L('/verify', t('verifyCred'))}</span><span className="hide-sm">{L('/fairness', t('fairness'))}</span>
-        {user ? <Link className="btn sm" href={user.role === 'recruiter' ? '/r' : '/l'}>{t('dashboard')}</Link> : L('/login', t('login'))}
+        {user ? <Link className="btn sm" href={homeFor(user.role)}>{t('dashboard')}</Link> : L('/login', t('login'))}
         <LangPick /><ThemeToggle />
       </div>
     </nav>
@@ -96,6 +98,14 @@ function AppFrame({ children }) {
   )
 }
 
+// First-party page views (no cookies, DNT respected) and browser error reporting when a Sentry DSN is set.
+function Observe() {
+  const path = usePathname()
+  useEffect(() => { initSentry() }, [])
+  useEffect(() => { if (path) trackPage(path) }, [path])
+  return null
+}
+
 function Skills({ children }) {
   const { user } = useAuth()
   return <UIProvider renderSkill={user?.learner_id ? (sid, close) => <SkillSheet sid={sid} onClose={close} /> : null}>{children}</UIProvider>
@@ -112,6 +122,7 @@ export default function Shell({ children }) {
     <LangCtx.Provider value={{ lang, setLang }}>
       <AuthProvider>
         <Skills>
+          <Observe />
           <AppFrame><Suspense fallback={null}>{children}</Suspense></AppFrame>
         </Skills>
       </AuthProvider>
