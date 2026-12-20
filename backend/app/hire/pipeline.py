@@ -139,9 +139,11 @@ def apps(jid: str, stage: str = "", rec: str = "", skill: str = "", trust_min: i
          source: str = "", q: str = "", sort: str = "proof", page: int = 1, size: int = Query(default=200, le=500), cx=Depends(core.member)):
     job, brief = _job_brief(cx, jid)
     items = filtered(cx, jid, stage, rec, skill, trust_min, iv, flags, source, q, sort)
+    from ..ops import billing
+    items, cap = billing.cap_ranked(cx, items)   # Free plan: first 25 proof-ranked applicants
     page = max(1, page)
     return {"job": brief, "items": items[(page - 1) * size: page * size], "total": len(items), "page": page, "size": size,
-            "read_only": job["status"] != "open"}
+            "read_only": job["status"] != "open", "plan_cap": cap}
 
 
 class BulkIn(BaseModel):

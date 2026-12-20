@@ -27,6 +27,7 @@ async def lifespan(_app):
         row = c.execute("SELECT COUNT(*) AS n FROM learners").fetchone()
     if not (row["n"] if db.is_pg() else row[0]):
         seed.run()  # empty DB (fresh Supabase or serverless /tmp): load mock kit
+    ops.boot()  # billing, admin, analytics tables and the demo admin (backend/app/ops)
     yield
 
 
@@ -38,6 +39,10 @@ from . import hire  # noqa: E402
 from .hire import core as hire_core  # noqa: E402
 hire_core.install(app)
 app.include_router(hire.router)
+
+# billing, admin console, analytics, impact, observability (backend/app/ops)
+from . import ops  # noqa: E402
+ops.install(app)
 
 # trust and integrations: legal pages and retention, notifications outbox, ATS webhooks and CSV, public profile, campus overview
 from . import ats, campus_overview, legal, notify, share  # noqa: E402
@@ -82,7 +87,7 @@ def _seen(lid, authorization):
 @app.get("/api/health")
 def health():
     return {"ok": True, "llm_provider": config.LLM_PROVIDER, "llm_ready": config.llm_ready(),
-            "db": "postgres" if db.is_pg() else "sqlite"}
+            "db": "postgres" if db.is_pg() else "sqlite", **ops.health_extra()}
 
 
 @app.get("/api/meta", response_model=Meta)

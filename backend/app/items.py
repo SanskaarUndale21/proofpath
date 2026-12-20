@@ -96,11 +96,17 @@ def make_variant(item, rng):
 
 
 @lru_cache
+def _all_items_base():
+    return {**data.item_bank(), **labs.bank(), **fielditems.bank(), **simitems.bank()}
+
+
 def all_items():
     """Kit item bank + interactive performance items (parsons, spot, bugline)
     + items for the extra career fields (numeric generators and fact MCQs)
-    + job simulations for the Sandbox (simitems)."""
-    return {**data.item_bank(), **labs.bank(), **fielditems.bank(), **simitems.bank()}
+    + job simulations for the Sandbox (simitems)
+    + admin edits on top (ops/content.py): disabled questions are skipped by loops but still found by id."""
+    from .ops import content
+    return content.questions(_all_items_base())
 
 
 # Applied (doing) items are preferred over recall MCQ when information is close.
@@ -121,8 +127,8 @@ def present(item, lang, rng):
         return {"item_id": item["id"], "skill_id": item["skill_id"], "kind": "predict_output",
                 "head": PREDICT_HEAD[lang], "code": code}, answer
     meta = MCQ.get(item["id"], {})
-    q = meta.get(lang) if lang != "en" else None
-    opts = list(meta.get("opts", [item["answer"]]))
+    q = (item.get("prompt_" + lang) or (None if item.get("edited") else meta.get(lang))) if lang != "en" else None
+    opts = list(item.get("options") or meta.get("opts", [item["answer"]]))
     rng.shuffle(opts)
     return {"item_id": item["id"], "skill_id": item["skill_id"], "kind": "mcq",
             "head": q or item["prompt"], "options": opts}, item["answer"]
@@ -215,7 +221,7 @@ def tasks_for_role(role_id, limit=2):
     need = {s["skill_id"] for s in data.roles()[role_id]["required_skills"]}
     chosen, covered = [], set()
     while len(chosen) < limit:
-        best = max((p for p in TASKS if p not in chosen),
+        best = max((p for p in TASKS if p not in chosen and not TASKS[p].get("disabled")),
                    key=lambda p: (len((set(TASKS[p]["skills"]) & need) - covered), p in ("P1", "P2", "P3")))
         gain = (set(TASKS[best]["skills"]) & need) - covered
         if not gain and chosen:

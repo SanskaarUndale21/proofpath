@@ -390,6 +390,12 @@ def _user(cx):
     return {"id": cx["user_id"], "handle": cx.get("handle"), "org": cx.get("org_name"), "role": "recruiter"}
 
 
+def _plan_gate(cx, job_id=None):
+    """Billing: a job going live must fit the org's plan (ops/billing.py). Drafts are never limited."""
+    from ..ops import billing
+    billing.gate(cx, job_id)
+
+
 def create(cx, b: JobIn, at=None):
     _need_editor(cx)
     from .. import jobs
@@ -404,6 +410,12 @@ def create(cx, b: JobIn, at=None):
     proof = _proof(b.proof)
     impact = preview(skills, [p.model_dump() for p in b.proxies], b.role_id)["by_key"] if b.proxies else {}
     proxies, acked = _proxies(b.proxies, [], cx, impact)
+    denied = None
+    if b.publish:
+        try:
+            _plan_gate(cx)
+        except core.HireError as e:      # over the plan: keep the work as a draft, then say so (402)
+            denied, b.publish = e, False
     status = "open" if b.publish else "draft"
     j = jobs.create_job(_user(cx), title, b.role_id, b.location.strip(), b.description.strip(), skills, kind=b.kind, pay=b.pay.strip(),
                         deadline=b.deadline[:10], status=status, at=at)
@@ -415,6 +427,9 @@ def create(cx, b: JobIn, at=None):
                                                                                     "impact": p.get("impact")}, at=at)
     if b.publish:
         _post_sync(j["id"], cx, create=True)
+    if denied:
+        denied.extra["job_id"] = j["id"]
+        raise denied
     return job_out(j["id"], cx)
 
 
@@ -454,6 +469,8 @@ def patch(cx, jid, b: JobPatch):
     openings = b.openings if b.openings is not None else spec["openings"]
     deadline = (b.deadline if b.deadline is not None else spec["deadline"] or "")[:10]
     publishing = bool(b.publish) and cur["status"] == "draft"
+    if publishing:
+        _plan_gate(cx, jid)
     _basics(kind, work_mode, openings, deadline if (b.deadline is not None or publishing) else "", publishing)
     if publishing and not deadline:
         pass   # a job without a last date stays open until closed
@@ -595,6 +612,7 @@ def reopen_job(jid: str, b: ReopenIn | None = None, cx=Depends(core.member)):
         _basics(job["kind"], job["work_mode"], job["openings"], dl, True)
     elif job.get("deadline") and job["deadline"][:10] < _today():
         raise core.Bad("The last date to apply has passed. Set a new one to reopen.", need_deadline=True)
+    _plan_gate(cx, jid)
     with db.conn() as c:
         c.execute("UPDATE jobs SET status='open' WHERE id=?", (jid,))
     kv = {"status": "open", "close_reason": None, "closed_at": None}

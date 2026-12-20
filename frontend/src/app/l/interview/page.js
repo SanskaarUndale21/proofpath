@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { api, getMeta, roleTitle } from '@/lib/api'
 import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
+import { recordInterviewConsent } from '@/lib/api_account'
 import { PERSONAS } from '@/components/Avatar'
 import RealAvatar from '@/components/RealAvatar'
 import { MIC_ERR, unlockAudio, useBargeIn, useListener, useSpeaker, voiceLog } from '@/components/voice'
@@ -117,7 +118,7 @@ function Lobby({ cfg, setCfg, live, onEnter }) {
         </ul>
       </details>
 
-      <button className="btn block iv-join" onClick={() => { unlockAudio(); document.documentElement.requestFullscreen?.().catch(() => {}); onEnter() }}>
+      <button className="btn block iv-join" onClick={() => { unlockAudio(); recordInterviewConsent(cfg); document.documentElement.requestFullscreen?.().catch(() => {}); onEnter() }}>
         <Icon n="cam" size={20} /> {t('iv.join', { name: PERSONAS[cfg.persona].first })}
       </button>
       <div className="note" style={{ textAlign: 'center', marginTop: 8 }}>{t('iv.tip2g')}</div>
@@ -271,8 +272,10 @@ function Room({ cfg, onDone, onLeave }) {
 
   // auto-send after a pause in speech
   const silence = useMic && mic.on && mic.text && mic.lastAt && !voice.speaking && !busy ? now - mic.lastAt : 0
-  const AUTO = 3500
-  useEffect(() => { if (silence > AUTO) send() }, [silence > AUTO])
+  // auto-send is opt-in: a pause between sentences must never submit a half answer
+  const [autoSend, setAutoSend] = useState(() => { try { return localStorage.getItem('pp_autosend') === '1' } catch { return false } })
+  const AUTO = 8000
+  useEffect(() => { if (autoSend && silence > AUTO) send() }, [autoSend && silence > AUTO])
 
   const state = voice.speaking ? 'speaking' : busy ? 'thinking' : mic.on ? 'listening' : 'idle'
   const label = { speaking: t('iv.isSpeaking', { name: P.first }), thinking: t('iv.isThinking', { name: P.first }), listening: t('iv.listeningYou'), idle: t(typing ? 'iv.yourTurnType' : 'iv.yourTurn') }[state]
@@ -345,7 +348,9 @@ function Room({ cfg, onDone, onLeave }) {
               <option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option>
             </select></label>}
         </div>
-        {silence > 900 && <div className="autosend"><i style={{ width: Math.min(100, (silence - 900) / (AUTO - 900) * 100) + '%' }} /></div>}
+        {useMic && <label className="ivr-speak"><input type="checkbox" checked={autoSend} style={{ width: 'auto', margin: 0 }}
+          onChange={e => { setAutoSend(e.target.checked); try { localStorage.setItem('pp_autosend', e.target.checked ? '1' : '0') } catch { } }} /> {t('iv.autoSend')}</label>}
+        {autoSend && silence > 3000 && <div className="autosend"><i style={{ width: Math.min(100, (silence - 3000) / (AUTO - 3000) * 100) + '%' }} /></div>}
       </div>
 
       <div className="ivr-ctl">
