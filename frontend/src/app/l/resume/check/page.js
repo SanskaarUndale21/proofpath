@@ -14,6 +14,7 @@ import { useListener } from '@/components/voice'
 import QuestionStage, { DeliverySettings } from '@/components/quiz/QuestionStage'
 import { usePrefs } from '@/components/quiz/prefs'
 import { useGuard } from '@/components/quiz/useGuard'
+import { ProbeCard } from '@/components/quiz/Probe'
 import { Icon, Skel } from '@/components/ui'
 import { IntegrityGate } from '@/components/integrity/Timeline'
 import { useIntegrity } from '@/components/integrity/useIntegrity'
@@ -35,6 +36,7 @@ function Check() {
   const lv = n => t('rv.lv.' + n)
   const ig = useIntegrity({ kind: 'challenge', sessionId: sess?.session_id || null, mode: 'light', active: !ending })
   const prefs = usePrefs(), guard = useGuard(!!sess && !ending)
+  const [probe, setProbe] = useState(null)   // explain-why follow up before the next question
   const spoken = prefs.delivery !== 'text'
   useEffect(() => { if (sess && prefs.ready && prefs.delivery === 'text') ig.emit('text_mode', { d: { reason: 'chosen' } }) }, [sess?.session_id, prefs.ready]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { guard.reset() }, [item?.item_id, item?.variant, ti, tasks]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -72,9 +74,15 @@ function Check() {
       const r = await api.answer(sess.session_id, { item_id: item.item_id, answer: v, ...timing(), paste: pasted.current, tab_switches: tabs.current })
       setLast(r.correct); setProg(r.progress); pasted.current = false
       setTimeout(() => setLast(null), 1100)
+      if (r.probe) { setItem(null); setProbe({ ...r.probe, next: r }); return }
       setItem(r.item); shown.current = Date.now()
       if (!r.item) await afterItems(sess.session_id)
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
+  }
+  async function afterProbe() {
+    const r = probe.next
+    setProbe(null); setBusy(true)
+    try { setItem(r.item); shown.current = Date.now(); if (!r.item) await afterItems(sess.session_id) } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function submitTask() {
     setBusy(true)
@@ -114,10 +122,11 @@ function Check() {
         {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? t('rv.c.right') : t('rv.c.wrong')}</span>}
       </div>
       <details className="qg-details"><summary className="note">{t('qg.setH')}</summary><DeliverySettings prefs={prefs} emit={ig.emit} /></details>
+      {probe && <ProbeCard sid={sess.session_id} probe={probe} lang={lang} onDone={afterProbe} />}
       <div className={'qg-guard' + (guard.away ? ' qg-away' : '')}>
       {guard.away && <div className="qg-awaymsg" role="status">{t('qg.away')}</div>}
       <div className="card">
-        {item ? <QuestionStage key={item.item_id + (item.variant || '')} item={item} lang={lang} delivery={prefs.delivery} hearing={prefs.hearing}
+        {probe ? null : item ? <QuestionStage key={item.item_id + (item.variant || '')} item={item} lang={lang} delivery={prefs.delivery} hearing={prefs.hearing}
             handle={user?.handle} emit={ig.emit} onDelivered={guard.delivered}>
             <ItemView key={item.item_id} item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} spoken={spoken} />
           </QuestionStage>

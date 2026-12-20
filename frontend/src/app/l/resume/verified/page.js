@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth'
 import { useT } from '@/lib/i18n'
 import { rv } from '@/lib/api_resume'
 import { Empty, Icon, SkelCard } from '@/components/ui'
+import { Confidence } from '@/components/quiz/Probe'
 import '@/components/resume/resume.css'
 
 const OUT = { confirmed: 'ok', below_claim: 'warn', partial: 'ac', not_tested: '' }
@@ -45,6 +46,7 @@ function Verified() {
           <Icon n={s.decided === 'met' ? 'check' : s.decided === 'not_met' ? 'alert' : 'help'} size={16} />
           <span>{t('rv.v.dec.' + s.decided, { s: s.skill })}</span><span className="muted">{t('rv.v.items', { n: s.items })}</span></div>)}
       </div>}
+      {just && sid && <Confidence sid={sid} skillName={id => just.skills.find(x => x.skill_id === id)?.skill || id} />}
 
       <div className="card">
         <div className="rv-prog">

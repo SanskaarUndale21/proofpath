@@ -91,4 +91,12 @@ const WHY = {
 const flat = (pre, o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [pre + k, v]))
 for (const [l, o] of [['en', en], ['hi', hi], ['kn', kn]]) Object.assign(o, flat('ig.ev.', EV[l]), flat('ig.why.', WHY[l]))
 
-export default { en, hi, kn }
+// confidence reasons come from the server in English (backend probes.py)
+const phrases = {
+  'a follow up was skipped': { hi: 'एक फ़ॉलो अप छोड़ा गया', kn: 'ಒಂದು ಮುಂದುವರಿದ ಪ್ರಶ್ನೆ ಬಿಡಲಾಯಿತು' },
+  'a right answer, but the follow up did not show the reasoning': { hi: 'जवाब सही, पर फ़ॉलो अप में कारण नहीं दिखा', kn: 'ಉತ್ತರ ಸರಿ, ಆದರೆ ಮುಂದಿನ ಪ್ರಶ್ನೆಯಲ್ಲಿ ಕಾರಣ ಕಾಣಲಿಲ್ಲ' },
+  'a follow up showed the reasoning': { hi: 'फ़ॉलो अप में कारण दिखा', kn: 'ಮುಂದಿನ ಪ್ರಶ್ನೆಯಲ್ಲಿ ಕಾರಣ ಕಂಡಿತು' },
+  'timing pattern worth a look: idle or away, then a fast correct answer': { hi: 'समय का पैटर्न देखने लायक: स्क्रीन खाली या दूर, फिर तेज़ सही जवाब', kn: 'ಸಮಯದ ಮಾದರಿ ಪರಿಶೀಲನೆಗೆ: ಖಾಲಿ ಅಥವಾ ದೂರ, ನಂತರ ವೇಗದ ಸರಿ ಉತ್ತರ' },
+}
+
+export default { en, hi, kn, phrases }

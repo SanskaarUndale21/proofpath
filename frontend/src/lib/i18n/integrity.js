@@ -208,4 +208,4 @@ const phrases = {
 }
 
 // spoken questions and quiz guard strings (qg.*) live in quizguard.js
-export default { en: { ...en, ...qg.en }, hi: { ...hi, ...qg.hi }, kn: { ...kn, ...qg.kn }, phrases }
+export default { en: { ...en, ...qg.en }, hi: { ...hi, ...qg.hi }, kn: { ...kn, ...qg.kn }, phrases: { ...phrases, ...qg.phrases } }
