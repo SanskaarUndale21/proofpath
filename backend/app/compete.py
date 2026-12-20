@@ -146,7 +146,8 @@ def people():
 def initials(p):
     parts = [w for w in (p["name"] or "").replace(".", " ").split() if w]
     base = ".".join(w[0].upper() for w in parts[:2]) or "L"
-    return f"{base}.{_h('ini:' + p['lid']) % 90 + 10}"
+    city = (p.get("city") or "").strip() if hasattr(p, "get") else ""
+    return f"{base}., {city}" if city else f"{base}. #{_h('ini:' + p['lid']) % 90 + 10}"
 
 
 def label(p, codes=None):
