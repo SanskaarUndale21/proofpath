@@ -62,3 +62,11 @@
   .lg-foot span { width: 100%; }
 }
 @media print { .lg-foot, .lg-toc { display: none; } .lg-grid { grid-template-columns: 1fr; } }
+
+/* Footer: always a black band with white text, full width, in both themes */
+footer.lg-foot, footer.lp-foot { background: #000; color: #fff; border-top: 0; box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax); padding-top: 22px; padding-bottom: 26px; }
+footer.lg-foot a, footer.lp-foot a { color: #fff; opacity: .78; }
+footer.lg-foot a:hover, footer.lp-foot a:hover { color: #fff; opacity: 1; text-decoration: underline; }
+footer.lg-foot span, footer.lp-foot span { color: #fff; }
+footer.lp-foot + footer.lg-foot { margin-top: 0; }
+main:has(> footer.lg-foot:last-child) { padding-bottom: 0; }
