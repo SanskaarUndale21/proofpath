@@ -8,13 +8,13 @@ from . import core
 router = APIRouter(prefix="/api/hire")
 
 TABS = {
+    # five plain tabs; insights, feed, campus drives, templates and integrations live under Settings ("More")
     "employer": [{"key": "home", "href": "/r", "icon": "home"}, {"key": "jobs", "href": "/r/jobs", "icon": "brief"},
-                 {"key": "talent", "href": "/r/talent", "icon": "search"}, {"key": "insights", "href": "/r/insights", "icon": "cols"},
-                 {"key": "feed", "href": "/r/feed", "icon": "people"},
-                 {"key": "account", "href": "/r/me", "icon": "user"}],
+                 {"key": "candidates", "href": "/r/talent", "icon": "search"}, {"key": "messages", "href": "/r/inbox", "icon": "send"},
+                 {"key": "settings", "href": "/r/me", "icon": "user"}],
     "institution": [{"key": "home", "href": "/r", "icon": "home"}, {"key": "students", "href": "/r/campus", "icon": "people"},
                     {"key": "drives", "href": "/r/campus/drives", "icon": "list"}, {"key": "jobs", "href": "/r/jobs", "icon": "brief"},
-                    {"key": "feed", "href": "/r/feed", "icon": "people"}, {"key": "account", "href": "/r/me", "icon": "user"}],
+                    {"key": "messages", "href": "/r/inbox", "icon": "send"}, {"key": "settings", "href": "/r/me", "icon": "user"}],
 }
 
 
