@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import Avatar from '@/components/Avatar'
 import { Icon, LevelDots, SkelCard } from '@/components/ui'
 
 export default function Prove() {
@@ -22,7 +21,7 @@ export default function Prove() {
         <Icon n="arrow" />
       </Link>
       <Link href="/l/interview" className="card" style={{ display: 'flex', gap: 14, alignItems: 'center', color: 'inherit', textDecoration: 'none' }}>
-        <span style={{ width: 56, height: 56, borderRadius: 16, overflow: 'hidden', flex: 'none' }}><Avatar persona="meera" /></span>
+        <span style={{ width: 56, height: 56, borderRadius: 16, overflow: 'hidden', flex: 'none' }}><img src="/avatars/anna.jpg" alt="Anna Brooks, AI interviewer" width="56" height="56" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /></span>
         <span style={{ flex: 1 }}><b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>{t('interview')}</b><div className="muted">{t('interviewD')}</div><div className="note">5 to 15 {t('min')}</div></span>
         <Icon n="arrow" />
       </Link>

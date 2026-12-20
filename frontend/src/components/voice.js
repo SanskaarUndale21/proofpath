@@ -189,7 +189,7 @@ export function useListener(lang) {
   const [text, setTextS] = useState(''), [on, setOn] = useState(false), [hearing, setHearing] = useState(false)
   const [lastAt, setLastAt] = useState(0), [firstAt, setFirstAt] = useState(0), [error, setError] = useState(null), [level, setLevel] = useState(0)
   const textRef = useRef(''), want = useRef(false), rec = useRef(null), base = useRef(''), sess = useRef(0)
-  const media = useRef(null), mr = useRef(null), vad = useRef(0), browserOk = useRef(false), heardAt = useRef(0)
+  const media = useRef(null), mr = useRef(null), vad = useRef(0), browserOk = useRef(false), heardAt = useRef(0), fails = useRef(0)
 
   useEffect(() => {
     const R = window.SpeechRecognition || window.webkitSpeechRecognition
@@ -269,8 +269,13 @@ export function useListener(lang) {
       if (spoke && blob.size > 2000) {
         try {
           const { text: t } = await api.stt({ audio_b64: await blobToB64(blob), mime: blob.type, lang: langRef.current })
-          if (t) { const now = Date.now(); setFirstAt(f => f || now); setLastAt(now); setText(((textRef.current ? textRef.current + ' ' : '') + t).trim()) }
-        } catch { setError('server') }
+          if (t) { const now = Date.now(); setFirstAt(f => f || now); setLastAt(now); setText(((textRef.current ? textRef.current + ' ' : '') + t).trim()); setError(null); fails.current = 0 }
+        } catch (e) {
+          voiceLog('mic-server-error', { err: e.message })
+          // the speech service is down: stop recording instead of failing on every phrase, ask to type
+          if (++fails.current >= 2 || /unavailable/i.test(e.message)) { want.current = false; sess.current++; cancelAnimationFrame(vad.current); setOn(false); setHearing(false); setError('server'); return }
+          setError('server')
+        }
       }
       if (want.current && id === sess.current) begin()
     }
@@ -307,7 +312,7 @@ export function useListener(lang) {
 export const MIC_ERR = {
   blocked: 'Microphone is blocked. Tap the lock icon in the address bar, allow the microphone, then tap the mic button again. Or type your answer.',
   nomic: 'No microphone found. Plug one in or type your answer.',
-  server: 'Could not turn speech into text just now. Try again or type your answer.',
+  server: 'Voice answers are not available right now, so the mic is paused. Type your answer, or tap the mic to try again.',
 }
 
 // Barge-in: while the interviewer speaks, listen with echo cancellation; sustained speech from the candidate
