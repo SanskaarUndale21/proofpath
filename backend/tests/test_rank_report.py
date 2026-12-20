@@ -40,7 +40,7 @@ def test_leaderboard_blind_and_no_identity_fields():
     assert sum(r["you"] for r in lb["rows"]) <= 1
     for r in lb["rows"]:
         assert not {"lid", "display_name", "college_tier", "marks_percent", "gender"} & set(r)
-        assert r["you"] or r["code"].startswith("C-")
+        assert r["you"] or r["code"].startswith("K-")
     assert [r["score"] for r in lb["rows"]] == sorted((r["score"] for r in lb["rows"]), reverse=True)
     assert sum(f["max"] for f in lb["formula"]) == 100
     assert 0 <= lb["you"]["percentile"] <= 100

@@ -14,7 +14,10 @@ DEMO_ACCOUNTS = [
     {"role": "learner", "handle": "asha", "pin": "1234", "learner_id": "L031"},
     {"role": "learner", "handle": "imran", "pin": "1234", "learner_id": "L032"},
     {"role": "recruiter", "handle": "rao", "pin": "1234", "org": "Rao Softworks (demo)"},
-    {"role": "recruiter", "handle": "menon", "pin": "1234", "org": "College placement cell (demo)"},
+    {"role": "recruiter", "handle": "divya", "pin": "1234", "org": "Rao Softworks (demo)"},
+    {"role": "recruiter", "handle": "joseph", "pin": "1234", "org": "Rao Softworks (demo)"},
+    {"role": "recruiter", "handle": "menon", "pin": "1234", "org": "KLE Tech placement cell (demo)"},
+    {"role": "recruiter", "handle": "shetty", "pin": "1234", "org": "KLE Tech placement cell (demo)"},
 ]
 SNAPSHOTS = [(7, "2026-10-01T10:00:00Z"), (14, "2026-12-01T10:00:00Z")]
 
@@ -46,6 +49,11 @@ FIELD_DEMOS = [
 
 def run(reset=True):
     db.init_db()
+    with db.batch():   # one SQLite connection for the whole seed (thousands of small writes)
+        return _run(reset)
+
+
+def _run(reset=True):
     if reset:
         with db.conn() as c:
             mock = [r["id"] for r in c.execute("SELECT id FROM learners WHERE is_mock=1")]
@@ -138,16 +146,24 @@ STUFFED = ("Python, Python 3, SQL, MySQL, databases, Git, GitHub, version contro
 
 def seed_hiring():
     from . import auth, claims, feed, jobs
+    from .hire import seed_hire
     with db.conn() as c:
-        for t in ("posts", "post_likes", "applications", "jobs"):
+        for t in ("posts", "post_likes", "applications", "jobs", "app_interviews"):
             c.execute(f"DELETE FROM {t}")
+        c.execute("DELETE FROM resumes WHERE learner_id IN (SELECT id FROM learners WHERE is_mock=1)")
+    users = seed_hire.setup()   # orgs, team roles, clean hiring tables (before jobs exist, so each job lands in its org)
+    with db.conn() as c:
         recs = {r["handle"]: dict(r) for r in c.execute("SELECT * FROM users WHERE role='recruiter'")}
     _clear_seed_proof()   # so a re-seed picks the same applicants from the same evidence
     made = {}
     for i, (h, kind, role, title, loc, pay, dl, body) in enumerate(POSTS):
         p = feed.create(recs[h], kind, title, body, role, loc, pay, dl)
+        at = seed_hire.ago(24 - i, hours=i)
         with db.conn() as c:   # spread posting times so the feed reads naturally
-            c.execute("UPDATE posts SET created_at=? WHERE id=?", (f"2026-12-{18 - i:02d}T0{i}:30:00.000Z", p["id"]))
+            c.execute("UPDATE posts SET created_at=? WHERE id=?", (at, p["id"]))
+            if p["job_id"]:
+                c.execute("UPDATE jobs SET created_at=? WHERE id=?", (at, p["job_id"]))
+                c.execute("UPDATE job_specs SET post_id=?, pay=?, deadline=?, kind=? WHERE job_id=?", (p["id"], pay, dl, kind, p["job_id"]))
         made[role] = p["job_id"]
     # support job: the best proven support learners with plain resumes, and two weak ones with keyword-stuffed resumes
     job = jobs.get_job(made["J01"])
@@ -160,26 +176,38 @@ def seed_hiring():
     strong, weak = [l for _, l in scored[:4]], [l for _, l in scored[-2:]]
     with db.conn() as c:
         nm = {r["id"]: r["display_name"] for r in c.execute("SELECT id, display_name FROM learners")}
+    # a Tier 3, basic smartphone applicant whose resume barely uses the job's words (strong proof, low keyword rank)
+    quiet = next((l for l in strong[1:] if (data.learners().get(l) or {}).get("college_tier") == "Tier 3"), strong[1] if len(strong) > 1 else None)
     for i, lid in enumerate(strong):
-        claims.save_resume(lid, _mock_resume(nm.get(lid) or lid, i, strong=True), use_ai=False)
-        jobs.apply(made["J01"], lid)
+        text = _quiet_resume(nm.get(lid) or lid, i) if lid == quiet else _mock_resume(nm.get(lid) or lid, i, strong=True)
+        claims.save_resume(lid, text, use_ai=False)
+        jobs.apply(made["J01"], lid, at=seed_hire.ago(19 - i))
     for i, lid in enumerate(weak):
         claims.save_resume(lid, _mock_resume(nm.get(lid) or lid, i, strong=False), use_ai=False)
-        jobs.apply(made["J01"], lid)
+        jobs.apply(made["J01"], lid, at=seed_hire.ago(15 - i))
     for lid, role, text in [("F001", "J17", "B.Com. Skills: Tally, GST returns, bookkeeping, journal entries, Excel."),
                             ("F002", "J09", "Diploma in electronics. Built a temperature logger on an Arduino. Embedded C, circuits.")]:
         claims.save_resume(lid, text, use_ai=False)
-        jobs.apply(made[role], lid)
-    with db.conn() as c:
-        first = c.execute("SELECT id FROM applications WHERE job_id=? AND learner_id=?", (made["J17"], "F001")).fetchone()
-    if first:
-        jobs.move(first["id"], "interview")   # priya sees an interview invite in her feed
+        jobs.apply(made[role], lid, at=seed_hire.ago(12))
+    with db.conn() as c:   # the resumes predate the applications (the snapshot is what they applied with)
+        c.executemany("UPDATE resumes SET created_at=? WHERE learner_id=?", [(seed_hire.ago(30), l) for l in strong + weak + ["F001", "F002"]])
     seed_hiring_proof(made["J01"], strong[:2], weak[:1])
+    seed_hire.run({"made": made, "story": {"strong": strong, "weak": weak, "quiet": quiet}, "users": {h: r["id"] for h, r in recs.items()}})
 
 
 # mock resumes for the hiring demo (fake people, fake contact details)
 _TOWNS = ["Hubballi", "Dharwad", "Belagavi", "Gadag"]
 _COLLEGES = ["Government Polytechnic Hubballi", "KLE Institute of Technology", "Sri Siddeshwara College", "Karnatak University"]
+
+
+def _quiet_resume(name, i):
+    """Plain words, no tool names: a keyword ATS ranks it low even though the proof is strong."""
+    first = (name.split() or ["candidate"])[0].lower()
+    return (f"{name}\nEmail: {first}{60 + i}@example.in\nPhone: +91 98450 {13000 + i * 1111}\nAddress: {_TOWNS[(i + 1) % 4]}, Karnataka\n\n"
+            "ABOUT ME\nI fix things for the shops on my street. I learned on my phone, mostly at night.\n\n"
+            "WHAT I HAVE DONE\nMade a small program that keeps the stock list of a medical shop and tells the owner what to reorder.\n"
+            "Moved the shop's paper register into tables and wrote the reports the owner asks for every month.\n\n"
+            f"EDUCATION\nClass 12, 2022. Diploma (evening), {_COLLEGES[(i + 1) % 4]}, 2025\n")
 
 
 def _mock_resume(name, i, strong=True):
@@ -306,7 +334,7 @@ def seed_hiring_proof(job_id, strong, weak):
         aid = apps.get(lid)
         if not aid:
             return
-        iid = f"iv_{SEED_TAG}_{lid.lower()}"
+        iid = f"iv_{SEED_TAG}_" + __import__("hashlib").md5(lid.encode()).hexdigest()[:10]
         st, scores = _interview_row(iid, lid, aid, names.get(lid, ""), job, turns, integrity, skills_of)
         with db.conn() as c:
             c.execute("INSERT INTO interviews(id,learner_id,role_id,lang,state_json,status,created_at) VALUES(?,?,?,?,?,?,?)",
@@ -325,7 +353,7 @@ def seed_hiring_proof(job_id, strong, weak):
     if len(strong) > 0:
         lid = strong[0]
         lv = profile.levels(lid)
-        u = "dev-" + lid.lower()
+        u = "dev-" + __import__("hashlib").md5(lid.encode()).hexdigest()[:6]
         rep = _gh_report(_gh_checks(u, 44, 41, 17, "2026-07-02 to 2026-11-20", 3120, 3290, live=True), 84, 41, 17,
                          "Stock and billing tracker for a small shop, Python with a SQLite database.")
         project(lid, u, f"shop-stock-{SEED_TAG}", rep, {
@@ -360,7 +388,7 @@ def seed_hiring_proof(job_id, strong, weak):
     if len(strong) > 1:
         lid = strong[1]
         lv = profile.levels(lid)
-        u = "dev-" + lid.lower()
+        u = "dev-" + __import__("hashlib").md5(lid.encode()).hexdigest()[:6]
         rep = _gh_report(_gh_checks(u, 30, 24, 9, "2026-09-11 to 2026-12-02", 1840, 2400, tests=False, acct_days=160), 76, 24, 9,
                          "Attendance tracker for a coaching class, Flask and SQLite.")
         project(lid, u, f"attendance-{SEED_TAG}", rep)
@@ -379,7 +407,7 @@ def seed_hiring_proof(job_id, strong, weak):
     # keyword stuffer: tutorial clone pushed in one browser upload, reused certificate file, flagged interview
     if weak:
         lid = weak[0]
-        u = "dev-" + lid.lower()
+        u = "dev-" + __import__("hashlib").md5(lid.encode()).hexdigest()[:6]
         rep = _gh_report(_gh_checks(u, 3, 3, 1, "2026-12-01 to 2026-12-01", 5200, 5200, uploads=3, bulk=True, template=True, readme=120,
                                     tests=False, acct_days=9, msgs=(0, 3)), 34, 3, 1, "", skills=("S01",), created="2026-12-01")
         project(lid, u, f"todo-app-{SEED_TAG}", rep)

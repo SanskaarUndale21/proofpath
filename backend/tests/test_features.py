@@ -54,7 +54,7 @@ def test_interview_adapts_and_writes_evidence():
                     "But it costs space, so I tested it with 50 entries and fixed it."}).json()
     t = client.post(f"/api/interview/{iid}/finish").json()
     assert t["turns"] and all("why" in x for x in t["turns"])
-    prof = client.get(f"/api/learners/{lid}/profile").json()
+    prof = client.get(f"/api/learners/{lid}/profile", headers=h).json()
     assert any(e["source"] == "interview" for s in prof["skills"] for e in s["why"])
 
 
@@ -71,12 +71,20 @@ def test_credential_evidence_chain_revoke():
 
 
 def test_graph_feedback_candidate():
+    from app import feedback
     h, u = _login("rao")
-    g = client.get("/api/learners/L031/graph").json()
+    ha, _ = _login("asha")
+    assert client.get("/api/learners/L031/graph").status_code == 401          # 5.3: not public any more
+    g = client.get("/api/learners/L031/graph", headers=ha).json()
     assert len(g["nodes"]) == 32 and g["edges"]
+    # the free-form recruiter feedback endpoint is retired (5.1); decisions now come with an application
     assert client.post("/api/recruiter/feedback", headers=h, json={"learner_id": "L031", "decision": "not_now",
-                                                                    "reasons": ["S16"], "note": "Practise emails"}).json()["ok"]
-    fb = client.get("/api/learners/L031/feedback").json()
+                                                                    "reasons": ["S16"], "note": "Practise emails"}).status_code == 410
+    feedback.give("L031", {"id": u["id"], "org": u["org"]}, "not_now", ["S16"], "Practise emails")
+    fb = client.get("/api/learners/L031/feedback", headers=ha).json()
     assert fb["from_recruiters"][0]["reasons"][0]["skill_id"] == "S16"
-    cand = client.get("/api/recruiter/candidate/L031").json()
-    assert "display_name" not in cand and cand["skills"]
+    assert client.get("/api/recruiter/candidate/L031").status_code == 401
+    from app.hire import core
+    assert client.get("/api/recruiter/candidate/L031", headers=h).status_code == 404   # raw ids are not accepted
+    cand = client.get(f"/api/recruiter/candidate/{core.alias('org_rao', 'L031')}", headers=h).json()
+    assert "display_name" not in cand and cand["skills"] and cand["alias"].startswith("K-")

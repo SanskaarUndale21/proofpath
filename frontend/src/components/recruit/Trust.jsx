@@ -7,7 +7,7 @@ export const BANDS = {
   verified: ['ok', 'Verified'], needs_defense: ['ac', 'Needs defense'], unverified: ['bad', 'Not verified'],
 }
 
-export const STAGE_NAMES = { applied: 'Applied', shortlisted: 'Shortlisted', interview: 'Interview', offer: 'Offer', hired: 'Hired', not_now: 'Not now' }
+export const STAGE_NAMES = { applied: 'Applied', review: 'In review', interview: 'AI interview', shortlisted: 'Shortlisted', panel: 'Team interview', offer: 'Offer', hired: 'Hired', not_now: 'Not now', withdrawn: 'Withdrew' }
 
 export function TrustChip({ t }) {
   if (!t || t.score == null) return <span className="rx-trust none" title="Not enough evidence to judge yet">no data</span>

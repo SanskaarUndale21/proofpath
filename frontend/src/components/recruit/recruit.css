@@ -228,3 +228,79 @@ a.rx-tr:hover { background: var(--mkbg); color: var(--tx); }
   body.print-resume .rs-doc { max-height: none; overflow: visible; border: 0; }
   body.print-resume .no-print { display: none !important; }
 }
+
+/* ---------- Shared recruiter kit (Foundation, kit.jsx). Package css files use their own prefixes (pj-, pd-, pc-, pt-, ptl-, pi-). ---------- */
+.rk-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.rk-head h1 { margin: 0; }
+.rk-sub { color: var(--mut); margin: 4px 0 0; }
+.rk-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.rk-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1.5px solid var(--tx); margin: 10px 0 12px; scrollbar-width: none; }
+.rk-tabs::-webkit-scrollbar { display: none; }
+.rk-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; color: var(--mut); font: inherit; font-weight: 700; font-size: 14.5px;
+  padding: 8px 12px; cursor: pointer; white-space: nowrap; margin-bottom: -1.5px; }
+.rk-tabs button.on { color: var(--tx); border-bottom-color: var(--mk); background: var(--mkbg); }
+.rk-tabs button small { margin-left: 6px; font-weight: 800; font-size: 12px; color: var(--dim); }
+
+.rk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.rk-stat { display: flex; flex-direction: column; gap: 2px; border: 1.5px solid var(--tx); border-radius: var(--r); background: var(--s1); padding: 12px 14px;
+  color: var(--tx); text-decoration: none; }
+a.rk-stat:hover { box-shadow: var(--hard); }
+.rk-stat-l { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); }
+.rk-stat b { font: 900 30px/1.05 var(--display); letter-spacing: -.03em; }
+.rk-stat small { color: var(--mut); font-size: 12.5px; }
+.rk-stat.ac { background: var(--mk); color: var(--onmk); } .rk-stat.ac .rk-stat-l, .rk-stat.ac small { color: var(--onmk); }
+.rk-stat.ok b { color: var(--ok); } .rk-stat.bad b { color: var(--bad); }
+
+.rk-stage { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 3px; border: 1.5px solid var(--line2); color: var(--tx); white-space: nowrap; }
+.rk-stage.s-review, .rk-stage.s-interview { border-color: var(--tx); }
+.rk-stage.s-shortlisted, .rk-stage.s-panel, .rk-stage.s-offer { background: var(--mkbg); border-color: var(--tx); }
+.rk-stage.s-hired { background: var(--mk); color: var(--onmk); border-color: var(--tx); }
+.rk-stage.s-not_now { color: var(--bad); border-color: var(--bad); }
+.rk-stage.s-withdrawn { color: var(--dim); border-style: dashed; }
+
+.rk-alias { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--tx); text-decoration: none; flex-wrap: wrap; }
+.rk-blind { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+  border: 1px dashed var(--line2); border-radius: 3px; padding: 1px 5px; color: var(--mut); }
+
+.rk-score { display: inline-flex; flex-direction: column; line-height: 1; }
+.rk-score b { font: 900 24px/1 var(--display); letter-spacing: -.03em; }
+.rk-score small { font-size: 11px; color: var(--mut); margin-top: 3px; }
+
+.rk-filters { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 8px 0; }
+.rk-filters select, .rk-filters input { width: auto; min-width: 120px; padding: 6px 10px; font-size: 14px; }
+
+.rk-table { border: 1.5px solid var(--tx); border-radius: var(--r); background: var(--s1); overflow: hidden; }
+.rk-tr { display: grid; gap: 10px; align-items: center; padding: 10px 14px; border-top: 1.5px solid var(--line); color: var(--tx); text-decoration: none; }
+.rk-tr:first-child { border-top: 0; }
+a.rk-tr:hover, .rk-tr.click:hover { background: var(--mkbg); cursor: pointer; }
+.rk-th { background: var(--s2); border-bottom: 1.5px solid var(--tx); font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); }
+.rk-td { min-width: 0; font-size: 14px; }
+.rk-lbl { display: none; }
+@media (max-width: 760px) {
+  .rk-table { border: 0; background: none; display: grid; gap: 10px; overflow: visible; }
+  .rk-th { display: none; }
+  .rk-tr { grid-template-columns: 1fr 1fr !important; border: 1.5px solid var(--tx); border-radius: var(--r); background: var(--s1); }
+  .rk-lbl { display: block; font-style: normal; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); }
+}
+
+.rk-drawer-wrap { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.rk-drawer-bg { position: absolute; inset: 0; background: rgba(0,0,0,.35); opacity: 0; transition: opacity .2s; }
+.rk-drawer { position: absolute; top: 0; right: 0; bottom: 0; width: min(520px, 100%); background: var(--s1); border-left: 1.5px solid var(--tx);
+  transform: translateX(100%); transition: transform .22s ease; display: flex; flex-direction: column; }
+.rk-drawer-wrap.open { pointer-events: auto; }
+.rk-drawer-wrap.open .rk-drawer-bg { opacity: 1; }
+.rk-drawer-wrap.open .rk-drawer { transform: none; }
+.rk-drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1.5px solid var(--tx); }
+.rk-drawer-body { padding: 14px 16px 24px; overflow-y: auto; flex: 1; }
+@media (max-width: 760px) {
+  .rk-drawer { top: auto; left: 0; width: 100%; max-height: 88vh; border-left: 0; border-top: 1.5px solid var(--tx); border-radius: 12px 12px 0 0; transform: translateY(100%); }
+}
+@media (prefers-reduced-motion: reduce) { .rk-drawer, .rk-drawer-bg { transition: none; } }
+
+.rk-reasons { display: grid; gap: 6px; margin-top: 6px; }
+.rk-reason { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line2); border-radius: var(--r); padding: 8px 10px; cursor: pointer; font-weight: 600; }
+.rk-reason.on { border-color: var(--tx); background: var(--mkbg); }
+.rk-reason input { width: 18px; height: 18px; margin: 0; }
+
+.rk-bell { position: relative; display: inline-flex; }

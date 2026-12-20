@@ -8,11 +8,13 @@ import { api } from '@/lib/api'
 import { Empty, Icon, LevelDots, SkelCard, useUI } from '@/components/ui'
 import { REC, Steps } from '@/components/Screening'
 import Trust, { BANDS, Meter, STAGE_NAMES } from '@/components/recruit/Trust'
+import { hire } from '@/lib/api_hire'
 import Growth from '@/components/recruit/Growth'
 import ResumeView, { Hidden } from '@/components/recruit/ResumeView'
 import '@/components/recruit/recruit.css'
 
-const ACTIONS = [['shortlisted', 'Shortlist'], ['interview', 'Invite to AI interview'], ['offer', 'Offer'], ['hired', 'Hired'], ['not_now', 'Not now']]
+const ACTIONS = [['review', 'Review'], ['interview', 'Invite to AI interview'], ['shortlisted', 'Shortlist'], ['panel', 'Team interview'], ['offer', 'Offer'], ['hired', 'Hired'], ['not_now', 'Not now']]
+const REVEAL_FROM = ['shortlisted', 'panel', 'offer', 'hired']
 const SK = { met: ['ok', 'Proven'], below: ['bad', 'Below need'], unproven: ['', 'Not proven'] }
 const fmt = at => at ? new Date(at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''
 const MOVES = { next: 'Moved to the next task', harder: 'Made it harder', easier: 'Made it easier' }
@@ -54,10 +56,15 @@ function Applicant() {
   async function move(s) {
     setBusy(s)
     try {
-      await api.appStage(id, s)
-      toast(s === 'interview' ? 'Invite sent. It shows in the candidate\'s feed.' : s === 'shortlisted' && !d.revealed ? 'Shortlisted. Name revealed.' : 'Moved to ' + STAGE_NAMES[s].toLowerCase())
+      await api.appStage(id, s, s === 'not_now' ? { reason_code: 'skill_level' } : undefined)   // interim: package C adds the reject dialog
+      toast(s === 'interview' ? 'Invite sent. It shows in the candidate\'s feed.' : 'Moved to ' + STAGE_NAMES[s].toLowerCase())
       await load()
     } catch (e) { toast(e.message) }
+    setBusy('')
+  }
+  async function reveal() {   // interim: package B adds the reveal dialog with a reason picker
+    setBusy('reveal')
+    try { await hire.reveal(id, { reason_code: d.stage === 'offer' ? 'offer' : 'panel' }); toast('Name revealed. The candidate is told.'); await load() } catch (e) { toast(e.message) }
     setBusy('')
   }
   if (!id) return <Empty title="No applicant picked" body="Open an applicant from a job." />
@@ -71,7 +78,7 @@ function Applicant() {
       <div className="rx-hero" style={{ marginTop: 8 }}>
         <div>
           <h1>{d.revealed ? d.name : d.code}
-            <span className={'rx-lock' + (d.revealed ? ' open' : '')}><Icon n={d.revealed ? 'user' : 'lock'} size={13} />{d.revealed ? `revealed at shortlist, ${d.code}` : 'revealed at shortlist'}</span></h1>
+            <span className={'rx-lock' + (d.revealed ? ' open' : '')}><Icon n={d.revealed ? 'user' : 'lock'} size={13} />{d.revealed ? `name revealed, ${d.code}` : 'name hidden until you reveal it'}</span></h1>
           <div className="row" style={{ gap: 6 }}>
             <span className={'tag ' + rec[0]}>{rec[1]}</span>
             <span className="tag">{STAGE_NAMES[d.stage]}</span>
@@ -90,6 +97,7 @@ function Applicant() {
       {d.viewer === 'recruiter' && <div className="rx-stages">
         {ACTIONS.map(([k, l]) => <button key={k} disabled={!!busy || d.stage === k} className={'btn sm ' + (d.stage === k ? 'cur' : k === 'shortlisted' && d.stage === 'applied' ? '' : 'ghost')} onClick={() => move(k)}>
           {k === 'interview' && <Icon n="mic" size={15} />}{busy === k ? 'Saving' : l}</button>)}
+        {!d.revealed && REVEAL_FROM.includes(d.stage) && <button className="btn sm" disabled={!!busy} onClick={reveal}><Icon n="eye" size={15} />{busy === 'reveal' ? 'Saving' : 'Reveal name'}</button>}
       </div>}
       {d.viewer === 'recruiter' && <p className="note" style={{ margin: '4px 0 0' }}>Every move is sent to the candidate with what to improve. Nothing is rejected automatically: you decide.</p>}
 

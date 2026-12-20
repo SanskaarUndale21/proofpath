@@ -7,7 +7,7 @@ export const store = {
   del: k => localStorage.removeItem('pp_' + k),
 }
 
-async function req(method, path, body, raw, signal) {
+export async function req(method, path, body, raw, signal) {
   const tok = store.get('token')
   const headers = {}
   if (body) headers['Content-Type'] = 'application/json'
@@ -55,7 +55,7 @@ export const api = {
   apply: (jid, note = '') => req('POST', `/jobs/${jid}/apply`, { note }),
   myApplications: () => req('GET', '/me/applications'),
   applicants: (jid, sort) => req('GET', `/jobs/${jid}/applicants?sort=${sort}`),
-  appStage: (aid, stage) => req('POST', `/applications/${aid}/stage`, { stage }),
+  appStage: (aid, stage, extra) => req('POST', `/applications/${aid}/stage`, { stage, ...extra }),   // extra: {reason_code, note, override}
   stt: b => req('POST', '/stt', b),
   resume: (lid, b) => req('POST', `/learners/${lid}/resume`, b),
   claims: lid => req('GET', `/learners/${lid}/claims`),

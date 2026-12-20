@@ -5,6 +5,7 @@ Write SQL once with '?' placeholders; the wrapper converts to '%s' for Postgres.
 """
 import json
 import sqlite3
+import threading
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
@@ -77,8 +78,34 @@ class _PgConn:
         return cur
 
 
+_batch = threading.local()
+
+
+@contextmanager
+def batch():
+    """SQLite only: every db.conn() inside this block (same thread) shares one connection and one commit at the end.
+    Used by the seed, which makes thousands of small writes. Outside a batch nothing changes."""
+    if is_pg() or getattr(_batch, "c", None) is not None:
+        yield
+        return
+    config.DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    c = sqlite3.connect(config.DB_PATH)
+    c.row_factory = sqlite3.Row
+    _batch.c = c
+    try:
+        yield
+        c.commit()
+    finally:
+        _batch.c = None
+        c.close()
+
+
 @contextmanager
 def conn():
+    shared = None if is_pg() else getattr(_batch, "c", None)
+    if shared is not None:
+        yield shared
+        return
     if is_pg():
         import psycopg
         from psycopg.rows import dict_row
@@ -112,6 +139,9 @@ def init_db():
                 c.execute("ALTER TABLE credentials ADD COLUMN evidence_json TEXT")
         for sql in INDEXES:
             c.execute(sql)
+        from .hire import schema as hire_schema   # hiring tables (backend/app/hire/schema.py)
+        hire_schema.create(c, auto)
+    hire_schema.create_soft(conn)
 
 
 def dumps(o):

@@ -36,7 +36,8 @@ def test_enroll_needs_consent_and_liveness():
     assert bad.status_code == 400
     photo = "data:image/jpeg;base64," + "A" * 2000   # a photo is refused, only the numeric template fits
     assert client.post("/api/identity/enroll", json={"template": photo, "liveness": LIVE, "consent": True}, headers=h).status_code == 400
-    assert client.get(f"/api/identity/status/{lid}").json()["identity_checked"] is False
+    assert client.get(f"/api/identity/status/{lid}").status_code == 401
+    assert client.get(f"/api/identity/status/{lid}", headers=h).json()["identity_checked"] is False
 
 
 def test_enroll_check_and_summary():
@@ -54,7 +55,7 @@ def test_enroll_check_and_summary():
     assert (ok["result"], fl["result"], nf["result"]) == ("pass", "flag", "no_face")
     # stale or foreign template digest is refused
     assert client.post("/api/identity/check", json={"context": "interview", "similarity": 0.9, "digest": "0" * 64}, headers=h).status_code == 400
-    s = client.get(f"/api/identity/status/{lid}").json()
+    s = client.get(f"/api/identity/status/{lid}", headers=h).json()
     assert s["identity_checked"] and s["checks"] == 2 and s["flags"] == 1 and s["no_face"] == 1 and s["last_check_at"]
     assert "template" not in s and "digest" not in s
     assert identity.session_summary(lid, "iv_1") == {"checks": 2, "flags": 1, "min_similarity": 0.2}
@@ -77,7 +78,7 @@ def test_delete_removes_everything():
     dg = client.get("/api/identity/me", headers=h).json()["digest"]
     client.post("/api/identity/check", json={"context": "challenge", "similarity": 0.8, "digest": dg}, headers=h)
     assert client.delete("/api/identity/me", headers=h).json()["identity_checked"] is False
-    s = client.get(f"/api/identity/status/{lid}").json()
+    s = client.get(f"/api/identity/status/{lid}", headers=h).json()
     assert s == {**s, "identity_checked": False, "checks": 0, "enrolled_at": None}
     with db.conn() as c:
         assert c.execute("SELECT COUNT(*) FROM identity_checks WHERE learner_id=?", (lid,)).fetchone()[0] == 0

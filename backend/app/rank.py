@@ -10,7 +10,9 @@ Weekly movers: score now minus the score from evidence that existed 7 days ago.
 from datetime import datetime, timedelta, timezone
 
 from . import data, db, profile
-from .jobs import code_of
+from .hire.core import aliases as _aliases
+
+LB_NS = "leaderboard"   # leaderboard codes: an opaque alias namespace of their own, never equal to any employer's alias
 
 W_SKILLS, W_PROJECTS, W_INTERVIEW = 60, 25, 15
 FORMULA = [
@@ -149,6 +151,8 @@ def leaderboard(viewer, role=None, field=None, limit=50):
         hidden = bool((db.loads(l["meta_json"]) or {}).get("rank_hidden"))
         rows.append({"lid": lid, "score": score, "parts": parts, "gain": score - before, "met": met, "required": req,
                      "role": data.roles()[l["target_role"]]["title"], "badges": earned, "hidden": hidden})
+    codes = _aliases(LB_NS, [r["lid"] for r in rows])
+    code_of = codes.get
     rows.sort(key=lambda r: (-r["score"], -r["gain"], code_of(r["lid"])))
     visible = [r for r in rows if not r["hidden"] or r["lid"] == viewer]
     for i, r in enumerate(visible):   # standard competition rank: ties share a place

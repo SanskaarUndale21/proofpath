@@ -66,7 +66,8 @@ def interview_report(iid, user, lang=None):
         out.update({"who": f.get("learner_id"), "headline": f["headline"], "strengths": f["strengths"], "patterns": f["patterns"],
                     "actions": f["actions"], "ready_pct": f["ready_pct"], "target": f["role"]["title"]})
     else:
-        out["who"] = jobs.code_of(row["learner_id"])
+        from .hire import core
+        out["who"] = core.alias(core.context(user)["org_id"], row["learner_id"])
         if aid:
             a = jobs.get_application(aid)
             rep = a["report"] or {}

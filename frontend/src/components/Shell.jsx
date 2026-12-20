@@ -9,9 +9,13 @@ import { AuthProvider, useAuth } from '@/lib/auth'
 import { Icon, Logo, Mark, ThemeToggle, UIProvider } from './ui'
 import Guide from './Guide'
 import SkillSheet from './SkillSheet'
+import NotifBell from './recruit/team/NotifBell'
+import { useHireMe } from '@/lib/api_hire'
 
 const LEARNER_TABS = [['/l', 'home', 'tHome'], ['/l/path', 'path', 'tPath'], ['/l/prove', 'bolt', 'tProve'], ['/l/feed', 'brief', 'tJobs'], ['/l/proof', 'shield', 'tProof'], ['/l/me', 'user', 'tMe']]
-const RECRUITER_TABS = [['/r/feed', 'brief', 'tJobs'], ['/r/jobs', 'list', 'tPosts'], ['/r', 'search', 'tSearch'], ['/r/pipeline', 'cols', 'tPipeline'], ['/verify', 'check', 'tVerify'], ['/r/me', 'user', 'tAccount']]
+// Recruiter tabs come from /api/hire/me (by org kind: employer or institution). Fallback until it answers: employer tabs.
+const RECRUITER_TABS = [['/r', 'home', 'r.tab.home'], ['/r/jobs', 'brief', 'r.tab.jobs'], ['/r/talent', 'search', 'r.tab.talent'], ['/r/insights', 'cols', 'r.tab.insights'], ['/r/me', 'user', 'r.tab.account']]
+const hireTabs = me => me?.tabs?.length ? me.tabs.map(x => [x.href, x.icon, 'r.tab.' + x.key]) : null
 const IMMERSIVE = ['/l/challenge', '/l/interview', '/l/lesson', '/l/learn']
 
 function LangPick() {
@@ -44,7 +48,9 @@ function PublicNav() {
 function TabBar({ tabs }) {
   const t = useT()
   const path = usePathname()
-  const active = href => href === '/l' || href === '/r' ? path === href : (path === href || path.startsWith(href + '/'))
+  // the most specific tab wins (so /r/campus/drives lights Drives, not Students)
+  const best = tabs.map(x => x[0]).filter(h => h === path || (h !== '/l' && h !== '/r' && path.startsWith(h + '/'))).sort((a, b) => b.length - a.length)[0]
+  const active = href => href === best
   return (
     <nav className="tabbar" aria-label={t('shell.main')}>
       <Link href="/" className="rail-logo" aria-label="ProofPath"><Mark size={30} /></Link>
@@ -61,20 +67,23 @@ function AppFrame({ children }) {
   const t = useT()
   const { user, ready } = useAuth()
   const path = usePathname()
+  const me = useHireMe(user?.role === 'recruiter' ? user.id || user.handle : null)
   const app = path.startsWith('/l/') || path === '/l' || path.startsWith('/r/') || path === '/r' ||
     (user && (path === '/verify' || path === '/fairness'))
   const immersive = IMMERSIVE.some(p => path.startsWith(p))
   if (!app) return <><PublicNav /><main>{children}</main></>
   if (immersive) return <main className="immersive">{children}</main>
-  const tabs = user?.role === 'recruiter' ? RECRUITER_TABS : LEARNER_TABS
+  const rec = user?.role === 'recruiter'
+  const tabs = rec ? (hireTabs(me) || RECRUITER_TABS) : LEARNER_TABS
   return (
     <div className="app">
       {ready && user && <TabBar tabs={tabs} />}
       <div className="app-main">
         <header className="appbar">
           <Link href={user?.role === 'recruiter' ? '/r' : '/l'} className="appbar-logo" aria-label={t('shell.home')}><Logo small /></Link>
-          {user?.org && <span className="muted hide-sm">{user.org}</span>}
+          {(me?.org_name || user?.org) && <span className="muted hide-sm">{rec ? me?.org_name || user.org : user.org}</span>}
           <span style={{ marginLeft: 'auto' }} />
+          {rec && <span className="rk-bell"><NotifBell /></span>}
           {user && <Guide role={user.role} />}
           <LangPick /><ThemeToggle />
         </header>

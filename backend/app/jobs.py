@@ -17,7 +17,8 @@ import uuid
 from . import claims, data, db, profile
 
 W = {"skills": 50, "projects": 25, "certificates": 10, "interview": 15}
-STAGES = ["applied", "shortlisted", "interview", "offer", "hired", "not_now"]
+# one stage vocabulary (hire/core.py): applied, review, interview, shortlisted, panel, offer, hired, not_now, withdrawn
+STAGES = ["applied", "review", "interview", "shortlisted", "panel", "offer", "hired", "not_now", "withdrawn"]
 
 
 def _sk(sid):
@@ -37,17 +38,26 @@ def keywords_for(role_id, extra=()):
     return sorted({k for k in kws | {e.lower() for e in extra} if k})
 
 
-def create_job(rec, title, role_id, location="", description="", skills=None, keywords=()):
+def create_job(rec, title, role_id, location="", description="", skills=None, keywords=(), kind="job", pay="", deadline="",
+               status="open", at=None):
+    """Creates the job and its job_specs row (org, defaults). skills rows may carry weight (1..5) and must (bool)."""
+    from .hire import core
     role = data.roles().get(role_id)
     if not role:
         raise ValueError("unknown role")
     req = skills or role["required_skills"]
     jid = "job_" + uuid.uuid4().hex[:10]
+    cx = core.context(rec)
+    ts = at or db.now()
     with db.conn() as c:
         c.execute("INSERT INTO jobs(id,recruiter_id,org,title,role_id,location,description,skills_json,keywords_json,status,created_at) "
                   "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                  (jid, rec["id"], rec.get("org") or "", title or role["title"], role_id, location, description or role.get("jd_text", ""),
-                   db.dumps(req), db.dumps(keywords_for(role_id, keywords)), "open", db.now()))
+                  (jid, rec["id"], cx["org_name"], title or role["title"], role_id, location, description or role.get("jd_text", ""),
+                   db.dumps(req), db.dumps(keywords_for(role_id, keywords)), status, ts))
+        c.execute("INSERT INTO job_specs(job_id,org_id,kind,work_mode,openings,pay,deadline,weights_json,knockouts_json,proxies_json,proof_json,"
+                  "team_json,sla_json,status,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                  (jid, cx["org_id"], kind if kind in ("job", "internship") else "job", "", 1, pay or "", deadline or "", db.dumps(W), "[]",
+                   "[]", db.dumps(core.DEFAULT_PROOF), db.dumps([{"user_id": rec["id"], "role": "admin"}]), "{}", status, ts))
     return get_job(jid)
 
 
@@ -58,24 +68,34 @@ def get_job(jid):
     if not r:
         raise KeyError("job not found")
     req = db.loads(r["skills_json"])
-    return {"id": r["id"], "org": r["org"], "title": r["title"], "role_id": r["role_id"], "location": r["location"],
+    from .hire import core
+    spec = core.job_spec(jid)
+    return {"id": r["id"], "org": r["org"], "org_id": spec["org_id"], "title": r["title"], "role_id": r["role_id"], "location": r["location"],
             "description": r["description"], "status": r["status"], "created_at": r["created_at"], "applicants": n,
-            "keywords": db.loads(r["keywords_json"]),
-            "skills": [{"skill_id": s["skill_id"], "name": _sk(s["skill_id"])["name"], "min_level": s["min_level"]} for s in req]}
+            "keywords": db.loads(r["keywords_json"]), "recruiter_id": r["recruiter_id"],
+            "kind": spec["kind"], "pay": spec["pay"], "deadline": spec["deadline"], "work_mode": spec["work_mode"],
+            "openings": spec["openings"], "weights": spec["weights"], "proof": spec["proof"], "knockouts": spec["knockouts"],
+            "skills": [{"skill_id": s["skill_id"], "name": _sk(s["skill_id"])["name"], "min_level": s["min_level"],
+                        "weight": s.get("weight") or 3, "must": bool(s.get("must"))} for s in req]}
 
 
-def list_jobs(recruiter_id=None):
+def list_jobs(recruiter_id=None, org_id=None):
+    """Open jobs for everyone, or every job of an org (org_id) or of one poster (recruiter_id), with stage counts."""
     with db.conn() as c:
-        q = "SELECT id FROM jobs WHERE recruiter_id=? ORDER BY created_at DESC" if recruiter_id else \
-            "SELECT id FROM jobs WHERE status='open' ORDER BY created_at DESC"
-        ids = [r["id"] for r in c.execute(q, (recruiter_id,) if recruiter_id else ())]
+        if org_id:
+            ids = [r["id"] for r in c.execute("SELECT j.id FROM jobs j JOIN job_specs s ON s.job_id=j.id WHERE s.org_id=? "
+                                              "ORDER BY j.created_at DESC", (org_id,))]
+        elif recruiter_id:
+            ids = [r["id"] for r in c.execute("SELECT id FROM jobs WHERE recruiter_id=? ORDER BY created_at DESC", (recruiter_id,))]
+        else:
+            ids = [r["id"] for r in c.execute("SELECT id FROM jobs WHERE status='open' ORDER BY created_at DESC")]
         apps = {}
-        if recruiter_id:
-            for a in c.execute("SELECT a.job_id, a.stage, a.created_at FROM applications a JOIN jobs j ON j.id=a.job_id WHERE j.recruiter_id=?",
-                               (recruiter_id,)):
+        if (recruiter_id or org_id) and ids:
+            q = "SELECT job_id, stage, created_at FROM applications WHERE job_id IN (" + ",".join("?" * len(ids)) + ")"
+            for a in c.execute(q, tuple(ids)):
                 apps.setdefault(a["job_id"], []).append(dict(a))
     out = [get_job(i) for i in ids]
-    if recruiter_id:
+    if recruiter_id or org_id:
         for j in out:
             mine = apps.get(j["id"], [])
             j["stages"] = {st: sum(1 for a in mine if a["stage"] == st) for st in STAGES}
@@ -93,17 +113,20 @@ def _keyword(job, text):
 
 
 def _skills(job, lid, claimed):
+    """Each required skill: proven level vs the job's level. Weighted by the job's per-skill weight (1..5, default 3)."""
     lv = profile.levels(lid)
-    rows, pts = [], 0
+    rows, pts, wsum = [], 0, 0
     for s in job["skills"]:
         have = lv.get(s["skill_id"])
         need = s["min_level"]
+        w = s.get("weight") or 3
         st = "met" if have is not None and have >= need else "below" if have is not None else "unproven"
-        pts += 1 if st == "met" else (have / need * .7 if have else 0)
-        rows.append({**s, "proven_level": have, "claimed": s["skill_id"] in claimed, "status": st,
+        pts += w * (1 if st == "met" else (have / need * .7 if have else 0))
+        wsum += w
+        rows.append({**s, "weight": w, "must": bool(s.get("must")), "proven_level": have, "claimed": s["skill_id"] in claimed, "status": st,
                      "fix": None if st == "met" else f"Take the 3 minute {s['name']} check" if st == "unproven"
                      else f"Practice {s['name']} and re-prove it (needs level {need})"})
-    return {"score": round(100 * pts / max(1, len(job["skills"]))), "rows": rows,
+    return {"score": round(100 * pts / max(1, wsum)), "rows": rows,
             "claimed_not_proven": [r["name"] for r in rows if r["claimed"] and r["status"] != "met"]}
 
 
@@ -171,8 +194,30 @@ def _interview(lid, app_id=None):
                        "reason": t.get("reason", "")} for t in st.get("turns", [])]}
 
 
+def _screen_resume(lid, app_id=None):
+    """The resume an application is judged on: the snapshot taken when they applied (5.6), else the latest upload."""
+    if app_id:
+        from .hire import core
+        snap = core.snapshot(app_id)
+        if snap:
+            return {"text": snap["text"], "claims": snap["claims"], "github_user": snap.get("github_user"), "at": snap["at"],
+                    "snapshot": True, "cycle": snap["cycle"]}
+    return claims.latest_resume(lid) or {}
+
+
+def claims_status_of(res, lid):
+    """claims.claims_status, but for a given resume (the application snapshot) instead of the latest upload."""
+    lv = profile.levels(lid)
+    out = []
+    for c in res.get("claims", []):
+        have = lv.get(c["skill_id"])
+        st = "unproven" if have is None else "proven" if have >= c["claimed_level"] else "below_claim"
+        out.append({**c, "proven_level": have, "status": st})
+    return sorted(out, key=lambda x: ["below_claim", "unproven", "proven"].index(x["status"]))
+
+
 def screen(job, lid, app_id=None):
-    res = claims.latest_resume(lid) or {}
+    res = _screen_resume(lid, app_id)
     text = res.get("text", "")
     claimed = {c["skill_id"] for c in res.get("claims", [])}
     k = _keyword(job, text)
@@ -183,8 +228,13 @@ def screen(job, lid, app_id=None):
         iv = _interview(lid, app_id)
     except Exception:
         iv = {"score": 0, "done": False, "fix": "Take the 8 minute AI interview"}
-    proof = round((sk["score"] * W["skills"] + pr["score"] * W["projects"] + ce["score"] * W["certificates"] + iv["score"] * W["interview"]) / 100)
+    w = job.get("weights") or W
+    proof = round((sk["score"] * w["skills"] + pr["score"] * w["projects"] + ce["score"] * w["certificates"] + iv["score"] * w["interview"]) / 100)
     rec = "shortlist" if proof >= 65 and sk["score"] >= 60 else "review" if proof >= 40 else "not_yet"
+    must = [r for r in sk["rows"] if r.get("must")]
+    must_unmet = [r["name"] for r in must if r["status"] != "met"]
+    if must_unmet and rec == "shortlist":   # a must-have caps the recommendation at review; it never rejects
+        rec = "review"
     why = []
     met = [r["name"] for r in sk["rows"] if r["status"] == "met"]
     if met:
@@ -196,17 +246,20 @@ def screen(job, lid, app_id=None):
         why.append(f"Best project: {b['kind'].lower()}, {b['band'].replace('_', ' ')} ({b['score']}/100)" + (f", defended {b['defense']}/4." if b["defense"] is not None else ", not defended yet."))
     if iv.get("done"):
         why.append(f"AI interview {iv['score']}/100, integrity {iv['risk']}.")
+    if must_unmet:
+        why.append(f"Must-have not proven yet: {', '.join(must_unmet[:3])}. This caps the recommendation at review; a person decides.")
     if k["score"] >= 60 and proof < 40:
         why.append("High keyword match but little proof: a keyword ATS would have ranked this higher.")
     if k["score"] < 40 and proof >= 65:
         why.append("Low keyword match but strong proof: a keyword ATS would have rejected this candidate.")
     fixes = [x for x in [*(r["fix"] for r in sk["rows"] if r["fix"]), pr["fix"], iv.get("fix"), ce["fix"]] if x]
     try:
-        tr = trust(lid, k, sk, pr, ce, iv)
+        tr = trust(lid, k, sk, pr, ce, iv, claims_status_of(res, lid) if res.get("snapshot") else None)
     except Exception:   # trust is advisory: never block a screening
         tr = None
     return {"proof_score": proof, "recommendation": rec, "why": why, "next_steps": fixes[:5], "has_resume": bool(text), "trust": tr,
-            "keyword": k, "skills": sk, "projects": pr, "certificates": ce, "interview": iv, "at": db.now(),
+            "keyword": k, "skills": sk, "projects": pr, "certificates": ce, "interview": iv, "at": db.now(), "weights": w,
+            "must": {"met": len(must) - len(must_unmet), "total": len(must), "unmet": must_unmet},
             "steps": [
                 {"name": "Resume read", "ok": bool(text), "detail": f"{len(claimed)} skills claimed, keyword match {k['score']}%"},
                 {"name": "Skills proven", "ok": sk["score"] >= 60, "detail": f"{sk['score']}/100 against the job's levels"},
@@ -216,23 +269,62 @@ def screen(job, lid, app_id=None):
             ]}
 
 
-def apply(job_id, lid, note=""):
+def _snapshot(aid, lid, cycle, source="feed", knockouts=None, at=None):
+    """Freeze the resume this application is judged on (5.6): later uploads never change it."""
+    with db.conn() as c:
+        r = c.execute("SELECT id, text, claims_json FROM resumes WHERE learner_id=? ORDER BY id DESC LIMIT 1", (lid,)).fetchone()
+        c.execute("INSERT INTO app_snapshots(app_id,cycle,resume_id,resume_text,claims_json,knockout_json,source,at) VALUES(?,?,?,?,?,?,?,?)",
+                  (aid, cycle, r["id"] if r else None, r["text"] if r else "", r["claims_json"] if r else "{}",
+                   db.dumps(knockouts or {}), source or "feed", at or db.now()))
+
+
+def apply(job_id, lid, note="", source="feed", knockouts=None, at=None):
+    """Apply, or re-apply after withdrawn / not now (a new cycle with a fresh snapshot). One application per job and
+    learner (5.7): applying again while active returns the same application unchanged."""
+    from .hire import core
     job = get_job(job_id)
     if job["status"] != "open":
         raise ValueError("This job is closed")
+    ts = at or db.now()
+    if job.get("deadline") and len(job["deadline"]) >= 10 and job["deadline"][:10] < ts[:10]:
+        raise ValueError("The last date to apply has passed")
     if not claims.latest_resume(lid):
         raise ValueError("Add your resume first, then apply")
-    rep = screen(job, lid)
     with db.conn() as c:
-        ex = c.execute("SELECT id, report_json FROM applications WHERE job_id=? AND learner_id=?", (job_id, lid)).fetchone()
-        if ex:
-            rep["history"] = (db.loads(ex["report_json"]) or {}).get("history", [])
-            c.execute("UPDATE applications SET report_json=?, updated_at=? WHERE id=?", (db.dumps(rep), db.now(), ex["id"]))
-            aid = ex["id"]
-        else:
-            aid = "app_" + uuid.uuid4().hex[:10]
-            c.execute("INSERT INTO applications(id,job_id,learner_id,stage,report_json,note,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)",
-                      (aid, job_id, lid, "applied", db.dumps(rep), note[:500], db.now(), db.now()))
+        ex = c.execute("SELECT id, stage FROM applications WHERE job_id=? AND learner_id=?", (job_id, lid)).fetchone()
+    if ex and ex["stage"] in core.ACTIVE:
+        return get_application(ex["id"])
+    if ex and ex["stage"] == "hired":
+        raise ValueError("You were already hired for this job")
+    if ex:   # re-apply: withdrawn or not now
+        row = core.app_row(ex["id"])
+        ok, why = core.reapply_ok(row, ts)
+        if not ok:
+            raise ValueError(why)
+        _snapshot(ex["id"], lid, row["cycle"] + 1, source, knockouts, ts)
+        rep = screen(job, lid, ex["id"])
+        rep["history"] = row["report"].get("history", [])
+        with db.conn() as c:
+            c.execute("UPDATE applications SET report_json=? WHERE id=?", (db.dumps(rep), ex["id"]))
+        core.transition("system", ex["id"], "applied", reason_code="reapplied", note=note[:300], at=ts)
+        return get_application(ex["id"])
+    aid = "app_" + uuid.uuid4().hex[:10]
+    with db.conn() as c:
+        c.execute("INSERT INTO applications(id,job_id,learner_id,stage,report_json,note,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)",
+                  (aid, job_id, lid, "applied", "{}", note[:500], ts, ts))
+    _snapshot(aid, lid, 1, source, knockouts, ts)
+    rep = screen(job, lid, aid)
+    oid = job["org_id"]
+    with db.conn() as c:
+        c.execute("UPDATE applications SET report_json=? WHERE id=?", (db.dumps(rep), aid))
+        c.execute("INSERT INTO app_events(app_id,job_id,org_id,cycle,from_stage,to_stage,reason_code,note,actor_kind,actor_id,override,at)"
+                  " VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", (aid, job_id, oid, 1, None, "applied", source or "feed", "", "learner", lid, 0, ts))
+    title, body, act = core.STAGE_MSG["applied"]
+    v = {"org": job["org"], "job_title": job["title"]}
+    core.notify_learner(lid, org_id=oid, app_id=aid, job_id=job_id, kind="stage", template_key="stage.applied",
+                        title=title.format(**v), body=body.format(**v), action={"type": act, "ref": aid}, vars=v, at=ts)
+    if job.get("recruiter_id") and oid:
+        core.notify_user(job["recruiter_id"], "applicant", f"New applicant {core.alias(oid, lid)}: {job['title']}", f"/r/applicant?id={aid}", at=ts)
     return get_application(aid)
 
 
@@ -250,45 +342,66 @@ def get_application(aid, refresh=False):
         with db.conn() as c:
             c.execute("UPDATE applications SET report_json=? WHERE id=?", (db.dumps(rep), aid))
     return {"id": r["id"], "job": {k: job[k] for k in ("id", "title", "org", "location", "role_id")}, "learner_id": r["learner_id"],
-            "stage": r["stage"], "created_at": r["created_at"], "report": rep}
+            "stage": r["stage"], "created_at": r["created_at"], "updated_at": r["updated_at"], "report": rep}
 
 
 def my_applications(lid):
     with db.conn() as c:
         ids = [x["id"] for x in c.execute("SELECT id FROM applications WHERE learner_id=? ORDER BY created_at DESC", (lid,))]
-    return [get_application(i, refresh=True) for i in ids]
+    from .hire import core
+    out = []
+    for i in ids:
+        get_application(i, refresh=True)   # re-screen so the learner sees their latest proof
+        out.append(core.learner_view(core.app_row(i)))
+    return out
+
+
+def safe_report(rep):
+    """Stored report for a recruiter list: interview answers removed (they can name the person; the dossier shows them
+    scrubbed), everything else is numbers, skill names and check names."""
+    rep = dict(rep or {})
+    if isinstance(rep.get("interview"), dict):
+        rep["interview"] = {k: v for k, v in rep["interview"].items() if k != "turns"}
+    return rep
 
 
 def applicants(job_id, sort="proof"):
+    """Old list endpoint shape, now from stored reports (no re-screen, 5.22) and blind: unrevealed rows carry the
+    org alias in code/alias and no learner_id (5.2)."""
+    from .hire import core
+    job = get_job(job_id)
+    oid = job["org_id"]
     with db.conn() as c:
-        ids = [x["id"] for x in c.execute("SELECT id FROM applications WHERE job_id=?", (job_id,))]
-    rows = [get_application(i, refresh=True) for i in ids]
-    names = _names([r["learner_id"] for r in rows])
-    for r in rows:   # blind: no names, only a stable short code, until the recruiter shortlists
-        r["code"] = code_of(r["learner_id"])
-        r["revealed"] = revealed(r)
-        r["name"] = names.get(r["learner_id"]) if r["revealed"] else None
-    key = (lambda r: -r["report"]["keyword"]["score"]) if sort == "keyword" else (lambda r: -r["report"]["proof_score"])
-    rows.sort(key=key)
-    kw_rank = {r["id"]: i + 1 for i, r in enumerate(sorted(rows, key=lambda r: -r["report"]["keyword"]["score"]))}
-    for i, r in enumerate(rows):
-        r["proof_rank"] = sorted(rows, key=lambda x: -x["report"]["proof_score"]).index(r) + 1
-        r["keyword_rank"] = kw_rank[r["id"]]
+        raw = [dict(r) for r in c.execute("SELECT * FROM applications WHERE job_id=?", (job_id,))]
+    rev = core.revealed_ids([r["id"] for r in raw])
+    al = core.aliases(oid, [r["learner_id"] for r in raw])
+    nm = core.names([r["learner_id"] for r in raw if r["id"] in rev])
+    jb = {k: job[k] for k in ("id", "title", "org", "location", "role_id")}
+    rows = []
+    for r in raw:
+        rep = db.loads(r["report_json"]) or {}
+        rep.setdefault("proof_score", 0)
+        rep.setdefault("keyword", {"score": 0, "matched": [], "missing": []})
+        x = {"id": r["id"], "job": jb, "stage": r["stage"], "created_at": r["created_at"], "report": safe_report(rep),
+             "code": al[r["learner_id"]], "alias": al[r["learner_id"]], "revealed": r["id"] in rev,
+             "name": nm.get(r["learner_id"]) if r["id"] in rev else None}
+        if r["id"] in rev:
+            x["learner_id"] = r["learner_id"]
+        rows.append(x)
+    kw = lambda r: -(r["report"]["keyword"].get("score") or 0)
+    pf = lambda r: -(r["report"].get("proof_score") or 0)
+    kw_rank = {r["id"]: i + 1 for i, r in enumerate(sorted(rows, key=kw))}
+    pf_rank = {r["id"]: i + 1 for i, r in enumerate(sorted(rows, key=pf))}
+    rows.sort(key=kw if sort == "keyword" else pf)
+    for r in rows:
+        r["proof_rank"], r["keyword_rank"] = pf_rank[r["id"]], kw_rank[r["id"]]
     return rows
 
 
-def move(aid, stage, by=None):
-    if stage not in STAGES:
-        raise ValueError("bad stage")
-    with db.conn() as c:
-        r = c.execute("SELECT stage, report_json FROM applications WHERE id=?", (aid,)).fetchone()
-        if not r:
-            raise KeyError("application not found")
-        rep = db.loads(r["report_json"]) or {}
-        if r["stage"] != stage:
-            rep.setdefault("history", []).append({"at": db.now(), "from": r["stage"], "stage": stage, "by": by})
-        c.execute("UPDATE applications SET stage=?, report_json=?, updated_at=? WHERE id=?", (stage, db.dumps(rep), db.now(), aid))
-    return get_application(aid)
+def move(aid, stage, by=None, reason_code=None, note="", override=False):
+    """Thin wrapper over hire.core.transition (the only writer of applications.stage). by = cx, learner dict or None (system)."""
+    from .hire import core
+    return core.transition(by or "system", aid, stage, reason_code, note, override)
 
 
 # ---------- trust: is the evidence itself honest? ----------
@@ -306,8 +419,8 @@ def _f(key, name, points, mx, reason, signals=()):
             "reason": reason, "signals": [x for x in signals if x]}
 
 
-def _trust_claims(lid, k, sk):
-    cs = claims.claims_status(lid)
+def _trust_claims(lid, k, sk, cs=None):
+    cs = claims.claims_status(lid) if cs is None else cs
     stuffed = k["score"] >= 60 and sk["score"] < 40
     if not cs and not stuffed:
         return _f("claims", "Resume matches proof", None, TRUST_MAX["claims"], "The resume claims no skills, so there is nothing to cross-check.")
@@ -417,7 +530,7 @@ def _trust_consistency(prof):
               f"{agree} of {len(rows)} skill(s) checked two ways (challenge, interview, project) land within one level of each other.", sig[:4])
 
 
-def trust(lid, k, sk, pr, ce, iv):
+def trust(lid, k, sk, pr, ce, iv, cs=None):
     prof = profile.build(lid)
     if iv.get("done") and iv.get("interview_id"):
         try:
@@ -425,7 +538,7 @@ def trust(lid, k, sk, pr, ce, iv):
             iv = {**iv, "integrity": proctor_grade(transcript(iv["interview_id"]).get("integrity") or {}) or {}}
         except Exception:
             pass
-    fs = [_trust_claims(lid, k, sk), _trust_projects(pr), _trust_certs(ce), _trust_integrity(iv, prof.get("integrity") or {}),
+    fs = [_trust_claims(lid, k, sk, cs), _trust_projects(pr), _trust_certs(ce), _trust_integrity(iv, prof.get("integrity") or {}),
           _trust_consistency(prof)]
     have = [f for f in fs if f["points"] is not None]
     mx = sum(f["max"] for f in have)
@@ -437,17 +550,17 @@ def trust(lid, k, sk, pr, ce, iv):
 
 
 # ---------- blind review and the full dossier ----------
-REVEAL = {"shortlisted", "interview", "offer", "hired"}
-
-
-def code_of(lid):
-    return "C-" + lid[-4:].upper()
+def code_of(lid, org_id=None):
+    """Opaque per-org alias (hire.core.alias). Without an org there is no safe code to show."""
+    from .hire import core
+    return core.alias(org_id, lid) if org_id else "K-?????"
 
 
 def revealed(app):
-    """Fairness rule: the first screen is blind. The name is shown once the recruiter shortlists (and stays shown)."""
-    hist = (app.get("report") or {}).get("history", [])
-    return app["stage"] in REVEAL or any(h.get("stage") in REVEAL for h in hist)
+    """Fairness rule: the first screen is blind. The name is shown only after an explicit, logged reveal
+    (allowed from Shortlisted on, with a reason; hire.core.reveal). It stays shown."""
+    from .hire import core
+    return core.is_revealed(app["id"])
 
 
 def _names(lids):
@@ -467,8 +580,11 @@ def job_owner(jid):
 
 
 def check_owner(jid, user):
-    if job_owner(jid) != user["id"]:
-        raise PermissionError("Only the recruiter who posted this job can see its applicants")
+    """Org-level access (5.9): any member of the org that owns the job."""
+    from .hire import core
+    cx = core.context(user)
+    if core.job_org(jid) != cx["org_id"]:
+        raise PermissionError("This job belongs to another organisation")
 
 
 def check_access(aid, user):
@@ -478,6 +594,10 @@ def check_access(aid, user):
         raise KeyError("application not found")
     if user["role"] == "recruiter":
         check_owner(r["job_id"], user)
+        from .hire import core
+        cx = core.context(user)
+        if cx.get("team_role") == "interviewer" and not core._assigned(cx, aid):
+            raise PermissionError("Interviewers see only the applications they are assigned to")
     elif user.get("learner_id") != r["learner_id"]:
         raise PermissionError("This is not your application")
 
@@ -500,13 +620,13 @@ def redact(text, words=()):
     return t
 
 
-def _identity_words(lid, projects=()):
+def _identity_words(lid, projects=(), res=None):
     with db.conn() as c:
         L = c.execute("SELECT display_name FROM learners WHERE id=?", (lid,)).fetchone()
         us = [r["handle"] for r in c.execute("SELECT handle FROM users WHERE learner_id=?", (lid,))]
-    res = claims.latest_resume(lid) or {}
-    words = set(re.split(r"\s+", (L["display_name"] if L else "") or "")) | set(us)
-    words.add(res.get("github_user") or "")
+    words = set(re.split(r"\s+", (L["display_name"] if L else "") or "")) | set(us) | {lid}
+    for r_ in (res or {}, claims.latest_resume(lid) or {}):
+        words.add(r_.get("github_user") or "")
     for p in projects:
         if p.get("source") == "github" and "/" in (p.get("name") or ""):
             o, r_ = p["name"].split("/", 1)
@@ -580,23 +700,25 @@ def _resume_view(res, cs, blind, scrub, pmap):
 
 
 def resume_for(lid, user):
-    """Resume for the candidate view: only for a recruiter who owns a job this learner applied to. Blind (redacted)
-    until that recruiter has shortlisted the learner on one of those jobs."""
+    """Resume for the candidate view: only for a recruiter whose org has an application from this learner. It is the
+    copy they applied with (snapshot), redacted until the org revealed one of those applications."""
     if not user or user.get("role") != "recruiter":
         return None
+    from .hire import core
+    cx = core.context(user)
     with db.conn() as c:
-        aids = [r["id"] for r in c.execute("SELECT a.id FROM applications a JOIN jobs j ON j.id=a.job_id WHERE a.learner_id=?", (lid,))
-                if job_owner_of_app(r["id"]) == user["id"]]
+        aids = [r["id"] for r in c.execute("SELECT id, job_id FROM applications WHERE learner_id=? ORDER BY created_at DESC", (lid,))
+                if core.job_org(r["job_id"]) == cx["org_id"]]
     if not aids:
         return None
-    res = claims.latest_resume(lid)
-    if not res:
+    res = _screen_resume(lid, aids[0])
+    if not res.get("text"):
         return None
-    blind = not any(revealed(get_application(a)) for a in aids)
-    words = _identity_words(lid, claims.list_projects(lid)) if blind else set()
+    blind = not core.revealed_ids(aids)
+    words = _identity_words(lid, claims.list_projects(lid), res) if blind else set()
     scrub = (lambda t: redact(t, words)) if blind else (lambda t: t)
     pmap = {s["skill_id"]: s for s in profile.build(lid)["skills"]}
-    return {**_resume_view(res, claims.claims_status(lid), blind, scrub, pmap), "application_id": aids[0]}
+    return {**_resume_view(res, claims_status_of(res, lid), blind, scrub, pmap), "application_id": aids[0]}
 
 
 def job_owner_of_app(aid):
@@ -607,24 +729,32 @@ def job_owner_of_app(aid):
 
 def dossier(aid, user):
     """Everything a recruiter needs to decide on one application, explainable line by line. Blind until shortlisted."""
+    from .hire import core
     check_access(aid, user)
-    app = get_application(aid, refresh=True)
+    app = get_application(aid)
+    if _stale((app["report"] or {}).get("at")):   # re-screen only when the stored report is older than 10 minutes (5.22)
+        app = get_application(aid, refresh=True)
     job = get_job(app["job"]["id"])
     lid, rep = app["learner_id"], app["report"]
     rv = revealed(app)
     blind = user["role"] == "recruiter" and not rv
     projs = claims.list_projects(lid)
-    words = _identity_words(lid, projs) if blind else set()
+    res = _screen_resume(lid, aid)
+    words = _identity_words(lid, projs, res) if blind else set()
     scrub = (lambda t: redact(t, words)) if blind else (lambda t: t)
     name = _names([lid]).get(lid) if not blind else None
 
     # resume, with each claimed skill tagged
     prof = profile.build(lid)
     pmap = {s["skill_id"]: s for s in prof["skills"]}
-    res = claims.latest_resume(lid) or {}
-    cs = claims.claims_status(lid)
+    cs = claims_status_of(res, lid)
     cmap = {c["skill_id"]: c for c in cs}
     resume = _resume_view(res, cs, blind, scrub, pmap)
+    resume["snapshot"] = bool(res.get("snapshot"))
+    resume["cycle"] = res.get("cycle")
+    with db.conn() as c:   # uploads after this application's snapshot: listed, never used for its scores
+        resume["later_versions"] = [{"at": r["created_at"]} for r in c.execute(
+            "SELECT created_at FROM resumes WHERE learner_id=? AND created_at>? ORDER BY id", (lid, res.get("at") or "9"))]
 
     # skills with the evidence behind each level
     skills = []
@@ -689,7 +819,10 @@ def dossier(aid, user):
             ir = c.execute("SELECT created_at FROM interviews WHERE id=?", (iv.get("interview_id"),)).fetchone()
         tl.append({"at": ir["created_at"] if ir else None, "what": "AI interview taken", "detail": f"{iv.get('score')}/100, integrity {iv.get('risk')}"})
     for h in rep.get("history", []):
-        tl.append({"at": h["at"], "what": "Moved to " + h["stage"].replace("_", " "), "detail": "Name revealed (shortlisted)" if h["stage"] in REVEAL and h.get("from") not in REVEAL else ""})
+        tl.append({"at": h["at"], "what": "Moved to " + h["stage"].replace("_", " "), "detail": h.get("reason") or ""})
+    with db.conn() as c:
+        for r in c.execute("SELECT reason_code, at FROM reveals WHERE app_id=?", (aid,)):
+            tl.append({"at": r["at"], "what": "Name revealed", "detail": f"Reason: {r['reason_code']}"})
     tl.append({"at": rep.get("at"), "what": "Verified again", "detail": f"Proof score {rep['proof_score']}/100 with the latest evidence"})
     tl.sort(key=lambda x: x["at"] or "9")
 
@@ -699,12 +832,24 @@ def dossier(aid, user):
     rank = {"proof": 1 + sum(1 for o in others if o.get("proof_score", 0) > rep["proof_score"]),
             "keyword": 1 + sum(1 for o in others if (o.get("keyword") or {}).get("score", 0) > rep["keyword"]["score"]), "of": len(others) + 1}
 
-    return {"id": aid, "job": job, "stage": app["stage"], "created_at": app["created_at"], "learner_id": lid,
-            "code": code_of(lid), "revealed": rv, "blind": blind, "name": name, "viewer": user["role"], "rank": rank,
-            "report": rep, "trust": rep.get("trust"), "ats": _ats(job, rep), "resume": resume, "skills": skills,
+    out = {"id": aid, "job": job, "stage": app["stage"], "created_at": app["created_at"],
+           "code": code_of(lid, job["org_id"]), "alias": code_of(lid, job["org_id"]), "revealed": rv, "blind": blind, "name": name,
+           "viewer": user["role"], "rank": rank, "cycle": core.cycle_of(aid),
+           "report": safe_report(rep), "trust": rep.get("trust"), "ats": _ats(job, rep), "resume": resume, "skills": skills,
             "projects": projects, "certificates": certs, "interview": iv, "timeline": tl,
-            "growth": _growth(lid, [s["skill_id"] for s in job["skills"]]),
-            "challenge_integrity": prof.get("integrity")}
+           "growth": _growth(lid, [s["skill_id"] for s in job["skills"]]),
+           "challenge_integrity": prof.get("integrity")}
+    if not blind:
+        out["learner_id"] = lid
+    return out
+
+
+def _stale(at, minutes=10):
+    """True when a stored report is older than `minutes` (or has no time)."""
+    from datetime import datetime, timezone
+    from .hire import core
+    t = core._dt(at)
+    return not t or (datetime.now(timezone.utc) - t).total_seconds() > minutes * 60
 
 
 def _growth(lid, skill_ids):

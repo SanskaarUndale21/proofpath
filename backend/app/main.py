@@ -33,6 +33,12 @@ async def lifespan(_app):
 app = FastAPI(title="ProofPath API", version="0.2.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
+# hiring product: every route under /api/hire (backend/app/hire), errors as {detail, ...} with 400/403/404/409/410/429
+from . import hire  # noqa: E402
+from .hire import core as hire_core  # noqa: E402
+hire_core.install(app)
+app.include_router(hire.router)
+
 
 def _404(fn, *a, **kw):
     try:
@@ -51,6 +57,16 @@ def _learner(lid):
     if not r:
         raise HTTPException(404, "learner not found")
     return dict(r)
+
+
+def _seen(lid, authorization):
+    """5.3: raw learner data by id only for the learner, a recruiter org with a revealed application from them, or
+    their own placement cell with consent (hire.core.can_see_learner). Logged out: 401; anyone else: 403."""
+    L = _learner(lid)
+    u = _maybe_user(authorization)
+    if not hire_core.can_see_learner(u, lid):
+        raise HTTPException(401 if not u else 403, "login required" if not u else "You cannot see this learner")
+    return L
 
 
 # ---------- meta ----------
@@ -179,13 +195,14 @@ def patch_learner(lid: str, b: LearnerPatch, u=Depends(auth.current_user)):
 
 
 @app.get("/api/learners/{lid}/profile", response_model=Profile)
-def get_profile(lid: str):
+def get_profile(lid: str, authorization: str = Header(default="")):
+    _seen(lid, authorization)
     return _404(profile.build, lid)
 
 
 @app.get("/api/learners/{lid}/feedback")
-def get_feedback(lid: str):
-    _learner(lid)
+def get_feedback(lid: str, authorization: str = Header(default="")):
+    _seen(lid, authorization)
     return feedback.learner_feedback(lid)
 
 
@@ -223,8 +240,8 @@ def post_rank_visibility(lid: str, b: RankVisibility, u=Depends(auth.current_use
 
 
 @app.get("/api/learners/{lid}/graph")
-def get_graph(lid: str, role: str | None = None):
-    L = _learner(lid)
+def get_graph(lid: str, role: str | None = None, authorization: str = Header(default="")):
+    L = _seen(lid, authorization)
     role = role or L["target_role"]
     if role not in data.roles():
         raise HTTPException(400, "unknown role")
@@ -447,8 +464,8 @@ def labs_trace(snippet: str, a: int | None = None, b: int | None = None, c: int 
 
 # ---------- gap / roadmap ----------
 @app.get("/api/learners/{lid}/gap", response_model=Gap)
-def get_gap(lid: str, role: str | None = None):
-    L = _learner(lid)
+def get_gap(lid: str, role: str | None = None, authorization: str = Header(default="")):
+    L = _seen(lid, authorization)
     role = role or L["target_role"]
     if role not in data.roles():
         raise HTTPException(400, "unknown role")
@@ -456,10 +473,10 @@ def get_gap(lid: str, role: str | None = None):
 
 
 @app.get("/api/learners/{lid}/roadmap", response_model=Roadmap)
-def get_roadmap(lid: str, role: str | None = None):
-    L = _learner(lid)
+def get_roadmap(lid: str, role: str | None = None, authorization: str = Header(default="")):
+    L = _seen(lid, authorization)
     if role and role != L["target_role"]:
-        g = get_gap(lid, role)
+        g = get_gap(lid, role, authorization)
         return gap.roadmap(g, L["lang"], L["weekly_hours"] or 6, L["connectivity"] or "patchy")
     return journey.plan(lid, L)[1]  # includes recruiter asks + finished lessons
 
@@ -580,8 +597,8 @@ def get_road(lid: str, u=Depends(auth.current_user)):
 
 
 @app.get("/api/learners/{lid}/skills/{sid}")
-def get_skill(lid: str, sid: str):
-    _learner(lid)
+def get_skill(lid: str, sid: str, authorization: str = Header(default="")):
+    _seen(lid, authorization)
     return _404(journey.skill, lid, sid)
 
 
@@ -613,7 +630,8 @@ def issue_credential(lid: str):
 
 
 @app.get("/api/learners/{lid}/credentials")
-def list_credentials(lid: str):
+def list_credentials(lid: str, authorization: str = Header(default="")):
+    _seen(lid, authorization)
     return credential.list_for(lid)
 
 
@@ -665,18 +683,31 @@ def recruiter_queries():
 
 
 @app.post("/api/recruiter/search", response_model=SearchResp)
-def recruiter_search(b: Search):
+def recruiter_search(b: Search, u=Depends(auth.require("recruiter"))):
+    """Logged-in recruiters only, and always blind: the client's `blind` flag is ignored (5.1)."""
     skills = [s.model_dump() for s in b.skills] if b.skills else None
-    return recruiter.search(b.need_text, skills, b.languages, b.blind, b.limit)
+    out = recruiter.search(b.need_text, skills, b.languages, True, b.limit)
+    cx = hire_core.context(u)
+    rows = out.get("results") if isinstance(out, dict) else out
+    al = hire_core.aliases(cx["org_id"], [r["learner_id"] for r in rows or []])
+    for r in rows or []:   # 5.2: the org alias stands in for the learner id
+        r["learner_id"] = r["alias"] = al[r["learner_id"]]
+    return out
 
 
 @app.get("/api/recruiter/candidate/{lid}")
-def recruiter_candidate(lid: str, authorization: str = Header(default="")):
-    """Blind candidate view. The resume is added only for a recruiter who owns a job this learner applied to."""
+def recruiter_candidate(lid: str, u=Depends(auth.require("recruiter"))):
+    """Blind candidate view (logged-in recruiters). Accepts the org alias (K-...) too. Interview answers are scrubbed of
+    identity. The resume is added only for an org that has an application from this learner."""
+    cx = hire_core.context(u)
+    lid = hire_core.guard(hire_core.resolve_learner, cx, lid)   # alias or application id (raw ids: the cell's own students)
     _learner(lid)
     out = recruiter.candidate(lid)
-    tok = authorization.removeprefix("Bearer ").strip()
-    out["resume"] = jobs.resume_for(lid, auth.user_from_token(tok) if tok else None)
+    words = jobs._identity_words(lid, claims.list_projects(lid))
+    for t in out.get("interview") or []:
+        t["answer"] = jobs.redact(t.get("answer") or "", words)
+    out["alias"] = out["learner_id"] = hire_core.alias(cx["org_id"], lid)
+    out["resume"] = jobs.resume_for(lid, u)
     return out
 
 
@@ -687,24 +718,27 @@ class Decision(BaseModel):
     note: str = ""
 
 
+RETIRED = "Retired: use the job pipeline (/api/hire/...). Decisions and feedback now go through an application."
+
+
+def _gone():
+    raise HTTPException(410, RETIRED)
+
+
 @app.post("/api/recruiter/feedback")
 def recruiter_feedback(b: Decision, u=Depends(auth.require("recruiter"))):
-    _learner(b.learner_id)
-    return _404(feedback.give, b.learner_id, u, b.decision, b.reasons, b.note)
+    """Retired (5.1, L9): feedback to any learner id with no relationship. Use reject with feedback on an application."""
+    _gone()
 
 
 @app.get("/api/recruiter/shortlist")
 def shortlist(u=Depends(auth.require("recruiter"))):
-    with db.conn() as c:
-        return [r["learner_id"] for r in c.execute("SELECT DISTINCT learner_id FROM shortlist WHERE recruiter_id=?", (u["id"],))]
+    _gone()
 
 
 @app.post("/api/recruiter/shortlist/{lid}")
 def shortlist_add(lid: str, u=Depends(auth.require("recruiter"))):
-    _learner(lid)
-    with db.conn() as c:
-        c.execute("INSERT INTO shortlist(recruiter_id,learner_id,created_at) VALUES(?,?,?)", (u["id"], lid, db.now()))
-    return {"ok": True}
+    _gone()
 
 
 STAGES = ("shortlisted", "interview", "hired", "not_now")
@@ -771,9 +805,9 @@ def job_create(b: JobIn, u=Depends(auth.require("recruiter"))):
 
 @app.get("/api/jobs")
 def job_list(mine: bool = False, authorization: str = Header(default="")):
-    if mine:
+    if mine:   # every job of the caller's org (5.9)
         u = auth.require("recruiter")(authorization)
-        return jobs.list_jobs(u["id"])
+        return jobs.list_jobs(org_id=hire_core.context(u)["org_id"])
     return jobs.list_jobs()
 
 
@@ -788,7 +822,8 @@ class ApplyIn(BaseModel):
 
 @app.post("/api/jobs/{jid}/apply")
 def job_apply(jid: str, b: ApplyIn, u=Depends(auth.require("learner"))):
-    return _run(jobs.apply, jid, u["learner_id"], b.note)
+    a = _run(jobs.apply, jid, u["learner_id"], b.note)
+    return hire_core.learner_view(hire_core.app_row(a["id"]))
 
 
 @app.get("/api/me/applications")
@@ -799,18 +834,23 @@ def my_apps(u=Depends(auth.require("learner"))):
 @app.get("/api/jobs/{jid}/applicants")
 def job_applicants(jid: str, sort: str = "proof", u=Depends(auth.require("recruiter"))):
     j = _run(jobs.get_job, jid)
-    _404(jobs.check_owner, jid, u)   # only the recruiter who posted the job
+    _404(jobs.check_owner, jid, u)   # any member of the org that owns the job
     return {"job": j, "applicants": jobs.applicants(jid, sort)}
 
 
 class AppStage(BaseModel):
     stage: str
+    reason_code: str | None = None
+    note: str = ""
+    override: bool = False
 
 
 @app.post("/api/applications/{aid}/stage")
 def app_stage(aid: str, b: AppStage, u=Depends(auth.require("recruiter"))):
+    """Old stage endpoint: now goes through the state machine (409 {detail, allowed} on an illegal move)."""
     _404(jobs.check_access, aid, u)
-    return _run(jobs.move, aid, b.stage, u["id"])
+    hire_core.transition(hire_core.context(u), aid, b.stage, b.reason_code, b.note, b.override)
+    return jobs.get_application(aid)
 
 
 @app.get("/api/applications/{aid}")
@@ -831,49 +871,43 @@ class DiscoverIn(BaseModel):
 
 @app.post("/api/recruiter/discover")
 def recruiter_discover(b: DiscoverIn, u=Depends(auth.require("recruiter"))):
-    """Discover learners by proven skill level filters. Blind, ranked by proof only."""
-    return recruiter.discover([s.model_dump() for s in b.skills], b.languages or None, b.field, b.verified_only, b.min_growth, b.limit)
+    """Discover learners by proven skill level filters. Blind, ranked by proof only. Codes are the org's aliases."""
+    return recruiter.discover([s.model_dump() for s in b.skills], b.languages or None, b.field, b.verified_only, b.min_growth, b.limit,
+                              org_id=hire_core.context(u)["org_id"])
 
 
 @app.get("/api/recruiter/cohort")
 def recruiter_cohort(u=Depends(auth.require("recruiter"))):
-    """Institution view for a placement cell: readiness, missing skills, growth, who is ready for which open job."""
-    return recruiter.cohort()
+    """Placement cell only (5.1, L10): readiness of the cell's own consenting students, missing skills, growth and who
+    is ready for which open job. Aliases only."""
+    cx = hire_core.context(u)
+    if cx["org_kind"] != "institution":
+        raise HTTPException(403, "Cohort view is for placement cells. Employers see campus drives in Talent.")
+    return recruiter.cohort(lids=hire_core.institution_students(cx["org_id"]), org_id=cx["org_id"])
 
 
 @app.get("/api/recruiter/growth/{lid}")
 def recruiter_growth(lid: str, u=Depends(auth.require("recruiter"))):
+    """Growth of a learner the org has a relationship with: an application to the org, a pool member, or (placement
+    cell) its own consenting student. Accepts the alias (K-...) or an application id."""
+    cx = hire_core.context(u)
+    lid = hire_core.guard(hire_core.resolve_learner, cx, lid)   # alias or application id; raw ids only for the cell's students
+    own = cx["org_kind"] == "institution" and hire_core.institution_of(lid) == cx["org_id"] and hire_core.consented(lid, "share_institution")
+    if not (own or hire_core.has_application(cx["org_id"], lid) or hire_core.in_pool(cx["org_id"], lid)):
+        raise HTTPException(403, "No application or pool link with this learner")
     return _404(recruiter.growth, lid)
 
 
 @app.get("/api/recruiter/pipeline")
 def pipeline_list(u=Depends(auth.require("recruiter"))):
-    with db.conn() as c:
-        rows = [dict(r) for r in c.execute("SELECT learner_id, stage, query, updated_at FROM pipeline WHERE recruiter_id=? "
-                                           "ORDER BY updated_at DESC", (u["id"],))]
-    out = []
-    for r in rows:
-        lv = profile.levels(r["learner_id"])
-        top = sorted(lv.items(), key=lambda x: -x[1])[:3]
-        out.append({**r, "top": [{"skill_id": s, "skill": data.skills()[s]["name"], "level": v} for s, v in top],
-                    "credential_id": credential.latest_id(r["learner_id"])})
-    return out
+    """Retired: the job pipeline replaces the per-recruiter list (GET /api/hire/board)."""
+    _gone()
 
 
 @app.post("/api/recruiter/pipeline")
 def pipeline_move(b: Stage, u=Depends(auth.require("recruiter"))):
-    if b.stage not in STAGES:
-        raise HTTPException(400, "bad stage")
-    _learner(b.learner_id)
-    with db.conn() as c:
-        ex = c.execute("SELECT id FROM pipeline WHERE recruiter_id=? AND learner_id=?", (u["id"], b.learner_id)).fetchone()
-        if ex:
-            c.execute("UPDATE pipeline SET stage=?, updated_at=? WHERE id=?", (b.stage, db.now(), ex["id"]))
-        else:
-            c.execute("INSERT INTO pipeline(recruiter_id,learner_id,stage,query,updated_at) VALUES(?,?,?,?,?)",
-                      (u["id"], b.learner_id, b.stage, b.query[:300], db.now()))
-    feedback.give(b.learner_id, u, b.stage, b.reasons, b.note)  # the learner sees the decision + reason skills
-    return {"ok": True, "stage": b.stage}
+    """Retired (L9): stage moves now belong to applications (POST /api/hire/apps/{id}/stage)."""
+    _gone()
 
 
 class SavedSearch(BaseModel):
@@ -943,7 +977,7 @@ def identity_delete(u=Depends(auth.require("learner"))):
 
 
 @app.get("/api/identity/status/{lid}")
-def identity_status(lid: str):
-    """Public integrity signal: checked or not, dates and counts. No template, no face data."""
-    _learner(lid)
+def identity_status(lid: str, authorization: str = Header(default="")):
+    """Integrity signal: checked or not, dates and counts. No template, no face data. Same access rule as the profile (5.3)."""
+    _seen(lid, authorization)
     return identity.summary(lid)

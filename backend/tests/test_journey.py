@@ -32,7 +32,7 @@ def test_home_owner_only_and_first_step():
 def test_lesson_then_reprove_and_streak():
     h, u = _login("imran")
     lid = u["learner_id"]
-    sk = client.get(f"/api/learners/{lid}/skills/S23").json()
+    sk = client.get(f"/api/learners/{lid}/skills/S23", headers=h).json()
     assert sk["skill"] == "Troubleshooting" and sk["lab"] == "dns" and sk["reprove"]["kind"] in ("items", "task")
     # a real (non-seed) proof exists so the loop can move past "challenge"
     with db.conn() as c:
@@ -43,7 +43,7 @@ def test_lesson_then_reprove_and_streak():
                     json={"kind": "lesson", "ref": ref, "skill_id": "S23", "minutes": 20}).json()
     assert r["ok"] and r["streak"]["days"] >= 1 and r["streak"]["week_minutes"] >= 20
     assert r["next"]["kind"] in ("reprove", "checkpoint") and "S23" in (r["next"].get("skills") or [r["next"]["skill_id"]])
-    assert client.get(f"/api/learners/{lid}/skills/S23").json()["lessons"][0]["done"] in (True, False)
+    assert client.get(f"/api/learners/{lid}/skills/S23", headers=h).json()["lessons"][0]["done"] in (True, False)
 
 
 def test_recruiter_ask_pins_plan_and_home():
@@ -53,11 +53,12 @@ def test_recruiter_ask_pins_plan_and_home():
     with db.conn() as c:
         c.execute("INSERT INTO evidence(learner_id,skill_id,source,level,detail_json,created_at) VALUES(?,?,?,?,?,?)",
                   (lid, "S24", "task", 1, "{}", "2026-01-01T00:00:00.000Z"))
-    assert client.post("/api/recruiter/feedback", headers=hr,
-                       json={"learner_id": lid, "decision": "not_now", "reasons": ["S25"], "note": "learn tickets"}).status_code == 200
+    from app import feedback
+    _, ru = _login("rao")
+    feedback.give(lid, {"id": ru["id"], "org": ru["org"]}, "not_now", ["S25"], "learn tickets")   # what a reject with feedback writes
     home = client.get(f"/api/learners/{lid}/home", headers=h).json()
     assert home["next"]["kind"] == "lesson" and home["next"]["skill_id"] == "S25" and home["next"]["org"]
-    week1 = client.get(f"/api/learners/{lid}/roadmap").json()["weeks"][0]
+    week1 = client.get(f"/api/learners/{lid}/roadmap", headers=h).json()["weeks"][0]
     assert week1["items"][0]["skill_id"] == "S25" and week1["items"][0]["requested_by"]
 
 
@@ -86,11 +87,10 @@ def test_reprove_short_and_delta():
 def test_pipeline_and_saved_search():
     hr, _ = _login("menon")
     _, u = _login("imran")
+    # the per-recruiter pipeline (any recruiter, any learner id) is retired: stages live on applications now
     assert client.post("/api/recruiter/pipeline", headers=hr, json={"learner_id": u["learner_id"], "stage": "interview",
-                                                                    "reasons": ["S05"]}).json()["ok"]
-    assert client.post("/api/recruiter/pipeline", headers=hr, json={"learner_id": u["learner_id"], "stage": "hired"}).json()["ok"]
-    p = client.get("/api/recruiter/pipeline", headers=hr).json()
-    assert len([x for x in p if x["learner_id"] == u["learner_id"]]) == 1 and p[0]["stage"] == "hired"
+                                                                    "reasons": ["S05"]}).status_code == 410
+    assert client.get("/api/recruiter/pipeline", headers=hr).status_code == 410
     client.post("/api/recruiter/searches", headers=hr, json={"need_text": "Data analyst with SQL"})
     client.post("/api/recruiter/searches", headers=hr, json={"need_text": "Data analyst with SQL"})
     assert len(client.get("/api/recruiter/searches", headers=hr).json()) == 1
@@ -109,7 +109,8 @@ def test_interview_proctoring_graded_and_shown():
     g = t["integrity"]
     assert "junk" not in g and g["tab_hidden"] == 2 and g["risk"] in ("review", "high")
     rh, _ = _login("rao")
-    c = client.get(f"/api/recruiter/candidate/{lid}", headers=rh).json()
+    from app.hire import core
+    c = client.get(f"/api/recruiter/candidate/{core.alias('org_rao', lid)}", headers=rh).json()   # aliases only (5.2)
     assert c["proctor"]["risk"] == g["risk"]
     assert interview.proctor_grade({}) is None
 
@@ -140,7 +141,8 @@ def test_resume_claims_project_check_and_defense(monkeypatch):
     d = client.post(f"/api/projects/{p['id']}/defense/answer", json={"answers": ans}, headers=h).json()
     assert d["status"] == "defended"
     rh, _ = _login("rao")
-    c = client.get(f"/api/recruiter/candidate/{lid}", headers=rh).json()
+    from app.hire import core
+    c = client.get(f"/api/recruiter/candidate/{core.alias('org_rao', lid)}", headers=rh).json()   # aliases only (5.2)
     assert c["projects"][0]["band"] == "verified" and "ravi-k" not in str(c["projects"])
     other, _ = _login("asha")
     assert client.post(f"/api/projects/{p['id']}/defense/start", headers=other).status_code == 403

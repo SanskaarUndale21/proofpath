@@ -150,7 +150,7 @@ def growth(lid, skill_ids=None):
 
 
 # ---------- discover by proven ability ----------
-def discover(skills, languages=None, field=None, verified_only=False, min_growth=None, limit=30):
+def discover(skills, languages=None, field=None, verified_only=False, min_growth=None, limit=30, org_id=None):
     """Structured search: skill + minimum level, optional field (learner's target role field), language, verified only.
     Blind, ranked by proof only (same match formula as search). Never college, marks, gender or name."""
     res = search(None, skills, languages, True, 200)
@@ -171,25 +171,33 @@ def discover(skills, languages=None, field=None, verified_only=False, min_growth
         r["target_role"] = roles.get(r["learner_id"])
         r["met"] = sum(1 for s in r["skills"] if s["met"])
         out.append(r)
+    from .hire import core
+    al = core.aliases(org_id, [r["learner_id"] for r in out[:limit]]) if org_id else {}
+    total, out = len(out), out[:limit]
     for i, r in enumerate(out):
+        r["code"] = r["learner_id"] = al.get(r["learner_id"], "K-?????")   # 5.2: never the raw learner id
         r["alias"] = f"Candidate {i + 1}"
-        r["code"] = "C-" + r["learner_id"][-4:].upper()
-    return {"results": out[:limit], "total": len(out), "parsed": res["parsed"], "no_proof_yet_for": res["no_proof_yet_for"],
+    return {"results": out, "total": total, "parsed": res["parsed"], "no_proof_yet_for": res["no_proof_yet_for"],
             "how": "Match = average over the skills you asked for of min(proven level / level needed, 1). Ties: more levels above "
                    "the bar first. Only proven evidence counts. Names, colleges, marks and gender are never used."}
 
 
 # ---------- institution view: a placement cell's cohort ----------
-def cohort(weeks=8):
-    """Readiness of every learner against their own target role, the skills most often missing, growth across the
-    cohort, and who is ready for which open job. Blind: codes only.
-    Demo note: there is no college link between learners and institutions yet, so the cohort is every learner."""
+def cohort(weeks=8, lids=None, org_id=None):
+    """Readiness of a placement cell's students (lids: its consenting students) against their own target role, the
+    skills most often missing, growth across the cohort, and who is ready for which open job. Codes are the cell's
+    aliases."""
     import datetime as dt
     from . import credential, jobs
+    from .hire import core
     sk = data.skills()
     rl = data.roles()
     with db.conn() as c:
         L = [dict(r) for r in c.execute("SELECT id, target_role FROM learners ORDER BY id")]
+    if lids is not None:
+        keep = set(lids)
+        L = [x for x in L if x["id"] in keep]
+    al = core.aliases(org_id, [x["id"] for x in L]) if org_id else {}
     levels = {x["id"]: profile.levels(x["id"]) for x in L}
 
     def fit(lv, req):
@@ -238,7 +246,7 @@ def cohort(weeks=8):
         ready, near, allr = [], [], []
         for x in L:
             m, miss = fit(levels[x["id"]], j["skills"])
-            row = {"learner_id": x["id"], "code": "C-" + x["id"][-4:].upper(), "fit": round(100 * m),
+            row = {"learner_id": x["id"], "code": al.get(x["id"], "K-?????"), "fit": round(100 * m),
                    "missing": [sk.get(r["skill_id"], {}).get("name", r["skill_id"]) for r in miss]}
             (ready if not miss else near if len(miss) == 1 else allr).append(row)
         ready.sort(key=lambda r: -r["fit"])
@@ -255,4 +263,4 @@ def cohort(weeks=8):
                     "ready": "Ready means every required skill is proven at or above the level the role or job needs. Near means one skill short.",
                     "missing": "Counted per learner against their own target role: a skill is missing when proven below the level needed.",
                     "growth": "Average of total proven level (sum over skills) using each learner's latest signed credential as of that week.",
-                    "cohort": "Demo: every learner on ProofPath. Blind: codes only, never names, colleges or marks."}}
+                    "cohort": "Students linked to this placement cell who agreed to share their progress with it. Codes only here."}}
