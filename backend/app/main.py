@@ -44,6 +44,10 @@ from . import ats, campus_overview, legal, notify, share  # noqa: E402
 for _r in (legal.router, notify.router, ats.router, share.router, campus_overview.router):
     app.include_router(_r)
 
+# experiment lab: saved experiments and the grounded AI lab assistant (canvas_lab.py)
+from . import canvas_lab  # noqa: E402
+app.include_router(canvas_lab.router)
+
 
 def _404(fn, *a, **kw):
     try:
