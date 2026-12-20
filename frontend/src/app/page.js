@@ -15,6 +15,7 @@ import LandingFX, { MarkText } from '@/components/landing/LandingFX'
 import { Flow, Marquee, Results } from '@/components/landing/Bold'
 
 const VerifyLive = dynamic(() => import('@/components/landing/VerifyLive'), { ssr: false, loading: () => <div className="lp-sec vf-ph" id="verify" /> })
+const ReRank = dynamic(() => import('@/components/landing/ReRank'), { ssr: false, loading: () => <div className="lp-sec rr-ph" id="recruiters" /> })
 const FieldOrbit = dynamic(() => import('@/components/landing/FieldOrbit'), { ssr: false, loading: () => <div className="orbit-ph" /> })
 
 export default function Landing() {
@@ -83,32 +84,6 @@ export default function Landing() {
         <FieldOrbit user={user} />
       </section>
 
-      <section className="lp-sec lp-bento">
-        <article className="lp-box">
-          <p className="lp-eb">{t('land.forLearners')}</p>
-          <h2 className="lp-h3">{t('land.phoneH')}</h2>
-          <p className="lp-boxp">{t('land.phoneP')}</p>
-          <Link className="btn" href={learnHref}>{t('imLearner')} <Icon n="arrow" size={16} /></Link>
-        </article>
-        <article className="lp-box">
-          <p className="lp-eb">{t('land.forRecruiters')}</p>
-          <h2 className="lp-h3">{t('land.searchH')}</h2>
-          <p className="lp-boxp">{t('land.searchP')}</p>
-          <Link className="btn lp-white" href={hireHref}>{t('imRecruiter')} <Icon n="arrow" size={16} /></Link>
-        </article>
-      </section>
-
-      <Results />
-
-      <section className="lp-sec lp-jobs lp-box">
-        <div>
-          <p className="lp-eb">{t('land.eb.jobs')}</p>
-          <h2 className="lp-h2"><MarkText text={t('land.jobsHm')} mark={t('land.jobsHmk')} /></h2>
-          <p className="lp-boxp">{t('land.jobsP')}</p>
-        </div>
-        <Link className="btn lp-go" href="/feed">{t('land.seeJobs')} <Icon n="arrow" size={16} /></Link>
-      </section>
-
       <section className="lp-sec lp-feat flip">
         <div className="lp-feat-t">
           <p className="lp-eb">{t('land.eb.lab')}</p>
@@ -120,10 +95,23 @@ export default function Landing() {
         <div className="lp-win"><div className="lp-win-bar" aria-hidden="true"><i /><i /><i /><span>{t('land.win.lab')}</span></div><TitrationDemo /></div>
       </section>
 
+      <ReRank />
+
+      <Results />
+
       <section className="lp-sec lp-box lp-fair">
         <p className="lp-eb">{t('land.eb.fair')}</p>
         <h2 className="lp-h2"><MarkText text={t('land.fairHm')} mark={t('land.fairHmk')} /></h2>
         <p>{t('land.fairP')} <Link href="/fairness">{t('land.fairLink')}</Link></p>
+      </section>
+
+      <section className="lp-sec lp-jobs lp-box">
+        <div>
+          <p className="lp-eb">{t('land.eb.jobs')}</p>
+          <h2 className="lp-h2"><MarkText text={t('land.jobsHm')} mark={t('land.jobsHmk')} /></h2>
+          <p className="lp-boxp">{t('land.jobsP')}</p>
+        </div>
+        <Link className="btn lp-go" href="/feed">{t('land.seeJobs')} <Icon n="arrow" size={16} /></Link>
       </section>
 
       <section className="lp-end">

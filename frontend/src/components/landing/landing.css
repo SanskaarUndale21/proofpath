@@ -337,3 +337,4 @@ html[lang="hi"] .lp-h2 em, html[lang="kn"] .lp-h2 em { font-style: normal; }
 .lp-decklink a { font: 600 15px var(--sans); color: var(--ac); text-decoration: none; }
 .lp-deck .lp-head.center .lp-intro { margin-bottom: 40px; }
 @media (min-width: 900px) { .lp-deck .deck { max-height: 520px; } }
+.rr-ph { min-height: 640px; }
