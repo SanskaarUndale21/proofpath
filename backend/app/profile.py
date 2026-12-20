@@ -23,7 +23,7 @@ def evidence_from_session(learner_id, state):
         lvl = irt.theta_to_level(v["theta"], n_ok)
         bank = items.all_items()
         kinds = {bank[i]["type"] for i in state["used"] if bank[i]["skill_id"] == s}
-        capped = kinds == {"mcq"} and lvl > RECALL_CAP
+        capped = kinds == {"mcq"} and lvl >= RECALL_CAP  # recall only: level 2 is the most it can show
         if capped:
             lvl = RECALL_CAP
         thin = not capped and len(v["resp"]) < MIN_ITEMS_STRONG and lvl > RECALL_CAP
