@@ -1,15 +1,16 @@
 /* Landing page. Colors only from theme variables so light and dark both work. */
-.lp { overflow-x: clip; }
+.lp { overflow-x: visible; }
+html:has(.lp), body:has(.lp) { overflow-x: clip; }
 
 /* Hero: editorial serif headline in three lines over a warm ember glow and the fluid background. */
-.lp-hero { position: relative; isolation: isolate; text-align: center; padding: clamp(40px, 9vw, 104px) 0 clamp(28px, 5vw, 56px); }
-.lp-fx { position: absolute; z-index: -1; left: 50%; top: -80px; width: 100vw; height: calc(100% + 160px); transform: translateX(-50%); pointer-events: none; overflow: hidden;
+.lp-hero { position: relative; isolation: isolate; text-align: center; padding: clamp(40px, 9vw, 104px) 0 clamp(28px, 5vw, 56px); min-height: calc(100svh - 64px); align-content: center; }
+.lp-fx { position: absolute; z-index: -1; left: 50%; top: -80px; width: 100vw; height: calc(100% + 80px); transform: translateX(-50%); pointer-events: none; overflow: hidden;
   -webkit-mask-image: linear-gradient(#000 45%, transparent 92%); mask-image: linear-gradient(#000 45%, transparent 92%); }
 .lp-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 52% 48% at 50% 42%, #2A120A, rgba(42,18,10,.55) 42%, transparent 74%); }
 [data-theme="light"] .lp-glow { background: radial-gradient(ellipse 55% 50% at 50% 42%, rgba(193,95,60,.14), rgba(193,95,60,.04) 45%, transparent 72%); }
 .lp-fluid { position: absolute; inset: 0; opacity: .8; pointer-events: none; mix-blend-mode: screen; filter: blur(2px); }
 .lp-fluid canvas { pointer-events: none; }
-[data-theme="light"] .lp-fluid { opacity: .55; mix-blend-mode: multiply; filter: blur(6px) saturate(.7); }
+[data-theme="light"] .lp-fluid { opacity: .38; mix-blend-mode: multiply; filter: blur(4px) saturate(.8); }
 .lp-chip { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 clamp(20px, 3vw, 30px); padding: 5px 12px; border: 1px solid var(--line2); border-radius: 99px;
   font: 500 11.5px/1 var(--code); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); background: color-mix(in srgb, var(--bg) 70%, transparent); }
 .lp-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }

@@ -22,8 +22,11 @@ export default function Proof() {
     setCred(c); setCode('')
     const { code: k } = await api.credCode(c.id)
     setCode(k)
-    const url = `${location.origin}/verify?code=${k}`
-    setLink(url); setQr(await QRCode.toDataURL(url, { margin: 1, width: 260, color: { dark: '#121211', light: '#F9F6EE' } }))
+    // The QR carries the signed credential itself, so a scan verifies even if that server has never seen the code
+    let packed = ''
+    try { const { packCredential } = await import('@/lib/verify'); packed = await packCredential(c) } catch { /* code only */ }
+    const url = `${location.origin}/verify?code=${k}` + (packed && packed.length < 1800 ? `&c=${packed}` : '')
+    setLink(url); setQr(await QRCode.toDataURL(url, { margin: 2, width: 360, errorCorrectionLevel: 'L', color: { dark: '#121211', light: '#F9F6EE' } }))
   }
   async function load() { const l = await api.credentials(lid); setList(l); if (l.length) show(l[l.length - 1]); return l }
   async function issue() {
@@ -66,7 +69,7 @@ export default function Proof() {
         : <div className="card hot" style={{ textAlign: 'center' }}>
           <div className="spread" style={{ textAlign: 'left' }}><div><div className="kicker">{t('credSigned', { date: t.date(cred.validFrom) })}</div>
             <h2 style={{ margin: '2px 0' }}>{cred.credentialSubject.displayName}</h2></div><span className="tag ok">Ed25519</span></div>
-          {qr && <img src={qr} alt={t('proof.qrAlt')} width="220" height="220" style={{ borderRadius: 12, margin: '10px auto', display: 'block' }} />}
+          {qr && <img src={qr} alt={t('proof.qrAlt')} width="260" height="260" style={{ borderRadius: 12, background: "#fff", padding: 6, margin: '10px auto', display: 'block' }} />}
           {code && <div className="vcode" aria-label={t('proof.codeAria')}>{code.slice(0, 3)} {code.slice(3, 6)} {code.slice(6)}</div>}
           <div className="note">{t('proof.codeNote', { host: typeof location !== 'undefined' ? location.host : '' })}</div>
           <div className="row" style={{ justifyContent: 'center', marginTop: 10 }}>

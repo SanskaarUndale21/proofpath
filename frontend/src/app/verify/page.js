@@ -21,8 +21,8 @@ export default function Verify() {
     (async () => {
       let c = null
       if (q.get('code')) { setCode(q.get('code')); c = await api.byCode(q.get('code')).catch(() => null) }
-      else if (q.get('c')) c = await unpackCredential(q.get('c')).catch(() => null)
-      else if (q.get('id')) c = await api.credential(q.get('id')).catch(() => null)
+      if (!c && q.get('c')) c = await unpackCredential(q.get('c')).catch(() => null)
+      if (!c && q.get('id')) c = await api.credential(q.get('id')).catch(() => null)
       if (c) { setCred(c); setText(JSON.stringify(c, null, 2)); run(c) }
     })()
   }, [])
