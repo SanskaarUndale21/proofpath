@@ -50,7 +50,7 @@ export function CircuitBench({ task, values, setValues, notes, setNotes, readOnl
   const p = task.params, b = task.bench
   const set = (k, x) => { setValues({ ...values, [k]: x }); onAct?.() }
   const sel = (k, opts, fmt = ohm) => (
-    <label className="tx-sel" key={k}><span>{k}</span>
+    <label className="tx-sel" key={k}><span>{k === 'A' ? t('tx.c.fuse') : k}</span>
       <select value={values[k] || ''} disabled={readOnly} onChange={e => set(k, +e.target.value)}>
         <option value="">{t('tx.c.pick')}</option>
         {opts.map(o => <option key={o} value={o}>{fmt(o)}</option>)}

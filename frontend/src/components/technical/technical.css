@@ -191,7 +191,7 @@
 }
 
 /* ---------------------------------------------------------------- employer tab */
-.tx-rtab .tx-head2 { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.tx-head2 { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 .tx-invite { display: grid; gap: 10px; }
 .tx-invite textarea { width: 100%; min-height: 64px; border: 1px solid var(--line2); border-radius: var(--r); background: var(--s1); color: var(--tx); font: 14px var(--sans); padding: 8px; }
 .tx-timeline { display: grid; gap: 0; }
