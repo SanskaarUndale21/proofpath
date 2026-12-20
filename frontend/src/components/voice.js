@@ -96,9 +96,7 @@ export function useSpeaker(lang, persona = 'meera') {
   useEffect(() => () => { cancelAnimationFrame(raf.current); window.speechSynthesis?.cancel(); try { src.current?.stop() } catch { } }, [])
 
   async function cloud(parts) {
-    voiceLog('mic-server-media', { tracks: media.current.getAudioTracks().length })
     const ac = audioCtx(); await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 800))])
-    voiceLog('mic-server-ac', { state: ac.state })
     const get = async t => { try { return await fetchClip(t, lang, persona) } catch { return await fetchClip(t, lang, persona, 12000) } }  // one retry
     const jobs = parts.map(get)   // fetch all sentences at once, play in order
     jobs.forEach(j => j.catch(() => {}))
@@ -257,7 +255,7 @@ export function useListener(lang) {
       const timed = () => Promise.race([ask(), new Promise((_, no) => setTimeout(() => no(new Error('mic timeout')), 4000))])
       media.current ||= await timed().catch(e => e.message === 'mic timeout' ? timed() : Promise.reject(e))
     } catch (e) { voiceLog('mic-server-fail', { err: e.name + ' ' + e.message }); want.current = false; setError(e.name === 'NotFoundError' ? 'nomic' : 'blocked'); setOn(false); return }
-    const ac = audioCtx(); await ac.resume()
+    const ac = audioCtx(); await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 800))])
     const srcN = ac.createMediaStreamSource(media.current), an = ac.createAnalyser(); an.fftSize = 512; srcN.connect(an)
     const td = new Uint8Array(an.fftSize)
     const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported?.(m)) || ''
