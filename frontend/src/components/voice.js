@@ -244,8 +244,29 @@ export function useListener(lang) {
       else setOn(false)
     }
     // Second watchdog: some browsers never even report sound (speech service missing or silently blocked).
-    // If no words at all arrive within 9 s of listening, switch to server transcription, which works everywhere.
-    if (!watchSet.current) { watchSet.current = true; setTimeout(() => fallback('no words within 9 s'), 9000) }
+    // Measure the mic level ourselves: if the person has been speaking for ~2.5 s and no words came back,
+    // switch to server transcription. Silence while thinking never triggers it.
+    if (!watchSet.current && !browserOk.current) {
+      watchSet.current = true
+      ;(async () => {
+        try {
+          media.current ||= await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+          const ac = audioCtx(), an = ac.createAnalyser(); an.fftSize = 512
+          ac.createMediaStreamSource(media.current).connect(an)
+          const td = new Uint8Array(an.fftSize); let talk = 0, last = performance.now()
+          const tick = () => {
+            if (browserOk.current || !want.current || modeRef.current !== 'browser') return
+            an.getByteTimeDomainData(td); let e = 0; for (const v of td) e += ((v - 128) / 128) ** 2
+            const now = performance.now(), lvl = Math.min(1, Math.sqrt(e / td.length) * 6)
+            if (lvl > .1) talk += now - last
+            last = now
+            if (talk > 2500) { fallback('speech heard, no words from browser'); return }
+            requestAnimationFrame(tick)
+          }
+          tick()
+        } catch { }
+      })()
+    }
     rec.current = r
     try { r.start(); setOn(true); setError(null) } catch { setTimeout(() => want.current && id === sess.current && startBrowser(), 400) }
   }
@@ -263,15 +284,26 @@ export function useListener(lang) {
     const srcN = ac.createMediaStreamSource(media.current), an = ac.createAnalyser(); an.fftSize = 512; srcN.connect(an)
     const td = new Uint8Array(an.fftSize)
     const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported?.(m)) || ''
-    let chunks = [], spoke = false, quietSince = 0, frames = 0
-    const begin = () => { chunks = []; spoke = false; const m = new MediaRecorder(media.current, mime ? { mimeType: mime } : {}); m.ondataavailable = e => e.data.size && chunks.push(e.data); m.onstop = flush; mr.current = m; m.start(250) }
+    let chunks = [], spoke = false, quietSince = 0, frames = 0, committed = '', inflight = false, lastPeek = 0, phrase = 0
+    // live text while the person is still talking: send what they said so far every ~1.5 s
+    const peek = async () => {
+      if (inflight || !spoke || chunks.length < 4) return
+      inflight = true; lastPeek = Date.now(); const ph = phrase
+      try {
+        const blob = new Blob(chunks, { type: mr.current?.mimeType || mime || 'audio/webm' })
+        const { text: t } = await api.stt({ audio_b64: await blobToB64(blob), mime: blob.type, lang: langRef.current })
+        if (t && id === sess.current && ph === phrase) setText(((committed ? committed + ' ' : '') + t).trim())
+      } catch { } finally { inflight = false }
+    }
+    const begin = () => { phrase++; committed = textRef.current || ''; chunks = []; spoke = false; const m = new MediaRecorder(media.current, mime ? { mimeType: mime } : {}); m.ondataavailable = e => e.data.size && chunks.push(e.data); m.onstop = flush; mr.current = m; m.start(250) }
     const flush = async () => {
+      phrase++   // any live peek still in flight is now stale
       const blob = new Blob(chunks, { type: mr.current?.mimeType || mime || 'audio/webm' })
       voiceLog('mic-flush', { spoke, size: blob.size })
       if (spoke && blob.size > 2000) {
         try {
           const { text: t } = await api.stt({ audio_b64: await blobToB64(blob), mime: blob.type, lang: langRef.current })
-          if (t) { const now = Date.now(); setFirstAt(f => f || now); setLastAt(now); setText(((textRef.current ? textRef.current + ' ' : '') + t).trim()); setError(null); fails.current = 0 }
+          if (t) { const now = Date.now(); setFirstAt(f => f || now); setLastAt(now); setText(((committed ? committed + ' ' : '') + t).trim()); setError(null); fails.current = 0 }
         } catch (e) {
           voiceLog('mic-server-error', { err: e.message })
           // the speech service is down: stop recording instead of failing on every phrase, ask to type
@@ -286,8 +318,9 @@ export function useListener(lang) {
       an.getByteTimeDomainData(td); let e = 0; for (const v of td) e += ((v - 128) / 128) ** 2
       const lvl = Math.min(1, Math.sqrt(e / td.length) * 6); setLevel(lvl)
       const now = Date.now()
-      if (lvl > .08) { spoke = true; quietSince = 0; setHearing(true); setLastAt(now) }
-      else { setHearing(false); if (spoke && !quietSince) quietSince = now; if (spoke && quietSince && now - quietSince > 1400 && mr.current?.state === 'recording') { quietSince = 0; mr.current.stop() } }
+      if (lvl > .08) { spoke = true; quietSince = 0; setHearing(true); setLastAt(now); setFirstAt(f => f || now) }
+      else { setHearing(false); if (spoke && !quietSince) quietSince = now; if (spoke && quietSince && now - quietSince > 900 && mr.current?.state === 'recording') { quietSince = 0; mr.current.stop() } }
+      if (spoke && now - lastPeek > 1500 && mr.current?.state === 'recording') peek()
       vad.current = requestAnimationFrame(loop)
     }
     begin(); loop(); setOn(true); setError(null)
