@@ -14,6 +14,10 @@ export const metadata = {
   title: 'HireUp | Ability, proven',
   description: 'Show what you can do, in your language, on any phone. Get a credential employers verify in seconds.',
   manifest: '/manifest.webmanifest',
+  metadataBase: new URL('https://proofpath-puce.vercel.app'),
+  openGraph: { title: 'HireUp | Skill, tested. Evidence, kept. Proof, signed.', description: 'Skills tested on a short task, evidence kept, a signed credential an employer checks in seconds with a 9 digit code.',
+    images: [{ url: '/landing/og.png', width: 1200, height: 630, alt: 'HireUp: Skill, tested. Evidence, kept. Proof, signed. A sample signed credential.' }], type: 'website' },
+  twitter: { card: 'summary_large_image', images: ['/landing/og.png'] },
 }
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#FFFFFF' }, { media: '(prefers-color-scheme: dark)', color: '#0A0A0B' }] }
 
