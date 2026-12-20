@@ -46,7 +46,7 @@ export default function Feed() {
 
       {d.invites?.filter(i => i.next_action).map(i => (
         <div key={i.id} className={'invite pcl-invite ' + (i.next_action.type === 'start_interview' ? 'interview' : i.stage)}>
-          <Icon n={{ start_interview: 'mic', pick_slot: 'people', answer_offer: 'star', open_path: 'path', reapply: 'again' }[i.next_action.type] || 'check'} />
+          <Icon n={{ start_technical: 'code', start_interview: 'mic', pick_slot: 'people', answer_offer: 'star', open_path: 'path', reapply: 'again' }[i.next_action.type] || 'check'} />
           <div style={{ flex: 1, minWidth: 0 }}><b>{t('ma.next.' + i.next_action.type, { skill: i.next_action.skill || '' })}</b>
             <div className="muted"><Link href={`/l/applications?id=${i.id}`}>{i.title}</Link>, {i.org}</div></div>
           <NextAction action={i.next_action} appId={i.id} compact />

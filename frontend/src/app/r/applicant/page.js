@@ -1,6 +1,6 @@
 'use client'
 // One applicant: /r/applicant?id=app_x&tab=resume|proof|interview|trust|growth|team|activity
-// Opens on the Resume tab. Header with the three numbers, blind banner with a logged reveal, tabs, and the decision bar
+// Opens on the Resume tab. tab=technical: the proctored technical round (invite, result, integrity timeline). Header with the three numbers, blind banner with a logged reveal, tabs, and the decision bar
 // (package C) in the right column on desktop, above the tabs on phones. Package B.
 import { Suspense, useCallback, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -14,6 +14,7 @@ import { BlindBanner, Glance, Header, ReadOnly } from '@/components/recruit/doss
 import ResumeTab from '@/components/recruit/dossier/ResumeTab'
 import ProofTab from '@/components/recruit/dossier/ProofTab'
 import InterviewTab from '@/components/recruit/dossier/InterviewTab'
+import TechnicalTab from '@/components/recruit/dossier/TechnicalTab'
 import TrustTab from '@/components/recruit/dossier/TrustTab'
 import GrowthTab from '@/components/recruit/dossier/GrowthTab'
 import ActivityTab from '@/components/recruit/dossier/ActivityTab'
@@ -21,7 +22,7 @@ import { EvidenceDrawer } from '@/components/recruit/dossier/parts'
 import '@/components/recruit/recruit.css'
 import '@/components/recruit/dossier/dossier.css'
 
-const TABS = ['resume', 'proof', 'interview', 'trust', 'growth', 'team', 'activity']
+const TABS = ['resume', 'proof', 'interview', 'technical', 'trust', 'growth', 'team', 'activity']
 
 function Applicant() {
   const t = useT(), router = useRouter(), q = useSearchParams()
@@ -51,6 +52,7 @@ function Applicant() {
     ['resume', t('rd.tab.resume'), d.resume.summary.total ? t('rd.of', { a: d.resume.summary.proven, b: d.resume.summary.total }) : null],
     ['proof', t('rd.tab.proof'), d.proof.score],
     ['interview', t('rd.tab.interview'), d.interview.done ? turns : null],
+    ['technical', t('tx.rt.tab'), null],
     ['trust', t('rd.tab.trust'), fl || null],
     ['growth', t('rd.tab.growth'), null],
     ['team', t('rd.tab.team'), d.app.scorecards.assigned || null],
@@ -71,6 +73,7 @@ function Applicant() {
             {tab === 'resume' && <ResumeTab d={d} onEvidence={onEvidence} onCycle={setCycle} />}
             {tab === 'proof' && <ProofTab d={d} onEvidence={onEvidence} reload={reload} />}
             {tab === 'interview' && <InterviewTab d={d} go={go} reload={reload} />}
+            {tab === 'technical' && <TechnicalTab d={d} />}
             {tab === 'trust' && <TrustTab d={d} reload={reload} />}
             {tab === 'growth' && <GrowthTab d={d} />}
             {tab === 'team' && <TeamTab appId={d.app.id} revealed={!d.blind} />}

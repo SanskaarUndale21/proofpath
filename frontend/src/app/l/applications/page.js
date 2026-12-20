@@ -109,6 +109,10 @@ function Detail({ id }) {
           {r.skill_id && !r.done_at ? <Link className="btn sm" href={`/l/challenge?skill=${r.skill_id}`}>{t('ma.act.prove', { skill: r.skill })}</Link> : <span className="tag ok">{t('ma.req.done')}</span>}</div>)}
       </section>}
 
+      {d.technical && <section className="card pcl-card" id="technical"><h3>{t('tx.app.title')}</h3>
+        <p className="muted">{t(d.technical.status === 'invited' ? 'tx.app.invited' : 'tx.app.going')}</p>
+        <Link className="btn sm" href={`/l/technical?round=${d.technical.round_id}`}><Icon n="code" size={15} /> {t('ma.act.start_technical')}</Link></section>}
+
       {d.interview.ai_on && (d.interview.done || ['applied', 'review', 'interview'].includes(a.stage)) && <section className="card pcl-card" id="interview"><h3>{t('ma.iv.title')}</h3>
         {d.interview.done ? <><p>{t('ma.iv.done', { n: d.interview.score ?? '-' })}</p>
           {d.interview.report_id && <Link className="btn ghost sm" href={`/report/interview?id=${d.interview.report_id}`}><Icon n="download" size={15} /> {t('ma.iv.report')}</Link>}</>

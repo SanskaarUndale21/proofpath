@@ -220,7 +220,7 @@ def event(rid: str, b: EventIn, u=Depends(learner)):
                                                                    "code_lang": st.get("code_lang"), "passed": b.passed, "total": b.total,
                                                                    "values": st.get("draft_values") if b.type == "measure" else None, "ms": b.ms}]
     _save(rid, st)
-    return {"ok": True, "runs": len(st["runs"])}
+    return {"ok": True, "runs": len(st.get("runs") or [])}
 
 
 class NudgeIn(BaseModel):
@@ -543,9 +543,24 @@ def _snaps_meta(rid, blind):
              "has_cam": bool(r["has_cam"]) and not blind, "has_screen": bool(r["has_screen"])} for r in rows]
 
 
+def _scrub(text, name):
+    """Blind review: the candidate's own words lose their name, emails and phone numbers."""
+    t = text or ""
+    for part in {name, *(name or "").split()}:
+        if part and len(part) > 2:
+            t = re.sub(r"\b" + re.escape(part) + r"\b", "[name hidden]", t, flags=re.I)
+    t = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "[email hidden]", t)
+    return re.sub(r"\+?\d[\d -]{8,}\d", "[phone hidden]", t)
+
+
 def recruiter_view(r, blind):
     st = r["state"]
     base = learner_view(r)
+    if blind:
+        nm = st.get("name") or _name(r["learner_id"])
+        base["followups"] = [{**f, "a": _scrub(f.get("a"), nm)} for f in base["followups"]]
+        base["steps"] = _scrub(base.get("steps"), nm)
+        base["code"] = _scrub(base.get("code"), nm)
     task = technical.TASKS.get(r["task_id"])
     runs = [{k: x.get(k) for k in ("t", "type", "passed", "total", "code_lang", "values", "ms")} | {"code": x.get("code")} for x in st.get("runs") or []]
     return {**base, "invited_at": r["created_at"], "started_at": r.get("started_at"), "note": r.get("note"),

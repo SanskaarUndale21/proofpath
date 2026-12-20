@@ -6,12 +6,13 @@ import { useT } from '@/lib/i18n'
 import { Icon } from '@/components/ui'
 import './apps.css'
 
-const ICON = { start_interview: 'mic', pick_slot: 'people', answer_offer: 'star', prove: 'bolt', open_path: 'path', reapply: 'again' }
+const ICON = { start_technical: 'code', start_interview: 'mic', pick_slot: 'people', answer_offer: 'star', prove: 'bolt', open_path: 'path', reapply: 'again' }
 
 export function actionHref(a, appId) {
   if (!a) return null
   if (a.href) return a.href
   if (a.type === 'start_interview') return `/l/interview?app=${appId}`
+  if (a.type === 'start_technical') return `/l/technical?app=${appId}`
   return `/l/applications?id=${appId}`
 }
 

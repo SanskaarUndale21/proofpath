@@ -13,6 +13,7 @@ import { Ring } from '@/components/Viz'
 import { Empty, Icon, SkelCard, useUI } from '@/components/ui'
 import { Bar, ExploreTile, FocusSheet, Ledger, MODE, RecCard, TrackCard, TrackIcon, modeHref, trackName } from '@/components/Tracks'
 import '@/components/path/path.css'
+import TechInvites from '@/components/technical/TechInvites'
 
 export default function Home() {
   const t = useT()
@@ -72,6 +73,8 @@ export default function Home() {
           <Link className="btn" href={`/l/interview?app=${a.id}`}><Icon n="mic" size={18} /> {t('home.startInterview')}</Link>
         </div>
       ))}
+
+      <TechInvites />
 
       {tr && nx ? (
         <section className="nexthero levelup">
