@@ -9,7 +9,7 @@
   --bg: #0A0A0B; --s1: #111113; --s2: #18181B; --s3: #232327;
   --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
   --tx: #EDEDEF; --mut: #8B8B93; --dim: #7C7C86; --faint: #5C5C66;
-  --ac: #D97757; --ac2: #E08A6D; --acb: #D97757; --acb2: #E08A6D; --onac: #0A0A0B; --acbg: rgba(217,119,87,.14); --ring: rgba(217,119,87,.5);
+  --ac: #D97757; --ac2: #E08A6D; --acb: #D97757; --acb2: #E08A6D; --onac: #0A0A0B; --acbg: rgba(217,119,87,.14); --ring: rgba(217,119,87,.5); --acd: #D97757; --glow: rgba(217,119,87,.32);
   --mk: rgba(217,119,87,.14); --onmk: #E8A58A; --mkbg: rgba(217,119,87,.07);
   --ok: #3DDC97; --okbg: rgba(61,220,151,.10); --okmark: #3DDC97; --warn: #D4B106; --warnbg: rgba(212,177,6,.12); --mari: #D4B106; --bad: #F2555A; --badbg: rgba(242,85,90,.11); --info: #8B8B93;
   --code-bg: #0E0E10; --code-tx: #EDEDEF;
@@ -22,7 +22,7 @@
   --bg: #FFFFFF; --s1: #FAFAFA; --s2: #F4F4F5; --s3: #E4E4E7;
   --line: #EAEAEA; --line2: #D9D9DE;
   --tx: #0A0A0B; --mut: #5F5F68; --dim: #6B6B73; --faint: #A1A1AA;
-  --ac: #A94F30; --ac2: #8F4228; --acb: #A94F30; --acb2: #8F4228; --onac: #FFFFFF; --acbg: rgba(193,95,60,.09); --ring: rgba(193,95,60,.45);
+  --ac: #A94F30; --ac2: #8F4228; --acb: #A94F30; --acb2: #8F4228; --onac: #FFFFFF; --acbg: rgba(193,95,60,.09); --ring: rgba(193,95,60,.45); --acd: #C15F3C; --glow: rgba(193,95,60,.28);
   --mk: rgba(193,95,60,.09); --onmk: #A94F30; --mkbg: rgba(193,95,60,.05);
   --ok: #0B7F4F; --okbg: rgba(15,157,99,.08); --okmark: #0F9D63; --warn: #8A7300; --warnbg: rgba(212,177,6,.12); --mari: #C9A800; --bad: #D93036; --badbg: rgba(217,48,54,.08); --info: #5F5F68;
   --code-bg: #F4F4F5; --code-tx: #0A0A0B;

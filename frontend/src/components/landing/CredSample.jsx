@@ -34,7 +34,7 @@ export default function CredSample() {
       <dl className="cred-foot">
         <div><dt>{t('land.cs.code')}</dt><dd className="mono cred-code">482 913 075</dd></div>
         <div><dt>{t('land.cs.issued')}</dt><dd className="mono">01 Dec 2026</dd></div>
-        <div><dt>{t('land.cs.sig')}</dt><dd>{t('land.cs.sigv')}</dd></div>
+        <div><dt>{t('land.cs.sig')}</dt><dd className="mono">{t('land.cs.sigv')}</dd></div>
       </dl>
       <figcaption className="cred-cap">{t('land.cs.sample')}. {t('land.cs.check')}</figcaption>
     </figure>

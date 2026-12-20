@@ -28,7 +28,7 @@ function readColors() {
   const cs = getComputedStyle(document.documentElement)
   const g = (n, d) => cs.getPropertyValue(n).trim() || d
   return {
-    ac: g('--ac', '#4a3dc4'), ac2: g('--ac2', '#3f33b0'), acbg: g('--acbg', '#ebe9fb'),
+    ac: g('--ac', '#D97757'), ac2: g('--ac2', '#E08A6D'), acbg: g('--acbg', '#2A120A'),
     s1: g('--s1', '#ffffff'), line2: g('--line2', '#c7cec6'), ok: g('--ok', '#157a5a'), mut: g('--mut', '#56606a'),
   }
 }

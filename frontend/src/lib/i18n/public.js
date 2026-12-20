@@ -5,6 +5,8 @@
 const m = {
   en: {
     // landing page
+    'land.eb.fields': "Fields", 'land.eb.iv': "Interview", 'land.eb.lab': "Experiment lab", 'land.eb.fair': "Fairness", 'land.ch.iv1': "Voice or typing", 'land.ch.iv2': "Asks about your own work", 'land.ch.iv3': "English, Hindi, Kannada", 'land.ch.lab1': "Real readings", 'land.ch.lab2': "Every step logged", 'land.ch.lab3': "Works on a phone", 'land.win.iv': "interview room", 'land.win.lab': "titration bench",
+    'land.eb.deck': "Behind the credential", 'land.deckHm': "Five cards, {m}", 'land.deckHmk': "one record.", 'land.deckP': "The credential sits on top of the interview, the evidence, the growth line and the employer check. Hover or tap to spread them.", 'land.eb.jobs': "Openings", 'land.jobsHm': "See open jobs {m}", 'land.jobsHmk': "and internships.", 'land.jobsP': "Roles from employers who test before they hire. Apply with the levels you have already proven, and they see the evidence, not a keyword match.", 'land.ivTry': "Practice an interview", 'land.chip': "Credential register online", 'land.l1': "Skill, tested.", 'land.l2': "Evidence, kept.", 'land.l3': "Proof, signed.",
     'land.kicker': "Skills assay and credential registry", 'land.h1': "Skills tested on real work, with a signed record anyone can check.",
     'land.cs.title': "Skill credential", 'land.cs.reg': "Register entry", 'land.cs.holder': "Holder", 'land.cs.role': "Tested for", 'land.cs.skill': "Skill", 'land.cs.level': "Level", 'land.cs.evidence': "Evidence", 'land.cs.s1': "Troubleshooting", 'land.cs.e1': "2 tasks, 1 interview", 'land.cs.s2': "Written communication", 'land.cs.e2': "1 task, 1 review", 'land.cs.s3': "Ticketing tools", 'land.cs.e3': "1 task", 'land.cs.s4': "Customer handling", 'land.cs.e4': "Not tested yet", 'land.cs.code': "Verify code", 'land.cs.issued': "Issued", 'land.cs.sig': "Signature", 'land.cs.sigv': "Ed25519, valid", 'land.cs.check': "Check any code at /verify", 'land.cs.sample': "Sample record of a fictional person", 'land.cs.roleV': "Technical support associate", 'land.cs.holderV': "Asha K., Hubballi", 'land.cs.status': "Verified",
     'land.h1a': 'Stop reading', 'land.h1b': 'keywords.', 'land.h1c': 'Read proof.',
@@ -28,12 +30,12 @@ const m = {
     "land.hireHmk": "hire",
     "land.talentHm": "For the talent a degree {m}",
     "land.talentHmk": "does not show",
-    "land.ivHm": "An interviewer that {m}",
-    "land.ivHmk": "listens",
-    "land.labHm": "Do the {m}, not the quiz",
-    "land.labHmk": "experiment",
-    "land.fairHm": "Fair by {m}",
-    "land.fairHmk": "design",
+    "land.ivHm": "An interviewer {m}",
+    "land.ivHmk": "that listens.",
+    "land.labHm": "Do the experiment, {m}",
+    "land.labHmk": "not the quiz.",
+    "land.fairHm": "Fair {m}",
+    "land.fairHmk": "by design.",
     "land.endHm": "Shortlist on {m}",
     "land.endHmk": "tested work.",
     "land.hs.s1": "Resume",
@@ -250,6 +252,8 @@ const m = {
   },
 
   hi: {
+    'land.eb.fields': "क्षेत्र", 'land.eb.iv': "इंटरव्यू", 'land.eb.lab': "प्रयोग लैब", 'land.eb.fair': "निष्पक्षता", 'land.ch.iv1': "बोलकर या लिखकर", 'land.ch.iv2': "आपके अपने काम पर सवाल", 'land.ch.iv3': "अंग्रेज़ी, हिन्दी, कन्नड़", 'land.ch.lab1': "असली रीडिंग", 'land.ch.lab2': "हर कदम दर्ज", 'land.ch.lab3': "फ़ोन पर चलता है", 'land.win.iv': "इंटरव्यू रूम", 'land.win.lab': "टाइट्रेशन बेंच",
+    'land.eb.deck': "क्रेडेंशियल के पीछे", 'land.deckHm': "पाँच कार्ड, {m}", 'land.deckHmk': "एक रिकॉर्ड।", 'land.deckP': "क्रेडेंशियल के नीचे इंटरव्यू, सबूत, प्रगति और नियोक्ता की जाँच रखी है। फैलाने के लिए माउस ले जाएँ या टैप करें।", 'land.eb.jobs': "नौकरियाँ", 'land.jobsHm': "खुली नौकरियाँ {m}", 'land.jobsHmk': "और इंटर्नशिप देखें।", 'land.jobsP': "उन नियोक्ताओं की भूमिकाएँ जो भर्ती से पहले जाँचते हैं। अपने साबित स्तरों के साथ आवेदन करें, वे सबूत देखते हैं, कीवर्ड नहीं।", 'land.ivTry': "इंटरव्यू का अभ्यास करें", 'land.chip': "क्रेडेंशियल रजिस्टर चालू", 'land.l1': "कौशल, जाँचा हुआ।", 'land.l2': "सबूत, सहेजा हुआ।", 'land.l3': "प्रमाण, हस्ताक्षरित।",
     'land.kicker': "कौशल जाँच और क्रेडेंशियल रजिस्टर", 'land.h1': "असली काम पर जाँचे गए कौशल, और एक हस्ताक्षरित रिकॉर्ड जिसे कोई भी जाँच सकता है।",
     'land.cs.title': "कौशल क्रेडेंशियल", 'land.cs.reg': "रजिस्टर प्रविष्टि", 'land.cs.holder': "धारक", 'land.cs.role': "किस काम के लिए जाँचा", 'land.cs.skill': "कौशल", 'land.cs.level': "स्तर", 'land.cs.evidence': "सबूत", 'land.cs.s1': "समस्या सुलझाना", 'land.cs.e1': "2 काम, 1 इंटरव्यू", 'land.cs.s2': "लिखित संवाद", 'land.cs.e2': "1 काम, 1 समीक्षा", 'land.cs.s3': "टिकटिंग टूल", 'land.cs.e3': "1 काम", 'land.cs.s4': "ग्राहक से व्यवहार", 'land.cs.e4': "अभी जाँचा नहीं", 'land.cs.code': "जाँच कोड", 'land.cs.issued': "जारी", 'land.cs.sig': "हस्ताक्षर", 'land.cs.sigv': "Ed25519, मान्य", 'land.cs.check': "कोई भी कोड /verify पर जाँचें", 'land.cs.sample': "एक काल्पनिक व्यक्ति का नमूना रिकॉर्ड", 'land.cs.roleV': "तकनीकी सहायता सहयोगी", 'land.cs.holderV': "आशा के., हुबली", 'land.cs.status': "जाँचा हुआ",
     'land.h1a': 'कीवर्ड पढ़ना', 'land.h1b': 'बंद करें।', 'land.h1c': 'सबूत पढ़ें।',
@@ -486,6 +490,8 @@ const m = {
   },
 
   kn: {
+    'land.eb.fields': "ಕ್ಷೇತ್ರಗಳು", 'land.eb.iv': "ಸಂದರ್ಶನ", 'land.eb.lab': "ಪ್ರಯೋಗ ಲ್ಯಾಬ್", 'land.eb.fair': "ನ್ಯಾಯಸಮ್ಮತತೆ", 'land.ch.iv1': "ಮಾತು ಅಥವಾ ಟೈಪಿಂಗ್", 'land.ch.iv2': "ನಿಮ್ಮ ಸ್ವಂತ ಕೆಲಸದ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ", 'land.ch.iv3': "ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ, ಕನ್ನಡ", 'land.ch.lab1': "ನಿಜವಾದ ರೀಡಿಂಗ್", 'land.ch.lab2': "ಪ್ರತಿ ಹಂತ ದಾಖಲು", 'land.ch.lab3': "ಫೋನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ", 'land.win.iv': "ಸಂದರ್ಶನ ಕೊಠಡಿ", 'land.win.lab': "ಟೈಟ್ರೇಶನ್ ಬೆಂಚ್",
+    'land.eb.deck': "ಪ್ರಮಾಣಪತ್ರದ ಹಿಂದೆ", 'land.deckHm': "ಐದು ಕಾರ್ಡ್, {m}", 'land.deckHmk': "ಒಂದು ದಾಖಲೆ.", 'land.deckP': "ಪ್ರಮಾಣಪತ್ರದ ಕೆಳಗೆ ಸಂದರ್ಶನ, ಪುರಾವೆ, ಬೆಳವಣಿಗೆ ಮತ್ತು ಉದ್ಯೋಗದಾತರ ಪರಿಶೀಲನೆ ಇವೆ. ಹರಡಲು ಮೌಸ್ ತನ್ನಿ ಅಥವಾ ಟ್ಯಾಪ್ ಮಾಡಿ.", 'land.eb.jobs': "ಉದ್ಯೋಗಗಳು", 'land.jobsHm': "ತೆರೆದ ಉದ್ಯೋಗಗಳು {m}", 'land.jobsHmk': "ಮತ್ತು ಇಂಟರ್ನ್‌ಶಿಪ್ ನೋಡಿ.", 'land.jobsP': "ನೇಮಕಕ್ಕೆ ಮೊದಲು ಪರೀಕ್ಷಿಸುವ ಉದ್ಯೋಗದಾತರ ಹುದ್ದೆಗಳು. ನೀವು ಈಗಾಗಲೇ ಸಾಬೀತುಪಡಿಸಿದ ಮಟ್ಟಗಳೊಂದಿಗೆ ಅರ್ಜಿ ಹಾಕಿ, ಅವರು ಕೀವರ್ಡ್ ಅಲ್ಲ, ಪುರಾವೆ ನೋಡುತ್ತಾರೆ.", 'land.ivTry': "ಸಂದರ್ಶನ ಅಭ್ಯಾಸ ಮಾಡಿ", 'land.chip': "ಪ್ರಮಾಣಪತ್ರ ನೋಂದಣಿ ಚಾಲನೆಯಲ್ಲಿದೆ", 'land.l1': "ಕೌಶಲ, ಪರೀಕ್ಷಿತ.", 'land.l2': "ಪುರಾವೆ, ಸಂಗ್ರಹಿತ.", 'land.l3': "ಪ್ರಮಾಣ, ಸಹಿ ಸಹಿತ.",
     'land.kicker': "ಕೌಶಲ ಪರೀಕ್ಷೆ ಮತ್ತು ಪ್ರಮಾಣಪತ್ರ ನೋಂದಣಿ", 'land.h1': "ನಿಜವಾದ ಕೆಲಸದ ಮೇಲೆ ಪರೀಕ್ಷಿಸಿದ ಕೌಶಲಗಳು, ಯಾರು ಬೇಕಾದರೂ ಪರಿಶೀಲಿಸಬಹುದಾದ ಸಹಿ ಇರುವ ದಾಖಲೆ.",
     'land.cs.title': "ಕೌಶಲ ಪ್ರಮಾಣಪತ್ರ", 'land.cs.reg': "ನೋಂದಣಿ ದಾಖಲೆ", 'land.cs.holder': "ಹೊಂದಿರುವವರು", 'land.cs.role': "ಯಾವ ಕೆಲಸಕ್ಕೆ ಪರೀಕ್ಷೆ", 'land.cs.skill': "ಕೌಶಲ", 'land.cs.level': "ಮಟ್ಟ", 'land.cs.evidence': "ಪುರಾವೆ", 'land.cs.s1': "ಸಮಸ್ಯೆ ಪರಿಹಾರ", 'land.cs.e1': "2 ಕೆಲಸ, 1 ಸಂದರ್ಶನ", 'land.cs.s2': "ಬರವಣಿಗೆ ಸಂವಹನ", 'land.cs.e2': "1 ಕೆಲಸ, 1 ಪರಿಶೀಲನೆ", 'land.cs.s3': "ಟಿಕೆಟಿಂಗ್ ಉಪಕರಣಗಳು", 'land.cs.e3': "1 ಕೆಲಸ", 'land.cs.s4': "ಗ್ರಾಹಕ ನಿರ್ವಹಣೆ", 'land.cs.e4': "ಇನ್ನೂ ಪರೀಕ್ಷಿಸಿಲ್ಲ", 'land.cs.code': "ಪರಿಶೀಲನಾ ಕೋಡ್", 'land.cs.issued': "ನೀಡಿದ ದಿನಾಂಕ", 'land.cs.sig': "ಸಹಿ", 'land.cs.sigv': "Ed25519, ಮಾನ್ಯ", 'land.cs.check': "ಯಾವುದೇ ಕೋಡ್ ಅನ್ನು /verify ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ", 'land.cs.sample': "ಕಾಲ್ಪನಿಕ ವ್ಯಕ್ತಿಯ ಮಾದರಿ ದಾಖಲೆ", 'land.cs.roleV': "ತಾಂತ್ರಿಕ ಸಹಾಯ ಸಹವರ್ತಿ", 'land.cs.holderV': "ಆಶಾ ಕೆ., ಹುಬ್ಬಳ್ಳಿ", 'land.cs.status': "ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
     'land.h1a': 'ಕೀವರ್ಡ್ ಓದುವುದು', 'land.h1b': 'ನಿಲ್ಲಿಸಿ.', 'land.h1c': 'ಪುರಾವೆ ಓದಿ.',

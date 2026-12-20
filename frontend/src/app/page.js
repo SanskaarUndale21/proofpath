@@ -1,21 +1,20 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
+import CardDeck from '@/components/CardDeck'
 import CredSample from '@/components/landing/CredSample'
-import HowItWorks from '@/components/HowItWorks'
+import Fluid from '@/components/landing/Fluid'
+import { Icon } from '@/components/ui'
 import { InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
-import HireScroll from '@/components/landing/HireScroll'
-import FieldOrbit from '@/components/landing/FieldOrbit'
 import LandingFX, { MarkText } from '@/components/landing/LandingFX'
 
 export default function Landing() {
   const t = useT()
   const { user: who } = useAuth()
-  const [s, setS] = useState(null), [ready, setReady] = useState(false)
-  useEffect(() => { setReady(true); api.stats().then(setS).catch(() => {}) }, [])
+  const [ready, setReady] = useState(false)
+  useEffect(() => { setReady(true) }, [])
   const user = ready ? who : null   // server render has no login: match it on first paint, then show the user's links
   const learnHref = user?.role === 'learner' ? '/l' : '/login?as=learner'
   const hireHref = user?.role === 'recruiter' ? '/r' : '/login?as=recruiter'
@@ -25,81 +24,93 @@ export default function Landing() {
     <div className="lp">
       <LandingFX />
       <section className="lp-hero">
+        <Fluid />
         <div className="lp-hero-l">
-          <p className="kicker">{t('land.kicker')}</p>
-          <h1 className="lp-h">{t('land.h1')}</h1>
+          <p className="lp-chip"><i aria-hidden="true" />{t('land.chip')}</p>
+          <h1 className="lp-h">
+            <span>{t('land.l1')}</span>
+            <span className="m">{t('land.l2')}</span>
+            <span className="a">{t('land.l3')}</span>
+          </h1>
+          <div className="lp-rule" aria-hidden="true" />
           <p className="lp-sub">{t('land.sub')}</p>
           <div className="lp-cta">
-            <Link className="btn" href={hireHref}>{t('imRecruiter')}</Link>
-            <Link className="btn ghost" href={learnHref}>{t('imLearner')}</Link>
+            <Link className="btn lp-go" href={hireHref}>{t('imRecruiter')} <Icon n="arrow" size={16} /></Link>
+            <Link className="btn lp-white" href={learnHref}>{t('imLearner')}</Link>
+            <Link className="lp-textlink" href={home || '/verify'}>{home ? t('dashboard') : t('verifyCred')}</Link>
           </div>
-          <p className="lp-links">
-            {home ? <Link href={home}>{t('dashboard')}</Link> : <Link href="/login?as=recruiter">{t('tryDemo')}</Link>}
-            <Link href="/verify">{t('verifyCred')}</Link>
-          </p>
         </div>
-        <CredSample />
+        <div className="lp-credwrap"><CredSample /></div>
       </section>
 
-      <div className="lp-sec">
-        <HireScroll note={s && t('land.demoNote', { a: s.learners, b: s.credentials, c: s.items })} />
-      </div>
-
-      <section className="lp-sec">
-        <div className="lp-head">
-        <h2 className="lp-h2"><MarkText text={t('land.talentHm')} mark={t('land.talentHmk')} /></h2>
-        <p className="lp-intro">{t('land.talentIntro')}</p>
+      <section className="lp-sec lp-deck">
+        <div className="lp-head center">
+          <p className="lp-eb">{t('land.eb.deck')}</p>
+          <h2 className="lp-h2"><MarkText text={t('land.deckHm')} mark={t('land.deckHmk')} /></h2>
+          <p className="lp-intro">{t('land.deckP')}</p>
         </div>
-        <FieldOrbit user={user} />
-        <div className="lp-cta left"><Link className="btn" href={learnHref}>{t('land.proveSkill')}</Link></div>
+        <div className="deckwrap"><CardDeck /></div>
       </section>
 
-      <section className="lp-sec">
-        <HowItWorks />
+      <section className="lp-sec lp-bento">
+        <article className="lp-box">
+          <p className="lp-eb">{t('land.forLearners')}</p>
+          <h2 className="lp-h3">{t('land.phoneH')}</h2>
+          <p className="lp-boxp">{t('land.phoneP')}</p>
+          <Link className="btn" href={learnHref}>{t('imLearner')} <Icon n="arrow" size={16} /></Link>
+        </article>
+        <article className="lp-box">
+          <p className="lp-eb">{t('land.forRecruiters')}</p>
+          <h2 className="lp-h3">{t('land.searchH')}</h2>
+          <p className="lp-boxp">{t('land.searchP')}</p>
+          <Link className="btn lp-white" href={hireHref}>{t('imRecruiter')} <Icon n="arrow" size={16} /></Link>
+        </article>
       </section>
 
-      <section className="grid2 lp-sec">
-        <div className="card">
-          <div className="kicker">{t('land.forLearners')}</div>
-          <h2>{t('land.phoneH')}</h2>
-          <p className="muted">{t('land.phoneP')}</p>
-          <Link className="btn block" href={learnHref}>{t('imLearner')}</Link>
-        </div>
-        <div className="card">
-          <div className="kicker">{t('land.forRecruiters')}</div>
-          <h2>{t('land.searchH')}</h2>
-          <p className="muted">{t('land.searchP')}</p>
-          <Link className="btn ghost block" href={hireHref}>{t('imRecruiter')}</Link>
-        </div>
-      </section>
-
-      <section className="lp-sec lp-two">
-        <div>
-          <h2 className="lp-h2 sm"><MarkText text={t('land.ivHm')} mark={t('land.ivHmk')} /></h2>
+      <section className="lp-sec lp-feat">
+        <div className="lp-feat-t">
+          <p className="lp-eb">{t('land.eb.iv')}</p>
+          <h2 className="lp-h2"><MarkText text={t('land.ivHm')} mark={t('land.ivHmk')} /></h2>
           <p className="lp-intro">{t('land.ivP')}</p>
-          <InterviewDemo />
-          <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/feed">{t('land.seeJobs')}</Link></p>
+          <ul className="lp-chips"><li>{t('land.ch.iv1')}</li><li>{t('land.ch.iv2')}</li><li>{t('land.ch.iv3')}</li></ul>
+          <Link className="btn ghost" href={learnHref}>{t('land.ivTry')} <Icon n="arrow" size={16} /></Link>
         </div>
-        <div>
-          <h2 className="lp-h2 sm"><MarkText text={t('land.labHm')} mark={t('land.labHmk')} /></h2>
-          <p className="lp-intro">{t('land.labP')}</p>
-          <TitrationDemo />
-          <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/l/canvas">{t('land.openCanvas')}</Link></p>
-        </div>
+        <div className="lp-win"><div className="lp-win-bar" aria-hidden="true"><i /><i /><i /><span>{t('land.win.iv')}</span></div><InterviewDemo /></div>
       </section>
 
-      <section className="lp-sec lp-fair lp-head">
-        <h2 className="lp-h2 sm"><MarkText text={t('land.fairHm')} mark={t('land.fairHmk')} /></h2>
-        <p>
-          {t('land.fairP')} <Link href="/fairness">{t('land.fairLink')}</Link>
-        </p>
+      <section className="lp-sec lp-jobs lp-box">
+        <div>
+          <p className="lp-eb">{t('land.eb.jobs')}</p>
+          <h2 className="lp-h2"><MarkText text={t('land.jobsHm')} mark={t('land.jobsHmk')} /></h2>
+          <p className="lp-boxp">{t('land.jobsP')}</p>
+        </div>
+        <Link className="btn lp-go" href="/feed">{t('land.seeJobs')} <Icon n="arrow" size={16} /></Link>
+      </section>
+
+      <section className="lp-sec lp-feat flip">
+        <div className="lp-feat-t">
+          <p className="lp-eb">{t('land.eb.lab')}</p>
+          <h2 className="lp-h2"><MarkText text={t('land.labHm')} mark={t('land.labHmk')} /></h2>
+          <p className="lp-intro">{t('land.labP')}</p>
+          <ul className="lp-chips"><li>{t('land.ch.lab1')}</li><li>{t('land.ch.lab2')}</li><li>{t('land.ch.lab3')}</li></ul>
+          <Link className="btn ghost" href="/l/canvas">{t('land.openCanvas')} <Icon n="arrow" size={16} /></Link>
+        </div>
+        <div className="lp-win"><div className="lp-win-bar" aria-hidden="true"><i /><i /><i /><span>{t('land.win.lab')}</span></div><TitrationDemo /></div>
+      </section>
+
+      <section className="lp-sec lp-box lp-fair">
+        <p className="lp-eb">{t('land.eb.fair')}</p>
+        <h2 className="lp-h2"><MarkText text={t('land.fairHm')} mark={t('land.fairHmk')} /></h2>
+        <p>{t('land.fairP')} <Link href="/fairness">{t('land.fairLink')}</Link></p>
       </section>
 
       <section className="lp-end">
-        <h2 className="lp-h lp-h-end"><span><MarkText text={t('land.endHm')} mark={t('land.endHmk')} /></span></h2>
+        <p className="lp-chip"><i aria-hidden="true" />{t('land.chip')}</p>
+        <h2 className="lp-h lp-h-end"><MarkText text={t('land.endHm')} mark={t('land.endHmk')} /></h2>
         <div className="lp-cta">
-          <Link className="btn" href={hireHref}>{t('imRecruiter')}</Link>
-          <Link className="btn ghost" href={learnHref}>{t('imLearner')}</Link>
+          <Link className="btn lp-go" href={hireHref}>{t('imRecruiter')} <Icon n="arrow" size={16} /></Link>
+          <Link className="btn lp-white" href={learnHref}>{t('imLearner')}</Link>
+          <Link className="lp-textlink" href="/verify">{t('verifyCred')}</Link>
         </div>
       </section>
 
