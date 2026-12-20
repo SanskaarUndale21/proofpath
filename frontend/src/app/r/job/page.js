@@ -1,13 +1,14 @@
 'use client'
-// Job workspace: /r/job?id=&tab=pipeline|list|compare|insights|settings
-// One place per job: the board (drag or "Move to"), the full applicant list with filters, compare, insights and the
-// job's settings. Every card opens the applicant; every move goes through the state machine on the server.
+// Job workspace: /r/job?id=&tab=people|board|compare|settings (&b=new|shortlisted|interview|offer|hired|not_selected)
+// Opens on the plain applicant list (groups in plain words, best proof first, one click "Move to", bulk select). The
+// board, the filtered table (tab=list) and insights (tab=insights) stay one click or one link away. Every move goes
+// through the state machine on the server.
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useT } from '@/lib/i18n'
 import { Empty, Icon, SkelCard } from '@/components/ui'
-import { ErrorState, PageHead, StatTile, SubTabs, useLoad } from '@/components/recruit/kit'
+import { ErrorState, PageHead, SubTabs, useLoad } from '@/components/recruit/kit'
 import { useHireMe } from '@/lib/api_hire'
 import { jobsApi } from '@/lib/api_jobs'
 import { JobStatus, placeText } from '@/components/recruit/jobs/JobCard'
@@ -18,10 +19,12 @@ import BulkBar from '@/components/recruit/pipeline/BulkBar'
 import { useMove } from '@/components/recruit/pipeline/MoveMenu'
 import CompareView from '@/components/recruit/compare/CompareView'
 import JobInsights from '@/components/recruit/insights/JobInsights'
+import ApplicantList from '@/components/recruit/simple/ApplicantList'
+import { bucketOf, BUCKET_KEYS } from '@/components/recruit/simple/plain'
 import '@/components/recruit/pipeline/pipeline.css'
 import '@/components/recruit/jobs/jobs.css'
 
-const TABS = ['pipeline', 'list', 'compare', 'insights', 'settings']
+const TABS = ['people', 'pipeline', 'list', 'compare', 'insights', 'settings']
 
 function Settings({ job, can }) {
   const t = useT()
@@ -74,9 +77,10 @@ function Workspace() {
   const t = useT()
   const sp = useSearchParams(), router = useRouter(), path = usePathname()
   const id = sp.get('id')
-  const tab = TABS.includes(sp.get('tab')) ? sp.get('tab') : 'pipeline'
+  const tab = TABS.includes(sp.get('tab')) ? sp.get('tab') : 'people'
   const sort = sp.get('sort') || 'proof'
   const focus = sp.get('stage') || ''
+  const bucket = BUCKET_KEYS.includes(sp.get('b')) ? sp.get('b') : focus ? bucketOf(focus) : 'new'
   const me = useHireMe(true)
   const can = me ? !!me.can?.move : false
   const [stamp, setStamp] = useState(0)
@@ -105,40 +109,35 @@ function Workspace() {
   const j = job.data
   if (!j) return <div className="rx-wide"><SkelCard /><SkelCard /><SkelCard /></div>
   const ro = j.status !== 'open'
-  const st = j.stats || {}
   const ids = (sp.get('ids') || '').split(',').filter(Boolean)
-  const tabs = [['pipeline', t('rj.tab.pipeline')], ['list', t('rj.tab.list'), j.applicants], ['compare', t('rj.tab.compare'), ids.length || null],
-    ['insights', t('rj.tab.insights')], ['settings', t('rj.tab.settings')]]
+  const tabs = [['people', t('rs.jt.people'), j.applicants], ['pipeline', t('rs.jt.board')],
+    ...(tab === 'list' ? [['list', t('rj.tab.list')]] : []), ...(ids.length || tab === 'compare' ? [['compare', t('rj.tab.compare'), ids.length || null]] : []),
+    ...(tab === 'insights' ? [['insights', t('rj.tab.insights')]] : []), ['settings', t('rs.jt.details')]]
+  const meta = [t('rs.jw.apps', { n: j.applicants }), placeText(t, j), j.deadline && t(j.deadline_passed ? 'rj.job.deadlinePast' : 'rj.job.deadline', { d: t.date(j.deadline) })].filter(Boolean)
 
   return (
     <div className="rx-wide">
       <Link href="/r/jobs" className="pj-back"><Icon n="back" size={16} /> {t('rj.jobs')}</Link>
       <PageHead
         title={<span className="pj-titlerow">{j.title} <JobStatus status={j.status} /></span>}
-        sub={<>
-          <span className="pj-needs" style={{ display: 'block' }}>{t('rj.ws.needs')} {j.skills.map((s, i) => <span key={s.skill_id}>{i > 0 && ', '}<b>{s.name} {s.min_level}+</b>{s.must && <span className="m">{t('rj.ws.mustMark')}</span>}</span>)}</span>
-          <span className="pj-needs" style={{ display: 'block' }}>{[t('rj.kind.' + j.kind), placeText(t, j),
-            j.deadline && t(j.deadline_passed ? 'rj.job.deadlinePast' : 'rj.job.deadline', { d: t.date(j.deadline) }), t('rj.ws.openings', { n: j.openings })].filter(Boolean).join('. ')}</span>
-        </>}
+        sub={meta.join(' · ')}
         actions={<>
-          {can && <Link className="btn ghost" href={`/r/jobs/edit?id=${j.id}`}><Icon n="list" size={16} /> {t('rj.job.edit')}</Link>}
-          {j.status === 'open' && <button className="btn ghost" onClick={() => acts.copy(j)}><Icon n="share" size={16} /> {t('rj.ws.share')}</button>}
-          {can && j.status === 'open' && <button className="btn ghost" onClick={() => acts.close(j)}><Icon n="lock" size={16} /> {t('rj.job.close')}</button>}
-          {can && j.status === 'closed' && <button className="btn" onClick={() => acts.reopen(j)}><Icon n="again" size={16} /> {t('rj.job.reopen')}</button>}
+          {j.status === 'open' && <button className="btn" onClick={() => acts.copy(j)}><Icon n="share" size={16} /> {t('rj.ws.share')}</button>}
           {can && j.status === 'draft' && <button className="btn" onClick={() => acts.publish(j)}><Icon n="send" size={16} /> {t('rj.job.publish')}</button>}
-          {can && <button className="btn ghost" onClick={() => acts.menu(j)} aria-label={t('rj.job.menuShort')}>...</button>}
+          {can && j.status === 'closed' && <button className="btn" onClick={() => acts.reopen(j)}><Icon n="again" size={16} /> {t('rj.job.reopen')}</button>}
+          {can && <Link className="btn ghost" href={`/r/jobs/edit?id=${j.id}`}><Icon n="list" size={16} /> {t('rj.job.edit')}</Link>}
+          {can && <button className="btn ghost" onClick={() => acts.menu(j)} aria-label={t('rj.job.menuShort')} title={t('rj.job.menuShort')}>{t('rs.more')}</button>}
         </>} />
-      <div className="pj-head-stats">
-        <StatTile label={t('rj.st.applicants')} value={st.applicants ?? 0} href={`/r/job?id=${j.id}&tab=list`} />
-        <StatTile label={t('rj.st.inReview')} value={st.in_review ?? 0} sub={t('rj.st.inReviewSub')} />
-        <StatTile label={t('rj.st.shortlisted')} value={st.shortlisted ?? 0} />
-        <StatTile label={t('rj.st.offers')} value={st.offers ?? 0} sub={st.hired ? t('rj.st.hired', { n: st.hired }) : null} />
-        <StatTile label={t('rj.st.median')} value={st.median_days ?? '-'} sub={st.waiting ? t('rj.st.waiting', { n: st.waiting }) : t('rj.st.days')} tone={st.waiting ? 'bad' : undefined} />
-      </div>
       {j.status === 'closed' && <div className="pj-ro" role="status"><Icon n="lock" size={16} />
         <span>{t('rj.ws.closed', { d: t.date(j.closed_at), r: j.close_reason ? t('rj.close.r.' + j.close_reason) : '' })}</span></div>}
       {j.status === 'draft' && <div className="pj-ro" role="status"><Icon n="list" size={16} /><span>{t('rj.ws.draft')}</span></div>}
-      <SubTabs tabs={tabs} value={tab} onChange={k => setQ({ tab: k === 'pipeline' ? '' : k })} />
+      <SubTabs tabs={tabs} value={tab} onChange={k => setQ({ tab: k === 'people' ? '' : k })} />
+
+      {tab === 'people' && (j.applicants === 0
+        ? <Empty title={t('rj.ws.noApps')} body={j.status === 'open' ? t('rj.ws.noAppsBody') : t('rj.ws.noAppsDraft')}
+          action={j.status === 'open' && <span className="row" style={{ justifyContent: 'center' }}><button className="btn" onClick={() => acts.copy(j)}><Icon n="share" size={16} /> {t('rj.ws.share')}</button><FindTalentLink job={j} /></span>} />
+        : <ApplicantList jobId={j.id} bucket={bucket} setBucket={k => setQ({ b: k === 'new' ? '' : k, stage: '' })} selected={new Set(sel.keys())}
+          onSelect={one} onSelectMany={many} mover={mover} stamp={stamp} readOnly={ro} />)}
 
       {tab === 'pipeline' && <>
         {j.applicants === 0 ? <Empty title={t('rj.ws.noApps')} body={j.status === 'open' ? t('rj.ws.noAppsBody') : t('rj.ws.noAppsDraft')}
@@ -176,7 +175,7 @@ function Workspace() {
 
       {tab === 'settings' && <Settings job={j} can={can} />}
 
-      {(tab === 'pipeline' || tab === 'list') && <BulkBar apps={[...sel.values()]} jobId={j.id} readOnly={ro} onClear={clear} onDone={refreshAll}
+      {(tab === 'people' || tab === 'pipeline' || tab === 'list') && <BulkBar apps={[...sel.values()]} jobId={j.id} readOnly={ro} onClear={clear} onDone={refreshAll}
         onCompare={cids => { clear(); setQ({ tab: 'compare', ids: cids.join(',') }) }} />}
       {mover.ui}
       {acts.ui}

@@ -19,6 +19,7 @@ export const jobsApi = {
   reopen: (id, b) => req('POST', `/hire/jobs/${id}/reopen`, b || {}),          // {deadline?}
   duplicate: id => req('POST', `/hire/jobs/${id}/duplicate`),
   impact: b => req('POST', '/hire/jobs/preview-impact', b),                    // {skills, role_id, proxies} -> aggregates
+  suggest: b => req('POST', '/hire/jobs/suggest', b),                          // {title, description} -> {role_id, role_title, skills, found}
   board: (id, sort) => req('GET', `/hire/jobs/${id}/board` + qs({ sort })),    // {job, columns, flips, total, read_only}
   apps: (id, f) => req('GET', `/hire/jobs/${id}/apps` + qs(f)),                // {items, total}
   allBoard: f => req('GET', '/hire/board' + qs(f)),                            // cross-job board

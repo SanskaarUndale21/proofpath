@@ -1,6 +1,9 @@
 'use client'
-// Job builder: 5 steps (Basics, Skills, Screening rules, Proof, Review). Desktop: stepper on the left, live preview of the
-// feed post on the right. Phone: one step per screen with a sticky Next. A new job or a draft is saved on every step;
+// Job builder: 3 steps (Basics, Skills needed, Review and publish). Basics takes a title and an optional pasted job
+// description; skills are suggested from them (POST /api/hire/jobs/suggest), which also picks the role template.
+// Screening rules, score weights and proof settings have sensible defaults and sit under "More settings" on Review.
+// Desktop: stepper on the left, live preview of the feed post on the right. Phone: one step per screen with a sticky
+// Next. A new job or a draft is saved on every step;
 // an open job is saved once, on Review, and if people already applied a change to skills, levels, must-haves or
 // weights needs a reason (everyone is screened again and the change is logged).
 // Props: { job } (null for a new job; the GET /api/hire/jobs/{id} shape when editing)
@@ -18,7 +21,8 @@ import { JobStatus, placeText } from './JobCard'
 import '../pipeline/pipeline.css'
 import './jobs.css'
 
-const STEPS = ['basics', 'skills', 'rules', 'proof', 'review']
+const STEPS = ['basics', 'skills', 'review']
+const LAST = STEPS.length - 1
 const WKEYS = ['skills', 'projects', 'certificates', 'interview']
 const DEF_W = { skills: 50, projects: 25, certificates: 10, interview: 15 }
 const LANGS = ['en', 'hi', 'kn']
@@ -74,7 +78,7 @@ export default function Builder({ job }) {
   const [step, setStep] = useState(0)
   useEffect(() => {   // ?step=N survives a reload (read after mount so the server render matches)
     const s = Number(new URLSearchParams(window.location.search).get('step'))
-    if (s >= 1 && s <= 5) setStep(s - 1)
+    if (s >= 1 && s <= STEPS.length) setStep(s - 1)
   }, [])
   const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [saved, setSaved] = useState(job ? job.updated_at || '' : '')
   const [changeReason, setChangeReason] = useState('')
@@ -108,11 +112,30 @@ export default function Builder({ job }) {
     set({ role_id: rid, skills: r ? r.required_skills.map(s => ({ skill_id: s.skill_id, min_level: s.min_level, weight: 3, must: false })) : [] })
   }
 
+  // suggested role and skills from the title and the pasted description. force: replace skills already picked.
+  const [sug, setSug] = useState(null), [sugBusy, setSugBusy] = useState(false), [moreOpen, setMoreOpen] = useState(false)
+  function openMore() { setMoreOpen(true); setTimeout(() => document.getElementById('pj-more')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50) }
+  async function suggest(force) {
+    if (!f.title.trim() && !f.description.trim()) return
+    if (live && applicants > 0 && !force) return
+    setSugBusy(true)
+    try {
+      const r = await jobsApi.suggest({ title: f.title, description: f.description })
+      setSug(r)
+      const n = { ...f }
+      if (!(live && applicants > 0)) n.role_id = r.role_id
+      if (force || !f.skills.length) n.skills = r.skills.map(s => ({ skill_id: s.skill_id, min_level: s.min_level, weight: 3, must: false }))
+      setF(n)
+      return n
+    } catch (e) { setErr(e.message) } finally { setSugBusy(false) }
+  }
+
   // validation, per step
   const sum = WKEYS.reduce((a, k) => a + (Number(f.weights[k]) || 0), 0)
   const problems = useMemo(() => {
-    const p = [[], [], [], [], []]
-    if (!f.role_id) p[0].push(t('rj.v.role'))
+    const p = [[], [], []]   // basics, skills, review (rules and proof settings live on review)
+    if (!f.role_id && !f.title.trim()) p[0].push(t('rs.p.vTitle'))
+    else if (!f.role_id) p[2].push(t('rj.v.role'))
     if (!(Number(f.openings) >= 1 && Number(f.openings) <= 500)) p[0].push(t('rj.v.openings'))
     if (f.deadline && f.deadline < today() && status !== 'closed') p[0].push(t('rj.v.deadline'))
     if (!f.skills.length) p[1].push(t('rj.v.skills'))
@@ -125,14 +148,15 @@ export default function Builder({ job }) {
       if (!(k.q || '').trim()) p[2].push(t('rj.v.koText'))
       else if (k.type === 'date' && !k.must) p[2].push(t('rj.v.koDate'))
     }
-    if (!f.proof.langs?.length) p[3].push(t('rj.v.langs'))
+    if (!f.proof.langs?.length) p[2].push(t('rj.v.langs'))
     return p
   }, [f, sum, t, status])
   const allProblems = problems.flat()
   const critChanged = orig.current != null && criteria(f) !== orig.current
   const needReason = live && applicants > 0 && critChanged
 
-  async function save({ publish } = {}) {
+  async function save({ publish } = {}, form = f) {
+    const f = form
     setBusy(true); setErr('')
     try {
       let r
@@ -161,8 +185,10 @@ export default function Builder({ job }) {
   }
   async function next() {
     if (problems[step].length) { setErr(problems[step][0]); return }
-    if (!live && f.role_id) { try { await save() } catch { return } }
-    go(Math.min(4, step + 1))
+    let cur = f
+    if (step === 0 && (!f.role_id || !f.skills.length) && (f.title.trim() || f.description.trim())) cur = (await suggest(false)) || f
+    if (!live && cur.role_id) { try { await save({}, cur) } catch { return } }
+    go(Math.min(LAST, step + 1))
   }
   async function publish() {
     try { const r = await save({ publish: true }); toast(t('rj.b.publishedToast')); router.push(`/r/job?id=${r.id}`) } catch { /* shown */ }
@@ -188,24 +214,17 @@ export default function Builder({ job }) {
   const panes = [
     // 1 basics
     <div key="b">
-      <h2>{t('rj.step.basics')}</h2><p className="muted">{t('rj.b.basicsSub')}</p>
+      <h2>{t('rs.p.basics')}</h2><p className="muted">{t('rs.p.basicsSub')}</p>
+      <div className="pj-field">
+        <label className="lbl" htmlFor="pj-title">{t('rs.p.title')}</label>
+        <input id="pj-title" value={f.title} maxLength={140} onChange={e => set({ title: e.target.value })} onBlur={() => !f.skills.length && suggest(false)}
+          placeholder={t('rs.p.titlePh')} />
+      </div>
       <div className="cap">{t('rj.b.kind')}</div>
       <div className="pj-opts" role="radiogroup" aria-label={t('rj.b.kind')}>
         {['job', 'internship'].map(k => <button key={k} type="button" role="radio" aria-checked={f.kind === k} className={'pj-opt' + (f.kind === k ? ' on' : '')} onClick={() => set({ kind: k })}>{t('rj.kind.' + k)}</button>)}
       </div>
       <div className="pj-grid2">
-        <div className="pj-field">
-          <label className="lbl" htmlFor="pj-role">{t('rj.b.role')}</label>
-          <select id="pj-role" value={f.role_id} onChange={e => pickRole(e.target.value)} disabled={live && applicants > 0}>
-            <option value="">{t('rj.b.rolePick')}</option>
-            {roles.map(r => <option key={r.role_id} value={r.role_id}>{r.title}</option>)}
-          </select>
-          {live && applicants > 0 && <div className="note">{t('rj.b.roleLocked')}</div>}
-        </div>
-        <div className="pj-field">
-          <label className="lbl" htmlFor="pj-title">{t('rj.b.title')}</label>
-          <input id="pj-title" value={f.title} maxLength={140} onChange={e => set({ title: e.target.value })} placeholder={role?.title || t('rj.b.titlePh')} />
-        </div>
         <div className="pj-field">
           <label className="lbl" htmlFor="pj-loc">{t('rj.b.location')}</label>
           <input id="pj-loc" value={f.location} maxLength={80} onChange={e => set({ location: e.target.value })} placeholder={t('rj.b.locationPh')} />
@@ -232,16 +251,20 @@ export default function Builder({ job }) {
         </div>
       </div>
       <div className="spread" style={{ marginTop: 10 }}>
-        <label className="lbl" htmlFor="pj-desc" style={{ margin: 0 }}>{t('rj.b.desc')}</label>
-        {role?.jd_text && <button type="button" className="btn ghost sm" onClick={() => set({ description: role.jd_text })}>{t('rj.b.fill')}</button>}
+        <label className="lbl" htmlFor="pj-desc" style={{ margin: 0 }}>{t('rs.p.desc')}</label>
+        {role?.jd_text && !f.description && <button type="button" className="btn ghost sm" onClick={() => set({ description: role.jd_text })}>{t('rj.b.fill')}</button>}
       </div>
-      <textarea id="pj-desc" style={{ minHeight: 120, marginTop: 6 }} value={f.description} maxLength={4000} onChange={e => set({ description: e.target.value })} placeholder={t('rj.b.descPh')} />
+      <textarea id="pj-desc" style={{ minHeight: 120, marginTop: 6 }} value={f.description} maxLength={4000} onChange={e => set({ description: e.target.value })} placeholder={t('rs.p.descPh')} />
+      {f.description.trim().length > 20 && <button type="button" className="btn ghost sm" style={{ marginTop: 6 }} disabled={sugBusy} onClick={() => suggest(true)}>
+        <Icon n="sparkles" size={15} /> {t('rs.p.fillSkills')}</button>}
     </div>,
 
     // 2 skills
     <div key="s">
-      <h2>{t('rj.step.skills')}</h2><p className="muted">{t('rj.b.skillsSub')}</p>
-      {!f.role_id && <p className="pj-err">{t('rj.v.role')}</p>}
+      <h2>{t('rs.p.skills')}</h2><p className="muted">{t('rs.p.skillsSub')}</p>
+      {sug && <p className="pj-rule"><Icon n="sparkles" size={16} /><span>{sug.found.length ? t('rs.p.found', { s: sug.found.slice(0, 6).join(', ') }) : t('rs.p.fromRole', { r: sug.role_title })}</span></p>}
+      {!f.skills.length && <div className="row" style={{ gap: 8, margin: '6px 0 10px' }}>
+        <button type="button" className="btn" disabled={sugBusy || (!f.title.trim() && !f.description.trim())} onClick={() => suggest(true)}><Icon n="sparkles" size={15} /> {t('rs.p.suggest')}</button></div>}
       {f.skills.map((s, i) => <SkillRow key={s.skill_id} s={s} name={nameOf(s.skill_id)}
         onChange={p => set({ skills: f.skills.map((x, j) => (j === i ? { ...x, ...p } : x)) })}
         onRemove={() => set({ skills: f.skills.filter((_, j) => j !== i) })} />)}
@@ -249,11 +272,19 @@ export default function Builder({ job }) {
       {f.skills.length > 0 && <ShareBar rows={f.skills} nameOf={nameOf} />}
       <div className="pj-rule"><Icon n="shield" size={16} /><span>{t('rj.b.mustRule')}</span></div>
       {needReason && <div className="pj-rule"><Icon n="alert" size={16} /><span>{t('rj.b.critWarn', { n: applicants })}</span></div>}
+      <div className="pj-field" style={{ marginTop: 14 }}>
+        <label className="lbl" htmlFor="pj-role">{t('rs.p.role')}</label>
+        <select id="pj-role" value={f.role_id} onChange={e => pickRole(e.target.value)} disabled={live && applicants > 0}>
+          <option value="">{t('rj.b.rolePick')}</option>
+          {roles.map(r => <option key={r.role_id} value={r.role_id}>{r.title}</option>)}
+        </select>
+        <div className="note">{live && applicants > 0 ? t('rj.b.roleLocked') : t('rs.p.roleNote')}</div>
+      </div>
     </div>,
 
-    // 3 rules
+    // more settings, shown inside Review: screening rules
     <div key="r">
-      <h2>{t('rj.step.rules')}</h2><p className="muted">{t('rj.b.rulesSub')}</p>
+      <h3>{t('rj.step.rules')}</h3><p className="muted">{t('rj.b.rulesSub')}</p>
       <section className="pj-sec">
         <h3>{t('rj.ko.title')}</h3><p className="muted">{t('rj.ko.sub')}</p>
         {KO_PRESETS.map(p => {
@@ -308,9 +339,9 @@ export default function Builder({ job }) {
       </section>
     </div>,
 
-    // 4 proof
+    // more settings, shown inside Review: proof
     <div key="p">
-      <h2>{t('rj.step.proof')}</h2><p className="muted">{t('rj.b.proofSub')}</p>
+      <h3>{t('rj.step.proof')}</h3><p className="muted">{t('rj.b.proofSub')}</p>
       <section className="pj-sec">
         <h3>{t('rj.pf.ai')}</h3><p className="muted">{t('rj.pf.aiSub')}</p>
         <div className="pj-opts">
@@ -342,9 +373,9 @@ export default function Builder({ job }) {
       </section>
     </div>,
 
-    // 5 review
+    // 3 review
     <div key="v">
-      <h2>{t('rj.step.review')}</h2><p className="muted">{live ? t('rj.b.reviewSubLive') : t('rj.b.reviewSub')}</p>
+      <h2>{t('rs.p.review')}</h2><p className="muted">{live ? t('rj.b.reviewSubLive') : t('rj.b.reviewSub')}</p>
       {allProblems.length > 0 && <div className="pj-miss" role="alert"><b>{t('rj.b.missing')}</b><ul>{allProblems.map((p, i) => <li key={i}>{p}</li>)}</ul></div>}
       <div className="pj-review">
         <div className="card"><h3>{t('rj.step.basics')}<button type="button" className="btn ghost sm" onClick={() => go(0)}>{t('rj.b.change')}</button></h3>
@@ -359,14 +390,14 @@ export default function Builder({ job }) {
         <div className="card"><h3>{t('rj.step.skills')}<button type="button" className="btn ghost sm" onClick={() => go(1)}>{t('rj.b.change')}</button></h3>
           {f.skills.length ? <ShareBar rows={f.skills} nameOf={nameOf} /> : <p className="muted">-</p>}
           <p className="muted" style={{ fontSize: 13.5, margin: '6px 0 0' }}>{f.skills.map(s => `${nameOf(s.skill_id)} ${s.min_level}+${s.must ? ' (' + t('rj.b.must') + ')' : ''}`).join(', ')}</p></div>
-        <div className="card"><h3>{t('rj.step.rules')}<button type="button" className="btn ghost sm" onClick={() => go(2)}>{t('rj.b.change')}</button></h3>
+        <div className="card"><h3>{t('rj.step.rules')}<button type="button" className="btn ghost sm" onClick={() => openMore()}>{t('rj.b.change')}</button></h3>
           <dl className="pj-kv">
             <dt>{t('rj.w.title')}</dt><dd>{WKEYS.map(k => `${t('rj.w.' + k)} ${f.weights[k]}`).join(', ')}</dd>
             <dt>{t('rj.ko.title')}</dt><dd>{f.knockouts.length ? f.knockouts.map(k => k.q).join('; ') : t('rj.b.none')}</dd>
             <dt>{t('rj.px.title')}</dt><dd>{f.proxies.some(p => p.on) ? f.proxies.filter(p => p.on).map(p => t('rj.px.k.' + p.key)).join(', ') : t('rj.px.noneOn')}</dd>
           </dl>
           {f.proxies.filter(p => p.on).map(p => <div key={p.key} className="pj-px"><b>{t('rj.px.k.' + p.key)}</b>: {p.reason || '-'}</div>)}</div>
-        <div className="card"><h3>{t('rj.step.proof')}<button type="button" className="btn ghost sm" onClick={() => go(3)}>{t('rj.b.change')}</button></h3>
+        <div className="card"><h3>{t('rj.step.proof')}<button type="button" className="btn ghost sm" onClick={() => openMore()}>{t('rj.b.change')}</button></h3>
           <dl className="pj-kv">
             <dt>{t('rj.pf.ai')}</dt><dd>{f.proof.ai_interview ? t('rj.pf.on') : t('rj.pf.off')} ({f.proof.langs.map(l => t('rj.lang.' + l)).join(', ')})</dd>
             <dt>{t('rj.pf.project')}</dt><dd>{t('rj.pf.' + f.proof.project)}</dd>
@@ -401,24 +432,30 @@ export default function Builder({ job }) {
     <div className="rx-wide">
       <Link href={job ? (live ? `/r/job?id=${job.id}&tab=settings` : '/r/jobs?status=draft') : '/r/jobs'} className="pj-back"><Icon n="back" size={16} /> {job && live ? job.title : t('rj.jobs')}</Link>
       <PageHead title={title} sub={id ? <span className="row" style={{ gap: 8 }}><JobStatus status={status === 'new' ? 'draft' : status} />
-        {saved && <span className="pj-saved">{t('rj.b.saved', { d: t.dateTime(saved) })}</span>}</span> : t('rj.b.newSub')} />
+        {saved && <span className="pj-saved">{t('rj.b.saved', { d: t.dateTime(saved) })}</span>}</span> : t('rs.p.newSub')} />
       <div className="pj-build">
         <nav className="pj-steps" aria-label={t('rj.b.steps')}>
           {STEPS.map((s, i) => <button key={s} type="button" className={'pj-step' + (i === step ? ' on' : '') + (i < step && !problems[i].length ? ' done' : '') + (problems[i].length && i < step ? ' bad' : '')}
-            aria-current={i === step ? 'step' : undefined} onClick={() => go(i)}><i>{i + 1}</i>{t('rj.step.' + s)}</button>)}
+            aria-current={i === step ? 'step' : undefined} onClick={() => go(i)}><i>{i + 1}</i>{t('rs.p.' + s)}</button>)}
         </nav>
         <div className="pj-pane">
-          <div className="pj-mobstep">{t('rj.b.stepOf', { n: step + 1, m: 5 })}: {t('rj.step.' + STEPS[step])}</div>
-          {panes[step]}
+          <div className="pj-mobstep">{t('rj.b.stepOf', { n: step + 1, m: STEPS.length })}: {t('rs.p.' + STEPS[step])}</div>
+          {step < 2 ? panes[step] : <>
+            {panes[4]}
+            <details className="pj-more" id="pj-more" open={moreOpen || problems[2].some(x => x !== t('rj.v.role'))} onToggle={e => setMoreOpen(e.currentTarget.open)}>
+              <summary>{t('rs.p.more')}<small>{t('rs.p.moreSub')}</small></summary>
+              {panes[2]}{panes[3]}
+            </details>
+          </>}
           {err && <p className="bad-t" role="alert">{err}</p>}
           <div className="pj-nav">
             {step > 0 ? <button type="button" className="btn ghost" onClick={() => go(step - 1)}>{t('rj.b.back')}</button> : <span />}
-            {step < 4 && <button type="button" className="btn" disabled={busy} onClick={next}>{t('rj.b.next')}</button>}
-            {step === 4 && !live && <span className="row" style={{ gap: 8 }}>
+            {step < LAST && <button type="button" className="btn" disabled={busy} onClick={next}>{t('rj.b.next')}</button>}
+            {step === LAST && !live && <span className="row" style={{ gap: 8 }}>
               <button type="button" className="btn ghost" disabled={busy || !f.role_id} onClick={saveDraft}>{t('rj.b.saveDraft')}</button>
               <button type="button" className="btn" disabled={busy || allProblems.length > 0} onClick={publish}>{t('rj.b.publish')}</button>
             </span>}
-            {step === 4 && live && <button type="button" className="btn" disabled={busy || allProblems.length > 0 || (needReason && changeReason.trim().length < 5)} onClick={saveLive}>{t('rj.b.saveChanges')}</button>}
+            {step === LAST && live && <button type="button" className="btn" disabled={busy || allProblems.length > 0 || (needReason && changeReason.trim().length < 5)} onClick={saveLive}>{t('rj.b.saveChanges')}</button>}
           </div>
         </div>
         {post}

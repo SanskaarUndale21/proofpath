@@ -1,0 +1,153 @@
+/* Simple recruiter screens. Prefix rs-. Colours only from app/marker.css variables. */
+
+/* sections */
+.rs-sec { margin: 0 0 22px; }
+.rs-sech { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
+.rs-sech h2 { margin: 0; font-size: 19px; }
+.rs-sech a { font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.rs-post { font-size: 16px; padding: 11px 18px; }
+
+/* needs your attention */
+.rs-attl { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line2); border-radius: var(--r); background: var(--s1); }
+.rs-attl li + li { border-top: 1px solid var(--line); }
+.rs-attr { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; color: var(--tx); text-decoration: none; }
+.rs-attr:hover { background: var(--hover); color: var(--tx); }
+.rs-attic { width: 34px; height: 34px; display: grid; place-items: center; border-radius: var(--r); background: var(--s2); border: 1px solid var(--line2); }
+.rs-attr.k-new_applicants .rs-attic, .rs-attr.k-confirm_hire .rs-attic, .rs-attr.k-interviews_today .rs-attic { background: var(--acbg); color: var(--ac); border-color: var(--ring); }
+.rs-attx { min-width: 0; display: flex; flex-direction: column; }
+.rs-attx b { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+.rs-attx small { color: var(--mut); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rs-go { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; border: 1px solid var(--line2); border-radius: var(--r); padding: 4px 9px; white-space: nowrap; }
+.rs-clear { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--s1); color: var(--mut); font-size: 14px; }
+.rs-clear svg { color: var(--ok); flex: none; margin-top: 2px; }
+.rs-clear b { color: var(--tx); }
+
+/* job cards */
+.rs-jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.rs-job { border: 1px solid var(--line2); border-radius: var(--r); background: var(--s1); padding: 14px; display: grid; gap: 12px; align-content: start; }
+.rs-jobt { color: var(--tx); text-decoration: none; display: grid; gap: 3px; }
+.rs-jobt h3 { margin: 0; font-size: 17px; line-height: 1.3; }
+.rs-jobt:hover h3 { color: var(--ac); }
+.rs-jobm { font-size: 13px; color: var(--mut); }
+.rs-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.rs-count { display: grid; gap: 1px; padding: 8px 2px; min-width: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--tx); text-decoration: none; text-align: center; }
+.rs-count b { font-size: 22px; font-weight: 600; line-height: 1.1; }
+.rs-count span { font-size: 11.5px; color: var(--mut); overflow-wrap: anywhere; line-height: 1.2; }
+.rs-count:hover { border-color: var(--line2); background: var(--hover); color: var(--tx); }
+.rs-count.zero b { color: var(--faint); }
+.rs-count.hot { border-color: var(--ring); background: var(--acbg); }
+.rs-count.hot b { color: var(--ac); }
+.rs-jobgo { justify-content: center; width: 100%; }
+
+/* plain stage, recommendation, tooltip */
+.rs-stage { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: var(--r); border: 1px solid var(--line2); color: var(--tx); background: var(--s2); white-space: nowrap; }
+.rs-stage.b-new { color: var(--ac); border-color: var(--ring); background: var(--acbg); }
+.rs-stage.b-hired, .rs-stage.b-offer { color: var(--ok); background: var(--okbg); border-color: var(--line2); }
+.rs-stage.b-not_selected { color: var(--mut); }
+.rs-rec { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: var(--r); white-space: nowrap; border: 1px solid var(--line2); }
+.rs-rec.shortlist { color: var(--ok); background: var(--okbg); }
+.rs-rec.review { color: var(--warn); background: var(--warnbg); }
+.rs-rec.not_yet { color: var(--mut); background: var(--s2); }
+.rs-rec.big { font-size: 15px; padding: 3px 12px; }
+.rs-tip { position: relative; display: inline-flex; vertical-align: middle; }
+.rs-tipb { all: unset; cursor: pointer; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--mut); }
+.rs-tipb:hover, .rs-tipb:focus-visible { color: var(--tx); background: var(--hover2); outline: none; }
+.rs-tipbox { position: absolute; z-index: 40; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: min(300px, 80vw); padding: 10px 12px;
+  background: var(--s3); color: var(--tx); border: 1px solid var(--line2); border-radius: var(--r); box-shadow: var(--pop); font-size: 13px; font-weight: 400; line-height: 1.45; text-align: left; white-space: normal; }
+
+/* applicant list */
+.rs-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
+.rs-chips::-webkit-scrollbar { display: none; }
+.rs-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line2); background: var(--s1); color: var(--tx); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.rs-chip small { font-size: 12.5px; color: var(--mut); font-weight: 600; }
+.rs-chip:hover { background: var(--hover2); }
+.rs-chip.on { background: var(--acbg); border-color: var(--ring); color: var(--ac); }
+.rs-chip.on small { color: var(--ac); }
+.rs-listbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 8px; font-size: 13.5px; color: var(--mut); }
+.rs-selall { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--tx); }
+.rs-sorted { display: inline-flex; align-items: center; gap: 2px; }
+.rs-q { margin-left: auto; max-width: 240px; padding: 7px 10px; font-size: 14px; }
+.rs-rows { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line2); border-radius: var(--r); background: var(--s1); }
+.rs-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) 70px auto; gap: 12px; align-items: center; padding: 10px 14px; }
+.rs-row + .rs-row { border-top: 1px solid var(--line); }
+.rs-row.sel { background: var(--mkbg); }
+.rs-row:hover { background: var(--hover); }
+.rs-cb { width: 18px; height: 18px; accent-color: var(--ac); margin: 0; }
+.rs-rowmain { all: unset; cursor: pointer; min-width: 0; display: grid; gap: 4px; }
+.rs-rowmain:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+.rs-who { display: inline-flex; align-items: center; gap: 6px; font-size: 15.5px; color: var(--tx); }
+.rs-who svg { color: var(--mut); }
+.rs-sub { display: flex; gap: 6px; flex-wrap: wrap; }
+.rs-line { font-size: 13px; color: var(--mut); }
+.rs-score { display: grid; justify-items: end; line-height: 1.05; }
+.rs-score b { font-size: 24px; font-weight: 600; color: var(--tx); }
+.rs-score small { font-size: 11.5px; color: var(--mut); }
+.rs-move { white-space: nowrap; }
+@media (max-width: 640px) {
+  .rs-row { grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: 'cb main score' 'cb move move'; row-gap: 8px; padding: 12px; }
+  .rs-cb { grid-area: cb; align-self: start; margin-top: 3px; }
+  .rs-rowmain { grid-area: main; }
+  .rs-score { grid-area: score; align-self: start; }
+  .rs-move { grid-area: move; justify-self: stretch; justify-content: center; min-height: 40px; }
+  .rs-q { margin-left: 0; max-width: none; width: 100%; }
+}
+
+/* applicant summary */
+.rs-sum { border: 1px solid var(--line2); border-radius: var(--r); background: var(--s1); padding: 16px 18px; margin: 12px 0 0; }
+.rs-sumgrid { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start; }
+.rs-pscore { display: grid; gap: 4px; justify-items: start; }
+.rs-pnum b { font-size: 52px; font-weight: 600; line-height: 1; color: var(--tx); }
+.rs-pnum small { font-size: 16px; color: var(--mut); margin-left: 2px; }
+.rs-sum.rec-shortlist .rs-pnum b { color: var(--ok); }
+.rs-plabel, .rs-prank { display: inline-flex; align-items: center; gap: 2px; font-size: 13.5px; color: var(--mut); }
+.rs-plabel { font-weight: 600; color: var(--tx); }
+.rs-oneline { margin: 0 0 10px; font-size: 17px; line-height: 1.45; color: var(--tx); }
+.rs-recrow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.rs-reclbl { font-size: 13.5px; color: var(--mut); }
+.rs-reasons { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.rs-reasons li { display: flex; gap: 8px; align-items: flex-start; font-size: 14.5px; line-height: 1.4; }
+.rs-reasons li svg { flex: none; margin-top: 2px; }
+.rs-reasons li.ok svg { color: var(--ok); }
+.rs-reasons li.no svg { color: var(--warn); }
+.rs-sumact { margin: 10px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.rs-sumact .pc-decide { border-color: var(--line); }
+.rs-extra { display: grid; gap: 6px; }
+.rs-extra .btn { justify-content: flex-start; min-height: 40px; }
+.pd-layout.rs-one { grid-template-columns: minmax(0, 1fr); }
+.pd-print { flex: none; align-self: flex-start; }
+@media (max-width: 899px) {
+  .rs-sumgrid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .rs-pscore { grid-template-columns: auto auto; align-items: center; column-gap: 12px; }
+  .rs-pnum b { font-size: 44px; }
+  .rs-oneline { font-size: 16px; }
+  .rs-sumact { grid-template-columns: minmax(0, 1fr); }
+  .rs-sumact .pc-decide { position: static; box-shadow: none; }
+  .rs-extra { grid-template-columns: 1fr 1fr; }
+  .rs-extra .btn { justify-content: center; }
+  /* the next step stays on screen above the tab bar while the details scroll */
+  .rs-sumact .pc-primary { position: fixed; left: 12px; right: 12px; width: auto; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 30; box-shadow: var(--pop); min-height: 48px; font-size: 16px; }
+  .rs-sumact + * { margin-top: 10px; }
+  .rx-wide:has(.rs-sumact .pc-primary) { padding-bottom: 140px !important; }
+}
+
+/* integrity tab */
+.rs-trusthead { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line2); border-radius: var(--r); background: var(--s1); }
+.rs-trusthead p { margin: 0; font-size: 16px; line-height: 1.4; }
+.rs-grade { flex: none; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: var(--r); }
+.rs-trusthead.clear .rs-grade { color: var(--ok); background: var(--okbg); }
+.rs-trusthead.note .rs-grade { color: var(--warn); background: var(--warnbg); }
+.rs-trusthead.look .rs-grade { color: var(--bad); background: var(--badbg); }
+.rs-trustn { color: var(--mut); font-size: 14px; }
+.rs-more { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.rs-more > summary { cursor: pointer; font-weight: 600; font-size: 14.5px; padding: 6px 0; color: var(--tx); }
+.rs-more[open] > summary { margin-bottom: 10px; }
+.ig-plain { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; font-size: 15px; }
+.ig-plain svg { flex: none; margin-top: 3px; }
+.ig-plain.clear svg { color: var(--ok); }
+.ig-plain.look svg { color: var(--warn); }
+
+/* post a job: more settings */
+.pj-more { margin-top: 18px; border: 1px solid var(--line2); border-radius: var(--r); background: var(--s1); padding: 4px 14px; }
+.pj-more > summary { cursor: pointer; padding: 10px 0; font-weight: 600; display: grid; gap: 2px; }
+.pj-more > summary small { font-weight: 400; color: var(--mut); font-size: 13px; }
+.pj-more[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }

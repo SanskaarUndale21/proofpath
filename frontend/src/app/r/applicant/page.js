@@ -1,16 +1,17 @@
 'use client'
-// One applicant: /r/applicant?id=app_x&tab=resume|proof|interview|trust|growth|team|activity
-// Opens on the Resume tab. tab=technical: the proctored technical round (invite, result, integrity timeline). Header with the three numbers, blind banner with a logged reveal, tabs, and the decision bar
-// (package C) in the right column on desktop, above the tabs on phones. Package B.
+// One applicant: /r/applicant?id=app_x&tab=resume|proof|interview|technical|trust|growth|team|activity
+// Summary card first (proof score with one plain sentence, recommendation with its top 3 reasons, the big next actions),
+// then the details in simply named tabs. Opens on the Resume tab. Blind banner with a logged reveal. Package B.
 import { Suspense, useCallback, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useT } from '@/lib/i18n'
 import { Empty, Icon, SkelCard } from '@/components/ui'
 import { SubTabs, useLoad } from '@/components/recruit/kit'
 import { dossier } from '@/lib/api_dossier'
-import DecisionBar from '@/components/recruit/comms/DecisionBar'
+import Summary, { SummaryActions } from '@/components/recruit/simple/Summary'
+import { useMove } from '@/components/recruit/pipeline/MoveMenu'
 import TeamTab from '@/components/recruit/team/TeamTab'
-import { BlindBanner, Glance, Header, ReadOnly } from '@/components/recruit/dossier/Header'
+import { BlindBanner, Header, ReadOnly } from '@/components/recruit/dossier/Header'
 import ResumeTab from '@/components/recruit/dossier/ResumeTab'
 import ProofTab from '@/components/recruit/dossier/ProofTab'
 import InterviewTab from '@/components/recruit/dossier/InterviewTab'
@@ -31,6 +32,7 @@ function Applicant() {
   const [cycle, setCycle] = useState(null)
   const [ev, setEv] = useState(null)
   const { data: d, err, loading, reload } = useLoad(() => (id ? dossier.get(id, cycle) : null), [id, cycle])
+  const mover = useMove({ onDone: reload, admin: d?.can?.admin })
   useEffect(() => { setCycle(null) }, [id])
   const go = useCallback(k => {
     const p = new URLSearchParams(q.toString()); p.set('tab', k)
@@ -49,24 +51,26 @@ function Applicant() {
   const fl = (d.trust.flags || []).filter(f => !['cleared', 'confirmed'].includes(f.status)).length
   const turns = (d.interview.chapters || []).reduce((m, c) => m + c.turns.length, 0)
   const tabs = [
-    ['resume', t('rd.tab.resume'), d.resume.summary.total ? t('rd.of', { a: d.resume.summary.proven, b: d.resume.summary.total }) : null],
-    ['proof', t('rd.tab.proof'), d.proof.score],
-    ['interview', t('rd.tab.interview'), d.interview.done ? turns : null],
-    ['technical', t('tx.rt.tab'), null],
-    ['trust', t('rd.tab.trust'), fl || null],
-    ['growth', t('rd.tab.growth'), null],
-    ['team', t('rd.tab.team'), d.app.scorecards.assigned || null],
-    ['activity', t('rd.tab.activity'), null],
+    ['resume', t('rs.tab.resume'), d.resume.summary.total ? t('rd.of', { a: d.resume.summary.proven, b: d.resume.summary.total }) : null],
+    ['proof', t('rs.tab.proof'), null],
+    ['interview', t('rs.tab.interview'), d.interview.done ? turns : null],
+    ['technical', t('rs.tab.technical'), null],
+    ['trust', t('rs.tab.trust'), fl || null],
+    ['team', t('rs.tab.team'), d.app.scorecards.assigned || null],
+    ['growth', t('rs.tab.growth'), null],
+    ['activity', t('rs.tab.activity'), null],
   ]
   const skill = ev ? d.proof.skills.find(s => s.skill_id === ev) : null
   const onEvidence = sid => setEv(sid)
   return (
-    <div className="rx-wide" style={{ paddingBottom: 96, opacity: loading ? .75 : 1, transition: 'opacity .15s' }}>
+    <div className="rx-wide" style={{ paddingBottom: 40, opacity: loading ? .75 : 1, transition: 'opacity .15s' }}>
       <Header d={d} tab={tab} />
-      <BlindBanner d={d} onRevealed={reload} />
       <ReadOnly d={d} />
+      <Summary d={d} />
+      <SummaryActions d={d} go={go} onChange={reload} mover={mover} />
+      <BlindBanner d={d} onRevealed={reload} />
       {d.moved_to_review && <p className="pd-small" style={{ margin: '8px 0 0' }}><Icon n="eye" size={12} /> {t('rd.movedReview')}</p>}
-      <div className="pd-layout">
+      <div className="pd-layout rs-one">
         <div className="pd-main">
           <div className="pd-tabs"><SubTabs tabs={tabs} value={tab} onChange={go} /></div>
           <div role="tabpanel" aria-label={tabs.find(x => x[0] === tab)[1]}>
@@ -80,12 +84,9 @@ function Applicant() {
             {tab === 'activity' && <ActivityTab appId={d.app.id} key={d.app.stage + d.proof.overrides.length} />}
           </div>
         </div>
-        <aside className="pd-aside" aria-label={t('rd.decide')}>
-          {!d.app.read_only && <div className="pd-decide"><DecisionBar app={d.app} onChange={reload} /></div>}
-          <Glance d={d} go={go} />
-        </aside>
       </div>
       <EvidenceDrawer skill={skill} onClose={() => setEv(null)} />
+      {mover.ui}
     </div>
   )
 }

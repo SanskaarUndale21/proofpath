@@ -86,7 +86,7 @@ export function useJobActions({ onChanged, can = true } = {}) {
   }
   async function publish(job) {
     setMenu(null)
-    try { await jobsApi.publish(job.id); toast(t('rj.job.published')); onChanged?.() } catch (e) { toast(e.message); router.push(`/r/jobs/edit?id=${job.id}&step=5`) }
+    try { await jobsApi.publish(job.id); toast(t('rj.job.published')); onChanged?.() } catch (e) { toast(e.message); router.push(`/r/jobs/edit?id=${job.id}&step=3`) }
   }
   const items = job => [
     job.status !== 'draft' && ['open', t('rj.job.openBoard'), () => router.push(`/r/job?id=${job.id}`), 'cols'],

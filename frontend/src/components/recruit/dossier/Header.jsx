@@ -1,16 +1,18 @@
 'use client'
-// Applicant header: back to the job, prev / next applicant, alias or name, stage, recommendation, the three numbers
-// (proof, trust, keywords in grey), ranks, print. Blind banner with the logged reveal (reason dialog).
+// Applicant header: back to the job, prev / next applicant, alias or name, plain stage, applied date, print. The proof
+// score, recommendation and keyword note live in the summary card below (components/recruit/simple/Summary).
+// Blind banner with the logged reveal (reason dialog).
 import { useState } from 'react'
 import Link from 'next/link'
 import { useT } from '@/lib/i18n'
 import { Icon, useUI } from '@/components/ui'
-import { ReasonDialog, StageBadge } from '@/components/recruit/kit'
+import { ReasonDialog } from '@/components/recruit/kit'
+import { PlainStage } from '@/components/recruit/simple/plain'
 import { hire, REVEAL_REASONS } from '@/lib/api_hire'
 
 export function Header({ d, tab }) {
   const t = useT()
-  const a = d.app, p = d.proof, tr = a.trust || {}, nav = d.nav
+  const a = d.app, nav = d.nav
   const href = id => `/r/applicant?id=${id}${tab ? `&tab=${tab}` : ''}`
   return (
     <>
@@ -28,33 +30,15 @@ export function Header({ d, tab }) {
             {d.blind ? <span className="rk-blind" title={t('r.blind.body')}><Icon n="lock" size={12} /> {t('r.blind.badge')}</span> : <span className="pd-alias">{a.alias}</span>}
           </h1>
           <div className="pd-meta">
-            <StageBadge stage={a.stage} />
-            {p.recommendation && <span className={'pd-rec ' + p.recommendation} title={t('rd.h.recTip')}>{t('rd.rec.' + p.recommendation)}</span>}
+            <PlainStage stage={a.stage} />
             <span>{t('rd.h.applied', { d: t.date(a.applied_at) })}</span>
             {a.cycle > 1 && <span className="pd-tag warn">{t('rd.h.cycle', { n: a.cycle })}</span>}
             {a.source && a.source !== 'feed' && <span className="pd-tag">{t('rd.src.from.' + (a.source.split(':')[0]))}</span>}
             {d.app.days_in_stage != null && <span>{t('rd.h.days', { n: d.app.days_in_stage })}</span>}
           </div>
         </div>
-        <div className="pd-scores">
-          <div className="pd-score hot">
-            <b>{p.score ?? '-'}<small>/100</small>{p.original != null && <s>{p.original}</s>}</b>
-            <span>{t('rd.h.proof')}</span><em>{p.original != null ? t('rd.h.adjusted') : t('rd.h.rank', { n: d.rank.proof, of: d.rank.of })}</em>
-          </div>
-          <div className="pd-score">
-            <b>{tr.score ?? '-'}<small>/100</small></b>
-            <span>{t('rd.h.trust')}</span><em>{t('rd.h.checks', { n: tr.coverage ?? 0, of: tr.of ?? 5 })}</em>
-          </div>
-          <div className="pd-score grey" title={t('rd.h.kwTip')}>
-            <b>{t.pct(d.ats.score)}</b>
-            <span>{t('rd.h.kw')}</span><em>{t('rd.h.kwNot')}</em>
-          </div>
-        </div>
+        <Link className="btn ghost sm pd-print" href={`/report/application?id=${a.id}`}><Icon n="download" size={15} />{t('rd.h.print')}</Link>
       </header>
-      <div className="pd-rankline">
-        <span>{t('rd.h.ranks', { p: d.rank.proof, k: d.rank.keyword, of: d.rank.of })}</span>
-        <Link className="btn ghost sm" href={`/report/application?id=${a.id}`}><Icon n="download" size={15} />{t('rd.h.print')}</Link>
-      </div>
     </>
   )
 }

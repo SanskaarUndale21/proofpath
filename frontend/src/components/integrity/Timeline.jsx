@@ -2,7 +2,8 @@
 // Integrity timeline: every recorded event of an assessed session with its time into the session (mm:ss), what
 // happened, how long, severity, then a plain summary and the explainable grade. One view for everyone:
 //   <MyIntegrity kind sid />        the learner's own record on the debrief, with "ask for a review"
-//   <AppIntegrity aid kind? />      the recruiter's view in the Trust, Interview and Technical tabs, with per event review
+//   <AppIntegrity aid kind? simple? />  the recruiter's view in the Trust, Interview and Technical tabs, with per event review
+//                                   (simple: one plain line, only medium and high events, the rest under "Show full record")
 //   <PrintIntegrity aid | kind sid> the printable reports (no buttons, every event)
 //   <IntegrityRules mode /> and <IntegrityGate mode>  the consent and rules screen before an assessed session
 // Flags are for a person to review. The grade never changes a skill score.
@@ -19,6 +20,7 @@ export const mmss = ms => {
   return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
 }
 const durTxt = (t, s) => (s == null ? '' : s >= 90 ? mmss(s * 1000) : t('ig.secs', { n: Math.round(s) }))
+const BIG = ['medium', 'high']   // events a person should look at; Fine / Concern buttons sit only on these
 const evLabel = (t, type) => (t.has('ig.ev.' + type) ? t('ig.ev.' + type) : type)
 
 function detailText(t, d = {}) {
@@ -60,12 +62,13 @@ function Review({ e, onReview }) {
   )
 }
 
-export function IntegrityTimeline({ s, viewer = 'learner', onReview, blind, allOpen = false }) {
+export function IntegrityTimeline({ s, viewer = 'learner', onReview, blind, allOpen = false, simple = false }) {
   const t = useT()
   const [all, setAll] = useState(allOpen || viewer === 'print')
   if (!s) return null
   const g = s.grade || {}
-  const shown = s.events.filter(e => all || e.severity !== 'info')
+  const byDefault = e => (simple ? BIG.includes(e.severity) : e.severity !== 'info')
+  const shown = s.events.filter(e => all || byDefault(e))
   const lines = summaryLines(t, g)
   return (
     <section className={'ig ig-' + viewer}>
@@ -90,11 +93,11 @@ export function IntegrityTimeline({ s, viewer = 'learner', onReview, blind, allO
               </div>
               {detailText(t, e.details) && <div className="ig-d">{detailText(t, e.details)}</div>}
               {e.review && <div className={'ig-rvd ' + e.review.status}>{t('ig.rv.by', { s: t('ig.rv.' + e.review.status), by: e.review.by || '', at: t.dateTime(e.review.at) })}{e.review.note ? `: ${e.review.note}` : ''}</div>}
-              {viewer === 'recruiter' && onReview && e.severity !== 'info' && <Review e={e} onReview={onReview} />}
+              {viewer === 'recruiter' && onReview && BIG.includes(e.severity) && <Review e={e} onReview={onReview} />}
             </div>
           </li>))}
       </ol>}
-      {viewer !== 'print' && s.events.some(e => e.severity === 'info') &&
+      {viewer !== 'print' && s.events.some(e => !byDefault(e)) &&
         <button className="linkbtn ig-toggle no-print" onClick={() => setAll(!all)}>{all ? t('ig.hide') : t('ig.show', { n: s.events.length })}</button>}
       {(s.appeals || []).map((a, i) => <p key={i} className="ig-appeal"><Icon n="send" size={13} />{t(viewer === 'learner' ? 'ig.ap.open' : 'ig.ap.learner', { d: t.date(a.at), note: a.note })}</p>)}
       {blind && <p className="ig-small">{t('ig.blind')}</p>}
@@ -160,9 +163,9 @@ export function MyIntegrity({ kind, sid, print = false, title = true }) {
 }
 
 // Recruiter: every session of one application (optionally one kind), with per event review
-export function AppIntegrity({ aid, kind = null, print = false }) {
+export function AppIntegrity({ aid, kind = null, print = false, simple = false }) {
   const t = useT()
-  const [d, setD] = useState(null), [err, setErr] = useState(''), [n, setN] = useState(0), [more, setMore] = useState(false)
+  const [d, setD] = useState(null), [err, setErr] = useState(''), [n, setN] = useState(0), [more, setMore] = useState(false), [full, setFull] = useState(false)
   useEffect(() => { if (aid) integ.forApp(aid).then(setD).catch(e => setErr(e.message)) }, [aid, n])
   if (err) return <p className="ig-small">{err}</p>
   if (!d) return <p className="ig-small">{t('ig.loading')}</p>
@@ -172,8 +175,23 @@ export function AppIntegrity({ aid, kind = null, print = false }) {
     await integ.review(aid, { kind: s.kind, session_id: s.session_id, event: e.id, status, note })
     setN(n + 1)
   }
+  if (simple && !print && !full) {
+    // one plain line, then only the sessions with something a person should look at
+    const evs = list.flatMap(s => s.events)
+    const big = evs.filter(e => BIG.includes(e.severity) && e.review?.status !== 'fine').length, low = evs.filter(e => e.severity === 'low').length
+    const worth = list.filter(s => s.events.some(e => BIG.includes(e.severity)))
+    return (
+      <div className="ig-wrap">
+        <p className={'ig-plain ' + (big ? 'look' : 'clear')}><Icon n={big ? 'alert' : 'tick'} size={15} />
+          {big ? t('rs.ig.look', { n: big }) : low ? t('rs.ig.small', { n: low }) : list.length ? t('rs.ig.none') : t('ig.noEvents')}</p>
+        {worth.map(s => <IntegrityTimeline key={s.kind + s.session_id} s={s} viewer="recruiter" onReview={onReview} blind={d.blind} simple />)}
+        {list.length > 0 && <button className="linkbtn no-print" onClick={() => setFull(true)}>{t('rs.ig.full', { n: list.length })}</button>}
+      </div>
+    )
+  }
   return (
     <div className="ig-wrap">
+      {simple && full && <button className="linkbtn no-print" onClick={() => setFull(false)}>{t('rs.ig.short')}</button>}
       {list.length === 0 ? <p className="ig-small">{t('ig.noEvents')}</p>
         : list.slice(0, more || print ? list.length : 3).map(s => <IntegrityTimeline key={s.kind + s.session_id} s={s} viewer={print ? 'print' : 'recruiter'} onReview={print ? null : onReview} blind={d.blind} />)}
       {!print && list.length > 3 && <button className="linkbtn no-print" onClick={() => setMore(!more)}>{more ? t('ig.fewer') : t('ig.sessions', { n: list.length })}</button>}

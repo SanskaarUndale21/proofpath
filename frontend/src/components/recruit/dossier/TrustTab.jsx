@@ -1,6 +1,8 @@
 'use client'
-// Trust tab: the 5 factor trust score, then identity and integrity: every flag with its review status, the reviewer's
-// note and the actions a person can take. Flags never reject anyone and never change a score or a stage.
+// Integrity tab (was Trust): one plain sentence and a grade on top, then only what needs a person (open flags, medium
+// and high integrity events). The full record (trust factors, every flag with its review history, identity, proctoring,
+// challenge answers, verification steps, every session) stays one tap away under "Show full record".
+// Flags never reject anyone and never change a score or a stage.
 import { useState } from 'react'
 import Link from 'next/link'
 import { useT } from '@/lib/i18n'
@@ -57,8 +59,23 @@ export default function TrustTab({ d, reload }) {
   const tr = d.trust, id = tr.identity, ch = tr.challenge || {}
   const dev = tr.device || {}
   const weak = /basic|feature|low/i.test(dev.device || '') || /patchy|2g|slow|poor/i.test(dev.connectivity || '')
+  const open = tr.flags.filter(f => !['cleared', 'confirmed'].includes(f.status))
+  const risk = d.interview?.done ? d.interview.risk : null
+  const grade = open.length ? 'look' : risk && risk !== 'clear' ? 'note' : 'clear'
   return (
     <>
+    <div className={'rs-trusthead ' + grade} role="status">
+      <span className="rs-grade">{t('rs.tr.grade.' + grade)}</span>
+      <p>{open.length ? t('rs.tr.look', { n: open.length }) : grade === 'note' ? t('rs.tr.note') : t('rs.tr.clear')}
+        {tr.score?.score != null && <span className="rs-trustn"> {t('rs.tr.score', { n: tr.score.score })}</span>}</p>
+    </div>
+    <p className="pd-small" style={{ marginTop: 6 }}><Icon n="scale" size={13} /> {t('rd.t.never')}</p>
+    {open.length > 0 && <Card title={t('rs.tr.toCheck')} aside={t('rd.t.flagsN', { n: open.length })}>
+      {open.map(f => <FlagRow key={f.key} d={d} f={f} onDone={reload} />)}
+    </Card>}
+    <div style={{ marginTop: 12 }}><Card title={t('ig.title')}><AppIntegrity aid={d.app.id} simple /></Card></div>
+    <details className="rs-more">
+      <summary>{t('rs.tr.full')}</summary>
     <div className="pd-cols">
       <div style={{ minWidth: 0 }}>
         {tr.score ? <div style={{ marginBottom: 16 }}><Trust t={tr.score} hot /></div> : <div className="pd-empty"><b>{t('rd.t.noTrust')}</b></div>}
@@ -71,7 +88,6 @@ export default function TrustTab({ d, reload }) {
         </Card>
       </div>
       <div style={{ minWidth: 0 }}>
-        <div className="pd-note" style={{ marginTop: 0 }}><Icon n="scale" size={16} />{t('rd.t.never')}</div>
         <Card title={t('rd.t.flags')} aside={t('rd.t.flagsN', { n: tr.flags.length })}>
           {tr.flags.length === 0 && <p className="pd-sub" style={{ margin: 0 }}>{t('rd.t.noFlags')}</p>}
           {tr.flags.map(f => <FlagRow key={f.key} d={d} f={f} onDone={reload} />)}
@@ -103,7 +119,7 @@ export default function TrustTab({ d, reload }) {
         <Link href="/verify" className="pd-small" style={{ fontWeight: 700 }}>{t('rd.t.verifyLink')}</Link>
       </div>
     </div>
-    <div style={{ marginTop: 16 }}><Card title={t('ig.title')}><AppIntegrity aid={d.app.id} /></Card></div>
+    </details>
     </>
   )
 }

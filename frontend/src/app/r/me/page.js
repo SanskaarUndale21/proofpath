@@ -36,7 +36,7 @@ export default function RecruiterMe() {
   const inst = me.org_kind === 'institution'
   return (
     <div className="rx-wide">
-      <PageHead kicker={'@' + (user?.handle || me.handle)} title={me.org_name}
+      <PageHead kicker={t('r.tab.settings') + ' · @' + (user?.handle || me.handle)} title={me.org_name}
         sub={t('rt.acc.sub', { role: t('rt.role.' + role), kind: t('rt.acc.kind.' + (me.org_kind || 'employer')) })} />
 
       <section className="pt-sec" style={{ marginTop: 10 }}>
@@ -55,6 +55,16 @@ export default function RecruiterMe() {
           {!inst && <Card href="/r/settings/integrations" icon="layers" title={t('tr.acc.intT')} body={t('tr.acc.intB')} go={t('rt.acc.open')} />}
           <Card href="/verify" icon="shield" title={t('rt.acc.verT')} body={t('rt.acc.verB')} go={t('rt.acc.open')} />
           <Card href="/fairness" icon="scale" title={t('rt.acc.fairT')} body={t('rt.acc.fairB')} go={t('rt.acc.open')} />
+        </div>
+      </section>
+
+      <section className="pt-sec" aria-labelledby="rs-more-h">
+        <header><h2 id="rs-more-h">{t('rs.more.title')}</h2><span className="muted">{t('rs.more.sub')}</span></header>
+        <div className="pt-acc">
+          {!inst && <Card href="/r/insights" icon="cols" title={t('rs.more.insT')} body={t('rs.more.insB')} go={t('rt.acc.open')} />}
+          <Card href="/r/feed" icon="people" title={t('rs.more.feedT')} body={t('rs.more.feedB')} go={t('rt.acc.open')} />
+          {!inst && <Card href="/r/talent?tab=drives" icon="list" title={t('rs.more.drivesT')} body={t('rs.more.drivesB')} go={t('rt.acc.open')} />}
+          <Card href="/r/jobs?view=pipeline" icon="brief" title={t('rs.more.boardT')} body={t('rs.more.boardB')} go={t('rt.acc.open')} />
         </div>
       </section>
 
