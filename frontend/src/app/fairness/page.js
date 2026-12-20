@@ -2,11 +2,14 @@
 // Public fairness report: what we measured, what we found, what we can't claim.
 import { useEffect, useState } from 'react'
 import { api } from '@/lib/api'
+import Link from 'next/link'
 import { useT } from '@/lib/i18n'
+import { useAuth } from '@/lib/auth'
 
 export default function Fairness() {
   const t = useT()
   const [r, setR] = useState(null)
+  const { user } = useAuth()
   useEffect(() => { api.fairness().then(setR) }, [])
   if (!r) return <p className="muted">{t('loading')}</p>
   const a = r.agreement, cvp = r.claimed_vs_proven
@@ -16,6 +19,10 @@ export default function Fairness() {
       <div className="kicker">{t('fairness')}</div>
       <h1>{t('fair.h1a')} <em style={{ color: 'var(--mut)' }}>{t('fair.h1b')}</em></h1>
       <p className="muted">{t('fair.lede')}</p>
+      {user?.role === 'recruiter' && <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <span>{t('ri.pub.hiring')}</span>
+        <Link className="btn sm" href={r.hiring_link || '/r/insights?tab=fairness'}>{t('ri.pub.open')}</Link>
+      </div>}
 
       <div className="grid">
         <div className="card stat"><div className="big">{t.pct(a.exact * 100)}</div><div className="muted">{t('fair.exact')}</div></div>

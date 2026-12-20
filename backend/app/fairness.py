@@ -142,4 +142,6 @@ def claimed_vs_proven():
 
 def report():
     return {"probes": probes(), "agreement": agreement(), "dif": dif(),
-            "claimed_vs_proven": claimed_vs_proven()}
+            "claimed_vs_proven": claimed_vs_proven(),
+            # hiring fairness (four-fifths check per stage) lives in the recruiter Insights tab
+            "hiring_link": "/r/insights?tab=fairness"}
