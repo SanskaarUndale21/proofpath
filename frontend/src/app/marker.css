@@ -443,3 +443,14 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   --sand: #F7F0E6; --sand2: #EFE3D3; --sand-line: rgba(169,79,48,.16);
   --hero-a: rgba(193,95,60,.20); --hero-b: rgba(193,95,60,.04);
 }
+/* Track colours (chips, track icons) and the bold hero fill for Home pages. Light values are AA on white. */
+:root, [data-theme="dark"] {
+  --tk-1: #E8916F; --tk-2: #E0B04A; --tk-3: #6CB4E8; --tk-4: #5CC6C0; --tk-5: #B7C46A; --tk-6: #EE8A9A; --tk-7: #C9A27E; --tk-8: #9DB0C8;
+  --herofill: radial-gradient(120% 140% at 100% 0%, rgba(217,119,87,.42), transparent 55%), radial-gradient(90% 120% at 0% 100%, rgba(154,67,36,.35), transparent 60%), linear-gradient(160deg, #2A120A, #111113 72%);
+  --hero-line: rgba(246,169,136,.30);
+}
+[data-theme="light"] {
+  --tk-1: #A94F30; --tk-2: #8A6100; --tk-3: #1F6A9E; --tk-4: #0F7470; --tk-5: #5E6B12; --tk-6: #B23A50; --tk-7: #7D5A36; --tk-8: #4A5E78;
+  --herofill: radial-gradient(120% 140% at 100% 0%, rgba(193,95,60,.26), transparent 55%), linear-gradient(160deg, #F7EADF, #FFFFFF 75%);
+  --hero-line: rgba(169,79,48,.28);
+}

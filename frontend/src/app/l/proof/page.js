@@ -73,7 +73,7 @@ export default function Proof() {
       {!cred ? <EmptyArt kind="credential" title={t('credNone')} body={t('proof.signBody')}
         action={<button className="btn" disabled={busy} onClick={issue}><Icon n="shield" size={18} /> {t('ns_credential_b')}</button>} />
         : <>
-        <TiltCard className="vz-cred">
+        <TiltCard className={'vz-cred' + (diff ? ' vz-celebrate' : '')}>
           <div className="vz-cred-face">
             <span className="vz-guil" aria-hidden="true" />
             <div className="vz-cred-top">

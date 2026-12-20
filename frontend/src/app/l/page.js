@@ -11,7 +11,7 @@ import NextStep from '@/components/NextStep'
 import { FeedbackSummary } from '@/components/feedback/Feedback'
 import { Ring } from '@/components/Viz'
 import { Empty, Icon, useUI } from '@/components/ui'
-import { Bar, ExploreTile, FocusSheet, Ledger, MODE, RecCard, TrackCard, TrackIcon, modeHref, trackName } from '@/components/Tracks'
+import { Bar, ExploreTile, FocusSheet, Ledger, MODE, RecCard, TrackCard, TrackIcon, modeHref, tkOf, trackName } from '@/components/Tracks'
 import '@/components/path/path.css'
 import TechInvites from '@/components/technical/TechInvites'
 import JourneyStepper from '@/components/journey/Journey'
@@ -164,7 +164,7 @@ export default function Home() {
             {h.total - h.met === 0 ? t('home.allMet')
               : p.weeks ? t('home.toGoWeeks', { n: h.total - h.met, w: t('c.weeks', { n: p.weeks }), h: p.hours }) : t('home.toGo', { n: h.total - h.met })}
           </span>
-          {p.gaps?.length > 0 && <span className="hm-gaps"><span className="note">{t('home.nextLearn')}</span>{p.gaps.map(g => <span key={g} className="tag">{g}</span>)}</span>}
+          {p.gaps?.length > 0 && <span className="hm-gaps" style={{ '--tk': tkOf(tr?.icon) }}><span className="note">{t('home.nextLearn')}</span>{p.gaps.map(g => <span key={g} className="tag">{g}</span>)}</span>}
           {s.active_days && <span className="hm-week">
             <span className="wdots">{s.active_days.map((d, i) => <i key={i} className={d ? 'on' : ''} />)}</span>
             {t('home.weekMin', { a: s.week_minutes, b: s.goal_minutes })}

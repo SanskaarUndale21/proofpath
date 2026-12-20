@@ -270,3 +270,58 @@ html .rs-count { transition: box-shadow .2s ease, transform .2s ease; }
 html .rs-count:hover { box-shadow: var(--shadow-2); transform: translateY(-1px); }
 html .rs-count b span { font: inherit; color: inherit; display: inline; margin: 0; }
 html .rs-count b .vz-sr { position: absolute; }
+
+/* ================= bold pass: inside pages ================= */
+/* track colours: icons, track cards, "next to learn" chips */
+html .ticon[style*="--tk"] { color: var(--tk); background: color-mix(in srgb, var(--tk) 14%, transparent); border-color: color-mix(in srgb, var(--tk) 32%, transparent); }
+html .tcard[style*="--tk"] { border-top: 3px solid var(--tk); }
+html .tile2 { transition: transform .2s ease, box-shadow .2s ease; }
+html .tile2:hover, html .tcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+html .tile2:hover .ticon, html .tcard:hover .ticon { transform: scale(1.06) rotate(-3deg); }
+html .ticon { transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+html .hm-gaps[style*="--tk"] .tag { color: var(--tk); border-color: color-mix(in srgb, var(--tk) 35%, transparent); background: color-mix(in srgb, var(--tk) 10%, transparent); font-weight: 500; }
+
+/* learner Home hero: bold ember fill */
+html .homewide .nexthero { background: var(--herofill); border-color: var(--hero-line); }
+html .homewide .nexthero .kicker::before { background: var(--ac); }
+html .homewide .nexthero .pbar { background: color-mix(in srgb, var(--tx) 12%, transparent); }
+html .homewide .nexthero .ticon { box-shadow: 0 10px 26px -12px var(--glow); }
+/* proof snapshot card: warm top glow */
+.vz-snap { background: radial-gradient(80% 60% at 0% 0%, var(--hero-b), transparent 70%), var(--s1); }
+
+/* recruiter Home: the page head becomes the hero, the first job card gets the fill too */
+html .rs-home > .rk-head { padding: clamp(18px, 3vw, 30px); border-radius: 14px; background: var(--herofill); border: 1px solid var(--hero-line); position: relative; isolation: isolate; overflow: hidden; }
+html .rs-home > .rk-head .rs-post { box-shadow: 0 10px 28px -10px var(--glow); }
+html .rs-home .rs-job { transition: transform .2s ease, box-shadow .2s ease; }
+html .rs-home .rs-job:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+html .rs-home .rs-job:first-child { background: var(--herofill); border-color: var(--hero-line); }
+html .rs-count.hot b { color: var(--ac); }
+
+/* pipeline stage pills: one colour per group */
+html .rs-stage, html .rs-rec { border-radius: 6px; }
+html .rs-stage.b-new { color: var(--ac); background: var(--acbg); border-color: color-mix(in srgb, var(--ac) 35%, transparent); }
+html .rs-stage.b-shortlisted { color: var(--tk-3); background: color-mix(in srgb, var(--tk-3) 12%, transparent); border-color: color-mix(in srgb, var(--tk-3) 35%, transparent); }
+html .rs-stage.b-interview { color: var(--tk-2); background: color-mix(in srgb, var(--tk-2) 12%, transparent); border-color: color-mix(in srgb, var(--tk-2) 35%, transparent); }
+html .rs-stage.b-offer { color: var(--tk-4); background: color-mix(in srgb, var(--tk-4) 12%, transparent); border-color: color-mix(in srgb, var(--tk-4) 35%, transparent); }
+html .rs-stage.b-hired { color: var(--ok); background: var(--okbg); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+html .rs-stage.b-not_selected { color: var(--mut); background: var(--s2); }
+html .rs-chip.on { box-shadow: 0 6px 18px -10px var(--glow); }
+
+/* proof events: the credential glows in pulses while the seal stamps */
+.vz-cred.vz-celebrate::after { content: ""; position: absolute; inset: -2px; border-radius: 18px; pointer-events: none; z-index: -1; opacity: 0;
+  box-shadow: 0 0 0 2px var(--seal), 0 0 44px 4px var(--seal-glow); animation: vz-pulse 1.2s ease-out .5s 2 both; }
+@keyframes vz-pulse { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+
+/* league: current division badge shines, earned badges lift */
+html .cp-div.on { position: relative; overflow: hidden; box-shadow: 0 8px 22px -10px var(--glow); }
+html .cp-div.on::after { content: ""; position: absolute; inset: 0; background: var(--sheen); transform: translateX(-130%); pointer-events: none; animation: vz-sheen 3.4s cubic-bezier(.4,0,.2,1) .8s infinite; }
+html .cp-div.on svg { animation: vz-pop .4s cubic-bezier(.3,1.6,.5,1) .2s both; }
+html .rk-badge:not(.off) { position: relative; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+html .rk-badge:not(.off):hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 8px 20px -10px var(--glow); }
+html .rk-badge:not(.off)::after { content: ""; position: absolute; inset: 0; background: var(--sheen); transform: translateX(-130%); pointer-events: none; opacity: .7; }
+html .rk-badge:not(.off):hover::after { transform: translateX(130%); transition: transform .4s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vz-cred.vz-celebrate::after, html .cp-div.on::after, html .cp-div.on svg { animation: none !important; }
+  html .tile2:hover, html .tcard:hover, html .rs-home .rs-job:hover, html .rk-badge:not(.off):hover, html .tile2:hover .ticon, html .tcard:hover .ticon { transform: none; }
+}

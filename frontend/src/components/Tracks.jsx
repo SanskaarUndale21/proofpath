@@ -32,8 +32,11 @@ export const trackName = (t, tr) => t.p(tr?.name || '')
 export const trackTag = (t, tr) => t.has('trk.tag.' + tr?.id) ? t('trk.tag.' + tr.id) : (tr?.tagline || '')
 const rankName = (t, r) => t.has('xp.rank.' + r) ? t('xp.rank.' + r) : r
 
+// each track gets one of 8 theme colours (marker.css --tk-1..8), picked from its icon so it stays the same everywhere
+export const tkOf = key => { let h = 0; for (const ch of String(key || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `var(--tk-${(h % 8) + 1})` }
+
 export function TrackIcon({ icon, on, lg }) {
-  return <span className={'ticon' + (on ? ' on' : '') + (lg ? ' lg' : '')}><Icon n={icon} size={lg ? 28 : 22} /></span>
+  return <span className={'ticon' + (on ? ' on' : '') + (lg ? ' lg' : '')} style={{ '--tk': tkOf(icon) }}><Icon n={icon} size={lg ? 28 : 22} /></span>
 }
 
 export function Bar({ pct, mk }) {
@@ -107,7 +110,7 @@ export function XpBurst({ n, label = 'xp.earned' }) {
 export function TrackCard({ tr }) {
   const t = useT()
   return (
-    <Link href={`/l/track?id=${tr.id}`} className={'tcard lift' + (tr.active ? ' active' : '')}>
+    <Link href={`/l/track?id=${tr.id}`} className={'tcard lift' + (tr.active ? ' active' : '')} style={{ '--tk': tkOf(tr.icon) }}>
       <div className="top">
         <TrackIcon icon={tr.icon} />
         <div style={{ minWidth: 0 }}>
