@@ -47,7 +47,7 @@ export default function DataRights() {
       <div className="au-act">
         <div style={{ flex: 1 }}><b>{t('au.dr.consentsT')}</b>
           {cons && !cons.history.length && <small>{t('au.dr.none')}</small>}
-          {cons?.history?.length > 0 && <ul className="au-cons">{cons.history.slice(0, 8).map((c, i) => (
+          {cons?.history?.length > 0 && <ul className="au-cons">{Object.entries(cons.latest || {}).map(([purpose, c]) => ({ ...c, purpose })).map((c, i) => (
             <li key={i}><span>{t.has('au.p.' + c.purpose) ? t('au.p.' + c.purpose) : c.purpose}
               <span className={'au-tag' + (c.granted ? '' : ' no')}>{c.granted ? t('au.dr.granted') : t('au.dr.withdrawn')}</span></span>
               <span>{t.date(c.at)} · {t('au.dr.version', { v: c.version })}</span></li>))}</ul>}
