@@ -1,0 +1,147 @@
+{
+ "skill_id": "S38",
+ "skill": "Measurement instruments",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Measures DC voltage and checks continuity with a digital multimeter by following a guided example.",
+  "working": "Measures voltage, current and resistance correctly and uses an oscilloscope to view a waveform, with some setup slips.",
+  "strong": "Picks the right instrument and settings for a new fault, explains probe and loading effects, and uses readings to find the root cause."
+ },
+ "next": ["S35", "S39"],
+ "en": {
+  "what": "Measurement instruments let you see what is happening inside a circuit. The digital multimeter measures voltage, current, resistance and continuity, and the oscilloscope shows how a voltage changes with time. Power supplies, function generators and clamp meters complete a basic test bench.",
+  "why": "Service engineers, test technicians, field electricians and lab assistants use these tools every day. Electronics manufacturing companies, mobile and appliance service centres, power utilities and R&D labs all check that a new hire can measure safely and read instruments correctly.",
+  "concepts": [
+   {"name": "Measuring voltage", "text": "Voltage is measured across a part, so the meter is connected in parallel with it. The meter has a very high resistance, so it barely disturbs the circuit."},
+   {"name": "Measuring current", "text": "Current is measured by breaking the circuit and putting the meter in series. Move the red lead to the current socket and never put an ammeter across a supply."},
+   {"name": "Measuring resistance", "text": "Resistance is measured with the power off and, ideally, with one leg of the part lifted from the board, because other parts in parallel change the reading."},
+   {"name": "Oscilloscope basics", "text": "Volts per division sets the vertical scale, time per division sets the horizontal scale, and the trigger holds the waveform still on screen."},
+   {"name": "Probe attenuation", "text": "A 10x probe divides the signal by 10. If the scope is set to 1x by mistake, the displayed voltage is ten times too small."},
+   {"name": "Accuracy and loading", "text": "Every instrument has limited accuracy and draws a little from the circuit. Check the range, resolution and the instrument's own effect before trusting a reading."}
+  ],
+  "example": {
+   "title": "Worked example: debug an LED that does not light",
+   "steps": [
+    "With power on, measure the supply at the board: it reads 5.0 V, so the supply is fine.",
+    "Measure across the 330 ohm resistor. It reads 0 V, so no current flows through it.",
+    "Measure across the LED. It reads 5.0 V, so the full voltage sits across the LED: it is open or reversed.",
+    "Switch off, set the meter to diode test, and test the LED both ways. It lights faintly only when reversed, so it was fitted backwards.",
+    "Refit the LED with the flat side (cathode) towards ground and measure again: about 2 V on the LED and 3 V on the resistor."
+   ],
+   "code": "Expected when working: V_LED about 2 V, V_R about 3 V, I = 3 / 330 = 9 mA"
+  },
+  "mistakes": [
+   "Measuring current with the leads in the voltage socket, or voltage with the leads in the current socket. Fix: check the socket every time; a wrong socket can blow the fuse or the meter.",
+   "Measuring resistance on a powered board. Fix: switch off and discharge capacitors first.",
+   "Forgetting the probe setting on the scope. Fix: match the scope channel setting (1x or 10x) to the probe switch.",
+   "Clipping the scope ground lead to a mains live point. Fix: scope ground is earth; use an isolated or differential probe for mains circuits.",
+   "Starting on the lowest range for an unknown value. Fix: start on the highest range or auto range, then step down."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Plan the measurements for a simple battery and resistor circuit.",
+   "steps": [
+    "Draw a 9 V battery with two resistors, 1 k ohm and 2 k ohm, in series.",
+    "Mark where the meter leads go to measure the voltage across the 2 k ohm resistor.",
+    "Mark how to change the circuit to measure the current, and which socket the red lead uses.",
+    "Predict both readings using Ohm's law.",
+    "Write which meter range you would choose for each reading."
+   ],
+   "check": "Voltage leads go across the 2 k ohm resistor (parallel), expected 6 V on the 20 V range. For current, open the loop and put the meter in series using the mA socket, expected 3 mA on the 20 mA or 200 mA range."
+  },
+  "tested": "HireUp asks about 8 adaptive questions, such as how to connect a meter for voltage and for current, what to do before measuring resistance on a board, and what a wrong probe setting does. You may instead get open task P8 (debug an LED that does not light) or case P9 (a jumping ADC temperature reading), followed by follow-up questions. Answer in English, Hindi or Kannada by voice or text; the rubric is shown to you."
+ },
+ "hi": {
+  "machine_drafted": true,
+  "what": "मापन उपकरण दिखाते हैं कि सर्किट के अंदर क्या हो रहा है। डिजिटल मल्टीमीटर वोल्टेज, करंट, रेज़िस्टेंस और continuity मापता है, और oscilloscope दिखाता है कि वोल्टेज समय के साथ कैसे बदलता है। पावर सप्लाई, function generator और clamp meter से एक बेसिक टेस्ट बेंच पूरी होती है।",
+  "why": "सर्विस इंजीनियर, टेस्ट टेक्नीशियन, फील्ड इलेक्ट्रीशियन और लैब असिस्टेंट रोज़ इन उपकरणों का उपयोग करते हैं। इलेक्ट्रॉनिक्स मैन्युफैक्चरिंग कंपनियां, मोबाइल और अप्लायंस सर्विस सेंटर, बिजली कंपनियां और R&D लैब देखती हैं कि नया कर्मचारी सुरक्षित तरीके से माप सके और रीडिंग सही पढ़ सके।",
+  "concepts": [
+   {"name": "वोल्टेज मापना", "text": "वोल्टेज किसी पार्ट के आर-पार मापा जाता है, इसलिए मीटर उसके पैरेलल में जुड़ता है। मीटर का रेज़िस्टेंस बहुत अधिक होता है, इसलिए सर्किट पर असर नहीं पड़ता।"},
+   {"name": "करंट मापना", "text": "करंट मापने के लिए सर्किट तोड़कर मीटर को सीरीज़ में लगाएं। लाल लीड को करंट सॉकेट में बदलें और ammeter को कभी सप्लाई के आर-पार न लगाएं।"},
+   {"name": "रेज़िस्टेंस मापना", "text": "रेज़िस्टेंस पावर बंद करके मापें, और बेहतर हो तो पार्ट का एक पैर बोर्ड से उठा लें, क्योंकि पैरेलल पार्ट रीडिंग बदल देते हैं।"},
+   {"name": "Oscilloscope की मूल बातें", "text": "Volts per division ऊर्ध्व स्केल, time per division क्षैतिज स्केल तय करता है, और trigger तरंग को स्क्रीन पर स्थिर रखता है।"},
+   {"name": "Probe attenuation", "text": "10x probe सिग्नल को 10 से भाग देता है। अगर scope गलती से 1x पर हो, तो दिखाया गया वोल्टेज दस गुना कम होगा।"},
+   {"name": "सटीकता और loading", "text": "हर उपकरण की सटीकता सीमित होती है और वह सर्किट से थोड़ा लेता है। रीडिंग पर भरोसा करने से पहले range, resolution और उपकरण का असर जांचें।"}
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: न जलने वाली LED की जांच",
+   "steps": [
+    "पावर चालू करके बोर्ड पर सप्लाई मापें: 5.0 V, यानी सप्लाई ठीक है।",
+    "330 ohm रेज़िस्टर के आर-पार मापें: 0 V, यानी उसमें करंट नहीं बह रहा।",
+    "LED के आर-पार मापें: 5.0 V, यानी पूरा वोल्टेज LED पर है, वह खुली है या उल्टी लगी है।",
+    "पावर बंद करके मीटर को diode test पर रखें और LED को दोनों तरफ जांचें। उल्टा करने पर ही हल्की जलती है, यानी वह उल्टी लगी थी।",
+    "LED को सपाट तरफ (cathode) ग्राउंड की ओर लगाकर फिर मापें: LED पर लगभग 2 V और रेज़िस्टर पर 3 V।"
+   ],
+   "code": "Expected when working: V_LED about 2 V, V_R about 3 V, I = 3 / 330 = 9 mA"
+  },
+  "mistakes": [
+   "करंट मापते समय लीड वोल्टेज सॉकेट में या वोल्टेज मापते समय करंट सॉकेट में होना। सुधार: हर बार सॉकेट जांचें; गलत सॉकेट से फ्यूज़ या मीटर जल सकता है।",
+   "चालू बोर्ड पर रेज़िस्टेंस मापना। सुधार: पहले पावर बंद करें और capacitor डिस्चार्ज करें।",
+   "Scope पर probe सेटिंग भूल जाना। सुधार: scope चैनल की सेटिंग (1x या 10x) को probe स्विच से मिलाएं।",
+   "Scope की ground लीड को mains के live बिंदु पर लगाना। सुधार: scope ground अर्थ से जुड़ा होता है; mains सर्किट के लिए isolated या differential probe लें।",
+   "अनजान मान के लिए सबसे छोटी range से शुरू करना। सुधार: सबसे बड़ी range या auto range से शुरू करें, फिर नीचे आएं।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "बैटरी और रेज़िस्टर वाले सर्किट के माप की योजना बनाएं।",
+   "steps": [
+    "9 V बैटरी के साथ 1 k ohm और 2 k ohm रेज़िस्टर सीरीज़ में बनाएं।",
+    "2 k ohm के आर-पार वोल्टेज मापने के लिए मीटर लीड कहां लगेंगी, निशान लगाएं।",
+    "करंट मापने के लिए सर्किट कैसे बदलेंगे और लाल लीड किस सॉकेट में जाएगी, लिखें।",
+    "Ohm के नियम से दोनों रीडिंग का अनुमान लगाएं।",
+    "हर रीडिंग के लिए कौन सी range चुनेंगे, लिखें।"
+   ],
+   "check": "वोल्टेज लीड 2 k ohm के आर-पार (पैरेलल), 20 V range पर 6 V अपेक्षित। करंट के लिए लूप खोलकर मीटर सीरीज़ में mA सॉकेट से, 20 mA या 200 mA range पर 3 mA अपेक्षित।"
+  },
+  "tested": "HireUp लगभग 8 adaptive प्रश्न पूछता है, जैसे वोल्टेज और करंट के लिए मीटर कैसे जोड़ें, बोर्ड पर रेज़िस्टेंस मापने से पहले क्या करें, और गलत probe सेटिंग का क्या असर होता है। या आपको खुला कार्य P8 (न जलने वाली LED) या केस P9 (उछलती ADC तापमान रीडिंग) मिल सकता है, फिर follow-up प्रश्न। अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दें; rubric आपको दिखाई जाती है।"
+ },
+ "kn": {
+  "machine_drafted": true,
+  "what": "ಮಾಪನ ಉಪಕರಣಗಳು ಸರ್ಕ್ಯೂಟ್ ಒಳಗೆ ಏನಾಗುತ್ತಿದೆ ಎಂದು ತೋರಿಸುತ್ತವೆ. ಡಿಜಿಟಲ್ ಮಲ್ಟಿಮೀಟರ್ ವೋಲ್ಟೇಜ್, ಕರೆಂಟ್, ರೆಸಿಸ್ಟೆನ್ಸ್ ಮತ್ತು continuity ಅಳೆಯುತ್ತದೆ, oscilloscope ವೋಲ್ಟೇಜ್ ಸಮಯದೊಂದಿಗೆ ಹೇಗೆ ಬದಲಾಗುತ್ತದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಪವರ್ ಸಪ್ಲೈ, function generator ಮತ್ತು clamp meter ಸೇರಿ ಮೂಲ ಟೆಸ್ಟ್ ಬೆಂಚ್ ಆಗುತ್ತದೆ.",
+  "why": "ಸರ್ವೀಸ್ ಇಂಜಿನಿಯರ್‌ಗಳು, ಟೆಸ್ಟ್ ಟೆಕ್ನೀಷಿಯನ್‌ಗಳು, ಫೀಲ್ಡ್ ಎಲೆಕ್ಟ್ರೀಷಿಯನ್‌ಗಳು ಮತ್ತು ಲ್ಯಾಬ್ ಸಹಾಯಕರು ಪ್ರತಿದಿನ ಇವುಗಳನ್ನು ಬಳಸುತ್ತಾರೆ. ಇಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಉತ್ಪಾದನಾ ಕಂಪನಿಗಳು, ಮೊಬೈಲ್ ಮತ್ತು ಉಪಕರಣ ಸರ್ವೀಸ್ ಕೇಂದ್ರಗಳು, ವಿದ್ಯುತ್ ಸಂಸ್ಥೆಗಳು ಮತ್ತು R&D ಲ್ಯಾಬ್‌ಗಳು ಹೊಸಬರು ಸುರಕ್ಷಿತವಾಗಿ ಅಳೆಯಬಲ್ಲರೇ ಎಂದು ನೋಡುತ್ತವೆ.",
+  "concepts": [
+   {"name": "ವೋಲ್ಟೇಜ್ ಅಳೆಯುವುದು", "text": "ವೋಲ್ಟೇಜ್ ಅನ್ನು ಭಾಗದ ಅಡ್ಡಲಾಗಿ ಅಳೆಯುತ್ತೇವೆ, ಆದ್ದರಿಂದ ಮೀಟರ್ ಅದಕ್ಕೆ ಪ್ಯಾರಲಲ್‌ನಲ್ಲಿ ಜೋಡಿಸುತ್ತದೆ. ಮೀಟರ್ ರೆಸಿಸ್ಟೆನ್ಸ್ ತುಂಬ ಹೆಚ್ಚು, ಸರ್ಕ್ಯೂಟ್‌ಗೆ ತೊಂದರೆಯಾಗುವುದಿಲ್ಲ."},
+   {"name": "ಕರೆಂಟ್ ಅಳೆಯುವುದು", "text": "ಕರೆಂಟ್ ಅಳೆಯಲು ಸರ್ಕ್ಯೂಟ್ ತೆರೆದು ಮೀಟರ್ ಅನ್ನು ಸೀರೀಸ್‌ನಲ್ಲಿ ಹಾಕಿ. ಕೆಂಪು ಲೀಡ್ ಅನ್ನು ಕರೆಂಟ್ ಸಾಕೆಟ್‌ಗೆ ಬದಲಿಸಿ, ammeter ಅನ್ನು ಎಂದಿಗೂ ಸಪ್ಲೈ ಅಡ್ಡಲಾಗಿ ಹಾಕಬೇಡಿ."},
+   {"name": "ರೆಸಿಸ್ಟೆನ್ಸ್ ಅಳೆಯುವುದು", "text": "ಪವರ್ ಆಫ್ ಮಾಡಿ ಅಳೆಯಿರಿ, ಸಾಧ್ಯವಾದರೆ ಭಾಗದ ಒಂದು ಕಾಲನ್ನು ಬೋರ್ಡ್‌ನಿಂದ ಎತ್ತಿ, ಏಕೆಂದರೆ ಪ್ಯಾರಲಲ್ ಭಾಗಗಳು ರೀಡಿಂಗ್ ಬದಲಿಸುತ್ತವೆ."},
+   {"name": "Oscilloscope ಮೂಲಗಳು", "text": "Volts per division ಲಂಬ ಸ್ಕೇಲ್, time per division ಅಡ್ಡ ಸ್ಕೇಲ್ ನಿರ್ಧರಿಸುತ್ತದೆ, trigger ತರಂಗವನ್ನು ಪರದೆಯ ಮೇಲೆ ಸ್ಥಿರವಾಗಿಡುತ್ತದೆ."},
+   {"name": "Probe attenuation", "text": "10x probe ಸಿಗ್ನಲ್ ಅನ್ನು 10 ರಿಂದ ಭಾಗಿಸುತ್ತದೆ. Scope ತಪ್ಪಾಗಿ 1x ನಲ್ಲಿದ್ದರೆ ತೋರಿಸುವ ವೋಲ್ಟೇಜ್ ಹತ್ತು ಪಟ್ಟು ಕಡಿಮೆ."},
+   {"name": "ನಿಖರತೆ ಮತ್ತು loading", "text": "ಪ್ರತಿ ಉಪಕರಣಕ್ಕೆ ಸೀಮಿತ ನಿಖರತೆ ಇದೆ ಮತ್ತು ಅದು ಸರ್ಕ್ಯೂಟ್‌ನಿಂದ ಸ್ವಲ್ಪ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ನಂಬುವ ಮೊದಲು range, resolution ಮತ್ತು ಉಪಕರಣದ ಪರಿಣಾಮ ಪರಿಶೀಲಿಸಿ."}
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: ಉರಿಯದ LED ಪರಿಶೀಲನೆ",
+   "steps": [
+    "ಪವರ್ ಆನ್ ಮಾಡಿ ಬೋರ್ಡ್‌ನಲ್ಲಿ ಸಪ್ಲೈ ಅಳೆಯಿರಿ: 5.0 V, ಸಪ್ಲೈ ಸರಿ.",
+    "330 ohm ರೆಸಿಸ್ಟರ್ ಅಡ್ಡಲಾಗಿ ಅಳೆಯಿರಿ: 0 V, ಅಂದರೆ ಕರೆಂಟ್ ಹರಿಯುತ್ತಿಲ್ಲ.",
+    "LED ಅಡ್ಡಲಾಗಿ ಅಳೆಯಿರಿ: 5.0 V, ಪೂರ್ಣ ವೋಲ್ಟೇಜ್ LED ಮೇಲಿದೆ, ಅದು ತೆರೆದಿದೆ ಅಥವಾ ತಿರುಗುಮುರುಗಾಗಿದೆ.",
+    "ಪವರ್ ಆಫ್ ಮಾಡಿ, ಮೀಟರ್ ಅನ್ನು diode test ಗೆ ಹಾಕಿ LED ಅನ್ನು ಎರಡೂ ಕಡೆ ಪರೀಕ್ಷಿಸಿ. ತಿರುಗಿಸಿದಾಗ ಮಾತ್ರ ಮಸುಕಾಗಿ ಉರಿಯುತ್ತದೆ, ಅಂದರೆ ಉಲ್ಟಾ ಹಾಕಲಾಗಿತ್ತು.",
+    "ಚಪ್ಪಟೆ ಬದಿ (cathode) ಗ್ರೌಂಡ್ ಕಡೆ ಬರುವಂತೆ LED ಮತ್ತೆ ಹಾಕಿ ಅಳೆಯಿರಿ: LED ಮೇಲೆ ಸುಮಾರು 2 V, ರೆಸಿಸ್ಟರ್ ಮೇಲೆ 3 V."
+   ],
+   "code": "Expected when working: V_LED about 2 V, V_R about 3 V, I = 3 / 330 = 9 mA"
+  },
+  "mistakes": [
+   "ಕರೆಂಟ್ ಅಳೆಯುವಾಗ ಲೀಡ್ ವೋಲ್ಟೇಜ್ ಸಾಕೆಟ್‌ನಲ್ಲಿ, ಅಥವಾ ವೋಲ್ಟೇಜ್ ಅಳೆಯುವಾಗ ಕರೆಂಟ್ ಸಾಕೆಟ್‌ನಲ್ಲಿ ಇರುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಬಾರಿ ಸಾಕೆಟ್ ನೋಡಿ; ತಪ್ಪು ಸಾಕೆಟ್ ಫ್ಯೂಸ್ ಅಥವಾ ಮೀಟರ್ ಸುಡಬಹುದು.",
+   "ಆನ್ ಇರುವ ಬೋರ್ಡ್‌ನಲ್ಲಿ ರೆಸಿಸ್ಟೆನ್ಸ್ ಅಳೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲು ಪವರ್ ಆಫ್ ಮಾಡಿ capacitor ಡಿಸ್ಚಾರ್ಜ್ ಮಾಡಿ.",
+   "Scope ನಲ್ಲಿ probe ಸೆಟ್ಟಿಂಗ್ ಮರೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಚಾನೆಲ್ ಸೆಟ್ಟಿಂಗ್ (1x ಅಥವಾ 10x) ಅನ್ನು probe ಸ್ವಿಚ್‌ಗೆ ಹೊಂದಿಸಿ.",
+   "Scope ground ಲೀಡ್ ಅನ್ನು mains live ಬಿಂದುವಿಗೆ ಹಾಕುವುದು. ಸರಿಪಡಿಸಿ: scope ground ಅರ್ಥ್‌ಗೆ ಜೋಡಿತ; mains ಸರ್ಕ್ಯೂಟ್‌ಗೆ isolated ಅಥವಾ differential probe ಬಳಸಿ.",
+   "ಗೊತ್ತಿಲ್ಲದ ಮೌಲ್ಯಕ್ಕೆ ಅತಿ ಚಿಕ್ಕ range ನಿಂದ ಶುರು ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಅತಿ ದೊಡ್ಡ range ಅಥವಾ auto range ನಿಂದ ಶುರು ಮಾಡಿ ಕೆಳಗೆ ಬನ್ನಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಬ್ಯಾಟರಿ ಮತ್ತು ರೆಸಿಸ್ಟರ್ ಸರ್ಕ್ಯೂಟ್‌ನ ಮಾಪನ ಯೋಜನೆ ಮಾಡಿ.",
+   "steps": [
+    "9 V ಬ್ಯಾಟರಿ ಜೊತೆ 1 k ohm ಮತ್ತು 2 k ohm ರೆಸಿಸ್ಟರ್ ಸೀರೀಸ್‌ನಲ್ಲಿ ಬರೆಯಿರಿ.",
+    "2 k ohm ಅಡ್ಡಲಾಗಿ ವೋಲ್ಟೇಜ್ ಅಳೆಯಲು ಮೀಟರ್ ಲೀಡ್ ಎಲ್ಲಿ ಹೋಗುತ್ತವೆ ಗುರುತಿಸಿ.",
+    "ಕರೆಂಟ್ ಅಳೆಯಲು ಸರ್ಕ್ಯೂಟ್ ಹೇಗೆ ಬದಲಿಸುತ್ತೀರಿ, ಕೆಂಪು ಲೀಡ್ ಯಾವ ಸಾಕೆಟ್‌ಗೆ ಎಂದು ಬರೆಯಿರಿ.",
+    "Ohm ನಿಯಮದಿಂದ ಎರಡೂ ರೀಡಿಂಗ್ ಊಹಿಸಿ.",
+    "ಪ್ರತಿ ರೀಡಿಂಗ್‌ಗೆ ಯಾವ range ಆರಿಸುತ್ತೀರಿ ಬರೆಯಿರಿ."
+   ],
+   "check": "ವೋಲ್ಟೇಜ್ ಲೀಡ್ 2 k ohm ಅಡ್ಡಲಾಗಿ (ಪ್ಯಾರಲಲ್), 20 V range ನಲ್ಲಿ 6 V. ಕರೆಂಟ್‌ಗೆ ಲೂಪ್ ತೆರೆದು mA ಸಾಕೆಟ್ ಮೂಲಕ ಸೀರೀಸ್‌ನಲ್ಲಿ, 20 mA ಅಥವಾ 200 mA range ನಲ್ಲಿ 3 mA."
+  },
+  "tested": "HireUp ಸುಮಾರು 8 adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಉದಾ. ವೋಲ್ಟೇಜ್ ಮತ್ತು ಕರೆಂಟ್‌ಗೆ ಮೀಟರ್ ಹೇಗೆ ಜೋಡಿಸುವುದು, ಬೋರ್ಡ್‌ನಲ್ಲಿ ರೆಸಿಸ್ಟೆನ್ಸ್ ಅಳೆಯುವ ಮೊದಲು ಏನು ಮಾಡಬೇಕು, ತಪ್ಪು probe ಸೆಟ್ಟಿಂಗ್ ಪರಿಣಾಮ. ಅಥವಾ ತೆರೆದ ಕೆಲಸ P8 (ಉರಿಯದ LED) ಅಥವಾ ಕೇಸ್ P9 (ಜಿಗಿಯುವ ADC ತಾಪಮಾನ ರೀಡಿಂಗ್) ಬರಬಹುದು, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಬರೆದು ಉತ್ತರಿಸಿ; rubric ತೋರಿಸಲಾಗುತ್ತದೆ."
+ },
+ "sources": [
+  {"title": "SparkFun: How to use a multimeter", "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter"},
+  {"title": "SparkFun: How to use an oscilloscope", "url": "https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope"},
+  {"title": "Virtual Labs: Basic Electronics Lab (IIT Kharagpur)", "url": "https://be-iitkgp.vlabs.ac.in/"}
+ ]
+}

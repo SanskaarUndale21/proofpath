@@ -58,7 +58,9 @@ def plan(lid, L=None, levels=None):
     required = {r["skill_id"] for r in g["rows"] if not r["prereq_of"]}
     # a skill that is both a prerequisite and required is planned once, at the required level
     g["rows"] = [r for r in g["rows"] if not r["prereq_of"] or r["skill_id"] not in required]
-    done = {p["ref"] for p in _progress(lid) if p["kind"] == "lesson"}
+    prog = _progress(lid)
+    done = {p["ref"] for p in prog if p["kind"] == "lesson"}
+    done |= {f"notes:{p['skill_id']}" for p in prog if p["kind"] == "read" and p.get("skill_id")}  # read the notes page
     return g, gap.roadmap(g, L["lang"], L["weekly_hours"] or 6, L["connectivity"] or "patchy",
                           priority=priority_skills(lid), done=done)
 

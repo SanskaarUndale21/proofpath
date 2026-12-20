@@ -1,0 +1,210 @@
+{
+ "skill_id": "S01",
+ "skill": "Python",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Runs small scripts that print, read input and use if and loops by following an example.",
+  "working": "Writes a 50 to 100 line script alone with functions, lists and dictionaries, with a few slips.",
+  "strong": "Handles errors, reads files, splits code into modules and explains why one approach beats another."
+ },
+ "next": [
+  "S06",
+  "S14"
+ ],
+ "en": {
+  "what": "Python is a programming language that reads almost like plain English. You write instructions in a file, and the computer runs them line by line. It is free, works on old laptops and even on phones through apps like Pydroid.",
+  "why": "Indian employers such as TCS, Infosys, startups and analytics firms use Python for automation, data work, web backends and testing. Jobs that ask for it include Python developer, data analyst, QA automation and support engineer. It is also the usual first step into data science and machine learning.",
+  "concepts": [
+   {
+    "name": "Variables and types",
+    "text": "A variable is a named box that holds a value, like price = 250. Common types are int (whole number), float (decimal), str (text) and bool (True or False)."
+   },
+   {
+    "name": "Conditions",
+    "text": "if, elif and else let the program choose a path. Indentation (4 spaces) shows which lines belong to which branch."
+   },
+   {
+    "name": "Loops",
+    "text": "for repeats work over each item in a list or range. while repeats until a condition becomes False, so make sure it can end."
+   },
+   {
+    "name": "Lists and dictionaries",
+    "text": "A list keeps items in order, like [120, 80, 45]. A dictionary maps keys to values, like {'rice': 60, 'dal': 110}, so you can look up by name."
+   },
+   {
+    "name": "Functions",
+    "text": "def bundles steps under a name so you can reuse them. Inputs come in as parameters and return sends a result back."
+   },
+   {
+    "name": "Errors and exceptions",
+    "text": "When something goes wrong Python raises an error such as KeyError or ZeroDivisionError. try and except let you handle it safely instead of crashing."
+   }
+  ],
+  "example": {
+   "title": "Worked example: total a kirana shop bill",
+   "steps": [
+    "Store item prices in a dictionary.",
+    "Store the customer's order as item and quantity pairs.",
+    "Loop over the order, look up each price and add price times quantity to a total.",
+    "If an item is not in the price list, print a warning instead of crashing.",
+    "Print the final total in rupees."
+   ],
+   "code": "prices = {'rice': 60, 'dal': 110, 'oil': 150}\norder = [('rice', 2), ('dal', 1), ('soap', 3)]\ntotal = 0\nfor item, qty in order:\n    if item not in prices:\n        print('No price for', item)\n        continue\n    total += prices[item] * qty\nprint('Total: Rs', total)  # Total: Rs 230"
+  },
+  "mistakes": [
+   "Mixing tabs and spaces or wrong indentation. Fix: use 4 spaces everywhere and let your editor show them.",
+   "Using = when you mean ==. Fix: = stores a value, == compares two values.",
+   "Adding a number to text, like 'Rs ' + 50. Fix: convert with str(50) or use an f-string: f'Rs {total}'.",
+   "Reading a dictionary key that may not exist and getting KeyError. Fix: check with 'in' first or use d.get(key, 0).",
+   "A while loop that never ends. Fix: make sure something inside the loop changes the condition."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write a script that takes 5 daily sales amounts and reports the total, the average and the best day.",
+   "steps": [
+    "Put five numbers in a list, for example [1200, 950, 1800, 700, 1500].",
+    "Use sum() and len() to get the total and the average.",
+    "Use max() to find the best amount and list.index() to find which day it was.",
+    "Print all three with clear labels in rupees."
+   ],
+   "check": "For the sample list you should see total 6150, average 1230.0 and best day 3 (counting from 1) with 1800."
+  },
+  "tested": "HireUp asks adaptive questions that get harder or easier based on your answers, and may give you the open task P6: a short piece of code crashes, and you must say why and how to make it safe. Follow-up questions check that you really understand your fix. You can answer by speaking or typing in English, Hindi or Kannada, and you see the rubric used to score you."
+ },
+ "hi": {
+  "what": "Python एक programming भाषा है जो लगभग सरल अंग्रेज़ी जैसी पढ़ी जाती है। आप एक file में निर्देश लिखते हैं और computer उन्हें एक-एक line करके चलाता है। यह मुफ़्त है, पुराने laptop पर और Pydroid जैसे app से फ़ोन पर भी चलती है।",
+  "why": "TCS, Infosys, startups और analytics कंपनियाँ automation, data के काम, web backend और testing के लिए Python इस्तेमाल करती हैं। Python developer, data analyst, QA automation और support engineer जैसी नौकरियों में इसकी माँग है। Data science और machine learning की शुरुआत भी अक्सर Python से होती है।",
+  "concepts": [
+   {
+    "name": "Variables और types",
+    "text": "Variable एक नाम वाला डिब्बा है जिसमें value रखी जाती है, जैसे price = 250। आम types हैं int (पूरी संख्या), float (दशमलव), str (text) और bool (True या False)।"
+   },
+   {
+    "name": "Conditions",
+    "text": "if, elif और else से program रास्ता चुनता है। Indentation (4 spaces) बताता है कि कौन सी line किस हिस्से की है।"
+   },
+   {
+    "name": "Loops",
+    "text": "for किसी list या range की हर item पर काम दोहराता है। while तब तक चलता है जब तक condition False न हो जाए, इसलिए ध्यान रखें कि वह रुक सके।"
+   },
+   {
+    "name": "Lists और dictionaries",
+    "text": "List items को क्रम में रखती है, जैसे [120, 80, 45]। Dictionary key को value से जोड़ती है, जैसे {'rice': 60, 'dal': 110}, ताकि नाम से value ढूँढ सकें।"
+   },
+   {
+    "name": "Functions",
+    "text": "def कुछ steps को एक नाम में बाँध देता है ताकि उन्हें दोबारा इस्तेमाल कर सकें। Input parameters से आते हैं और return नतीजा वापस भेजता है।"
+   },
+   {
+    "name": "Errors और exceptions",
+    "text": "गड़बड़ होने पर Python KeyError या ZeroDivisionError जैसी error देता है। try और except से आप crash की जगह उसे सुरक्षित तरीके से संभाल सकते हैं।"
+   }
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: किराना दुकान का bill जोड़ना",
+   "steps": [
+    "Items के दाम एक dictionary में रखें।",
+    "ग्राहक का order item और मात्रा के जोड़ों में रखें।",
+    "Order पर loop चलाएँ, हर item का दाम देखें और दाम गुणा मात्रा को total में जोड़ें।",
+    "अगर कोई item दाम की list में नहीं है, तो crash की जगह चेतावनी print करें।",
+    "आख़िरी total रुपये में print करें।"
+   ],
+   "code": "prices = {'rice': 60, 'dal': 110, 'oil': 150}\norder = [('rice', 2), ('dal', 1), ('soap', 3)]\ntotal = 0\nfor item, qty in order:\n    if item not in prices:\n        print('No price for', item)\n        continue\n    total += prices[item] * qty\nprint('Total: Rs', total)  # Total: Rs 230"
+  },
+  "mistakes": [
+   "Tabs और spaces मिलाना या गलत indentation। सुधार: हर जगह 4 spaces रखें और editor में उन्हें दिखने दें।",
+   "== की जगह = लिखना। सुधार: = value रखता है, == दो values की तुलना करता है।",
+   "Text में संख्या जोड़ना, जैसे 'Rs ' + 50। सुधार: str(50) से बदलें या f-string लिखें: f'Rs {total}'।",
+   "ऐसी dictionary key पढ़ना जो शायद न हो और KeyError आना। सुधार: पहले 'in' से जाँचें या d.get(key, 0) लिखें।",
+   "while loop जो कभी खत्म न हो। सुधार: loop के अंदर कुछ ऐसा बदलें जिससे condition बदल सके।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "एक script लिखें जो 5 दिन की बिक्री लेकर total, औसत और सबसे अच्छा दिन बताए।",
+   "steps": [
+    "पाँच संख्याएँ एक list में रखें, जैसे [1200, 950, 1800, 700, 1500]।",
+    "sum() और len() से total और औसत निकालें।",
+    "max() से सबसे बड़ी रकम और list.index() से उसका दिन निकालें।",
+    "तीनों को साफ़ labels के साथ रुपये में print करें।"
+   ],
+   "check": "इस list के लिए total 6150, औसत 1230.0 और सबसे अच्छा दिन 3 (1 से गिनकर) यानी 1800 आना चाहिए।"
+  },
+  "tested": "HireUp आपके जवाबों के हिसाब से आसान या कठिन होते adaptive सवाल पूछता है, और open task P6 भी दे सकता है: एक छोटा code crash होता है, आपको बताना है क्यों और उसे सुरक्षित कैसे बनाएँ। Follow-up सवाल जाँचते हैं कि आप अपना सुधार सच में समझते हैं। आप English, हिंदी या ಕನ್ನಡ में बोलकर या लिखकर जवाब दे सकते हैं, और score देने वाला rubric आपको दिखाया जाता है।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "Python ಸರಳ ಇಂಗ್ಲಿಷ್‌ನಂತೆಯೇ ಓದಬಹುದಾದ ಒಂದು programming ಭಾಷೆ. ನೀವು ಒಂದು file ನಲ್ಲಿ ಸೂಚನೆಗಳನ್ನು ಬರೆಯುತ್ತೀರಿ, computer ಅವನ್ನು ಸಾಲು ಸಾಲಾಗಿ ನಡೆಸುತ್ತದೆ. ಇದು ಉಚಿತ, ಹಳೆಯ laptop ನಲ್ಲೂ, Pydroid ನಂತಹ app ಮೂಲಕ ಫೋನಿನಲ್ಲೂ ಓಡುತ್ತದೆ.",
+  "why": "TCS, Infosys, startups ಮತ್ತು analytics ಕಂಪನಿಗಳು automation, data ಕೆಲಸ, web backend ಮತ್ತು testing ಗೆ Python ಬಳಸುತ್ತವೆ. Python developer, data analyst, QA automation ಮತ್ತು support engineer ಕೆಲಸಗಳು ಇದನ್ನು ಕೇಳುತ್ತವೆ. Data science ಮತ್ತು machine learning ಗೆ ಮೊದಲ ಹೆಜ್ಜೆಯೂ ಸಾಮಾನ್ಯವಾಗಿ Python.",
+  "concepts": [
+   {
+    "name": "Variables ಮತ್ತು types",
+    "text": "Variable ಎಂದರೆ value ಇಡುವ ಹೆಸರಿನ ಡಬ್ಬಿ, ಉದಾ price = 250. ಸಾಮಾನ್ಯ types: int (ಪೂರ್ಣ ಸಂಖ್ಯೆ), float (ದಶಮಾಂಶ), str (text) ಮತ್ತು bool (True ಅಥವಾ False)."
+   },
+   {
+    "name": "Conditions",
+    "text": "if, elif ಮತ್ತು else ಮೂಲಕ program ದಾರಿ ಆಯ್ಕೆ ಮಾಡುತ್ತದೆ. Indentation (4 spaces) ಯಾವ ಸಾಲು ಯಾವ ಭಾಗಕ್ಕೆ ಸೇರಿದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ."
+   },
+   {
+    "name": "Loops",
+    "text": "for ಒಂದು list ಅಥವಾ range ನ ಪ್ರತಿ item ಮೇಲೆ ಕೆಲಸ ಪುನರಾವರ್ತಿಸುತ್ತದೆ. while condition False ಆಗುವವರೆಗೆ ಓಡುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದು ನಿಲ್ಲುವಂತೆ ನೋಡಿಕೊಳ್ಳಿ."
+   },
+   {
+    "name": "Lists ಮತ್ತು dictionaries",
+    "text": "List items ಅನ್ನು ಕ್ರಮವಾಗಿ ಇಡುತ್ತದೆ, ಉದಾ [120, 80, 45]. Dictionary key ಯನ್ನು value ಗೆ ಜೋಡಿಸುತ್ತದೆ, ಉದಾ {'rice': 60, 'dal': 110}, ಹೆಸರಿನಿಂದ ಹುಡುಕಲು."
+   },
+   {
+    "name": "Functions",
+    "text": "def ಕೆಲವು steps ಅನ್ನು ಒಂದು ಹೆಸರಿನಲ್ಲಿ ಕಟ್ಟುತ್ತದೆ, ಮತ್ತೆ ಮತ್ತೆ ಬಳಸಲು. Input parameters ಮೂಲಕ ಬರುತ್ತದೆ, return ಫಲಿತಾಂಶ ವಾಪಸ್ ಕಳಿಸುತ್ತದೆ."
+   },
+   {
+    "name": "Errors ಮತ್ತು exceptions",
+    "text": "ತಪ್ಪಾದಾಗ Python KeyError ಅಥವಾ ZeroDivisionError ನಂತಹ error ಕೊಡುತ್ತದೆ. try ಮತ್ತು except ನಿಂದ crash ಆಗದೆ ಸುರಕ್ಷಿತವಾಗಿ ನಿಭಾಯಿಸಬಹುದು."
+   }
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಕಿರಾಣಿ ಅಂಗಡಿ bill ಕೂಡಿಸುವುದು",
+   "steps": [
+    "Items ಬೆಲೆಗಳನ್ನು ಒಂದು dictionary ಯಲ್ಲಿ ಇಡಿ.",
+    "ಗ್ರಾಹಕರ order ಅನ್ನು item ಮತ್ತು ಪ್ರಮಾಣದ ಜೋಡಿಗಳಾಗಿ ಇಡಿ.",
+    "Order ಮೇಲೆ loop ಮಾಡಿ, ಪ್ರತಿ item ಬೆಲೆ ನೋಡಿ, ಬೆಲೆ ಗುಣಿಸು ಪ್ರಮಾಣವನ್ನು total ಗೆ ಸೇರಿಸಿ.",
+    "ಬೆಲೆ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದ item ಬಂದರೆ crash ಆಗದೆ ಎಚ್ಚರಿಕೆ print ಮಾಡಿ.",
+    "ಕೊನೆಯ total ಅನ್ನು ರೂಪಾಯಿಗಳಲ್ಲಿ print ಮಾಡಿ."
+   ],
+   "code": "prices = {'rice': 60, 'dal': 110, 'oil': 150}\norder = [('rice', 2), ('dal', 1), ('soap', 3)]\ntotal = 0\nfor item, qty in order:\n    if item not in prices:\n        print('No price for', item)\n        continue\n    total += prices[item] * qty\nprint('Total: Rs', total)  # Total: Rs 230"
+  },
+  "mistakes": [
+   "Tabs ಮತ್ತು spaces ಬೆರೆಸುವುದು ಅಥವಾ ತಪ್ಪು indentation. ಪರಿಹಾರ: ಎಲ್ಲೆಡೆ 4 spaces ಬಳಸಿ, editor ನಲ್ಲಿ ಅವು ಕಾಣುವಂತೆ ಮಾಡಿ.",
+   "== ಬದಲು = ಬರೆಯುವುದು. ಪರಿಹಾರ: = value ಇಡುತ್ತದೆ, == ಎರಡು values ಹೋಲಿಸುತ್ತದೆ.",
+   "Text ಗೆ ಸಂಖ್ಯೆ ಕೂಡಿಸುವುದು, ಉದಾ 'Rs ' + 50. ಪರಿಹಾರ: str(50) ಬಳಸಿ ಅಥವಾ f-string ಬರೆಯಿರಿ: f'Rs {total}'.",
+   "ಇಲ್ಲದಿರಬಹುದಾದ dictionary key ಓದಿ KeyError ಪಡೆಯುವುದು. ಪರಿಹಾರ: ಮೊದಲು 'in' ನಿಂದ ಪರಿಶೀಲಿಸಿ ಅಥವಾ d.get(key, 0) ಬಳಸಿ.",
+   "ಎಂದೂ ಮುಗಿಯದ while loop. ಪರಿಹಾರ: loop ಒಳಗೆ condition ಬದಲಾಗುವಂತೆ ಏನಾದರೂ ಬದಲಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "5 ದಿನಗಳ ಮಾರಾಟದಿಂದ total, ಸರಾಸರಿ ಮತ್ತು ಅತ್ಯುತ್ತಮ ದಿನ ತಿಳಿಸುವ script ಬರೆಯಿರಿ.",
+   "steps": [
+    "ಐದು ಸಂಖ್ಯೆಗಳನ್ನು list ನಲ್ಲಿ ಇಡಿ, ಉದಾ [1200, 950, 1800, 700, 1500].",
+    "sum() ಮತ್ತು len() ಬಳಸಿ total ಮತ್ತು ಸರಾಸರಿ ಪಡೆಯಿರಿ.",
+    "max() ನಿಂದ ಅತಿ ದೊಡ್ಡ ಮೊತ್ತ, list.index() ನಿಂದ ಅದರ ದಿನ ಪಡೆಯಿರಿ.",
+    "ಮೂರನ್ನೂ ಸ್ಪಷ್ಟ labels ಜೊತೆ ರೂಪಾಯಿಗಳಲ್ಲಿ print ಮಾಡಿ."
+   ],
+   "check": "ಈ list ಗೆ total 6150, ಸರಾಸರಿ 1230.0 ಮತ್ತು ಅತ್ಯುತ್ತಮ ದಿನ 3 (1 ರಿಂದ ಎಣಿಸಿ), ಅಂದರೆ 1800 ಬರಬೇಕು."
+  },
+  "tested": "HireUp ನಿಮ್ಮ ಉತ್ತರಗಳಿಗೆ ತಕ್ಕಂತೆ ಸುಲಭ ಅಥವಾ ಕಠಿಣವಾಗುವ adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಮತ್ತು open task P6 ಕೊಡಬಹುದು: ಒಂದು ಚಿಕ್ಕ code crash ಆಗುತ್ತದೆ, ಏಕೆ ಮತ್ತು ಅದನ್ನು ಸುರಕ್ಷಿತ ಮಾಡುವುದು ಹೇಗೆ ಎಂದು ಹೇಳಬೇಕು. Follow-up ಪ್ರಶ್ನೆಗಳು ನಿಮ್ಮ ಪರಿಹಾರ ನಿಜವಾಗಿ ಅರ್ಥವಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸುತ್ತವೆ. English, हिंदी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಬರೆದು ಉತ್ತರಿಸಬಹುದು, score ಕೊಡುವ rubric ನಿಮಗೆ ತೋರಿಸಲಾಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "The official Python tutorial",
+   "url": "https://docs.python.org/3/tutorial/"
+  },
+  {
+   "title": "Python tutorial: Errors and Exceptions",
+   "url": "https://docs.python.org/3/tutorial/errors.html"
+  },
+  {
+   "title": "CS50's Introduction to Programming with Python",
+   "url": "https://cs50.harvard.edu/python/"
+  }
+ ]
+}

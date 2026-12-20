@@ -1,0 +1,89 @@
+{
+ "skill_id": "S26",
+ "skill": "Requirement gathering",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Asks basic who, what and when questions about a request using a template.",
+  "working": "Interviews a client alone, writes user stories with acceptance criteria and spots missing details.",
+  "strong": "Uncovers the real goal behind a request, handles conflicting needs and explains priorities."
+ },
+ "next": [
+  "S27"
+ ],
+ "en": {
+  "what": "Requirement gathering is finding out what a client or user really needs before anything is built. You ask questions, observe how they work today, and write the needs down clearly so everyone agrees.",
+  "why": "Projects fail more often from building the wrong thing than from bad code. Business analysts, product managers, consultants, and developers at Indian IT service firms spend much of their time with clients turning vague wishes into clear, testable requirements.",
+  "concepts": [
+   {
+    "name": "Find the real goal",
+    "text": "Ask why the client wants it. 'An app for orders' may really mean 'I lose track of delivery dates'. The goal guides every later choice."
+   },
+   {
+    "name": "Users and stakeholders",
+    "text": "List who will use it and who is affected: owner, staff, customers. Each group may need different things."
+   },
+   {
+    "name": "Open questions",
+    "text": "Ask 'How do you take orders today?' rather than 'Do you want a login?'. Open questions reveal needs the client did not think to mention."
+   },
+   {
+    "name": "User stories",
+    "text": "Write needs as 'As a <user>, I want <action> so that <benefit>'. This keeps the focus on people and reasons."
+   },
+   {
+    "name": "Acceptance criteria",
+    "text": "For each story, write how you will know it is done, for example 'shows all orders due tomorrow, sorted by time'."
+   },
+   {
+    "name": "Constraints and priorities",
+    "text": "Find limits like budget, phones the staff use, internet quality and language. Then sort features into must have, should have and later."
+   }
+  ],
+  "example": {
+   "title": "Worked example: a tailoring shop owner wants 'an app for orders'",
+   "steps": [
+    "Goal: 'What problem made you think of an app?' Answer: customers complain about late or wrong stitching.",
+    "Current process: 'Walk me through one order from measurement to delivery.' Notes are on paper slips that get lost.",
+    "Users: owner, 3 tailors (basic phones, Kannada), customers who want delivery updates.",
+    "Constraints: budget under Rs 20,000, patchy internet, must work in Kannada.",
+    "Stories: 'As the owner, I want to see orders due in the next 2 days so that none are late.' 'As a customer, I want an SMS when my clothes are ready.'",
+    "Acceptance: 'Due list shows name, item, due date, tailor; works offline and syncs later.' Then confirm priorities with the owner."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Jumping to features or technology. Fix: first understand the problem and how work happens today.",
+   "Only talking to the boss. Fix: also talk to the people who will use it every day.",
+   "Leading questions like 'You want notifications, right?'. Fix: ask open questions and listen.",
+   "Writing vague needs like 'fast and easy'. Fix: add measurable acceptance criteria.",
+   "Not confirming. Fix: read the requirements back to the client and get agreement before building."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Prepare a requirement interview for a kirana store that wants 'a system for credit customers'.",
+   "steps": [
+    "Write one question about the real goal.",
+    "Write three open questions about how credit (udhaar) is tracked today.",
+    "List the users and one constraint you expect.",
+    "Write two user stories in the 'As a ..., I want ..., so that ...' format.",
+    "Add one acceptance criterion to each story."
+   ],
+   "check": "Your questions are open (not yes or no), each story names a user and a reason, and each criterion can be tested as pass or fail."
+  },
+  "tested": "HireUp tests requirement gathering with adaptive questions and open workplace tasks, such as 'A tailoring shop owner wants an app for orders. What questions would you ask before building anything, and why?' or a case on a shop whose sales dropped 20%. Follow-up questions probe your reasons. You can speak or type in English, Hindi or Kannada, and you are scored with a shown rubric for finding the real goal, asking open questions and covering users and constraints."
+ },
+ "sources": [
+  {
+   "title": "Atlassian: User stories",
+   "url": "https://www.atlassian.com/agile/project-management/user-stories"
+  },
+  {
+   "title": "Atlassian: Product requirements",
+   "url": "https://www.atlassian.com/agile/product-management/requirements"
+  },
+  {
+   "title": "NPTEL: Software Engineering",
+   "url": "https://nptel.ac.in/courses/106105182"
+  }
+ ]
+}

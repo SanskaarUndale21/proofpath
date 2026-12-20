@@ -1,0 +1,147 @@
+{
+ "skill_id": "S63",
+ "skill": "Legal research and citation",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can find a central Act and a judgment on free portals and read a case name and citation with a guided example.",
+  "working": "Can research a simple legal question alone, find the current law and two or three relevant judgments, and cite them correctly.",
+  "strong": "Can judge which authority binds, check if a case is still good law, separate ratio from obiter and write a short sourced research note."
+ },
+ "next": ["S64", "S66"],
+ "en": {
+  "what": "Legal research is finding the law that applies to a set of facts: the Act, the rules under it and the court decisions that explain it. Citation is the standard short way of pointing to that source so any reader can find the exact page. Together they make legal advice checkable.",
+  "why": "Every law firm, company legal desk, compliance team and court clerk needs people who can find the right, current authority fast. Juniors and paralegals in India spend much of their first years on research notes and case briefs. A wrong or outdated citation can lose a case or mislead a client.",
+  "concepts": [
+   {"name": "Sources of law", "text": "Primary sources are the Constitution, Acts, rules and judgments. Secondary sources such as commentaries and PRS summaries explain them but are not binding."},
+   {"name": "Court hierarchy and precedent", "text": "Law declared by the Supreme Court binds all courts in India (Article 141). A High Court binds courts below it in that state. A larger bench outweighs a smaller one."},
+   {"name": "Reading a case name", "text": "In 'State of Punjab v. Ravi', 'v.' means versus. The first name is usually the party that filed the case or appeal."},
+   {"name": "Reading a citation", "text": "'(2017) 10 SCC 1' means year 2017, volume 10 of Supreme Court Cases, page 1. AIR is All India Reporter, SCR is the official Supreme Court Reports, and newer judgments also carry a neutral citation such as 2023 INSC 100."},
+   {"name": "Ratio and obiter", "text": "The ratio decidendi is the legal reason needed to decide the case and it binds later courts. Obiter dicta are side remarks that can persuade but do not bind."},
+   {"name": "Checking good law", "text": "Before relying on a case, search whether a later or larger bench has overruled or doubted it, and whether the Act it used has been amended or replaced, for example IPC by BNS."}
+  ],
+  "example": {
+   "title": "Worked example: research note on an app that copies contact lists",
+   "steps": [
+    "Question: can a startup app upload users' full phone contact lists without asking? Write the question in one line.",
+    "Find the statute: the Digital Personal Data Protection Act 2023. Read the official text and the PRS summary to locate the sections on notice, consent and purpose.",
+    "Find the constitutional base: search Indian Kanoon for the Supreme Court privacy judgment, Justice K.S. Puttaswamy v. Union of India, and note its citation (2017) 10 SCC 1.",
+    "Check status: confirm the judgment is from a nine judge bench and is not overruled; confirm the DPDP provisions you cite are in force.",
+    "Write the note: issue, law (with sections and citation), application to the facts, conclusion and next steps.",
+    "Cite each source fully so a senior can open it in under a minute."
+   ],
+   "code": "Case citation pattern: Party A v. Party B, (Year) Volume Reporter Page, e.g. (2017) 10 SCC 1"
+  },
+  "mistakes": [
+   "Citing a repealed law such as IPC for an offence after 1 July 2024. Fix: check whether BNS, BNSS or BSA now applies.",
+   "Relying on a blog or news summary as authority. Fix: always open and cite the judgment or the Act itself.",
+   "Quoting a High Court case as binding in another state. Fix: call it persuasive and look for a Supreme Court or local High Court ruling.",
+   "Treating a side remark as the holding. Fix: find the question the court had to answer and the reason it gave for that answer.",
+   "Writing incomplete citations. Fix: include case name, year, volume, reporter and page or the neutral citation."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Decode five citations and rank them by authority.",
+   "steps": [
+    "Write these: (2017) 10 SCC 1; AIR 1978 SC 597; a Karnataka High Court judgment; a District Court order; a law journal article.",
+    "For each, write the court or source, the year and the reporter name in full.",
+    "Rank them from most binding to least binding for a case in Bengaluru.",
+    "Write one line on how you would check that the top case is still good law."
+   ],
+   "check": "SCC is Supreme Court Cases and AIR is All India Reporter; both listed cases are Supreme Court. Order: Supreme Court cases, then Karnataka High Court, then District Court, and the article is only persuasive. The check line should mention looking for later overruling and amendments."
+  },
+  "tested": "HireUp asks adaptive questions on case names, reporters such as AIR and SCC, and official databases of Acts. You may also get the open case task P21: advise a startup under the DPDP Act 2023 about an app that uploads users' contact lists, with follow-up questions on your sources. You can type or speak your answer in English, Hindi or Kannada, and it is scored with a rubric that is shown to you."
+ },
+ "hi": {
+  "what": "कानूनी शोध का अर्थ है किसी तथ्य स्थिति पर लागू कानून खोजना: अधिनियम, उसके नियम और उसे समझाने वाले अदालती फैसले। उद्धरण (citation) उस स्रोत की ओर इशारा करने का मानक छोटा तरीका है ताकि कोई भी पाठक सटीक पृष्ठ खोज सके। दोनों मिलकर कानूनी सलाह को जांचने योग्य बनाते हैं।",
+  "why": "हर लॉ फर्म, कंपनी लीगल डेस्क, कंप्लायंस टीम और अदालत के क्लर्क को ऐसे लोग चाहिए जो सही और ताज़ा प्राधिकरण जल्दी खोज सकें। भारत में जूनियर और पैरालीगल पहले वर्षों में ज़्यादातर रिसर्च नोट और केस ब्रीफ बनाते हैं। गलत या पुराना उद्धरण केस हरवा सकता है या ग्राहक को भ्रमित कर सकता है।",
+  "concepts": [
+   {"name": "कानून के स्रोत", "text": "प्राथमिक स्रोत संविधान, अधिनियम, नियम और फैसले हैं। टीकाएं और PRS सारांश जैसे द्वितीयक स्रोत इन्हें समझाते हैं पर बाध्यकारी नहीं हैं।"},
+   {"name": "अदालतों का क्रम और नज़ीर", "text": "सुप्रीम कोर्ट द्वारा घोषित कानून भारत की सभी अदालतों पर बाध्यकारी है (अनुच्छेद 141)। हाई कोर्ट अपने राज्य की निचली अदालतों पर बाध्यकारी है। बड़ी बेंच का फैसला छोटी बेंच से ऊपर है।"},
+   {"name": "केस का नाम पढ़ना", "text": "'State of Punjab v. Ravi' में 'v.' का अर्थ versus (बनाम) है। पहला नाम आम तौर पर केस या अपील दायर करने वाले पक्ष का होता है।"},
+   {"name": "उद्धरण पढ़ना", "text": "'(2017) 10 SCC 1' का अर्थ है वर्ष 2017, Supreme Court Cases का खंड 10, पृष्ठ 1। AIR का अर्थ All India Reporter, SCR आधिकारिक Supreme Court Reports है, और नए फैसलों में 2023 INSC 100 जैसा न्यूट्रल उद्धरण भी होता है।"},
+   {"name": "रेशियो और ओबिटर", "text": "रेशियो डेसिडेंडी वह कानूनी कारण है जो केस तय करने के लिए ज़रूरी था और बाद की अदालतों पर बाध्यकारी है। ओबिटर डिक्टा बीच की टिप्पणियां हैं जो प्रभावित कर सकती हैं पर बाध्यकारी नहीं।"},
+   {"name": "कानून अभी भी मान्य है या नहीं", "text": "किसी केस पर भरोसा करने से पहले देखें कि किसी बाद की या बड़ी बेंच ने उसे पलटा तो नहीं, और जिस अधिनियम पर वह आधारित है वह बदला या हटाया तो नहीं गया, जैसे IPC की जगह BNS।"}
+  ],
+  "example": {
+   "title": "उदाहरण: संपर्क सूची कॉपी करने वाले ऐप पर रिसर्च नोट",
+   "steps": [
+    "प्रश्न: क्या स्टार्टअप ऐप बिना पूछे उपयोगकर्ताओं की पूरी फोन संपर्क सूची अपलोड कर सकता है? प्रश्न एक पंक्ति में लिखें।",
+    "कानून खोजें: Digital Personal Data Protection Act 2023। नोटिस, सहमति और उद्देश्य वाली धाराओं के लिए आधिकारिक पाठ और PRS सारांश पढ़ें।",
+    "संवैधानिक आधार खोजें: Indian Kanoon पर सुप्रीम कोर्ट का निजता फैसला Justice K.S. Puttaswamy v. Union of India खोजें और उसका उद्धरण (2017) 10 SCC 1 लिखें।",
+    "स्थिति जांचें: पुष्टि करें कि फैसला नौ जजों की बेंच का है और पलटा नहीं गया; जिन DPDP प्रावधानों का हवाला दे रहे हैं वे लागू हैं।",
+    "नोट लिखें: मुद्दा, कानून (धाराएं और उद्धरण), तथ्यों पर लागू करना, निष्कर्ष और अगले कदम।",
+    "हर स्रोत का पूरा उद्धरण दें ताकि सीनियर उसे एक मिनट में खोल सके।"
+   ],
+   "code": "Case citation pattern: Party A v. Party B, (Year) Volume Reporter Page, e.g. (2017) 10 SCC 1"
+  },
+  "mistakes": [
+   "1 जुलाई 2024 के बाद के अपराध के लिए IPC जैसे निरस्त कानून का हवाला देना। सुधार: देखें कि अब BNS, BNSS या BSA लागू है या नहीं।",
+   "ब्लॉग या समाचार सारांश को प्राधिकरण मानना। सुधार: हमेशा फैसला या अधिनियम खुद खोलकर उद्धृत करें।",
+   "दूसरे राज्य के हाई कोर्ट केस को बाध्यकारी बताना। सुधार: उसे प्रेरक कहें और सुप्रीम कोर्ट या स्थानीय हाई कोर्ट का फैसला खोजें।",
+   "बीच की टिप्पणी को फैसला मान लेना। सुधार: अदालत को किस प्रश्न का उत्तर देना था और उसका कारण क्या था, यह खोजें।",
+   "अधूरा उद्धरण लिखना। सुधार: केस का नाम, वर्ष, खंड, रिपोर्टर और पृष्ठ या न्यूट्रल उद्धरण शामिल करें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "पांच उद्धरणों को समझें और प्राधिकार के क्रम में रखें।",
+   "steps": [
+    "ये लिखें: (2017) 10 SCC 1; AIR 1978 SC 597; कर्नाटक हाई कोर्ट का एक फैसला; ज़िला अदालत का एक आदेश; एक लॉ जर्नल लेख।",
+    "हर एक के लिए अदालत या स्रोत, वर्ष और रिपोर्टर का पूरा नाम लिखें।",
+    "बेंगलुरु के केस के लिए इन्हें सबसे बाध्यकारी से सबसे कम बाध्यकारी क्रम में रखें।",
+    "एक पंक्ति लिखें कि सबसे ऊपर वाला केस अभी भी मान्य है, यह कैसे जांचेंगे।"
+   ],
+   "check": "SCC का अर्थ Supreme Court Cases और AIR का All India Reporter है; दोनों सुप्रीम कोर्ट केस हैं। क्रम: सुप्रीम कोर्ट केस, फिर कर्नाटक हाई कोर्ट, फिर ज़िला अदालत, और लेख केवल प्रेरक है। जांच वाली पंक्ति में बाद में पलटे जाने और संशोधनों की खोज का ज़िक्र हो।"
+  },
+  "tested": "HireUp केस के नाम, AIR और SCC जैसे रिपोर्टर और अधिनियमों के आधिकारिक डेटाबेस पर अनुकूली प्रश्न पूछता है। आपको खुला केस कार्य P21 भी मिल सकता है: संपर्क सूची अपलोड करने वाले ऐप पर DPDP Act 2023 के तहत स्टार्टअप को सलाह, और आपके स्रोतों पर अनुवर्ती प्रश्न। आप अंग्रेज़ी, हिंदी या कन्नड़ में लिखकर या बोलकर उत्तर दे सकते हैं, और दिखाई गई रूब्रिक से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಕಾನೂನು ಸಂಶೋಧನೆ ಎಂದರೆ ಒಂದು ಸಂಗತಿಗೆ ಅನ್ವಯಿಸುವ ಕಾನೂನನ್ನು ಹುಡುಕುವುದು: ಕಾಯ್ದೆ, ಅದರ ನಿಯಮಗಳು ಮತ್ತು ಅದನ್ನು ವಿವರಿಸುವ ನ್ಯಾಯಾಲಯ ತೀರ್ಪುಗಳು. ಉಲ್ಲೇಖ (citation) ಆ ಮೂಲವನ್ನು ತೋರಿಸುವ ಪ್ರಮಾಣಿತ ಚಿಕ್ಕ ವಿಧಾನ, ಇದರಿಂದ ಯಾರಾದರೂ ನಿಖರ ಪುಟವನ್ನು ಹುಡುಕಬಹುದು. ಎರಡೂ ಸೇರಿ ಕಾನೂನು ಸಲಹೆಯನ್ನು ಪರಿಶೀಲಿಸಬಹುದಾದಂತೆ ಮಾಡುತ್ತವೆ.",
+  "why": "ಪ್ರತಿ ಕಾನೂನು ಸಂಸ್ಥೆ, ಕಂಪನಿ ಲೀಗಲ್ ಡೆಸ್ಕ್, ಕಂಪ್ಲೈಯನ್ಸ್ ತಂಡ ಮತ್ತು ನ್ಯಾಯಾಲಯ ಕ್ಲರ್ಕ್‌ಗೆ ಸರಿಯಾದ, ಇತ್ತೀಚಿನ ಆಧಾರವನ್ನು ಬೇಗ ಹುಡುಕುವವರು ಬೇಕು. ಭಾರತದಲ್ಲಿ ಜೂನಿಯರ್‌ಗಳು ಮತ್ತು ಪ್ಯಾರಾಲೀಗಲ್‌ಗಳು ಮೊದಲ ವರ್ಷಗಳಲ್ಲಿ ಹೆಚ್ಚಾಗಿ ರಿಸರ್ಚ್ ನೋಟ್ ಮತ್ತು ಕೇಸ್ ಬ್ರೀಫ್ ಬರೆಯುತ್ತಾರೆ. ತಪ್ಪು ಅಥವಾ ಹಳೆಯ ಉಲ್ಲೇಖ ಕೇಸ್ ಸೋಲಿಸಬಹುದು.",
+  "concepts": [
+   {"name": "ಕಾನೂನಿನ ಮೂಲಗಳು", "text": "ಪ್ರಾಥಮಿಕ ಮೂಲಗಳು ಸಂವಿಧಾನ, ಕಾಯ್ದೆಗಳು, ನಿಯಮಗಳು ಮತ್ತು ತೀರ್ಪುಗಳು. ವ್ಯಾಖ್ಯಾನ ಗ್ರಂಥಗಳು ಮತ್ತು PRS ಸಾರಾಂಶಗಳಂತಹ ದ್ವಿತೀಯ ಮೂಲಗಳು ವಿವರಿಸುತ್ತವೆ ಆದರೆ ಬದ್ಧವಲ್ಲ."},
+   {"name": "ನ್ಯಾಯಾಲಯ ಶ್ರೇಣಿ ಮತ್ತು ಪೂರ್ವನಿದರ್ಶನ", "text": "ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ಘೋಷಿಸಿದ ಕಾನೂನು ಭಾರತದ ಎಲ್ಲ ನ್ಯಾಯಾಲಯಗಳಿಗೆ ಬದ್ಧ (ಅನುಚ್ಛೇದ 141). ಹೈಕೋರ್ಟ್ ತನ್ನ ರಾಜ್ಯದ ಕೆಳ ನ್ಯಾಯಾಲಯಗಳಿಗೆ ಬದ್ಧ. ದೊಡ್ಡ ಪೀಠದ ತೀರ್ಪು ಚಿಕ್ಕ ಪೀಠಕ್ಕಿಂತ ಮೇಲು."},
+   {"name": "ಕೇಸ್ ಹೆಸರು ಓದುವುದು", "text": "'State of Punjab v. Ravi' ನಲ್ಲಿ 'v.' ಎಂದರೆ versus (ವಿರುದ್ಧ). ಮೊದಲ ಹೆಸರು ಸಾಮಾನ್ಯವಾಗಿ ಕೇಸ್ ಅಥವಾ ಮೇಲ್ಮನವಿ ಸಲ್ಲಿಸಿದ ಪಕ್ಷ."},
+   {"name": "ಉಲ್ಲೇಖ ಓದುವುದು", "text": "'(2017) 10 SCC 1' ಎಂದರೆ 2017 ವರ್ಷ, Supreme Court Cases ಸಂಪುಟ 10, ಪುಟ 1. AIR ಎಂದರೆ All India Reporter, SCR ಅಧಿಕೃತ Supreme Court Reports; ಹೊಸ ತೀರ್ಪುಗಳಿಗೆ 2023 INSC 100 ತರಹದ ನ್ಯೂಟ್ರಲ್ ಉಲ್ಲೇಖವೂ ಇರುತ್ತದೆ."},
+   {"name": "ರೇಷಿಯೋ ಮತ್ತು ಒಬಿಟರ್", "text": "ರೇಷಿಯೋ ಡೆಸಿಡೆಂಡಿ ಕೇಸ್ ನಿರ್ಧರಿಸಲು ಬೇಕಾದ ಕಾನೂನು ಕಾರಣ, ಮುಂದಿನ ನ್ಯಾಯಾಲಯಗಳಿಗೆ ಬದ್ಧ. ಒಬಿಟರ್ ಡಿಕ್ಟಾ ಪಕ್ಕದ ಅಭಿಪ್ರಾಯಗಳು, ಪ್ರಭಾವ ಬೀರಬಹುದು ಆದರೆ ಬದ್ಧವಲ್ಲ."},
+   {"name": "ಕಾನೂನು ಇನ್ನೂ ಮಾನ್ಯವೇ", "text": "ಒಂದು ಕೇಸ್ ಮೇಲೆ ಅವಲಂಬಿಸುವ ಮೊದಲು ನಂತರದ ಅಥವಾ ದೊಡ್ಡ ಪೀಠ ಅದನ್ನು ರದ್ದುಪಡಿಸಿದೆಯೇ, ಅದು ಬಳಸಿದ ಕಾಯ್ದೆ ತಿದ್ದುಪಡಿ ಅಥವಾ ಬದಲಾಗಿದೆಯೇ ಎಂದು ನೋಡಿ, ಉದಾ: IPC ಬದಲಿಗೆ BNS."}
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಸಂಪರ್ಕ ಪಟ್ಟಿ ನಕಲಿಸುವ ಆ್ಯಪ್ ಕುರಿತು ರಿಸರ್ಚ್ ನೋಟ್",
+   "steps": [
+    "ಪ್ರಶ್ನೆ: ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಆ್ಯಪ್ ಕೇಳದೆ ಬಳಕೆದಾರರ ಸಂಪೂರ್ಣ ಫೋನ್ ಸಂಪರ್ಕ ಪಟ್ಟಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಬಹುದೇ? ಪ್ರಶ್ನೆಯನ್ನು ಒಂದು ಸಾಲಿನಲ್ಲಿ ಬರೆಯಿರಿ.",
+    "ಕಾಯ್ದೆ ಹುಡುಕಿ: Digital Personal Data Protection Act 2023. ನೋಟಿಸ್, ಸಮ್ಮತಿ ಮತ್ತು ಉದ್ದೇಶದ ಸೆಕ್ಷನ್‌ಗಳಿಗೆ ಅಧಿಕೃತ ಪಠ್ಯ ಮತ್ತು PRS ಸಾರಾಂಶ ಓದಿ.",
+    "ಸಾಂವಿಧಾನಿಕ ಆಧಾರ: Indian Kanoon ನಲ್ಲಿ ಸುಪ್ರೀಂ ಕೋರ್ಟ್‌ನ ಗೌಪ್ಯತೆ ತೀರ್ಪು Justice K.S. Puttaswamy v. Union of India ಹುಡುಕಿ, ಉಲ್ಲೇಖ (2017) 10 SCC 1 ಬರೆಯಿರಿ.",
+    "ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ: ತೀರ್ಪು ಒಂಬತ್ತು ನ್ಯಾಯಾಧೀಶರ ಪೀಠದ್ದು ಮತ್ತು ರದ್ದಾಗಿಲ್ಲ ಎಂದು ಖಚಿತಪಡಿಸಿ; ನೀವು ಉಲ್ಲೇಖಿಸುವ DPDP ನಿಯಮಗಳು ಜಾರಿಯಲ್ಲಿವೆ ಎಂದು ನೋಡಿ.",
+    "ನೋಟ್ ಬರೆಯಿರಿ: ವಿಷಯ, ಕಾನೂನು (ಸೆಕ್ಷನ್ ಮತ್ತು ಉಲ್ಲೇಖ), ಸಂಗತಿಗಳಿಗೆ ಅನ್ವಯ, ತೀರ್ಮಾನ ಮತ್ತು ಮುಂದಿನ ಹೆಜ್ಜೆ.",
+    "ಹಿರಿಯರು ಒಂದು ನಿಮಿಷದಲ್ಲಿ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗುವಂತೆ ಪ್ರತಿ ಮೂಲಕ್ಕೂ ಪೂರ್ಣ ಉಲ್ಲೇಖ ನೀಡಿ."
+   ],
+   "code": "Case citation pattern: Party A v. Party B, (Year) Volume Reporter Page, e.g. (2017) 10 SCC 1"
+  },
+  "mistakes": [
+   "1 ಜುಲೈ 2024 ರ ನಂತರದ ಅಪರಾಧಕ್ಕೆ IPC ತರಹದ ರದ್ದಾದ ಕಾಯ್ದೆ ಉಲ್ಲೇಖಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಈಗ BNS, BNSS ಅಥವಾ BSA ಅನ್ವಯಿಸುತ್ತದೆಯೇ ನೋಡಿ.",
+   "ಬ್ಲಾಗ್ ಅಥವಾ ಸುದ್ದಿ ಸಾರಾಂಶವನ್ನು ಆಧಾರವಾಗಿ ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ಯಾವಾಗಲೂ ತೀರ್ಪು ಅಥವಾ ಕಾಯ್ದೆಯನ್ನೇ ತೆರೆದು ಉಲ್ಲೇಖಿಸಿ.",
+   "ಬೇರೆ ರಾಜ್ಯದ ಹೈಕೋರ್ಟ್ ಕೇಸನ್ನು ಬದ್ಧ ಎನ್ನುವುದು. ಸರಿಪಡಿಸಿ: ಅದನ್ನು ಪ್ರೇರಕ ಎಂದು ಕರೆಯಿರಿ, ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ಅಥವಾ ಸ್ಥಳೀಯ ಹೈಕೋರ್ಟ್ ತೀರ್ಪು ಹುಡುಕಿ.",
+   "ಪಕ್ಕದ ಅಭಿಪ್ರಾಯವನ್ನು ತೀರ್ಪಿನ ಸಾರ ಎಂದು ತಿಳಿಯುವುದು. ಸರಿಪಡಿಸಿ: ನ್ಯಾಯಾಲಯ ಉತ್ತರಿಸಬೇಕಾದ ಪ್ರಶ್ನೆ ಮತ್ತು ಅದಕ್ಕೆ ಕೊಟ್ಟ ಕಾರಣ ಹುಡುಕಿ.",
+   "ಅಪೂರ್ಣ ಉಲ್ಲೇಖ ಬರೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಕೇಸ್ ಹೆಸರು, ವರ್ಷ, ಸಂಪುಟ, ರಿಪೋರ್ಟರ್ ಮತ್ತು ಪುಟ ಅಥವಾ ನ್ಯೂಟ್ರಲ್ ಉಲ್ಲೇಖ ಸೇರಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಐದು ಉಲ್ಲೇಖಗಳನ್ನು ಅರ್ಥೈಸಿ ಅಧಿಕಾರದ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿ.",
+   "steps": [
+    "ಇವು ಬರೆಯಿರಿ: (2017) 10 SCC 1; AIR 1978 SC 597; ಕರ್ನಾಟಕ ಹೈಕೋರ್ಟ್‌ನ ಒಂದು ತೀರ್ಪು; ಜಿಲ್ಲಾ ನ್ಯಾಯಾಲಯದ ಒಂದು ಆದೇಶ; ಒಂದು ಲಾ ಜರ್ನಲ್ ಲೇಖನ.",
+    "ಪ್ರತಿಯೊಂದಕ್ಕೂ ನ್ಯಾಯಾಲಯ ಅಥವಾ ಮೂಲ, ವರ್ಷ ಮತ್ತು ರಿಪೋರ್ಟರ್‌ನ ಪೂರ್ಣ ಹೆಸರು ಬರೆಯಿರಿ.",
+    "ಬೆಂಗಳೂರಿನ ಕೇಸ್‌ಗೆ ಅತಿ ಬದ್ಧದಿಂದ ಕಡಿಮೆ ಬದ್ಧದವರೆಗೆ ಕ್ರಮಗೊಳಿಸಿ.",
+    "ಮೇಲಿನ ಕೇಸ್ ಇನ್ನೂ ಮಾನ್ಯವೇ ಎಂದು ಹೇಗೆ ಪರಿಶೀಲಿಸುತ್ತೀರಿ ಎಂದು ಒಂದು ಸಾಲು ಬರೆಯಿರಿ."
+   ],
+   "check": "SCC ಎಂದರೆ Supreme Court Cases, AIR ಎಂದರೆ All India Reporter; ಎರಡೂ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ಕೇಸ್‌ಗಳು. ಕ್ರಮ: ಸುಪ್ರೀಂ ಕೋರ್ಟ್, ನಂತರ ಕರ್ನಾಟಕ ಹೈಕೋರ್ಟ್, ನಂತರ ಜಿಲ್ಲಾ ನ್ಯಾಯಾಲಯ; ಲೇಖನ ಕೇವಲ ಪ್ರೇರಕ. ಪರಿಶೀಲನಾ ಸಾಲಿನಲ್ಲಿ ನಂತರದ ರದ್ದತಿ ಮತ್ತು ತಿದ್ದುಪಡಿ ಹುಡುಕುವುದು ಇರಬೇಕು."
+  },
+  "tested": "HireUp ಕೇಸ್ ಹೆಸರುಗಳು, AIR ಮತ್ತು SCC ತರಹದ ರಿಪೋರ್ಟರ್‌ಗಳು ಮತ್ತು ಕಾಯ್ದೆಗಳ ಅಧಿಕೃತ ಡೇಟಾಬೇಸ್ ಮೇಲೆ ಹೊಂದಾಣಿಕೆಯ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತದೆ. ತೆರೆದ ಕೇಸ್ ಕಾರ್ಯ P21 ಕೂಡ ಬರಬಹುದು: ಸಂಪರ್ಕ ಪಟ್ಟಿ ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಆ್ಯಪ್ ಬಗ್ಗೆ DPDP Act 2023 ಅಡಿಯಲ್ಲಿ ಸಲಹೆ, ನಂತರ ನಿಮ್ಮ ಮೂಲಗಳ ಕುರಿತು ಅನುಸರಣಾ ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಬರೆದು ಅಥವಾ ಮಾತನಾಡಿ ಉತ್ತರಿಸಬಹುದು; ತೋರಿಸಿದ ರೂಬ್ರಿಕ್ ಪ್ರಕಾರ ಅಂಕ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {"title": "NIOS Introduction to Law lesson 13: Indian Judicial System", "url": "https://www.nios.ac.in/media/documents/SrSec338New/338_Introduction_To_Law_Eng/338_Introduction_To_Law_Eng_L13.pdf"},
+  {"title": "Supreme Court of India: judgments by date", "url": "https://www.sci.gov.in/judgements-judgement-date/"},
+  {"title": "PRS: Digital Personal Data Protection Bill 2023", "url": "https://prsindia.org/billtrack/digital-personal-data-protection-bill-2023"}
+ ]
+}

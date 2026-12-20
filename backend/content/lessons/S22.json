@@ -1,0 +1,89 @@
+{
+ "skill_id": "S22",
+ "skill": "Cloud basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Explains what the cloud is with everyday examples like Gmail and Google Drive.",
+  "working": "Compares IaaS, PaaS and SaaS, regions and pay as you go pricing for a normal use case.",
+  "strong": "Designs a simple setup with scaling, backups in another region and cost control, and explains trade offs."
+ },
+ "next": [
+  "S28",
+  "S67"
+ ],
+ "en": {
+  "what": "Cloud computing means renting computers, storage and software over the internet instead of buying and running your own machines. You pay for what you use, and the provider (such as AWS, Azure or Google Cloud) runs the data centres.",
+  "why": "Most Indian startups, banks, e-commerce and government portals now run partly on the cloud. Cloud support, DevOps, backend and data jobs expect you to know the basic service types, regions, scaling and costs, and many entry roles ask for a fundamentals certificate.",
+  "concepts": [
+   {
+    "name": "Service models",
+    "text": "IaaS rents raw virtual machines and storage. PaaS gives a ready platform where you just deploy code. SaaS is finished software like Gmail or Zoho that you only use."
+   },
+   {
+    "name": "Pay as you go",
+    "text": "You pay per hour, per GB or per request, so a small app can start cheap. But a machine left running all month still costs money."
+   },
+   {
+    "name": "Regions and zones",
+    "text": "Providers have data centres in regions such as Mumbai and Hyderabad, each with several zones. Keeping data in India can matter for speed and for laws like the DPDP Act."
+   },
+   {
+    "name": "Scaling",
+    "text": "Auto-scaling adds servers when traffic rises (a festival sale) and removes them when it falls, so you pay only for what you need."
+   },
+   {
+    "name": "Backups and availability",
+    "text": "Copies in a second zone or region keep the service running or recoverable if one data centre fails."
+   },
+   {
+    "name": "Shared responsibility",
+    "text": "The provider secures the buildings and hardware. You are still responsible for passwords, access rights and your data settings."
+   }
+  ],
+  "example": {
+   "title": "Worked example: a local shop moves its billing app to the cloud",
+   "steps": [
+    "Today: billing runs on one office PC. If its disk fails, all bills are lost.",
+    "Choose a model: a SaaS billing tool needs no admin; if they keep their own app, use a small PaaS or a VM.",
+    "Pick the Mumbai region so the app is fast and data stays in India.",
+    "Turn on daily automatic backups, with a copy in a second region.",
+    "Estimate cost: a small VM about Rs 1,000 a month plus storage, versus buying a new server for about Rs 80,000.",
+    "Set a budget alert so the owner gets an email if the monthly bill crosses Rs 1,500."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Thinking the cloud is just storage. Fix: remember it also rents computing, databases, networks and finished software.",
+   "Leaving test machines running. Fix: switch off or delete what you are not using and set budget alerts.",
+   "Assuming the provider backs up your data automatically. Fix: check and turn on backups yourself.",
+   "Making storage public by mistake. Fix: keep buckets private by default and share only specific files."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Classify ten apps you use as IaaS, PaaS or SaaS and design backups for one.",
+   "steps": [
+    "Write ten services you know: Gmail, Google Drive, WhatsApp, DigiLocker, an AWS virtual machine, Heroku or Render, Zoom, Tally on the cloud, Netflix, Google Sheets.",
+    "Mark each as IaaS, PaaS or SaaS.",
+    "For one of them, write what would happen if one data centre went down.",
+    "Write two lines on how a second region backup would help.",
+    "Check your answers against the AWS or Microsoft Learn cloud concepts pages."
+   ],
+   "check": "Most everyday apps should be SaaS, raw virtual machines IaaS, and code hosting platforms PaaS; your backup note mentions a copy in a different location."
+  },
+  "tested": "HireUp tests cloud basics with adaptive questions such as what 'the cloud' means, whether Gmail is SaaS, what auto-scaling does and why backups in a second region help. The questions adjust to your level, can be answered in English, Hindi or Kannada, and the scoring rubric is shown with your result."
+ },
+ "sources": [
+  {
+   "title": "AWS: What is cloud computing",
+   "url": "https://aws.amazon.com/what-is-cloud-computing/"
+  },
+  {
+   "title": "Microsoft Learn: describe cloud concepts",
+   "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/"
+  },
+  {
+   "title": "NPTEL: Cloud Computing",
+   "url": "https://nptel.ac.in/courses/106105167"
+  }
+ ]
+}

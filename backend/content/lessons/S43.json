@@ -1,0 +1,147 @@
+{
+ "skill_id": "S43",
+ "skill": "Stoichiometry and mole balance",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Balances a simple equation and converts grams to moles by following a worked example.",
+  "working": "Solves reacting mass, limiting reagent, yield and steady state mixing balances on process streams, with some slips.",
+  "strong": "Sets up material balances for new multi unit processes with reaction, recycle and purge, explains the basis chosen and checks the totals."
+ },
+ "next": ["S44", "S45"],
+ "en": {
+  "what": "Stoichiometry is the arithmetic of chemical reactions: how many moles and kilograms of each substance react and form, based on the balanced equation. A material (mole or mass) balance tracks every kilogram that enters, leaves, reacts or builds up in a process unit, using the rule that mass is conserved.",
+  "why": "Process engineers, production chemists and shift officers use balances daily to set feed rates, check yields and find losses. Indian employers such as Reliance, IOCL, UPL, Tata Chemicals, fertiliser plants, pharma API units and sugar and distillery plants test this skill in GATE style exams and interviews.",
+  "concepts": [
+   {"name": "The mole", "text": "One mole contains about 6.022 x 10 to the power 23 particles (Avogadro's number). Its mass in grams equals the molar mass, for example 18 g for water."},
+   {"name": "Balanced equations", "text": "A balanced equation has the same number of each atom on both sides. The coefficients give the mole ratio, for example CH4 + 2 O2 gives CO2 + 2 H2O."},
+   {"name": "Limiting reagent and excess", "text": "The limiting reagent runs out first and sets how much product can form. Other reactants are in excess, often added on purpose to push conversion."},
+   {"name": "Conversion, yield and selectivity", "text": "Conversion is the fraction of a reactant used. Yield compares the product actually made to the most that could be made. Selectivity compares wanted to unwanted product."},
+   {"name": "General balance", "text": "Input + generation = output + consumption + accumulation. At steady state with no reaction, accumulation and reaction terms are zero, so input = output."},
+   {"name": "Basis and units", "text": "Choose a basis such as 100 kg feed or 1 hour of operation, keep units consistent, and convert between mass and moles with molar masses."}
+  ],
+  "example": {
+   "title": "Worked example: oxygen needed to burn methane",
+   "steps": [
+    "Reaction: CH4 + 2 O2 gives CO2 + 2 H2O.",
+    "Basis: 160 kg of methane. Molar mass of CH4 is 16 kg/kmol, so 160 / 16 = 10 kmol CH4.",
+    "From the ratio, oxygen needed = 2 x 10 = 20 kmol, which is 20 x 32 = 640 kg O2.",
+    "Products: 10 kmol CO2 = 440 kg and 20 kmol H2O = 360 kg.",
+    "Check mass balance: 160 + 640 = 800 kg in, and 440 + 360 = 800 kg out."
+   ],
+   "code": "n(CH4) = 160 / 16 = 10 kmol\nn(O2) = 2 x 10 = 20 kmol -> 640 kg\nOut: CO2 10 x 44 = 440 kg, H2O 20 x 18 = 360 kg\nIn 800 kg = Out 800 kg"
+  },
+  "mistakes": [
+   "Using the mass ratio from the equation instead of the mole ratio. Fix: coefficients are moles; convert masses to moles first.",
+   "Not balancing the equation before calculating. Fix: count every atom on both sides first.",
+   "Forgetting to choose a basis, so numbers get mixed. Fix: write the basis at the top, such as 100 kg/h feed.",
+   "Writing input = output for a reacting system on a species basis. Fix: include generation and consumption for each reacting species, or balance atoms instead.",
+   "Ignoring water or inerts in a stream. Fix: list every component in every stream in a table."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Solve a steady state mixing balance for a dilution tank.",
+   "steps": [
+    "Stream A: 100 kg/h of 40 percent NaOH solution (by mass). Stream B: pure water. Product: 10 percent NaOH.",
+    "Draw a box with two inlets and one outlet and label all known values.",
+    "Write the NaOH balance: NaOH in = NaOH out.",
+    "Find the product flow, then the water flow from the total balance.",
+    "Check the water balance separately."
+   ],
+   "check": "NaOH in = 40 kg/h, so product = 40 / 0.10 = 400 kg/h and water added = 300 kg/h. Water check: 60 + 300 = 360 kg/h in, and 400 x 0.90 = 360 kg/h out."
+  },
+  "tested": "HireUp asks about 9 adaptive questions on moles, balanced equations and balances, such as how many particles are in a mole and what the general balance becomes at steady state with no reaction. You may also get open case task P12: a reactor's temperature has gone above setpoint and is still climbing, and as shift trainee you explain what you check and do in order, followed by follow-up questions. Answer in English, Hindi or Kannada by voice or typing; scoring uses a rubric shown to you."
+ },
+ "hi": {
+  "machine_drafted": true,
+  "what": "Stoichiometry रासायनिक अभिक्रियाओं का गणित है: संतुलित समीकरण के आधार पर हर पदार्थ के कितने मोल और किलोग्राम अभिक्रिया करते और बनते हैं। Material (mole या mass) balance किसी प्रोसेस यूनिट में आने, जाने, अभिक्रिया करने या जमा होने वाले हर किलोग्राम का हिसाब रखता है, इस नियम से कि द्रव्यमान संरक्षित रहता है।",
+  "why": "प्रोसेस इंजीनियर, प्रोडक्शन केमिस्ट और शिफ्ट ऑफिसर रोज़ feed rate तय करने, yield जांचने और नुकसान ढूंढने में balance लगाते हैं। Reliance, IOCL, UPL, Tata Chemicals, उर्वरक संयंत्र, फार्मा API यूनिट और चीनी व डिस्टिलरी प्लांट GATE जैसी परीक्षाओं और इंटरव्यू में यह skill जांचते हैं।",
+  "concepts": [
+   {"name": "मोल", "text": "एक मोल में लगभग 6.022 x 10 की घात 23 कण होते हैं (Avogadro संख्या)। इसका ग्राम में द्रव्यमान molar mass के बराबर है, जैसे पानी के लिए 18 g।"},
+   {"name": "संतुलित समीकरण", "text": "संतुलित समीकरण में दोनों तरफ हर परमाणु की संख्या बराबर होती है। गुणांक मोल अनुपात बताते हैं, जैसे CH4 + 2 O2 से CO2 + 2 H2O बनता है।"},
+   {"name": "Limiting reagent और excess", "text": "Limiting reagent पहले खत्म होता है और तय करता है कि कितना उत्पाद बनेगा। बाकी अभिकारक excess में होते हैं, अक्सर conversion बढ़ाने के लिए जानबूझकर।"},
+   {"name": "Conversion, yield और selectivity", "text": "Conversion बताता है अभिकारक का कितना हिस्सा उपयोग हुआ। Yield वास्तविक उत्पाद की अधिकतम संभव से तुलना है। Selectivity वांछित और अवांछित उत्पाद की तुलना है।"},
+   {"name": "सामान्य balance", "text": "Input + generation = output + consumption + accumulation। Steady state में बिना अभिक्रिया के accumulation और reaction पद शून्य होते हैं, इसलिए input = output।"},
+   {"name": "Basis और यूनिट", "text": "100 kg feed या 1 घंटे जैसा basis चुनें, यूनिट एक जैसी रखें, और molar mass से mass और mole के बीच बदलें।"}
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: मीथेन जलाने के लिए ऑक्सीजन",
+   "steps": [
+    "अभिक्रिया: CH4 + 2 O2 से CO2 + 2 H2O बनता है।",
+    "Basis: 160 kg मीथेन। CH4 का molar mass 16 kg/kmol, तो 160 / 16 = 10 kmol CH4।",
+    "अनुपात से ऑक्सीजन = 2 x 10 = 20 kmol, यानी 20 x 32 = 640 kg O2।",
+    "उत्पाद: 10 kmol CO2 = 440 kg और 20 kmol H2O = 360 kg।",
+    "Mass balance जांच: अंदर 160 + 640 = 800 kg, बाहर 440 + 360 = 800 kg।"
+   ],
+   "code": "n(CH4) = 160 / 16 = 10 kmol\nn(O2) = 2 x 10 = 20 kmol -> 640 kg\nOut: CO2 10 x 44 = 440 kg, H2O 20 x 18 = 360 kg\nIn 800 kg = Out 800 kg"
+  },
+  "mistakes": [
+   "समीकरण से mole अनुपात की जगह mass अनुपात लेना। सुधार: गुणांक मोल हैं; पहले mass को मोल में बदलें।",
+   "गणना से पहले समीकरण संतुलित न करना। सुधार: पहले दोनों तरफ हर परमाणु गिनें।",
+   "Basis न चुनना, जिससे संख्याएं गड़बड़ हों। सुधार: सबसे ऊपर basis लिखें, जैसे 100 kg/h feed।",
+   "अभिक्रिया वाले सिस्टम में किसी पदार्थ के लिए input = output लिखना। सुधार: हर अभिकारक के लिए generation और consumption जोड़ें, या परमाणुओं का balance करें।",
+   "धारा में पानी या inert को भूल जाना। सुधार: हर धारा के हर घटक को एक टेबल में लिखें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Dilution टैंक का steady state mixing balance हल करें।",
+   "steps": [
+    "धारा A: 100 kg/h, 40 प्रतिशत NaOH घोल (द्रव्यमान से)। धारा B: शुद्ध पानी। उत्पाद: 10 प्रतिशत NaOH।",
+    "दो इनलेट और एक आउटलेट वाला बॉक्स बनाएं और सभी ज्ञात मान लिखें।",
+    "NaOH balance लिखें: NaOH अंदर = NaOH बाहर।",
+    "उत्पाद प्रवाह निकालें, फिर कुल balance से पानी का प्रवाह।",
+    "पानी का balance अलग से जांचें।"
+   ],
+   "check": "NaOH अंदर = 40 kg/h, तो उत्पाद = 40 / 0.10 = 400 kg/h और जोड़ा गया पानी = 300 kg/h। पानी जांच: अंदर 60 + 300 = 360 kg/h, बाहर 400 x 0.90 = 360 kg/h।"
+  },
+  "tested": "HireUp लगभग 9 adaptive प्रश्न पूछता है, जैसे एक मोल में कितने कण होते हैं और बिना अभिक्रिया के steady state में सामान्य balance क्या बनता है। आपको खुला केस P12 भी मिल सकता है: रिएक्टर का तापमान setpoint से ऊपर जाकर बढ़ता जा रहा है, शिफ्ट ट्रेनी के रूप में आप क्या और किस क्रम में जांचेंगे और करेंगे, फिर follow-up प्रश्न। अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दें; दिखाई गई rubric से अंक मिलते हैं।"
+ },
+ "kn": {
+  "machine_drafted": true,
+  "what": "Stoichiometry ರಾಸಾಯನಿಕ ಕ್ರಿಯೆಗಳ ಗಣಿತ: ಸಮತೋಲಿತ ಸಮೀಕರಣದ ಆಧಾರದ ಮೇಲೆ ಪ್ರತಿ ವಸ್ತುವಿನ ಎಷ್ಟು ಮೋಲ್ ಮತ್ತು ಕಿಲೋಗ್ರಾಂ ಕ್ರಿಯೆ ನಡೆಸಿ ರೂಪುಗೊಳ್ಳುತ್ತವೆ. Material (mole ಅಥವಾ mass) balance ಒಂದು ಪ್ರೋಸೆಸ್ ಯೂನಿಟ್‌ಗೆ ಬರುವ, ಹೋಗುವ, ಕ್ರಿಯೆ ನಡೆಸುವ ಅಥವಾ ಸಂಗ್ರಹವಾಗುವ ಪ್ರತಿ ಕಿಲೋಗ್ರಾಂನ ಲೆಕ್ಕ ಇಡುತ್ತದೆ, ದ್ರವ್ಯರಾಶಿ ಸಂರಕ್ಷಣೆಯ ನಿಯಮದಿಂದ.",
+  "why": "ಪ್ರೋಸೆಸ್ ಇಂಜಿನಿಯರ್, ಉತ್ಪಾದನಾ ರಸಾಯನಶಾಸ್ತ್ರಜ್ಞ ಮತ್ತು ಶಿಫ್ಟ್ ಅಧಿಕಾರಿಗಳು feed rate ನಿಗದಿ, yield ಪರಿಶೀಲನೆ, ನಷ್ಟ ಪತ್ತೆಗೆ ಪ್ರತಿದಿನ balance ಬಳಸುತ್ತಾರೆ. Reliance, IOCL, UPL, Tata Chemicals, ರಸಗೊಬ್ಬರ ಘಟಕಗಳು, ಫಾರ್ಮಾ API ಘಟಕಗಳು, ಸಕ್ಕರೆ ಮತ್ತು ಡಿಸ್ಟಿಲರಿ ಕಾರ್ಖಾನೆಗಳು GATE ಮಾದರಿ ಪರೀಕ್ಷೆ ಮತ್ತು ಸಂದರ್ಶನಗಳಲ್ಲಿ ಇದನ್ನು ಪರೀಕ್ಷಿಸುತ್ತವೆ.",
+  "concepts": [
+   {"name": "ಮೋಲ್", "text": "ಒಂದು ಮೋಲ್‌ನಲ್ಲಿ ಸುಮಾರು 6.022 x 10 ರ ಘಾತ 23 ಕಣಗಳು (Avogadro ಸಂಖ್ಯೆ). ಅದರ ಗ್ರಾಂ ದ್ರವ್ಯರಾಶಿ molar mass ಗೆ ಸಮ, ಉದಾ. ನೀರಿಗೆ 18 g."},
+   {"name": "ಸಮತೋಲಿತ ಸಮೀಕರಣ", "text": "ಸಮತೋಲಿತ ಸಮೀಕರಣದಲ್ಲಿ ಎರಡೂ ಬದಿ ಪ್ರತಿ ಪರಮಾಣುವಿನ ಸಂಖ್ಯೆ ಸಮ. ಗುಣಾಂಕಗಳು ಮೋಲ್ ಅನುಪಾತ ಕೊಡುತ್ತವೆ, ಉದಾ. CH4 + 2 O2 ನಿಂದ CO2 + 2 H2O."},
+   {"name": "Limiting reagent ಮತ್ತು excess", "text": "Limiting reagent ಮೊದಲು ಮುಗಿಯುತ್ತದೆ ಮತ್ತು ಎಷ್ಟು ಉತ್ಪನ್ನ ಬರುತ್ತದೆ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ. ಉಳಿದವು excess ನಲ್ಲಿರುತ್ತವೆ, ಹೆಚ್ಚಾಗಿ conversion ಹೆಚ್ಚಿಸಲು ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ."},
+   {"name": "Conversion, yield ಮತ್ತು selectivity", "text": "Conversion ಎಂದರೆ ಬಳಕೆಯಾದ ಕ್ರಿಯಾಕಾರಕದ ಭಾಗ. Yield ನಿಜವಾಗಿ ಬಂದ ಉತ್ಪನ್ನವನ್ನು ಗರಿಷ್ಠ ಸಾಧ್ಯದೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ. Selectivity ಬೇಕಾದ ಮತ್ತು ಬೇಡದ ಉತ್ಪನ್ನ ಹೋಲಿಕೆ."},
+   {"name": "ಸಾಮಾನ್ಯ balance", "text": "Input + generation = output + consumption + accumulation. ಕ್ರಿಯೆ ಇಲ್ಲದ steady state ನಲ್ಲಿ accumulation ಮತ್ತು ಕ್ರಿಯಾ ಪದಗಳು ಶೂನ್ಯ, ಆದ್ದರಿಂದ input = output."},
+   {"name": "Basis ಮತ್ತು ಯೂನಿಟ್", "text": "100 kg feed ಅಥವಾ 1 ಗಂಟೆ ಕಾರ್ಯಾಚರಣೆಯಂತಹ basis ಆರಿಸಿ, ಯೂನಿಟ್ ಒಂದೇ ಇರಲಿ, molar mass ಬಳಸಿ mass ಮತ್ತು mole ನಡುವೆ ಬದಲಿಸಿ."}
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: ಮೀಥೇನ್ ಸುಡಲು ಬೇಕಾದ ಆಮ್ಲಜನಕ",
+   "steps": [
+    "ಕ್ರಿಯೆ: CH4 + 2 O2 ನಿಂದ CO2 + 2 H2O.",
+    "Basis: 160 kg ಮೀಥೇನ್. CH4 molar mass 16 kg/kmol, ಆದ್ದರಿಂದ 160 / 16 = 10 kmol CH4.",
+    "ಅನುಪಾತದಿಂದ ಆಮ್ಲಜನಕ = 2 x 10 = 20 kmol, ಅಂದರೆ 20 x 32 = 640 kg O2.",
+    "ಉತ್ಪನ್ನಗಳು: 10 kmol CO2 = 440 kg ಮತ್ತು 20 kmol H2O = 360 kg.",
+    "Mass balance ಪರಿಶೀಲನೆ: ಒಳಗೆ 160 + 640 = 800 kg, ಹೊರಗೆ 440 + 360 = 800 kg."
+   ],
+   "code": "n(CH4) = 160 / 16 = 10 kmol\nn(O2) = 2 x 10 = 20 kmol -> 640 kg\nOut: CO2 10 x 44 = 440 kg, H2O 20 x 18 = 360 kg\nIn 800 kg = Out 800 kg"
+  },
+  "mistakes": [
+   "ಸಮೀಕರಣದಿಂದ mole ಅನುಪಾತದ ಬದಲು mass ಅನುಪಾತ ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ಗುಣಾಂಕಗಳು ಮೋಲ್; ಮೊದಲು mass ಅನ್ನು ಮೋಲ್‌ಗೆ ಬದಲಿಸಿ.",
+   "ಲೆಕ್ಕದ ಮೊದಲು ಸಮೀಕರಣ ಸಮತೋಲನ ಮಾಡದಿರುವುದು. ಸರಿಪಡಿಸಿ: ಎರಡೂ ಬದಿಯ ಪ್ರತಿ ಪರಮಾಣು ಎಣಿಸಿ.",
+   "Basis ಆರಿಸದೆ ಸಂಖ್ಯೆಗಳು ಗೊಂದಲವಾಗುವುದು. ಸರಿಪಡಿಸಿ: ಮೇಲ್ಭಾಗದಲ್ಲಿ basis ಬರೆಯಿರಿ, ಉದಾ. 100 kg/h feed.",
+   "ಕ್ರಿಯೆ ಇರುವ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ ಒಂದು ವಸ್ತುವಿಗೆ input = output ಬರೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಕ್ರಿಯಾಶೀಲ ವಸ್ತುವಿಗೆ generation ಮತ್ತು consumption ಸೇರಿಸಿ, ಅಥವಾ ಪರಮಾಣು balance ಮಾಡಿ.",
+   "ಹರಿವಿನಲ್ಲಿ ನೀರು ಅಥವಾ inert ಮರೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಹರಿವಿನ ಪ್ರತಿ ಘಟಕವನ್ನು ಟೇಬಲ್‌ನಲ್ಲಿ ಬರೆಯಿರಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Dilution ಟ್ಯಾಂಕ್‌ಗೆ steady state mixing balance ಬಿಡಿಸಿ.",
+   "steps": [
+    "ಹರಿವು A: 100 kg/h, 40 ಶೇಕಡಾ NaOH ದ್ರಾವಣ (ದ್ರವ್ಯರಾಶಿ ಪ್ರಕಾರ). ಹರಿವು B: ಶುದ್ಧ ನೀರು. ಉತ್ಪನ್ನ: 10 ಶೇಕಡಾ NaOH.",
+    "ಎರಡು ಒಳಹರಿವು ಮತ್ತು ಒಂದು ಹೊರಹರಿವಿನ ಬಾಕ್ಸ್ ಬರೆದು ಗೊತ್ತಿರುವ ಮೌಲ್ಯ ಗುರುತಿಸಿ.",
+    "NaOH balance ಬರೆಯಿರಿ: NaOH ಒಳಗೆ = NaOH ಹೊರಗೆ.",
+    "ಉತ್ಪನ್ನ ಹರಿವು ಕಂಡುಹಿಡಿಯಿರಿ, ನಂತರ ಒಟ್ಟು balance ನಿಂದ ನೀರಿನ ಹರಿವು.",
+    "ನೀರಿನ balance ಪ್ರತ್ಯೇಕವಾಗಿ ಪರಿಶೀಲಿಸಿ."
+   ],
+   "check": "NaOH ಒಳಗೆ = 40 kg/h, ಉತ್ಪನ್ನ = 40 / 0.10 = 400 kg/h, ಸೇರಿಸಿದ ನೀರು = 300 kg/h. ನೀರಿನ ಪರಿಶೀಲನೆ: ಒಳಗೆ 60 + 300 = 360 kg/h, ಹೊರಗೆ 400 x 0.90 = 360 kg/h."
+  },
+  "tested": "HireUp ಸುಮಾರು 9 adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಉದಾ. ಒಂದು ಮೋಲ್‌ನಲ್ಲಿ ಎಷ್ಟು ಕಣಗಳು, ಕ್ರಿಯೆ ಇಲ್ಲದ steady state ನಲ್ಲಿ ಸಾಮಾನ್ಯ balance ಏನಾಗುತ್ತದೆ. ತೆರೆದ ಕೇಸ್ P12 ಕೂಡ ಬರಬಹುದು: ರಿಯಾಕ್ಟರ್ ತಾಪಮಾನ setpoint ಮೀರಿ ಏರುತ್ತಲೇ ಇದೆ, ಶಿಫ್ಟ್ ಟ್ರೈನಿಯಾಗಿ ಏನು ಮತ್ತು ಯಾವ ಕ್ರಮದಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತೀರಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ; ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ."
+ },
+ "sources": [
+  {"title": "OpenStax Chemistry 2e: Reaction stoichiometry", "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_2e_(OpenStax)/04%3A_Stoichiometry_of_Chemical_Reactions/4.04%3A_Reaction_Stoichiometry"},
+  {"title": "LearnChemE: Material and energy balances screencasts", "url": "https://learncheme.com/screencasts/mass-energy-balances/"},
+  {"title": "NPTEL: Material and Energy Balance Computations (IIT Kharagpur)", "url": "https://nptel.ac.in/courses/103105209"}
+ ]
+}

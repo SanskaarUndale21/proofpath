@@ -1,0 +1,148 @@
+{
+ "skill_id": "S46",
+ "skill": "Process safety",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Reads a Safety Data Sheet, uses the right PPE and follows the plant emergency procedure by following a guided example.",
+  "working": "Spots process hazards, takes part in a HAZOP using guide words, follows permit to work and responds correctly to an abnormal reading.",
+  "strong": "Leads hazard reviews for a new or changed process, explains layers of protection and relief systems, and investigates incidents to find root causes."
+ },
+ "next": ["S45"],
+ "en": {
+  "what": "Process safety is the management of hazards in plants that handle flammable, toxic or reactive chemicals, so that fires, explosions and toxic releases do not happen. It goes beyond personal safety (slips, falls) to the design, operation and maintenance of the whole process, using tools like Safety Data Sheets, HAZOP, relief valves, interlocks and management of change.",
+  "why": "India still remembers the Bhopal gas tragedy of 1984, and accidents keep happening in chemical, pharma and fireworks units. The Factories Act, 1948 (Chapter IVA on hazardous processes), the MSIHC Rules and NDMA guidelines put duties on every hazardous plant, so refineries, chemical and pharma companies, and safety departments hire engineers and officers who understand process safety.",
+  "concepts": [
+   {"name": "Safety Data Sheet (SDS)", "text": "Every hazardous chemical comes with an SDS in a standard 16 section format. Key sections cover hazards (2), first aid (4), fire fighting (5), spill response (6), handling and storage (7), exposure controls and PPE (8) and stability and reactivity (10)."},
+   {"name": "HAZOP", "text": "A Hazard and Operability study is a team review of each part of a process drawing. Guide words such as NO, MORE, LESS, REVERSE and OTHER THAN are applied to parameters like flow, temperature and pressure to find deviations, their causes, consequences and safeguards."},
+   {"name": "Layers of protection", "text": "Safe design first, then basic process control, alarms and operator response, safety instrumented systems and interlocks, relief devices, and finally emergency response. No single layer is trusted alone."},
+   {"name": "Relief devices", "text": "A pressure safety valve or rupture disc opens to release pressure when it rises above the design limit, protecting the vessel from bursting."},
+   {"name": "Runaway reactions", "text": "Exothermic reactions speed up as they heat up. If cooling fails or feed is too fast, heat builds faster than it is removed and temperature and pressure can climb out of control."},
+   {"name": "Permit to work and management of change", "text": "Hot work, confined space entry and line breaking need a written permit. Any change to chemicals, equipment or procedures must be reviewed for new hazards before it is made."}
+  ],
+  "example": {
+   "title": "Worked example: reactor temperature above setpoint and still climbing",
+   "steps": [
+    "Confirm the reading: compare with a second temperature indicator and check pressure, so you are not chasing a faulty sensor.",
+    "Inform the shift in charge or control room at once; do not handle a possible runaway alone.",
+    "Stop or reduce the reactant feed as per the SOP, because feed adds heat in an exothermic reaction.",
+    "Maximise cooling: check cooling water flow, pump running, valve position and jacket temperature.",
+    "If temperature or pressure keeps rising toward the alarm or trip limit, follow the emergency procedure (quench, dump or shutdown), keep people clear of the relief vent area, and never bypass interlocks. Record everything for the incident review."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Bypassing an alarm or interlock to keep production running. Fix: never bypass without formal authorisation and a risk review.",
+   "Not reading the SDS before handling a new chemical. Fix: check sections 2, 7, 8 and 10 before first use.",
+   "Treating a HAZOP as a form filling exercise. Fix: take each deviation seriously and assign an owner and date for every action.",
+   "Changing a raw material supplier or batch size without review. Fix: run management of change, since small changes can alter reaction heat.",
+   "Assuming the relief valve will save the day. Fix: relief is the last layer; act early on the first abnormal reading."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Do a mini HAZOP on a cooling water line to a reactor jacket.",
+   "steps": [
+    "Take the parameter FLOW of cooling water into the jacket.",
+    "Apply the guide words NO, LESS and MORE to get three deviations.",
+    "For NO FLOW, list two possible causes.",
+    "Write the consequence of NO FLOW for an exothermic reaction.",
+    "List two existing safeguards you would expect and one extra action you might recommend."
+   ],
+   "check": "Causes could be pump trip, closed valve, blocked strainer or power failure. Consequence: heat is not removed, temperature rises and a runaway or overpressure may follow. Safeguards: low flow alarm, high temperature alarm and interlock that stops feed, relief valve. Extra action could be a standby pump with auto start."
+  },
+  "tested": "HireUp asks about 8 adaptive questions, such as what HAZOP stands for, which guide words are used, how many sections a GHS Safety Data Sheet has, and what a pressure safety valve is for. You may also get open case task P12: a reactor temperature has gone above setpoint and is still climbing, and as shift trainee you say what you check and do, in order, followed by follow-up questions. Answer by voice or typing in English, Hindi or Kannada; the scoring rubric is shown to you."
+ },
+ "hi": {
+  "machine_drafted": true,
+  "what": "Process safety ज्वलनशील, विषैले या अभिक्रियाशील रसायनों वाले प्लांट में खतरों का प्रबंधन है, ताकि आग, विस्फोट और ज़हरीला रिसाव न हो। यह व्यक्तिगत सुरक्षा (फिसलना, गिरना) से आगे पूरे प्रोसेस के डिज़ाइन, संचालन और रखरखाव तक जाती है, और Safety Data Sheet, HAZOP, relief valve, interlock और management of change जैसे साधनों का उपयोग करती है।",
+  "why": "भारत 1984 की भोपाल गैस त्रासदी नहीं भूला है, और रसायन, फार्मा और पटाखा यूनिट में दुर्घटनाएं होती रहती हैं। Factories Act, 1948 (खतरनाक प्रक्रियाओं पर Chapter IVA), MSIHC Rules और NDMA दिशानिर्देश हर खतरनाक प्लांट पर ज़िम्मेदारी डालते हैं, इसलिए रिफाइनरी, रसायन और फार्मा कंपनियां और सेफ्टी विभाग process safety समझने वाले इंजीनियर और अधिकारी रखते हैं।",
+  "concepts": [
+   {"name": "Safety Data Sheet (SDS)", "text": "हर खतरनाक रसायन के साथ 16 खंड वाली मानक SDS आती है। मुख्य खंड हैं: खतरे (2), प्राथमिक उपचार (4), आग बुझाना (5), रिसाव पर कदम (6), संभालना और भंडारण (7), exposure नियंत्रण और PPE (8), और स्थिरता व अभिक्रियाशीलता (10)।"},
+   {"name": "HAZOP", "text": "Hazard and Operability study प्रोसेस ड्रॉइंग के हर हिस्से की टीम समीक्षा है। NO, MORE, LESS, REVERSE और OTHER THAN जैसे guide word को flow, तापमान और दबाव पर लगाकर विचलन, उनके कारण, परिणाम और सुरक्षा उपाय खोजे जाते हैं।"},
+   {"name": "सुरक्षा की परतें", "text": "पहले सुरक्षित डिज़ाइन, फिर basic process control, alarm और ऑपरेटर की प्रतिक्रिया, safety instrumented system और interlock, relief उपकरण, और अंत में आपातकालीन प्रतिक्रिया। किसी एक परत पर अकेले भरोसा नहीं किया जाता।"},
+   {"name": "Relief उपकरण", "text": "Pressure safety valve या rupture disc दबाव डिज़ाइन सीमा से ऊपर जाने पर खुलकर दबाव निकालता है और बर्तन को फटने से बचाता है।"},
+   {"name": "Runaway अभिक्रिया", "text": "Exothermic अभिक्रियाएं गर्म होने पर और तेज़ होती हैं। Cooling फेल होने या feed बहुत तेज़ होने पर गर्मी निकलने से ज़्यादा बनती है और तापमान व दबाव बेकाबू हो सकते हैं।"},
+   {"name": "Permit to work और management of change", "text": "Hot work, confined space में प्रवेश और लाइन खोलने के लिए लिखित permit चाहिए। रसायन, उपकरण या प्रक्रिया में कोई भी बदलाव करने से पहले नए खतरों की समीक्षा ज़रूरी है।"}
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: रिएक्टर का तापमान setpoint से ऊपर और बढ़ता हुआ",
+   "steps": [
+    "रीडिंग की पुष्टि करें: दूसरे temperature indicator से मिलाएं और दबाव देखें, ताकि खराब सेंसर के पीछे न भागें।",
+    "तुरंत शिफ्ट इंचार्ज या कंट्रोल रूम को बताएं; संभावित runaway को अकेले न संभालें।",
+    "SOP के अनुसार reactant feed बंद या कम करें, क्योंकि exothermic अभिक्रिया में feed गर्मी बढ़ाता है।",
+    "Cooling अधिकतम करें: cooling water flow, पंप चालू है या नहीं, valve की स्थिति और jacket तापमान जांचें।",
+    "अगर तापमान या दबाव alarm या trip सीमा की ओर बढ़ता रहे, तो आपात प्रक्रिया (quench, dump या shutdown) अपनाएं, लोगों को relief vent क्षेत्र से दूर रखें और interlock कभी bypass न करें। घटना समीक्षा के लिए सब दर्ज करें।"
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "उत्पादन चलाए रखने के लिए alarm या interlock bypass करना। सुधार: औपचारिक अनुमति और जोखिम समीक्षा के बिना कभी bypass न करें।",
+   "नया रसायन संभालने से पहले SDS न पढ़ना। सुधार: पहली बार उपयोग से पहले खंड 2, 7, 8 और 10 देखें।",
+   "HAZOP को केवल फॉर्म भरना मानना। सुधार: हर विचलन को गंभीरता से लें और हर कार्य का ज़िम्मेदार और तारीख तय करें।",
+   "बिना समीक्षा कच्चे माल का सप्लायर या batch आकार बदलना। सुधार: management of change अपनाएं, छोटे बदलाव भी अभिक्रिया की गर्मी बदल सकते हैं।",
+   "यह मान लेना कि relief valve बचा लेगा। सुधार: relief आखिरी परत है; पहली असामान्य रीडिंग पर ही कदम उठाएं।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "रिएक्टर jacket की cooling water लाइन पर छोटा HAZOP करें।",
+   "steps": [
+    "Jacket में cooling water का parameter FLOW लें।",
+    "NO, LESS और MORE guide word लगाकर तीन विचलन लिखें।",
+    "NO FLOW के दो संभावित कारण लिखें।",
+    "Exothermic अभिक्रिया के लिए NO FLOW का परिणाम लिखें।",
+    "दो मौजूदा सुरक्षा उपाय और एक अतिरिक्त सुझाव लिखें।"
+   ],
+   "check": "कारण हो सकते हैं: पंप ट्रिप, बंद valve, जाम strainer या बिजली जाना। परिणाम: गर्मी नहीं निकलती, तापमान बढ़ता है और runaway या अधिक दबाव हो सकता है। सुरक्षा उपाय: low flow alarm, high temperature alarm और feed रोकने वाला interlock, relief valve। अतिरिक्त सुझाव: auto start वाला standby पंप।"
+  },
+  "tested": "HireUp लगभग 8 adaptive प्रश्न पूछता है, जैसे HAZOP का पूरा नाम, कौन से guide word उपयोग होते हैं, GHS Safety Data Sheet में कितने खंड होते हैं, और pressure safety valve किसलिए है। आपको खुला केस P12 भी मिल सकता है: रिएक्टर का तापमान setpoint से ऊपर जाकर बढ़ रहा है, शिफ्ट ट्रेनी के रूप में आप क्रम से क्या जांचेंगे और करेंगे, फिर follow-up प्रश्न। अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दें; scoring rubric दिखाई जाती है।"
+ },
+ "kn": {
+  "machine_drafted": true,
+  "what": "Process safety ಎಂದರೆ ಸುಡುವ, ವಿಷಕಾರಿ ಅಥವಾ ಕ್ರಿಯಾಶೀಲ ರಾಸಾಯನಿಕಗಳನ್ನು ನಿರ್ವಹಿಸುವ ಘಟಕಗಳಲ್ಲಿ ಅಪಾಯಗಳ ನಿರ್ವಹಣೆ, ಬೆಂಕಿ, ಸ್ಫೋಟ ಮತ್ತು ವಿಷ ಸೋರಿಕೆ ಆಗದಂತೆ. ಇದು ವೈಯಕ್ತಿಕ ಸುರಕ್ಷತೆಯನ್ನು (ಜಾರುವಿಕೆ, ಬೀಳುವಿಕೆ) ಮೀರಿ ಇಡೀ ಪ್ರೋಸೆಸ್‌ನ ವಿನ್ಯಾಸ, ಕಾರ್ಯಾಚರಣೆ ಮತ್ತು ನಿರ್ವಹಣೆಗೆ ಹೋಗುತ್ತದೆ; Safety Data Sheet, HAZOP, relief valve, interlock ಮತ್ತು management of change ಬಳಸುತ್ತದೆ.",
+  "why": "ಭಾರತ 1984 ರ ಭೋಪಾಲ್ ಅನಿಲ ದುರಂತವನ್ನು ಮರೆತಿಲ್ಲ, ರಾಸಾಯನಿಕ, ಫಾರ್ಮಾ ಮತ್ತು ಪಟಾಕಿ ಘಟಕಗಳಲ್ಲಿ ಅಪಘಾತಗಳು ಮುಂದುವರಿದಿವೆ. Factories Act, 1948 (ಅಪಾಯಕಾರಿ ಪ್ರಕ್ರಿಯೆಗಳ Chapter IVA), MSIHC Rules ಮತ್ತು NDMA ಮಾರ್ಗಸೂಚಿಗಳು ಪ್ರತಿ ಅಪಾಯಕಾರಿ ಘಟಕದ ಮೇಲೆ ಜವಾಬ್ದಾರಿ ಹಾಕುತ್ತವೆ; ರಿಫೈನರಿ, ರಾಸಾಯನಿಕ ಮತ್ತು ಫಾರ್ಮಾ ಕಂಪನಿಗಳು process safety ತಿಳಿದ ಇಂಜಿನಿಯರ್ ಮತ್ತು ಅಧಿಕಾರಿಗಳನ್ನು ನೇಮಿಸುತ್ತವೆ.",
+  "concepts": [
+   {"name": "Safety Data Sheet (SDS)", "text": "ಪ್ರತಿ ಅಪಾಯಕಾರಿ ರಾಸಾಯನಿಕದ ಜೊತೆ 16 ವಿಭಾಗಗಳ ಪ್ರಮಾಣಿತ SDS ಬರುತ್ತದೆ. ಮುಖ್ಯ ವಿಭಾಗಗಳು: ಅಪಾಯಗಳು (2), ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ (4), ಬೆಂಕಿ ನಂದಿಸುವಿಕೆ (5), ಸೋರಿಕೆ ಕ್ರಮ (6), ನಿರ್ವಹಣೆ ಮತ್ತು ಸಂಗ್ರಹ (7), exposure ನಿಯಂತ್ರಣ ಮತ್ತು PPE (8), ಸ್ಥಿರತೆ ಮತ್ತು ಕ್ರಿಯಾಶೀಲತೆ (10)."},
+   {"name": "HAZOP", "text": "Hazard and Operability study ಎಂದರೆ ಪ್ರೋಸೆಸ್ ಡ್ರಾಯಿಂಗ್‌ನ ಪ್ರತಿ ಭಾಗದ ತಂಡ ಪರಿಶೀಲನೆ. NO, MORE, LESS, REVERSE, OTHER THAN ನಂತಹ guide word ಗಳನ್ನು flow, ತಾಪಮಾನ, ಒತ್ತಡಕ್ಕೆ ಅನ್ವಯಿಸಿ ವಿಚಲನೆ, ಕಾರಣ, ಪರಿಣಾಮ ಮತ್ತು ರಕ್ಷಣಾ ಕ್ರಮ ಹುಡುಕುತ್ತಾರೆ."},
+   {"name": "ರಕ್ಷಣೆಯ ಪದರಗಳು", "text": "ಮೊದಲು ಸುರಕ್ಷಿತ ವಿನ್ಯಾಸ, ನಂತರ basic process control, alarm ಮತ್ತು ಆಪರೇಟರ್ ಪ್ರತಿಕ್ರಿಯೆ, safety instrumented system ಮತ್ತು interlock, relief ಸಾಧನಗಳು, ಕೊನೆಗೆ ತುರ್ತು ಪ್ರತಿಕ್ರಿಯೆ. ಯಾವುದೇ ಒಂದು ಪದರವನ್ನು ಮಾತ್ರ ನಂಬುವುದಿಲ್ಲ."},
+   {"name": "Relief ಸಾಧನಗಳು", "text": "ಒತ್ತಡ ವಿನ್ಯಾಸ ಮಿತಿ ಮೀರಿದಾಗ pressure safety valve ಅಥವಾ rupture disc ತೆರೆದು ಒತ್ತಡ ಬಿಡುಗಡೆ ಮಾಡಿ ಪಾತ್ರೆ ಒಡೆಯದಂತೆ ರಕ್ಷಿಸುತ್ತದೆ."},
+   {"name": "Runaway ಕ್ರಿಯೆ", "text": "Exothermic ಕ್ರಿಯೆಗಳು ಬಿಸಿಯಾದಂತೆ ವೇಗವಾಗುತ್ತವೆ. Cooling ವಿಫಲವಾದರೆ ಅಥವಾ feed ತುಂಬ ವೇಗವಾದರೆ ಶಾಖ ಹೊರಹೋಗುವುದಕ್ಕಿಂತ ಹೆಚ್ಚು ಉತ್ಪತ್ತಿಯಾಗಿ ತಾಪಮಾನ ಮತ್ತು ಒತ್ತಡ ನಿಯಂತ್ರಣ ತಪ್ಪಬಹುದು."},
+   {"name": "Permit to work ಮತ್ತು management of change", "text": "Hot work, confined space ಪ್ರವೇಶ ಮತ್ತು ಲೈನ್ ತೆರೆಯುವಿಕೆಗೆ ಲಿಖಿತ permit ಬೇಕು. ರಾಸಾಯನಿಕ, ಉಪಕರಣ ಅಥವಾ ವಿಧಾನದ ಯಾವುದೇ ಬದಲಾವಣೆಗೆ ಮೊದಲು ಹೊಸ ಅಪಾಯಗಳ ಪರಿಶೀಲನೆ ಅಗತ್ಯ."}
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: ರಿಯಾಕ್ಟರ್ ತಾಪಮಾನ setpoint ಮೀರಿ ಏರುತ್ತಿದೆ",
+   "steps": [
+    "ರೀಡಿಂಗ್ ದೃಢಪಡಿಸಿ: ಎರಡನೇ temperature indicator ಜೊತೆ ಹೋಲಿಸಿ ಒತ್ತಡ ನೋಡಿ, ದೋಷಪೂರಿತ ಸೆನ್ಸರ್ ಹಿಂದೆ ಓಡಬೇಡಿ.",
+    "ತಕ್ಷಣ ಶಿಫ್ಟ್ ಇನ್‌ಚಾರ್ಜ್ ಅಥವಾ ಕಂಟ್ರೋಲ್ ರೂಮ್‌ಗೆ ತಿಳಿಸಿ; ಸಂಭವನೀಯ runaway ಅನ್ನು ಒಬ್ಬರೇ ನಿಭಾಯಿಸಬೇಡಿ.",
+    "SOP ಪ್ರಕಾರ reactant feed ನಿಲ್ಲಿಸಿ ಅಥವಾ ಕಡಿಮೆ ಮಾಡಿ, exothermic ಕ್ರಿಯೆಯಲ್ಲಿ feed ಶಾಖ ಹೆಚ್ಚಿಸುತ್ತದೆ.",
+    "Cooling ಗರಿಷ್ಠಗೊಳಿಸಿ: cooling water flow, ಪಂಪ್ ನಡೆಯುತ್ತಿದೆಯೇ, valve ಸ್ಥಿತಿ ಮತ್ತು jacket ತಾಪಮಾನ ಪರಿಶೀಲಿಸಿ.",
+    "ತಾಪಮಾನ ಅಥವಾ ಒತ್ತಡ alarm ಅಥವಾ trip ಮಿತಿಯತ್ತ ಏರುತ್ತಲೇ ಇದ್ದರೆ ತುರ್ತು ವಿಧಾನ (quench, dump ಅಥವಾ shutdown) ಪಾಲಿಸಿ, relief vent ಪ್ರದೇಶದಿಂದ ಜನರನ್ನು ದೂರವಿಡಿ, interlock ಎಂದಿಗೂ bypass ಮಾಡಬೇಡಿ. ಘಟನೆ ಪರಿಶೀಲನೆಗೆ ಎಲ್ಲ ದಾಖಲಿಸಿ."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "ಉತ್ಪಾದನೆ ಮುಂದುವರಿಸಲು alarm ಅಥವಾ interlock bypass ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಅಧಿಕೃತ ಅನುಮತಿ ಮತ್ತು ಅಪಾಯ ಪರಿಶೀಲನೆ ಇಲ್ಲದೆ ಎಂದಿಗೂ bypass ಬೇಡ.",
+   "ಹೊಸ ರಾಸಾಯನಿಕ ನಿರ್ವಹಿಸುವ ಮೊದಲು SDS ಓದದಿರುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲ ಬಳಕೆಗೆ ಮುನ್ನ ವಿಭಾಗ 2, 7, 8 ಮತ್ತು 10 ನೋಡಿ.",
+   "HAZOP ಅನ್ನು ಕೇವಲ ಫಾರ್ಮ್ ತುಂಬುವುದು ಎಂದು ಭಾವಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ವಿಚಲನೆಯನ್ನು ಗಂಭೀರವಾಗಿ ತೆಗೆದುಕೊಂಡು ಪ್ರತಿ ಕ್ರಮಕ್ಕೆ ಜವಾಬ್ದಾರ ಮತ್ತು ದಿನಾಂಕ ನಿಗದಿಪಡಿಸಿ.",
+   "ಪರಿಶೀಲನೆ ಇಲ್ಲದೆ ಕಚ್ಚಾ ವಸ್ತು ಪೂರೈಕೆದಾರ ಅಥವಾ batch ಗಾತ್ರ ಬದಲಿಸುವುದು. ಸರಿಪಡಿಸಿ: management of change ಪಾಲಿಸಿ, ಸಣ್ಣ ಬದಲಾವಣೆಯೂ ಕ್ರಿಯೆಯ ಶಾಖ ಬದಲಿಸಬಹುದು.",
+   "Relief valve ಕಾಪಾಡುತ್ತದೆ ಎಂದು ನಂಬುವುದು. ಸರಿಪಡಿಸಿ: relief ಕೊನೆಯ ಪದರ; ಮೊದಲ ಅಸಹಜ ರೀಡಿಂಗ್‌ನಲ್ಲೇ ಕ್ರಮ ಕೈಗೊಳ್ಳಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ರಿಯಾಕ್ಟರ್ jacket ನ cooling water ಲೈನ್ ಮೇಲೆ ಸಣ್ಣ HAZOP ಮಾಡಿ.",
+   "steps": [
+    "Jacket ಗೆ cooling water ನ parameter FLOW ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "NO, LESS ಮತ್ತು MORE guide word ಅನ್ವಯಿಸಿ ಮೂರು ವಿಚಲನೆ ಬರೆಯಿರಿ.",
+    "NO FLOW ಗೆ ಎರಡು ಸಂಭವನೀಯ ಕಾರಣ ಬರೆಯಿರಿ.",
+    "Exothermic ಕ್ರಿಯೆಗೆ NO FLOW ನ ಪರಿಣಾಮ ಬರೆಯಿರಿ.",
+    "ಇರಬೇಕಾದ ಎರಡು ರಕ್ಷಣಾ ಕ್ರಮ ಮತ್ತು ಒಂದು ಹೆಚ್ಚುವರಿ ಶಿಫಾರಸು ಬರೆಯಿರಿ."
+   ],
+   "check": "ಕಾರಣಗಳು: ಪಂಪ್ ಟ್ರಿಪ್, ಮುಚ್ಚಿದ valve, ಕಟ್ಟಿಕೊಂಡ strainer ಅಥವಾ ವಿದ್ಯುತ್ ಕಡಿತ. ಪರಿಣಾಮ: ಶಾಖ ಹೊರಹೋಗುವುದಿಲ್ಲ, ತಾಪಮಾನ ಏರಿ runaway ಅಥವಾ ಅತಿಒತ್ತಡ ಆಗಬಹುದು. ರಕ್ಷಣಾ ಕ್ರಮ: low flow alarm, high temperature alarm ಮತ್ತು feed ನಿಲ್ಲಿಸುವ interlock, relief valve. ಹೆಚ್ಚುವರಿ: auto start ಇರುವ standby ಪಂಪ್."
+  },
+  "tested": "HireUp ಸುಮಾರು 8 adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಉದಾ. HAZOP ಪೂರ್ಣ ರೂಪ, ಯಾವ guide word ಬಳಸುತ್ತಾರೆ, GHS Safety Data Sheet ನಲ್ಲಿ ಎಷ್ಟು ವಿಭಾಗಗಳು, pressure safety valve ಏಕೆ. ತೆರೆದ ಕೇಸ್ P12 ಕೂಡ ಬರಬಹುದು: ರಿಯಾಕ್ಟರ್ ತಾಪಮಾನ setpoint ಮೀರಿ ಏರುತ್ತಿದೆ, ಶಿಫ್ಟ್ ಟ್ರೈನಿಯಾಗಿ ಕ್ರಮವಾಗಿ ಏನು ಪರಿಶೀಲಿಸಿ ಮಾಡುತ್ತೀರಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ; scoring rubric ತೋರಿಸಲಾಗುತ್ತದೆ."
+ },
+ "sources": [
+  {"title": "OSHA brief: Hazard Communication Standard, Safety Data Sheets (16 sections)", "url": "https://www.osha.gov/sites/default/files/publications/OSHA3514.pdf"},
+  {"title": "OSHA 3132: Process Safety Management", "url": "https://www.osha.gov/sites/default/files/publications/osha3132.pdf"},
+  {"title": "NDMA: National Disaster Management Guidelines, Chemical Disasters (Industrial)", "url": "https://ndma.gov.in/sites/default/files/PDF/Guidelines/chemicaldisaster.pdf"},
+  {"title": "DGFASLI: The Factories Act, 1948 (Chapter IVA, hazardous processes)", "url": "https://dgfasli.gov.in/public/Admin/Cms/AllPdf/factories-act-1948.pdf"}
+ ]
+}

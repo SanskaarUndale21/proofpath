@@ -1,0 +1,210 @@
+{
+ "skill_id": "S05",
+ "skill": "SQL",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Writes SELECT queries with WHERE and ORDER BY on one table by following an example.",
+  "working": "Uses GROUP BY, aggregate functions and JOINs on two tables to answer business questions alone.",
+  "strong": "Writes subqueries, handles NULLs correctly, explains indexes and checks query results for mistakes."
+ },
+ "next": [
+  "S28",
+  "S14"
+ ],
+ "en": {
+  "what": "SQL (Structured Query Language) is how you ask questions of a database. Data sits in tables made of rows and columns, and SQL lets you pick, filter, combine and summarise it. MySQL, PostgreSQL and SQLite all use SQL.",
+  "why": "Banks, e-commerce companies, hospitals and government systems store their records in databases. Data analysts, backend developers, testers and MIS executives use SQL daily, and it appears in most analyst job tests in India.",
+  "concepts": [
+   {
+    "name": "Tables, rows and columns",
+    "text": "A table is like a sheet: each row is one record, such as one order, and each column is one field, such as amount."
+   },
+   {
+    "name": "SELECT and WHERE",
+    "text": "SELECT picks columns and WHERE filters rows. SELECT name FROM customers WHERE city = 'Pune' lists customers from Pune."
+   },
+   {
+    "name": "Aggregates and GROUP BY",
+    "text": "COUNT, SUM, AVG, MIN and MAX summarise rows. GROUP BY makes one summary per group, such as total sales per city."
+   },
+   {
+    "name": "JOIN",
+    "text": "A JOIN combines two tables using a shared column, such as orders.customer_id and customers.id. LEFT JOIN keeps all rows from the left table even with no match."
+   },
+   {
+    "name": "NULL",
+    "text": "NULL means unknown or missing, not zero. Test it with IS NULL, never with = NULL."
+   },
+   {
+    "name": "Indexes",
+    "text": "An index is like the index at the back of a book. It helps the database find rows fast without reading the whole table, but it uses space and slows writes a little."
+   }
+  ],
+  "example": {
+   "title": "Worked example: total sales per city",
+   "steps": [
+    "Look at the two tables: customers (id, name, city) and orders (id, customer_id, amount).",
+    "JOIN orders to customers on the customer id.",
+    "GROUP BY city and SUM the amount.",
+    "Sort the result from highest to lowest.",
+    "Check one city by hand to be sure the totals are right."
+   ],
+   "code": "SELECT c.city, SUM(o.amount) AS total_sales\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nGROUP BY c.city\nORDER BY total_sales DESC;"
+  },
+  "mistakes": [
+   "Writing WHERE col = NULL and getting no rows. Fix: use WHERE col IS NULL.",
+   "Selecting a column that is not in GROUP BY and not aggregated. Fix: add it to GROUP BY or wrap it in an aggregate.",
+   "Forgetting the JOIN condition and getting every row matched with every other row. Fix: always write ON with the matching key.",
+   "Using WHERE to filter group totals. Fix: use HAVING for conditions on SUM or COUNT.",
+   "Running UPDATE or DELETE without WHERE. Fix: run the same WHERE as a SELECT first to see which rows change."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "On paper or in SQLBolt, answer three questions about a small orders table.",
+   "steps": [
+    "Draw a table orders(id, city, amount) with 6 rows from 2 or 3 cities.",
+    "Write a query for all orders above Rs 1000.",
+    "Write a query for the number of orders per city.",
+    "Write a query for the city with the highest total, and work out the answer by hand to compare."
+   ],
+   "check": "Your hand calculation matches what your query should return, and your GROUP BY query lists each city exactly once."
+  },
+  "tested": "HireUp asks adaptive questions on queries, filters, grouping, joins and NULLs, and may give you open task P1: explain to a shop owner what a database index is, in your own words. Follow-up questions check that you understand the idea, not just the words. You can speak or type in English, Hindi or Kannada and the rubric is shown."
+ },
+ "hi": {
+  "what": "SQL (Structured Query Language) database से सवाल पूछने का तरीका है। Data rows और columns वाली tables में रहता है, और SQL से आप उसे चुन सकते हैं, छाँट सकते हैं, जोड़ सकते हैं और सार निकाल सकते हैं। MySQL, PostgreSQL और SQLite सभी SQL इस्तेमाल करते हैं।",
+  "why": "बैंक, e-commerce कंपनियाँ, अस्पताल और सरकारी systems अपने records database में रखते हैं। Data analyst, backend developer, tester और MIS executive रोज़ SQL इस्तेमाल करते हैं, और भारत में ज़्यादातर analyst job tests में यह आता है।",
+  "concepts": [
+   {
+    "name": "Tables, rows और columns",
+    "text": "Table एक sheet जैसी है: हर row एक record है, जैसे एक order, और हर column एक field है, जैसे amount।"
+   },
+   {
+    "name": "SELECT और WHERE",
+    "text": "SELECT columns चुनता है और WHERE rows छाँटता है। SELECT name FROM customers WHERE city = 'Pune' पुणे के ग्राहक दिखाता है।"
+   },
+   {
+    "name": "Aggregates और GROUP BY",
+    "text": "COUNT, SUM, AVG, MIN और MAX rows का सार देते हैं। GROUP BY हर group का अलग सार बनाता है, जैसे हर शहर की कुल बिक्री।"
+   },
+   {
+    "name": "JOIN",
+    "text": "JOIN एक साझा column से दो tables जोड़ता है, जैसे orders.customer_id और customers.id। LEFT JOIN बाईं table की सभी rows रखता है, चाहे match न मिले।"
+   },
+   {
+    "name": "NULL",
+    "text": "NULL का मतलब अज्ञात या खाली है, शून्य नहीं। इसे IS NULL से जाँचें, कभी = NULL से नहीं।"
+   },
+   {
+    "name": "Indexes",
+    "text": "Index किताब के पीछे दी गई सूची जैसा है। इससे database पूरी table पढ़े बिना rows जल्दी ढूँढ लेता है, पर यह जगह लेता है और लिखना थोड़ा धीमा करता है।"
+   }
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: हर शहर की कुल बिक्री",
+   "steps": [
+    "दो tables देखें: customers (id, name, city) और orders (id, customer_id, amount)।",
+    "Customer id पर orders को customers से JOIN करें।",
+    "City से GROUP BY करें और amount का SUM लें।",
+    "नतीजे को सबसे ज़्यादा से सबसे कम तक sort करें।",
+    "एक शहर का total हाथ से जाँचें ताकि यकीन हो कि जोड़ सही है।"
+   ],
+   "code": "SELECT c.city, SUM(o.amount) AS total_sales\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nGROUP BY c.city\nORDER BY total_sales DESC;"
+  },
+  "mistakes": [
+   "WHERE col = NULL लिखना और कोई row न मिलना। सुधार: WHERE col IS NULL लिखें।",
+   "ऐसा column चुनना जो GROUP BY में नहीं है और aggregate भी नहीं। सुधार: उसे GROUP BY में जोड़ें या aggregate में रखें।",
+   "JOIN की condition भूल जाना और हर row का हर row से मेल हो जाना। सुधार: हमेशा matching key के साथ ON लिखें।",
+   "Group के total को WHERE से छाँटना। सुधार: SUM या COUNT पर condition के लिए HAVING लिखें।",
+   "बिना WHERE के UPDATE या DELETE चलाना। सुधार: पहले वही WHERE एक SELECT में चलाकर देखें कि कौन सी rows बदलेंगी।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "कागज़ पर या SQLBolt में, orders की एक छोटी table पर तीन सवालों के जवाब दें।",
+   "steps": [
+    "orders(id, city, amount) नाम की table बनाएँ, जिसमें 2 या 3 शहरों की 6 rows हों।",
+    "Rs 1000 से ऊपर के सभी orders की query लिखें।",
+    "हर शहर के orders की गिनती की query लिखें।",
+    "सबसे ज़्यादा total वाले शहर की query लिखें, और तुलना के लिए जवाब हाथ से निकालें।"
+   ],
+   "check": "आपका हाथ से निकाला जवाब query के नतीजे से मिलता है, और GROUP BY query हर शहर को ठीक एक बार दिखाती है।"
+  },
+  "tested": "HireUp queries, filters, grouping, joins और NULL पर adaptive सवाल पूछता है, और open task P1 दे सकता है: एक दुकानदार को अपने शब्दों में समझाइए कि database index क्या होता है। Follow-up सवाल जाँचते हैं कि आप विचार समझते हैं, सिर्फ़ शब्द नहीं। आप English, हिंदी या ಕನ್ನಡ में बोल या लिख सकते हैं, और rubric दिखाया जाता है।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "SQL (Structured Query Language) database ಗೆ ಪ್ರಶ್ನೆ ಕೇಳುವ ವಿಧಾನ. Data rows ಮತ್ತು columns ಇರುವ tables ನಲ್ಲಿ ಇರುತ್ತದೆ, SQL ಮೂಲಕ ಅದನ್ನು ಆರಿಸಬಹುದು, ಶೋಧಿಸಬಹುದು, ಜೋಡಿಸಬಹುದು ಮತ್ತು ಸಾರಾಂಶ ತೆಗೆಯಬಹುದು. MySQL, PostgreSQL ಮತ್ತು SQLite ಎಲ್ಲವೂ SQL ಬಳಸುತ್ತವೆ.",
+  "why": "ಬ್ಯಾಂಕುಗಳು, e-commerce ಕಂಪನಿಗಳು, ಆಸ್ಪತ್ರೆಗಳು ಮತ್ತು ಸರ್ಕಾರಿ systems ತಮ್ಮ ದಾಖಲೆಗಳನ್ನು database ನಲ್ಲಿ ಇಡುತ್ತವೆ. Data analyst, backend developer, tester ಮತ್ತು MIS executive ಪ್ರತಿದಿನ SQL ಬಳಸುತ್ತಾರೆ, ಭಾರತದ ಹೆಚ್ಚಿನ analyst job tests ನಲ್ಲಿ ಇದು ಬರುತ್ತದೆ.",
+  "concepts": [
+   {
+    "name": "Tables, rows ಮತ್ತು columns",
+    "text": "Table ಒಂದು sheet ನಂತೆ: ಪ್ರತಿ row ಒಂದು ದಾಖಲೆ, ಉದಾ ಒಂದು order, ಪ್ರತಿ column ಒಂದು field, ಉದಾ amount."
+   },
+   {
+    "name": "SELECT ಮತ್ತು WHERE",
+    "text": "SELECT columns ಆರಿಸುತ್ತದೆ, WHERE rows ಶೋಧಿಸುತ್ತದೆ. SELECT name FROM customers WHERE city = 'Pune' ಪುಣೆಯ ಗ್ರಾಹಕರನ್ನು ತೋರಿಸುತ್ತದೆ."
+   },
+   {
+    "name": "Aggregates ಮತ್ತು GROUP BY",
+    "text": "COUNT, SUM, AVG, MIN ಮತ್ತು MAX rows ನ ಸಾರಾಂಶ ಕೊಡುತ್ತವೆ. GROUP BY ಪ್ರತಿ ಗುಂಪಿಗೆ ಒಂದು ಸಾರಾಂಶ ಮಾಡುತ್ತದೆ, ಉದಾ ಪ್ರತಿ ನಗರದ ಒಟ್ಟು ಮಾರಾಟ."
+   },
+   {
+    "name": "JOIN",
+    "text": "JOIN ಒಂದು ಹಂಚಿದ column ಮೂಲಕ ಎರಡು tables ಜೋಡಿಸುತ್ತದೆ, ಉದಾ orders.customer_id ಮತ್ತು customers.id. LEFT JOIN ಎಡ table ನ ಎಲ್ಲ rows ಉಳಿಸುತ್ತದೆ, ಹೊಂದಾಣಿಕೆ ಇಲ್ಲದಿದ್ದರೂ."
+   },
+   {
+    "name": "NULL",
+    "text": "NULL ಎಂದರೆ ಗೊತ್ತಿಲ್ಲ ಅಥವಾ ಖಾಲಿ, ಸೊನ್ನೆ ಅಲ್ಲ. ಇದನ್ನು IS NULL ನಿಂದ ಪರಿಶೀಲಿಸಿ, = NULL ನಿಂದ ಎಂದಿಗೂ ಅಲ್ಲ."
+   },
+   {
+    "name": "Indexes",
+    "text": "Index ಪುಸ್ತಕದ ಕೊನೆಯ ಸೂಚಿಯಂತೆ. ಇಡೀ table ಓದದೆ rows ಬೇಗ ಹುಡುಕಲು database ಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ, ಆದರೆ ಜಾಗ ಬಳಸುತ್ತದೆ ಮತ್ತು ಬರೆಯುವುದನ್ನು ಸ್ವಲ್ಪ ನಿಧಾನ ಮಾಡುತ್ತದೆ."
+   }
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಪ್ರತಿ ನಗರದ ಒಟ್ಟು ಮಾರಾಟ",
+   "steps": [
+    "ಎರಡು tables ನೋಡಿ: customers (id, name, city) ಮತ್ತು orders (id, customer_id, amount).",
+    "Customer id ಮೇಲೆ orders ಅನ್ನು customers ಜೊತೆ JOIN ಮಾಡಿ.",
+    "City ಪ್ರಕಾರ GROUP BY ಮಾಡಿ amount ನ SUM ತೆಗೆಯಿರಿ.",
+    "ಫಲಿತಾಂಶವನ್ನು ಹೆಚ್ಚಿನಿಂದ ಕಡಿಮೆಗೆ sort ಮಾಡಿ.",
+    "ಒಂದು ನಗರದ total ಅನ್ನು ಕೈಯಿಂದ ಲೆಕ್ಕ ಹಾಕಿ ಸರಿಯೇ ಎಂದು ಖಚಿತಪಡಿಸಿ."
+   ],
+   "code": "SELECT c.city, SUM(o.amount) AS total_sales\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nGROUP BY c.city\nORDER BY total_sales DESC;"
+  },
+  "mistakes": [
+   "WHERE col = NULL ಬರೆದು ಯಾವ row ಸಿಗದಿರುವುದು. ಪರಿಹಾರ: WHERE col IS NULL ಬರೆಯಿರಿ.",
+   "GROUP BY ನಲ್ಲಿ ಇಲ್ಲದ, aggregate ಕೂಡ ಅಲ್ಲದ column ಆರಿಸುವುದು. ಪರಿಹಾರ: ಅದನ್ನು GROUP BY ಗೆ ಸೇರಿಸಿ ಅಥವಾ aggregate ಒಳಗೆ ಇಡಿ.",
+   "JOIN condition ಮರೆತು ಪ್ರತಿ row ಪ್ರತಿ row ಜೊತೆ ಹೊಂದಿಕೊಳ್ಳುವುದು. ಪರಿಹಾರ: ಯಾವಾಗಲೂ matching key ಜೊತೆ ON ಬರೆಯಿರಿ.",
+   "ಗುಂಪಿನ total ಅನ್ನು WHERE ನಿಂದ ಶೋಧಿಸುವುದು. ಪರಿಹಾರ: SUM ಅಥವಾ COUNT ಮೇಲಿನ ಷರತ್ತಿಗೆ HAVING ಬಳಸಿ.",
+   "WHERE ಇಲ್ಲದೆ UPDATE ಅಥವಾ DELETE ನಡೆಸುವುದು. ಪರಿಹಾರ: ಅದೇ WHERE ಅನ್ನು ಮೊದಲು SELECT ನಲ್ಲಿ ನಡೆಸಿ ಯಾವ rows ಬದಲಾಗುತ್ತವೆ ಎಂದು ನೋಡಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಕಾಗದದ ಮೇಲೆ ಅಥವಾ SQLBolt ನಲ್ಲಿ, ಒಂದು ಚಿಕ್ಕ orders table ಬಗ್ಗೆ ಮೂರು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.",
+   "steps": [
+    "2 ಅಥವಾ 3 ನಗರಗಳ 6 rows ಇರುವ orders(id, city, amount) table ಬರೆಯಿರಿ.",
+    "Rs 1000 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಎಲ್ಲ orders ಗೆ query ಬರೆಯಿರಿ.",
+    "ಪ್ರತಿ ನಗರದ orders ಸಂಖ್ಯೆಗೆ query ಬರೆಯಿರಿ.",
+    "ಅತಿ ಹೆಚ್ಚು total ಇರುವ ನಗರಕ್ಕೆ query ಬರೆಯಿರಿ, ಹೋಲಿಸಲು ಉತ್ತರವನ್ನು ಕೈಯಿಂದ ಲೆಕ್ಕ ಹಾಕಿ."
+   ],
+   "check": "ನಿಮ್ಮ ಕೈ ಲೆಕ್ಕ query ಫಲಿತಾಂಶಕ್ಕೆ ಹೊಂದುತ್ತದೆ, ಮತ್ತು GROUP BY query ಪ್ರತಿ ನಗರವನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ."
+  },
+  "tested": "HireUp queries, filters, grouping, joins ಮತ್ತು NULL ಬಗ್ಗೆ adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಮತ್ತು open task P1 ಕೊಡಬಹುದು: ಒಬ್ಬ ಅಂಗಡಿ ಮಾಲೀಕರಿಗೆ database index ಎಂದರೇನು ಎಂದು ನಿಮ್ಮ ಮಾತುಗಳಲ್ಲಿ ವಿವರಿಸಿ. Follow-up ಪ್ರಶ್ನೆಗಳು ನಿಮಗೆ ಕಲ್ಪನೆ ಅರ್ಥವಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸುತ್ತವೆ, ಕೇವಲ ಪದಗಳಲ್ಲ. English, हिंदी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಬಹುದು ಅಥವಾ ಬರೆಯಬಹುದು, rubric ತೋರಿಸಲಾಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "SQLBolt: interactive SQL lessons",
+   "url": "https://sqlbolt.com/"
+  },
+  {
+   "title": "Select Star SQL",
+   "url": "https://selectstarsql.com/"
+  },
+  {
+   "title": "SQLZoo SQL Tutorial",
+   "url": "https://sqlzoo.net/wiki/SQL_Tutorial"
+  }
+ ]
+}

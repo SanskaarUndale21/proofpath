@@ -1,0 +1,147 @@
+{
+ "skill_id": "S73",
+ "skill": "Vitals and lab values",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can record pulse, breathing rate, temperature, blood pressure and SpO2 and compare them with normal adult ranges using a guided example.",
+  "working": "Can read a routine lab report alone, flag values outside the reference range and know when to escalate, with some slips.",
+  "strong": "Can spot results that do not fit the patient, think of sample errors, follow critical value rules and explain the reasoning."
+ },
+ "next": ["S74"],
+ "en": {
+  "what": "Vital signs are the basic body measurements: pulse, breathing rate, temperature, blood pressure and oxygen saturation (SpO2). Lab values are test results on blood, urine and other samples, each reported with a reference range that is normal for most healthy people. Reading both correctly is the first step in noticing when a patient is unwell. This lesson is for training, not for diagnosing patients.",
+  "why": "Nursing aides, general duty assistants, lab technicians, phlebotomists, home care workers and ward clerks in Indian hospitals and labs record or handle these numbers all day. Labs must report critical values fast, and hospitals expect staff to escalate abnormal vitals. Mistakes can delay care or cause wrong treatment.",
+  "concepts": [
+   {"name": "Normal adult vitals", "text": "Resting pulse about 60 to 100 beats per minute, breathing 12 to 20 per minute, temperature about 36.5 to 37.5 C, blood pressure below 120/80 mmHg, SpO2 about 95 to 100 percent. Children and elderly people have different ranges."},
+   {"name": "Blood pressure parts", "text": "In 120/80 mmHg, 120 is systolic (pressure when the heart beats) and 80 is diastolic (pressure when it rests). Use the right cuff size and let the person sit quietly first."},
+   {"name": "Reference ranges and units", "text": "Every result must be read against the range printed by that lab, in its units, for example glucose in mg/dL or potassium in mmol/L. Ranges differ slightly between labs."},
+   {"name": "Common tests", "text": "Fasting blood glucose about 70 to 99 mg/dL is normal; haemoglobin, white cell count and platelets come from a complete blood count; sodium and potassium are electrolytes; creatinine reflects kidney function."},
+   {"name": "Critical values", "text": "Some results are dangerous enough that the lab must inform the doctor or nurse at once, such as very high or very low potassium or glucose. Follow the lab's critical value list and document who was told and when."},
+   {"name": "Pre-analytical errors", "text": "Many wrong results come from the sample, not the patient: haemolysis from a hard draw, a tight tourniquet left on too long, fist clenching, delayed processing, or the wrong tube. These can falsely raise potassium."}
+  ],
+  "example": {
+   "title": "Worked example: potassium 6.8 mmol/L in a patient who looks well",
+   "steps": [
+    "Result: potassium 6.8 mmol/L, reference 3.5 to 5.0. The nurse says the patient looks well, and the sample was hard to draw.",
+    "Think sample first: a difficult draw often damages red cells (haemolysis), which release potassium into the sample and give a falsely high value.",
+    "Check the sample: look for a pink or red tinge in the serum and the lab's haemolysis index if available. Check the time from draw to processing and the tube type.",
+    "Do not ignore it: 6.8 is a critical value. Inform the nurse or doctor at once as per lab policy, stating the result and the suspected haemolysis.",
+    "Request a repeat sample drawn carefully, with a short tourniquet time and no fist pumping, and processed promptly.",
+    "Document: the result, who was informed, the time, and the plan to repeat. The clinical team decides on treatment; always follow local protocol."
+   ],
+   "code": "Flag = result < low limit or result > high limit | 6.8 > 5.0 -> HIGH, above critical limit -> call now"
+  },
+  "mistakes": [
+   "Reading a value without its units or range. Fix: always read value, unit and reference range together.",
+   "Assuming a strange result is a lab error and not reporting it. Fix: report critical values first, then investigate the sample.",
+   "Measuring BP right after the patient walks in. Fix: let them sit and rest for about 5 minutes with the arm supported.",
+   "Using one normal range for everyone. Fix: check age specific ranges for children and older adults.",
+   "Not writing down who was told. Fix: record name, time and the read-back of the result."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Flag a set of vitals and lab values.",
+   "steps": [
+    "Write: pulse 112, breathing 18, temperature 38.4 C, BP 150/95, SpO2 91 percent, fasting glucose 85 mg/dL, potassium 4.2 mmol/L.",
+    "Next to each, write the normal adult range from this lesson.",
+    "Mark each as normal, high or low.",
+    "Write which ones you would report to the nurse straight away."
+   ],
+   "check": "High: pulse, temperature, BP. Low: SpO2. Normal: breathing, glucose, potassium. SpO2 of 91 percent and the high pulse with fever should be reported promptly; the team decides the next steps."
+  },
+  "tested": "HireUp asks adaptive questions on normal pulse, SpO2, systolic and diastolic pressure, and fasting glucose. You may get the open case task P24: as a lab assistant you see potassium 6.8 mmol/L for a patient who looks well after a hard draw, and you explain what could cause it and what you do, with follow-up questions. You can type or speak in English, Hindi or Kannada, and your answer is scored with a rubric that is shown to you."
+ },
+ "hi": {
+  "what": "वाइटल साइन शरीर के बुनियादी माप हैं: नाड़ी, सांस की दर, तापमान, ब्लड प्रेशर और ऑक्सीजन सैचुरेशन (SpO2)। लैब वैल्यू खून, पेशाब और अन्य नमूनों की जांच के परिणाम हैं, हर एक के साथ एक रेफ़रेंस रेंज होती है जो ज़्यादातर स्वस्थ लोगों के लिए सामान्य है। दोनों को सही पढ़ना यह पहचानने का पहला कदम है कि मरीज़ ठीक नहीं है। यह पाठ प्रशिक्षण के लिए है, मरीज़ों के निदान के लिए नहीं।",
+  "why": "भारतीय अस्पतालों और लैब में नर्सिंग सहायक, जनरल ड्यूटी असिस्टेंट, लैब टेक्नीशियन, फ़्लेबोटोमिस्ट, होम केयर कर्मी और वार्ड क्लर्क पूरे दिन ये आंकड़े दर्ज करते हैं। लैब को क्रिटिकल वैल्यू तुरंत बतानी होती है, और अस्पताल चाहते हैं कि स्टाफ असामान्य वाइटल पर तुरंत सूचना दे। गलती से इलाज में देरी या गलत इलाज हो सकता है।",
+  "concepts": [
+   {"name": "वयस्क के सामान्य वाइटल", "text": "आराम में नाड़ी लगभग 60 से 100 प्रति मिनट, सांस 12 से 20 प्रति मिनट, तापमान लगभग 36.5 से 37.5 C, ब्लड प्रेशर 120/80 mmHg से कम, SpO2 लगभग 95 से 100 प्रतिशत। बच्चों और बुज़ुर्गों की रेंज अलग होती है।"},
+   {"name": "ब्लड प्रेशर के हिस्से", "text": "120/80 mmHg में 120 सिस्टोलिक (दिल धड़कते समय दबाव) और 80 डायस्टोलिक (आराम के समय दबाव) है। सही साइज़ का कफ़ लें और व्यक्ति को पहले शांत बैठने दें।"},
+   {"name": "रेफ़रेंस रेंज और इकाइयां", "text": "हर परिणाम उसी लैब की छपी रेंज और इकाई में पढ़ें, जैसे ग्लूकोज़ mg/dL में या पोटैशियम mmol/L में। अलग-अलग लैब की रेंज थोड़ी अलग होती है।"},
+   {"name": "आम जांचें", "text": "फ़ास्टिंग ब्लड ग्लूकोज़ लगभग 70 से 99 mg/dL सामान्य है; हीमोग्लोबिन, श्वेत कोशिकाएं और प्लेटलेट्स CBC से आते हैं; सोडियम और पोटैशियम इलेक्ट्रोलाइट हैं; क्रिएटिनिन गुर्दे का काम दिखाता है।"},
+   {"name": "क्रिटिकल वैल्यू", "text": "कुछ परिणाम इतने खतरनाक होते हैं कि लैब को डॉक्टर या नर्स को तुरंत बताना होता है, जैसे बहुत अधिक या बहुत कम पोटैशियम या ग्लूकोज़। लैब की क्रिटिकल सूची का पालन करें और लिखें कि किसे और कब बताया।"},
+   {"name": "नमूने से जुड़ी गलतियां", "text": "कई गलत परिणाम मरीज़ से नहीं, नमूने से आते हैं: कठिन सैंपलिंग से हीमोलाइसिस, देर तक बंधा टूर्निकेट, मुट्ठी बार-बार भींचना, देर से जांच या गलत ट्यूब। ये पोटैशियम को झूठा बढ़ा सकते हैं।"}
+  ],
+  "example": {
+   "title": "उदाहरण: ठीक दिख रहे मरीज़ में पोटैशियम 6.8 mmol/L",
+   "steps": [
+    "परिणाम: पोटैशियम 6.8 mmol/L, रेंज 3.5 से 5.0। नर्स कहती है मरीज़ ठीक दिख रहा है, और सैंपल लेना कठिन था।",
+    "पहले नमूने के बारे में सोचें: कठिन सैंपलिंग अक्सर लाल कोशिकाओं को तोड़ती है (हीमोलाइसिस), जिससे पोटैशियम नमूने में आ जाता है और मान झूठा बढ़ जाता है।",
+    "नमूना जांचें: सीरम में गुलाबी या लाल रंग देखें और हो सके तो लैब का हीमोलाइसिस इंडेक्स देखें। सैंपल से जांच तक का समय और ट्यूब का प्रकार जांचें।",
+    "अनदेखा न करें: 6.8 क्रिटिकल वैल्यू है। लैब नीति के अनुसार नर्स या डॉक्टर को तुरंत परिणाम और संभावित हीमोलाइसिस के साथ बताएं।",
+    "सावधानी से दोबारा सैंपल मांगें: टूर्निकेट कम समय, मुट्ठी न भींचें, और तुरंत जांच।",
+    "दर्ज करें: परिणाम, किसे बताया, समय और दोबारा जांच की योजना। इलाज का निर्णय क्लिनिकल टीम लेती है; हमेशा स्थानीय प्रोटोकॉल का पालन करें।"
+   ],
+   "code": "Flag = result < low limit or result > high limit | 6.8 > 5.0 -> HIGH, above critical limit -> call now"
+  },
+  "mistakes": [
+   "इकाई या रेंज के बिना मान पढ़ना। सुधार: हमेशा मान, इकाई और रेंज साथ पढ़ें।",
+   "अजीब परिणाम को लैब की गलती मानकर रिपोर्ट न करना। सुधार: पहले क्रिटिकल वैल्यू बताएं, फिर नमूने की जांच करें।",
+   "मरीज़ के आते ही BP नापना। सुधार: बांह को सहारा देकर लगभग 5 मिनट बैठकर आराम करने दें।",
+   "सबके लिए एक ही सामान्य रेंज मानना। सुधार: बच्चों और बुज़ुर्गों के लिए उम्र के अनुसार रेंज देखें।",
+   "किसे बताया यह न लिखना। सुधार: नाम, समय और परिणाम को दोहराकर पुष्टि (read-back) दर्ज करें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "वाइटल और लैब वैल्यू को चिह्नित करें।",
+   "steps": [
+    "लिखें: नाड़ी 112, सांस 18, तापमान 38.4 C, BP 150/95, SpO2 91 प्रतिशत, फ़ास्टिंग ग्लूकोज़ 85 mg/dL, पोटैशियम 4.2 mmol/L।",
+    "हर एक के आगे इस पाठ से सामान्य वयस्क रेंज लिखें।",
+    "हर एक को सामान्य, अधिक या कम चिह्नित करें।",
+    "लिखें कि किन्हें आप तुरंत नर्स को बताएंगे।"
+   ],
+   "check": "अधिक: नाड़ी, तापमान, BP। कम: SpO2। सामान्य: सांस, ग्लूकोज़, पोटैशियम। 91 प्रतिशत SpO2 और बुखार के साथ तेज़ नाड़ी को जल्दी बताना चाहिए; अगले कदम टीम तय करती है।"
+  },
+  "tested": "HireUp सामान्य नाड़ी, SpO2, सिस्टोलिक और डायस्टोलिक दबाव और फ़ास्टिंग ग्लूकोज़ पर अनुकूली प्रश्न पूछता है। आपको खुला केस कार्य P24 भी मिल सकता है: लैब सहायक के रूप में कठिन सैंपलिंग के बाद ठीक दिख रहे मरीज़ का पोटैशियम 6.8 mmol/L आता है, और आप बताते हैं कि इसका कारण क्या हो सकता है और आप क्या करेंगे, फिर अनुवर्ती प्रश्न। आप अंग्रेज़ी, हिंदी या कन्नड़ में लिखकर या बोलकर उत्तर दे सकते हैं, और दिखाई गई रूब्रिक से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಜೀವ ಚಿಹ್ನೆಗಳು (vital signs) ದೇಹದ ಮೂಲ ಅಳತೆಗಳು: ನಾಡಿ, ಉಸಿರಾಟ ದರ, ತಾಪಮಾನ, ರಕ್ತದೊತ್ತಡ ಮತ್ತು ಆಮ್ಲಜನಕ ಸ್ಯಾಚುರೇಶನ್ (SpO2). ಲ್ಯಾಬ್ ಮೌಲ್ಯಗಳು ರಕ್ತ, ಮೂತ್ರ ಮತ್ತು ಇತರ ಮಾದರಿಗಳ ಪರೀಕ್ಷಾ ಫಲಿತಾಂಶಗಳು; ಪ್ರತಿಯೊಂದಕ್ಕೂ ಹೆಚ್ಚಿನ ಆರೋಗ್ಯವಂತರಿಗೆ ಸಾಮಾನ್ಯವಾದ ರೆಫರೆನ್ಸ್ ರೇಂಜ್ ಇರುತ್ತದೆ. ಎರಡನ್ನೂ ಸರಿಯಾಗಿ ಓದುವುದು ರೋಗಿ ಅಸ್ವಸ್ಥರಾಗಿದ್ದಾರೆ ಎಂದು ಗುರುತಿಸುವ ಮೊದಲ ಹೆಜ್ಜೆ. ಈ ಪಾಠ ತರಬೇತಿಗಾಗಿ, ರೋಗನಿರ್ಣಯಕ್ಕಲ್ಲ.",
+  "why": "ಭಾರತದ ಆಸ್ಪತ್ರೆ ಮತ್ತು ಲ್ಯಾಬ್‌ಗಳಲ್ಲಿ ನರ್ಸಿಂಗ್ ಸಹಾಯಕರು, ಜನರಲ್ ಡ್ಯೂಟಿ ಅಸಿಸ್ಟೆಂಟ್, ಲ್ಯಾಬ್ ತಂತ್ರಜ್ಞರು, ಫ್ಲೆಬೋಟೊಮಿಸ್ಟ್, ಹೋಮ್ ಕೇರ್ ಸಿಬ್ಬಂದಿ ಮತ್ತು ವಾರ್ಡ್ ಕ್ಲರ್ಕ್‌ಗಳು ದಿನವಿಡೀ ಈ ಸಂಖ್ಯೆಗಳನ್ನು ದಾಖಲಿಸುತ್ತಾರೆ. ಲ್ಯಾಬ್ ಕ್ರಿಟಿಕಲ್ ಮೌಲ್ಯಗಳನ್ನು ತಕ್ಷಣ ತಿಳಿಸಬೇಕು, ಅಸಹಜ ಜೀವ ಚಿಹ್ನೆ ಕಂಡಾಗ ಸಿಬ್ಬಂದಿ ತಕ್ಷಣ ತಿಳಿಸಬೇಕು. ತಪ್ಪಿನಿಂದ ಚಿಕಿತ್ಸೆ ತಡವಾಗಬಹುದು ಅಥವಾ ತಪ್ಪಾಗಬಹುದು.",
+  "concepts": [
+   {"name": "ವಯಸ್ಕರ ಸಾಮಾನ್ಯ ಜೀವ ಚಿಹ್ನೆಗಳು", "text": "ವಿಶ್ರಾಂತಿಯ ನಾಡಿ ನಿಮಿಷಕ್ಕೆ ಸುಮಾರು 60 ರಿಂದ 100, ಉಸಿರಾಟ 12 ರಿಂದ 20, ತಾಪಮಾನ ಸುಮಾರು 36.5 ರಿಂದ 37.5 C, ರಕ್ತದೊತ್ತಡ 120/80 mmHg ಗಿಂತ ಕಡಿಮೆ, SpO2 ಸುಮಾರು 95 ರಿಂದ 100 ಶೇಕಡ. ಮಕ್ಕಳು ಮತ್ತು ವೃದ್ಧರಿಗೆ ಬೇರೆ ರೇಂಜ್."},
+   {"name": "ರಕ್ತದೊತ್ತಡದ ಭಾಗಗಳು", "text": "120/80 mmHg ನಲ್ಲಿ 120 ಸಿಸ್ಟೋಲಿಕ್ (ಹೃದಯ ಬಡಿಯುವಾಗಿನ ಒತ್ತಡ), 80 ಡಯಾಸ್ಟೋಲಿಕ್ (ವಿಶ್ರಾಂತಿಯ ಒತ್ತಡ). ಸರಿಯಾದ ಕಫ್ ಗಾತ್ರ ಬಳಸಿ, ವ್ಯಕ್ತಿ ಮೊದಲು ಶಾಂತವಾಗಿ ಕುಳಿತುಕೊಳ್ಳಲಿ."},
+   {"name": "ರೆಫರೆನ್ಸ್ ರೇಂಜ್ ಮತ್ತು ಘಟಕಗಳು", "text": "ಪ್ರತಿ ಫಲಿತಾಂಶವನ್ನು ಅದೇ ಲ್ಯಾಬ್ ಮುದ್ರಿಸಿದ ರೇಂಜ್ ಮತ್ತು ಘಟಕದಲ್ಲಿ ಓದಿ, ಉದಾ: ಗ್ಲೂಕೋಸ್ mg/dL, ಪೊಟ್ಯಾಸಿಯಂ mmol/L. ಲ್ಯಾಬ್‌ಗಳ ನಡುವೆ ರೇಂಜ್ ಸ್ವಲ್ಪ ಬದಲಾಗುತ್ತದೆ."},
+   {"name": "ಸಾಮಾನ್ಯ ಪರೀಕ್ಷೆಗಳು", "text": "ಉಪವಾಸ ರಕ್ತ ಗ್ಲೂಕೋಸ್ ಸುಮಾರು 70 ರಿಂದ 99 mg/dL ಸಾಮಾನ್ಯ; ಹಿಮೋಗ್ಲೋಬಿನ್, ಬಿಳಿ ರಕ್ತಕಣ ಮತ್ತು ಪ್ಲೇಟ್‌ಲೆಟ್ CBC ಯಿಂದ; ಸೋಡಿಯಂ ಮತ್ತು ಪೊಟ್ಯಾಸಿಯಂ ಎಲೆಕ್ಟ್ರೋಲೈಟ್‌ಗಳು; ಕ್ರಿಯಾಟಿನಿನ್ ಮೂತ್ರಪಿಂಡದ ಕಾರ್ಯ ತೋರಿಸುತ್ತದೆ."},
+   {"name": "ಕ್ರಿಟಿಕಲ್ ಮೌಲ್ಯಗಳು", "text": "ಕೆಲವು ಫಲಿತಾಂಶಗಳು ಎಷ್ಟು ಅಪಾಯಕಾರಿ ಎಂದರೆ ಲ್ಯಾಬ್ ತಕ್ಷಣ ವೈದ್ಯರು ಅಥವಾ ನರ್ಸ್‌ಗೆ ತಿಳಿಸಬೇಕು, ಉದಾ: ಅತಿ ಹೆಚ್ಚು ಅಥವಾ ಅತಿ ಕಡಿಮೆ ಪೊಟ್ಯಾಸಿಯಂ ಅಥವಾ ಗ್ಲೂಕೋಸ್. ಲ್ಯಾಬ್‌ನ ಕ್ರಿಟಿಕಲ್ ಪಟ್ಟಿ ಪಾಲಿಸಿ, ಯಾರಿಗೆ ಯಾವಾಗ ತಿಳಿಸಿದಿರಿ ಎಂದು ದಾಖಲಿಸಿ."},
+   {"name": "ಮಾದರಿ ಸಂಬಂಧಿ ದೋಷಗಳು", "text": "ಹಲವು ತಪ್ಪು ಫಲಿತಾಂಶಗಳು ರೋಗಿಯಿಂದಲ್ಲ, ಮಾದರಿಯಿಂದ ಬರುತ್ತವೆ: ಕಷ್ಟದ ರಕ್ತ ಸಂಗ್ರಹದಿಂದ ಹಿಮೋಲಿಸಿಸ್, ಹೆಚ್ಚು ಹೊತ್ತು ಕಟ್ಟಿದ ಟೂರ್ನಿಕೆಟ್, ಮುಷ್ಟಿ ಬಿಗಿಮಾಡುವುದು, ತಡವಾದ ಪರೀಕ್ಷೆ ಅಥವಾ ತಪ್ಪು ಟ್ಯೂಬ್. ಇವು ಪೊಟ್ಯಾಸಿಯಂ ಅನ್ನು ಸುಳ್ಳಾಗಿ ಹೆಚ್ಚಿಸಬಹುದು."}
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಆರೋಗ್ಯವಾಗಿ ಕಾಣುವ ರೋಗಿಯಲ್ಲಿ ಪೊಟ್ಯಾಸಿಯಂ 6.8 mmol/L",
+   "steps": [
+    "ಫಲಿತಾಂಶ: ಪೊಟ್ಯಾಸಿಯಂ 6.8 mmol/L, ರೇಂಜ್ 3.5 ರಿಂದ 5.0. ರೋಗಿ ಚೆನ್ನಾಗಿ ಕಾಣುತ್ತಾರೆ ಎಂದು ನರ್ಸ್ ಹೇಳುತ್ತಾರೆ, ರಕ್ತ ಸಂಗ್ರಹ ಕಷ್ಟವಾಗಿತ್ತು.",
+    "ಮೊದಲು ಮಾದರಿ ಬಗ್ಗೆ ಯೋಚಿಸಿ: ಕಷ್ಟದ ಸಂಗ್ರಹ ಕೆಂಪು ಕಣಗಳನ್ನು ಒಡೆಯುತ್ತದೆ (ಹಿಮೋಲಿಸಿಸ್), ಪೊಟ್ಯಾಸಿಯಂ ಮಾದರಿಗೆ ಬಂದು ಮೌಲ್ಯ ಸುಳ್ಳಾಗಿ ಹೆಚ್ಚುತ್ತದೆ.",
+    "ಮಾದರಿ ಪರಿಶೀಲಿಸಿ: ಸೀರಮ್‌ನಲ್ಲಿ ಗುಲಾಬಿ ಅಥವಾ ಕೆಂಪು ಬಣ್ಣ ಮತ್ತು ಲಭ್ಯವಿದ್ದರೆ ಹಿಮೋಲಿಸಿಸ್ ಇಂಡೆಕ್ಸ್ ನೋಡಿ. ಸಂಗ್ರಹದಿಂದ ಪರೀಕ್ಷೆಯವರೆಗಿನ ಸಮಯ ಮತ್ತು ಟ್ಯೂಬ್ ಪ್ರಕಾರ ಪರಿಶೀಲಿಸಿ.",
+    "ನಿರ್ಲಕ್ಷಿಸಬೇಡಿ: 6.8 ಕ್ರಿಟಿಕಲ್ ಮೌಲ್ಯ. ಲ್ಯಾಬ್ ನೀತಿಯಂತೆ ನರ್ಸ್ ಅಥವಾ ವೈದ್ಯರಿಗೆ ಫಲಿತಾಂಶ ಮತ್ತು ಶಂಕಿತ ಹಿಮೋಲಿಸಿಸ್ ತಕ್ಷಣ ತಿಳಿಸಿ.",
+    "ಎಚ್ಚರಿಕೆಯಿಂದ ಮರು ಮಾದರಿ ಕೇಳಿ: ಟೂರ್ನಿಕೆಟ್ ಕಡಿಮೆ ಸಮಯ, ಮುಷ್ಟಿ ಬಿಗಿಮಾಡಬಾರದು, ತಕ್ಷಣ ಪರೀಕ್ಷೆ.",
+    "ದಾಖಲಿಸಿ: ಫಲಿತಾಂಶ, ಯಾರಿಗೆ ತಿಳಿಸಿದಿರಿ, ಸಮಯ, ಮರು ಪರೀಕ್ಷೆಯ ಯೋಜನೆ. ಚಿಕಿತ್ಸೆ ಕ್ಲಿನಿಕಲ್ ತಂಡ ನಿರ್ಧರಿಸುತ್ತದೆ; ಯಾವಾಗಲೂ ಸ್ಥಳೀಯ ಪ್ರೋಟೋಕಾಲ್ ಪಾಲಿಸಿ."
+   ],
+   "code": "Flag = result < low limit or result > high limit | 6.8 > 5.0 -> HIGH, above critical limit -> call now"
+  },
+  "mistakes": [
+   "ಘಟಕ ಅಥವಾ ರೇಂಜ್ ಇಲ್ಲದೆ ಮೌಲ್ಯ ಓದುವುದು. ಸರಿಪಡಿಸಿ: ಮೌಲ್ಯ, ಘಟಕ ಮತ್ತು ರೇಂಜ್ ಒಟ್ಟಿಗೆ ಓದಿ.",
+   "ವಿಚಿತ್ರ ಫಲಿತಾಂಶವನ್ನು ಲ್ಯಾಬ್ ದೋಷ ಎಂದು ವರದಿ ಮಾಡದಿರುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲು ಕ್ರಿಟಿಕಲ್ ಮೌಲ್ಯ ತಿಳಿಸಿ, ನಂತರ ಮಾದರಿ ಪರಿಶೀಲಿಸಿ.",
+   "ರೋಗಿ ಬಂದ ತಕ್ಷಣ BP ಅಳೆಯುವುದು. ಸರಿಪಡಿಸಿ: ತೋಳಿಗೆ ಆಧಾರ ಕೊಟ್ಟು ಸುಮಾರು 5 ನಿಮಿಷ ಕುಳಿತು ವಿಶ್ರಾಂತಿ ಪಡೆಯಲಿ.",
+   "ಎಲ್ಲರಿಗೂ ಒಂದೇ ಸಾಮಾನ್ಯ ರೇಂಜ್ ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ಮಕ್ಕಳು ಮತ್ತು ವೃದ್ಧರಿಗೆ ವಯಸ್ಸಿನ ರೇಂಜ್ ನೋಡಿ.",
+   "ಯಾರಿಗೆ ತಿಳಿಸಿದಿರಿ ಎಂದು ಬರೆಯದಿರುವುದು. ಸರಿಪಡಿಸಿ: ಹೆಸರು, ಸಮಯ ಮತ್ತು ಫಲಿತಾಂಶದ ಮರುಓದು (read-back) ದಾಖಲಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಜೀವ ಚಿಹ್ನೆ ಮತ್ತು ಲ್ಯಾಬ್ ಮೌಲ್ಯಗಳನ್ನು ಗುರುತಿಸಿ.",
+   "steps": [
+    "ಬರೆಯಿರಿ: ನಾಡಿ 112, ಉಸಿರಾಟ 18, ತಾಪಮಾನ 38.4 C, BP 150/95, SpO2 91 ಶೇಕಡ, ಉಪವಾಸ ಗ್ಲೂಕೋಸ್ 85 mg/dL, ಪೊಟ್ಯಾಸಿಯಂ 4.2 mmol/L.",
+    "ಪ್ರತಿಯೊಂದರ ಪಕ್ಕ ಈ ಪಾಠದ ಸಾಮಾನ್ಯ ವಯಸ್ಕ ರೇಂಜ್ ಬರೆಯಿರಿ.",
+    "ಪ್ರತಿಯೊಂದನ್ನು ಸಾಮಾನ್ಯ, ಹೆಚ್ಚು ಅಥವಾ ಕಡಿಮೆ ಎಂದು ಗುರುತಿಸಿ.",
+    "ಯಾವುದನ್ನು ತಕ್ಷಣ ನರ್ಸ್‌ಗೆ ತಿಳಿಸುತ್ತೀರಿ ಎಂದು ಬರೆಯಿರಿ."
+   ],
+   "check": "ಹೆಚ್ಚು: ನಾಡಿ, ತಾಪಮಾನ, BP. ಕಡಿಮೆ: SpO2. ಸಾಮಾನ್ಯ: ಉಸಿರಾಟ, ಗ್ಲೂಕೋಸ್, ಪೊಟ್ಯಾಸಿಯಂ. 91 ಶೇಕಡ SpO2 ಮತ್ತು ಜ್ವರದೊಂದಿಗೆ ವೇಗದ ನಾಡಿಯನ್ನು ಬೇಗ ತಿಳಿಸಬೇಕು; ಮುಂದಿನ ಹೆಜ್ಜೆ ತಂಡ ನಿರ್ಧರಿಸುತ್ತದೆ."
+  },
+  "tested": "HireUp ಸಾಮಾನ್ಯ ನಾಡಿ, SpO2, ಸಿಸ್ಟೋಲಿಕ್ ಮತ್ತು ಡಯಾಸ್ಟೋಲಿಕ್ ಒತ್ತಡ ಮತ್ತು ಉಪವಾಸ ಗ್ಲೂಕೋಸ್ ಮೇಲೆ ಹೊಂದಾಣಿಕೆಯ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತದೆ. ತೆರೆದ ಕೇಸ್ ಕಾರ್ಯ P24 ಬರಬಹುದು: ಲ್ಯಾಬ್ ಸಹಾಯಕರಾಗಿ ಕಷ್ಟದ ಸಂಗ್ರಹದ ನಂತರ ಚೆನ್ನಾಗಿ ಕಾಣುವ ರೋಗಿಯ ಪೊಟ್ಯಾಸಿಯಂ 6.8 mmol/L ಬಂದಿದೆ, ಕಾರಣ ಮತ್ತು ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ ಎಂದು ವಿವರಿಸಿ, ನಂತರ ಅನುಸರಣಾ ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಬರೆದು ಅಥವಾ ಮಾತನಾಡಿ ಉತ್ತರಿಸಬಹುದು; ತೋರಿಸಿದ ರೂಬ್ರಿಕ್ ಪ್ರಕಾರ ಅಂಕ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {"title": "MedlinePlus: vital signs", "url": "https://medlineplus.gov/ency/article/002341.htm"},
+  {"title": "MedlinePlus: potassium blood test", "url": "https://medlineplus.gov/lab-tests/potassium-blood-test/"},
+  {"title": "NIOS DMLT Haematology lesson 2: technique of blood collection", "url": "https://nios.ac.in/media/documents/dmlt/hbbt/Lesson-02.pdf"}
+ ]
+}

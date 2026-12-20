@@ -1,0 +1,89 @@
+{
+ "skill_id": "S18",
+ "skill": "Teamwork",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Does an assigned part of a team task and tells others when it is done.",
+  "working": "Plans with teammates, flags blockers early and gives polite, useful feedback.",
+  "strong": "Resolves disagreements, owns mistakes openly and helps the whole team deliver."
+ },
+ "next": [
+  "S19"
+ ],
+ "en": {
+  "what": "Teamwork is working with others towards one shared result, where each person owns their part and helps the others succeed. It covers planning together, sharing progress, giving and taking feedback, and handling problems without blame.",
+  "why": "Almost no real work is done alone. Software teams, hospital shifts, bank branches and call centres all depend on people handing work to each other. Employers ask about teamwork in interviews because one person who hides problems or blames others can slow down a whole project.",
+  "concepts": [
+   {
+    "name": "Clear roles",
+    "text": "Everyone should know who does what and who decides. A simple list of tasks with one owner each prevents work being done twice or not at all."
+   },
+   {
+    "name": "Communicate early",
+    "text": "Tell the team about a delay or blocker as soon as you see it, not on the deadline. Early news gives others time to adjust."
+   },
+   {
+    "name": "Useful feedback",
+    "text": "Good feedback is specific, kind and about the work, not the person. Say what you saw, why it matters and suggest a fix."
+   },
+   {
+    "name": "Disagree, then commit",
+    "text": "Share your view with reasons and listen to others. Once the team decides, support the decision fully even if it was not your choice."
+   },
+   {
+    "name": "Own your mistakes",
+    "text": "If you broke something, say so quickly, fix it or ask for help, and share what you learned. Hiding it makes the damage bigger."
+   },
+   {
+    "name": "Trust and safety",
+    "text": "Teams do best when people feel safe to ask questions and admit errors. You build this by listening and never mocking a question."
+   }
+  ],
+  "example": {
+   "title": "Worked example: a teammate's part is late and blocks yours",
+   "steps": [
+    "Situation: you are building the payment screen of a college project. Your teammate's login API is two days late, and you cannot test without it.",
+    "Step 1: message the teammate privately first: 'I need the login API to test payments. Is something blocking you? Can I help?'",
+    "Step 2: listen. Suppose they are stuck on a database error.",
+    "Step 3: offer help or a workaround: you use a fake login response for now so your work continues.",
+    "Step 4: update the team: 'Login API delayed by 2 days, I am using a stub, final testing moves to Friday.'",
+    "Step 5: after the project, raise it in the review without blame: 'Next time we share blockers in the daily check in.'"
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Waiting silently when blocked. Fix: raise the blocker the same day with what you need and by when.",
+   "Complaining about a teammate to others first. Fix: talk to the person directly and privately before escalating.",
+   "Feedback like 'this code is bad'. Fix: point to the exact line, explain the risk and suggest a change.",
+   "Saying 'we did everything' in interviews. Fix: say clearly what YOUR part was and what you learned when things went wrong.",
+   "Arguing again after the team has decided. Fix: commit to the decision and raise new evidence calmly if it appears."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write a short team story about one group project you did, using the PAR format (Problem, Action, Result).",
+   "steps": [
+    "Pick one project: college, work, family event or sports team.",
+    "Problem: in two lines, what was the goal and what went wrong.",
+    "Action: in three lines, what YOU did, using 'I', not 'we'.",
+    "Result: what happened and one thing you would do differently.",
+    "Read it aloud in under one minute."
+   ],
+   "check": "A listener can say exactly what your part was, what went wrong and what you learned, without asking follow-up questions."
+  },
+  "tested": "HireUp asks adaptive questions on situations like a blocked task, code review feedback, disagreeing with the team or breaking a shared build. You may also get the open task 'Describe one project you built. What was YOUR part, and what went wrong?' with follow-up questions. Answers can be spoken or typed in English, Hindi or Kannada, and are scored with a shown rubric for ownership, honesty about problems and clear communication."
+ },
+ "sources": [
+  {
+   "title": "The Scrum Guide",
+   "url": "https://scrumguides.org/scrum-guide.html"
+  },
+  {
+   "title": "Google re:Work: team effectiveness",
+   "url": "https://rework.withgoogle.com/intl/en/guides/understanding-team-effectiveness"
+  },
+  {
+   "title": "Atlassian Team Playbook",
+   "url": "https://www.atlassian.com/team-playbook"
+  }
+ ]
+}

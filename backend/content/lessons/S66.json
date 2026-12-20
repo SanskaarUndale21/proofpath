@@ -1,0 +1,59 @@
+{
+ "skill_id": "S66",
+ "skill": "Compliance and data privacy",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can name the DPDP Act 2023, its key roles and basic duties such as notice and consent using a guided example.",
+  "working": "Can review a simple product or process for privacy gaps and list the steps needed to comply, with some slips.",
+  "strong": "Can advise on new cases, weigh legal bases, plan breach response and explain trade offs to business teams."
+ },
+ "next": ["S70"],
+ "en": {
+  "what": "Compliance means making sure an organisation follows the laws and rules that apply to it, and can prove it. Data privacy compliance in India centres on the Digital Personal Data Protection Act 2023 (DPDP Act) and its Rules, together with the Information Technology Act 2000 and CERT-In directions on cyber incidents.",
+  "why": "Every app, bank, hospital, school and online shop in India collects personal data. Companies hire compliance associates, privacy analysts and legal executives to map data, write notices, handle user requests and respond to breaches. Failures can bring penalties of up to Rs 250 crore per breach under the DPDP Act and loss of customer trust.",
+  "concepts": [
+   {"name": "Key roles", "text": "The Data Principal is the person the data is about. The Data Fiduciary decides why and how the data is processed. A Data Processor processes it on the fiduciary's behalf. The Data Protection Board of India hears complaints and imposes penalties."},
+   {"name": "Notice and consent", "text": "Before processing, the fiduciary must give a clear notice of what data is taken and why. Consent must be free, specific, informed, unconditional and given by a clear action, and it must be as easy to withdraw as to give."},
+   {"name": "Purpose limitation and data minimisation", "text": "Collect only the data needed for the stated purpose and use it only for that purpose. Delete it when the purpose is over unless a law requires keeping it."},
+   {"name": "Rights of the Data Principal", "text": "To get information about processing, to correct and erase data, to have grievances heard and to nominate someone to act for them."},
+   {"name": "Security and breach reporting", "text": "Fiduciaries must take reasonable security safeguards and report personal data breaches to the Board and affected people. Separately, CERT-In directions require reporting listed cyber incidents within 6 hours."},
+   {"name": "Children's data", "text": "For anyone under 18, the fiduciary needs verifiable consent from a parent or guardian and must not track or target ads at children."}
+  ],
+  "example": {
+   "title": "Worked example: app uploads full contact lists without asking",
+   "steps": [
+    "Identify roles: the startup is the Data Fiduciary; app users and also the people in their contact lists are Data Principals.",
+    "Find the gap: no notice and no consent, and the contact list is far more data than most features need. This breaks notice, consent and data minimisation.",
+    "Contacts of the user never agreed at all, so the risk is higher.",
+    "Immediate advice: switch off the upload in the next release, stop using data already taken, and decide whether to delete it.",
+    "Fix design: ask permission only when a feature truly needs it, show a plain notice, upload only hashed numbers if matching is the purpose, and add a withdraw option.",
+    "Record keeping: document the decision, update the privacy notice and train the product team."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Treating a long privacy policy as consent. Fix: consent needs a clear action for a specific purpose.",
+   "Collecting data 'in case it is useful later'. Fix: tie each data field to a current purpose.",
+   "Forgetting third parties in the data, such as contacts. Fix: map whose data flows in, not only the user's.",
+   "Waiting days to report an incident. Fix: know the 6 hour CERT-In window and the Board reporting duty.",
+   "Seeing compliance as a one time task. Fix: review notices, access and vendors on a fixed schedule."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Do a mini data map for a food delivery app sign up form.",
+   "steps": [
+    "List each field: name, phone, email, address, date of birth, location, contacts.",
+    "For each, write the purpose and whether it is needed at sign up.",
+    "Mark fields to drop or ask for later.",
+    "Write two lines of a plain notice for the fields you keep."
+   ],
+   "check": "Name, phone and address have clear purposes. Date of birth and contacts are not needed at sign up and should be dropped or asked later. Location should be asked only when placing an order. Your notice should say what is collected and why in simple words."
+  },
+  "tested": "HireUp asks adaptive questions on the DPDP Act, the IT Act, data minimisation and the role of the Data Principal. You may get the open case task P21: advise a startup whose app uploads full contact lists without asking, with follow-up questions. You can type or speak in English, Hindi or Kannada, and you are scored with a rubric that is shown to you."
+ },
+ "sources": [
+  {"title": "MeitY: Digital Personal Data Protection Act 2023 (official text)", "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"},
+  {"title": "PRS: Digital Personal Data Protection Bill 2023", "url": "https://prsindia.org/billtrack/digital-personal-data-protection-bill-2023"},
+  {"title": "CERT-In Directions 28 April 2022", "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"}
+ ]
+}

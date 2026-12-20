@@ -1,0 +1,212 @@
+{
+ "skill_id": "S49",
+ "skill": "Probability",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Finds simple probabilities for coins, dice and cards by following an example.",
+  "working": "Uses complement, independence and the and/or rules on everyday problems, with occasional slips.",
+  "strong": "Handles conditional probability and expected value, explains why streaks do not matter, and spots own errors."
+ },
+ "next": [
+  "S50"
+ ],
+ "en": {
+  "what": "Probability measures how likely an event is, on a scale from 0 (impossible) to 1 (certain). For equally likely outcomes it is favourable outcomes divided by total outcomes. It also tells you how to combine chances, for example for two events happening together or one after the other.",
+  "why": "Insurance, banking, lending, quality control, sports analytics and every machine learning model rely on probability. Risk analysts, data analysts, actuaries and quality engineers use it daily, and aptitude tests for bank and IT jobs ask about it.",
+  "concepts": [
+   {
+    "name": "Basic probability",
+    "text": "P(event) = favourable outcomes / total outcomes. A die has 6 faces, so P(getting 4) = 1/6."
+   },
+   {
+    "name": "Complement",
+    "text": "The chance something does NOT happen is 1 minus the chance it happens. If P(rain) = 0.3, P(no rain) = 0.7."
+   },
+   {
+    "name": "Independent events",
+    "text": "Two events are independent when one does not change the other, like two coin tosses. Then P(A and B) = P(A) x P(B)."
+   },
+   {
+    "name": "Gambler's fallacy",
+    "text": "Past results of independent events do not change the next result. After 5 heads, the next toss is still 1/2 heads."
+   },
+   {
+    "name": "Conditional probability",
+    "text": "P(A given B) is the chance of A when you already know B happened. It matters in medical tests, fraud checks and spam filters."
+   },
+   {
+    "name": "Expected value",
+    "text": "Average result over many tries: add each outcome times its probability. It tells you if a game or offer pays on average."
+   }
+  ],
+  "example": {
+   "title": "Worked example: the scratch card offer (task P14)",
+   "steps": [
+    "The shop prints cards so that each card has a 1 in 20 chance (0.05) of winning, independent of other cards.",
+    "19 customers lost. Each of those cards had a 0.05 chance and they lost; this does not change how the next card was printed.",
+    "So the next card still has a 1/20 = 5% chance of winning. It is not 'sure to win'.",
+    "Check the long run: the chance that 20 cards in a row all lose is 0.95^20, about 0.36, so a losing streak of 20 happens often.",
+    "Exception to mention: if there is a fixed pack of exactly 20 cards with exactly 1 winner, then after 19 losers the last card must win. Ask how the cards are made before answering."
+   ],
+   "code": "P(win) = 1/20 = 0.05\nP(20 losses in a row) = 0.95^20 = 0.358"
+  },
+  "mistakes": [
+   "Believing a win is 'due' after many losses. Fix: for independent events each try has the same chance.",
+   "Adding probabilities of events that can happen together. Fix: use P(A or B) = P(A) + P(B) - P(A and B).",
+   "Multiplying chances of events that are not independent. Fix: first ask if one event changes the other, then use conditional probability.",
+   "Giving a probability above 1 or below 0. Fix: any answer outside 0 to 1 is wrong, so recheck the counting.",
+   "Mixing up P(A given B) with P(B given A). Fix: write in words what you already know and what you want."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Use a coin and paper to see that streaks do not change the next toss.",
+   "steps": [
+    "Toss a coin 40 times and write H or T each time.",
+    "Count how often heads came up. Compare with 20.",
+    "Find every place where you got 3 heads in a row. Write what came next each time.",
+    "Calculate: P(two dice sum to 7), and P(at least one head in 3 tosses) using the complement.",
+    "Write two lines to explain to a shopkeeper why a losing streak does not make a win more likely."
+   ],
+   "check": "Answers: about half heads overall; after a streak the next toss is still roughly half heads; P(sum 7) = 6/36 = 1/6; P(at least one head) = 1 - 1/8 = 7/8. Your explanation should mention that each try is independent."
+  },
+  "tested": "You answer 8 adaptive questions, for example the chance of heads after 5 heads in a row. You may instead take open task P14: explain to a shopkeeper whether the next scratch card is sure to win after 19 losses, then answer follow-up questions. You can speak or type in English, Hindi or Kannada, and you are scored with a rubric shown to you first."
+ },
+ "hi": {
+  "what": "प्रायिकता (Probability) बताती है कि कोई घटना कितनी संभावित है, 0 (असंभव) से 1 (निश्चित) तक। समान संभावना वाले परिणामों में यह अनुकूल परिणाम भाग कुल परिणाम होती है। यह यह भी बताती है कि दो घटनाओं की संभावना कैसे मिलाएँ।",
+  "why": "बीमा, बैंकिंग, लोन, quality control, खेल विश्लेषण और हर machine learning model प्रायिकता पर चलता है। Risk analyst, data analyst, actuary और quality engineer इसे रोज़ इस्तेमाल करते हैं, और बैंक व IT नौकरियों के aptitude test इसमें प्रश्न पूछते हैं।",
+  "concepts": [
+   {
+    "name": "मूल प्रायिकता",
+    "text": "P(घटना) = अनुकूल परिणाम / कुल परिणाम। पासे के 6 फलक हैं, तो P(4 आना) = 1/6।"
+   },
+   {
+    "name": "पूरक (complement)",
+    "text": "किसी घटना के न होने की संभावना = 1 घटा उसके होने की संभावना। P(बारिश) = 0.3 हो तो P(बारिश नहीं) = 0.7।"
+   },
+   {
+    "name": "स्वतंत्र घटनाएँ",
+    "text": "जब एक घटना दूसरी को न बदले, जैसे दो बार सिक्का उछालना। तब P(A और B) = P(A) x P(B)।"
+   },
+   {
+    "name": "जुआरी की भूल",
+    "text": "स्वतंत्र घटनाओं के पिछले परिणाम अगले को नहीं बदलते। 5 बार head के बाद भी अगली बार head की संभावना 1/2 है।"
+   },
+   {
+    "name": "सशर्त प्रायिकता",
+    "text": "P(A, जब B हुआ हो) वह संभावना है जब पता हो कि B हो चुका है। यह medical test, fraud जाँच और spam filter में काम आती है।"
+   },
+   {
+    "name": "अपेक्षित मान",
+    "text": "कई बार दोहराने पर औसत परिणाम: हर परिणाम को उसकी संभावना से गुणा करके जोड़ें। इससे पता चलता है कि कोई offer औसतन फायदे का है या नहीं।"
+   }
+  ],
+  "example": {
+   "title": "हल किया उदाहरण: scratch card offer (task P14)",
+   "steps": [
+    "दुकान ऐसे कार्ड छापती है कि हर कार्ड के जीतने की संभावना 1/20 (0.05) है, बाकी कार्डों से स्वतंत्र।",
+    "19 ग्राहक हारे। उन कार्डों की संभावना 0.05 थी और वे हारे; इससे अगला कार्ड कैसे छपा, यह नहीं बदलता।",
+    "इसलिए अगले कार्ड की जीत की संभावना अब भी 1/20 = 5% है। यह 'पक्की जीत' नहीं है।",
+    "लंबे समय की जाँच: 20 कार्ड लगातार हारने की संभावना 0.95^20, लगभग 0.36 है, यानी हार की लंबी कतार अक्सर होती है।",
+    "अपवाद बताएँ: अगर ठीक 20 कार्ड का एक तय पैक है जिसमें ठीक 1 विजेता है, तो 19 हारने के बाद आखिरी कार्ड जीतेगा। उत्तर देने से पहले पूछें कि कार्ड कैसे बनते हैं।"
+   ],
+   "code": "P(win) = 1/20 = 0.05\nP(20 losses in a row) = 0.95^20 = 0.358"
+  },
+  "mistakes": [
+   "कई हार के बाद जीत 'बाकी है' मानना। सुधार: स्वतंत्र घटनाओं में हर बार संभावना वही रहती है।",
+   "साथ हो सकने वाली घटनाओं की संभावनाएँ सीधे जोड़ना। सुधार: P(A या B) = P(A) + P(B) - P(A और B) लगाएँ।",
+   "जो घटनाएँ स्वतंत्र नहीं हैं उनकी संभावनाएँ गुणा करना। सुधार: पहले देखें कि एक घटना दूसरी को बदलती है या नहीं, फिर सशर्त प्रायिकता लगाएँ।",
+   "1 से ज़्यादा या 0 से कम संभावना देना। सुधार: 0 से 1 के बाहर का उत्तर गलत है, गिनती दोबारा जाँचें।",
+   "P(A जब B) और P(B जब A) को एक समझना। सुधार: शब्दों में लिखें कि क्या पता है और क्या चाहिए।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "सिक्के और कागज़ से देखें कि लगातार परिणाम अगले उछाल को नहीं बदलते।",
+   "steps": [
+    "सिक्का 40 बार उछालें और हर बार H या T लिखें।",
+    "Head कितनी बार आया गिनें। 20 से तुलना करें।",
+    "जहाँ भी लगातार 3 head आए, देखें अगली बार क्या आया।",
+    "निकालें: दो पासों का जोड़ 7 आने की संभावना, और 3 उछाल में कम से कम एक head की संभावना (पूरक से)।",
+    "दो लाइन में दुकानदार को समझाएँ कि हार की कतार से जीत की संभावना नहीं बढ़ती।"
+   ],
+   "check": "उत्तर: कुल में लगभग आधे head; कतार के बाद भी अगली बार लगभग आधे head; P(जोड़ 7) = 6/36 = 1/6; P(कम से कम एक head) = 1 - 1/8 = 7/8। आपकी व्याख्या में यह होना चाहिए कि हर प्रयास स्वतंत्र है।"
+  },
+  "tested": "आप 8 adaptive प्रश्नों के उत्तर देते हैं, जैसे लगातार 5 head के बाद अगले head की संभावना। चाहें तो open task P14 लें: दुकानदार को समझाएँ कि 19 हार के बाद अगला scratch card पक्का जीतेगा या नहीं, फिर follow-up प्रश्नों के उत्तर दें। आप अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दे सकते हैं, और पहले से दिखाए गए rubric से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಸಂಭವನೀಯತೆ (Probability) ಒಂದು ಘಟನೆ ಎಷ್ಟು ಸಾಧ್ಯ ಎಂಬುದನ್ನು 0 (ಅಸಾಧ್ಯ) ಯಿಂದ 1 (ಖಚಿತ) ವರೆಗೆ ಅಳೆಯುತ್ತದೆ. ಸಮಾನ ಸಾಧ್ಯತೆಯ ಫಲಿತಾಂಶಗಳಲ್ಲಿ ಇದು ಅನುಕೂಲ ಫಲಿತಾಂಶಗಳನ್ನು ಒಟ್ಟು ಫಲಿತಾಂಶಗಳಿಂದ ಭಾಗಿಸಿದ್ದು. ಎರಡು ಘಟನೆಗಳ ಸಾಧ್ಯತೆಯನ್ನು ಹೇಗೆ ಸೇರಿಸಬೇಕು ಎಂಬುದನ್ನೂ ಇದು ಹೇಳುತ್ತದೆ.",
+  "why": "ವಿಮೆ, ಬ್ಯಾಂಕಿಂಗ್, ಸಾಲ, quality control, ಕ್ರೀಡಾ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಪ್ರತಿ machine learning model ಸಂಭವನೀಯತೆಯ ಮೇಲೆ ನಿಂತಿವೆ. Risk analyst, data analyst, actuary ಮತ್ತು quality engineer ಗಳು ಇದನ್ನು ದಿನವೂ ಬಳಸುತ್ತಾರೆ, ಬ್ಯಾಂಕ್ ಮತ್ತು IT ಉದ್ಯೋಗಗಳ aptitude test ಗಳಲ್ಲಿ ಪ್ರಶ್ನೆಗಳು ಬರುತ್ತವೆ.",
+  "concepts": [
+   {
+    "name": "ಮೂಲ ಸಂಭವನೀಯತೆ",
+    "text": "P(ಘಟನೆ) = ಅನುಕೂಲ ಫಲಿತಾಂಶ / ಒಟ್ಟು ಫಲಿತಾಂಶ. ದಾಳಕ್ಕೆ 6 ಮುಖಗಳು, ಆದ್ದರಿಂದ P(4 ಬರುವುದು) = 1/6."
+   },
+   {
+    "name": "ಪೂರಕ (complement)",
+    "text": "ಘಟನೆ ನಡೆಯದಿರುವ ಸಾಧ್ಯತೆ = 1 ಮೈನಸ್ ನಡೆಯುವ ಸಾಧ್ಯತೆ. P(ಮಳೆ) = 0.3 ಆದರೆ P(ಮಳೆ ಇಲ್ಲ) = 0.7."
+   },
+   {
+    "name": "ಸ್ವತಂತ್ರ ಘಟನೆಗಳು",
+    "text": "ಒಂದು ಘಟನೆ ಇನ್ನೊಂದನ್ನು ಬದಲಿಸದಿದ್ದರೆ, ಉದಾ: ಎರಡು ಬಾರಿ ನಾಣ್ಯ ಚಿಮ್ಮುವುದು. ಆಗ P(A ಮತ್ತು B) = P(A) x P(B)."
+   },
+   {
+    "name": "ಜೂಜುಗಾರನ ತಪ್ಪು ಕಲ್ಪನೆ",
+    "text": "ಸ್ವತಂತ್ರ ಘಟನೆಗಳ ಹಿಂದಿನ ಫಲಿತಾಂಶ ಮುಂದಿನದನ್ನು ಬದಲಿಸುವುದಿಲ್ಲ. 5 ಬಾರಿ head ಬಂದ ನಂತರವೂ ಮುಂದಿನ head ಸಾಧ್ಯತೆ 1/2."
+   },
+   {
+    "name": "ಷರತ್ತುಬದ್ಧ ಸಂಭವನೀಯತೆ",
+    "text": "P(A, B ನಡೆದಾಗ) ಎಂದರೆ B ನಡೆದಿದೆ ಎಂದು ಗೊತ್ತಿರುವಾಗ A ಯ ಸಾಧ್ಯತೆ. Medical test, fraud ಪರಿಶೀಲನೆ, spam filter ಗಳಲ್ಲಿ ಇದು ಮುಖ್ಯ."
+   },
+   {
+    "name": "ನಿರೀಕ್ಷಿತ ಮೌಲ್ಯ",
+    "text": "ಹಲವು ಬಾರಿ ಮಾಡಿದಾಗ ಸರಾಸರಿ ಫಲಿತಾಂಶ: ಪ್ರತಿ ಫಲಿತಾಂಶವನ್ನು ಅದರ ಸಾಧ್ಯತೆಯಿಂದ ಗುಣಿಸಿ ಕೂಡಿ. ಒಂದು offer ಸರಾಸರಿ ಲಾಭವೇ ಎಂದು ಇದು ಹೇಳುತ್ತದೆ."
+   }
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: scratch card offer (task P14)",
+   "steps": [
+    "ಅಂಗಡಿ ಪ್ರತಿ ಕಾರ್ಡ್ ಗೆಲ್ಲುವ ಸಾಧ್ಯತೆ 1/20 (0.05) ಇರುವಂತೆ, ಇತರ ಕಾರ್ಡ್‌ಗಳಿಂದ ಸ್ವತಂತ್ರವಾಗಿ ಕಾರ್ಡ್ ಮುದ್ರಿಸುತ್ತದೆ.",
+    "19 ಗ್ರಾಹಕರು ಸೋತರು. ಆ ಕಾರ್ಡ್‌ಗಳಿಗೆ 0.05 ಸಾಧ್ಯತೆ ಇತ್ತು, ಅವು ಸೋತವು; ಮುಂದಿನ ಕಾರ್ಡ್ ಹೇಗೆ ಮುದ್ರಿತವಾಗಿದೆ ಎಂಬುದು ಇದರಿಂದ ಬದಲಾಗುವುದಿಲ್ಲ.",
+    "ಆದ್ದರಿಂದ ಮುಂದಿನ ಕಾರ್ಡ್ ಗೆಲ್ಲುವ ಸಾಧ್ಯತೆ ಈಗಲೂ 1/20 = 5%. ಅದು 'ಖಚಿತ ಗೆಲುವು' ಅಲ್ಲ.",
+    "ದೀರ್ಘಾವಧಿ ಪರಿಶೀಲನೆ: 20 ಕಾರ್ಡ್ ಸತತ ಸೋಲುವ ಸಾಧ್ಯತೆ 0.95^20, ಸುಮಾರು 0.36, ಅಂದರೆ ಸೋಲಿನ ಸರಣಿ ಆಗಾಗ ಆಗುತ್ತದೆ.",
+    "ಅಪವಾದ ಹೇಳಿ: ನಿಖರವಾಗಿ 1 ವಿಜೇತ ಇರುವ 20 ಕಾರ್ಡ್‌ಗಳ ನಿಗದಿತ ಪ್ಯಾಕ್ ಆದರೆ, 19 ಸೋಲಿನ ನಂತರ ಕೊನೆಯ ಕಾರ್ಡ್ ಗೆಲ್ಲುತ್ತದೆ. ಉತ್ತರಿಸುವ ಮೊದಲು ಕಾರ್ಡ್ ಹೇಗೆ ತಯಾರಾಗುತ್ತವೆ ಎಂದು ಕೇಳಿ."
+   ],
+   "code": "P(win) = 1/20 = 0.05\nP(20 losses in a row) = 0.95^20 = 0.358"
+  },
+  "mistakes": [
+   "ಹಲವು ಸೋಲಿನ ನಂತರ ಗೆಲುವು 'ಬರಬೇಕು' ಎಂದು ನಂಬುವುದು. ಸರಿಪಡಿಸಿ: ಸ್ವತಂತ್ರ ಘಟನೆಗಳಲ್ಲಿ ಪ್ರತಿ ಪ್ರಯತ್ನಕ್ಕೂ ಅದೇ ಸಾಧ್ಯತೆ.",
+   "ಒಟ್ಟಿಗೆ ನಡೆಯಬಹುದಾದ ಘಟನೆಗಳ ಸಾಧ್ಯತೆಯನ್ನು ನೇರವಾಗಿ ಕೂಡುವುದು. ಸರಿಪಡಿಸಿ: P(A ಅಥವಾ B) = P(A) + P(B) - P(A ಮತ್ತು B) ಬಳಸಿ.",
+   "ಸ್ವತಂತ್ರವಲ್ಲದ ಘಟನೆಗಳ ಸಾಧ್ಯತೆಯನ್ನು ಗುಣಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲು ಒಂದು ಘಟನೆ ಇನ್ನೊಂದನ್ನು ಬದಲಿಸುತ್ತದೆಯೇ ನೋಡಿ, ನಂತರ ಷರತ್ತುಬದ್ಧ ಸಂಭವನೀಯತೆ ಬಳಸಿ.",
+   "1 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಅಥವಾ 0 ಕ್ಕಿಂತ ಕಡಿಮೆ ಸಾಧ್ಯತೆ ಕೊಡುವುದು. ಸರಿಪಡಿಸಿ: 0 ರಿಂದ 1 ರ ಹೊರಗಿನ ಉತ್ತರ ತಪ್ಪು, ಎಣಿಕೆ ಮತ್ತೆ ನೋಡಿ.",
+   "P(A, B ಆದಾಗ) ಮತ್ತು P(B, A ಆದಾಗ) ಒಂದೇ ಎಂದು ತಿಳಿಯುವುದು. ಸರಿಪಡಿಸಿ: ಏನು ಗೊತ್ತಿದೆ, ಏನು ಬೇಕು ಎಂದು ಪದಗಳಲ್ಲಿ ಬರೆಯಿರಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ನಾಣ್ಯ ಮತ್ತು ಕಾಗದ ಬಳಸಿ ಸರಣಿ ಫಲಿತಾಂಶಗಳು ಮುಂದಿನ ಚಿಮ್ಮುವಿಕೆಯನ್ನು ಬದಲಿಸುವುದಿಲ್ಲ ಎಂದು ನೋಡಿ.",
+   "steps": [
+    "ನಾಣ್ಯವನ್ನು 40 ಬಾರಿ ಚಿಮ್ಮಿ ಪ್ರತಿ ಬಾರಿ H ಅಥವಾ T ಬರೆಯಿರಿ.",
+    "Head ಎಷ್ಟು ಬಾರಿ ಬಂತು ಎಣಿಸಿ. 20 ರೊಂದಿಗೆ ಹೋಲಿಸಿ.",
+    "ಸತತ 3 head ಬಂದ ಪ್ರತಿ ಕಡೆ, ಮುಂದೆ ಏನು ಬಂತು ಎಂದು ಬರೆಯಿರಿ.",
+    "ಲೆಕ್ಕ ಮಾಡಿ: ಎರಡು ದಾಳಗಳ ಮೊತ್ತ 7 ಬರುವ ಸಾಧ್ಯತೆ, ಮತ್ತು 3 ಚಿಮ್ಮುವಿಕೆಯಲ್ಲಿ ಕನಿಷ್ಠ ಒಂದು head ಸಾಧ್ಯತೆ (ಪೂರಕ ಬಳಸಿ).",
+    "ಸೋಲಿನ ಸರಣಿಯಿಂದ ಗೆಲುವಿನ ಸಾಧ್ಯತೆ ಹೆಚ್ಚುವುದಿಲ್ಲ ಎಂದು ಅಂಗಡಿಯವರಿಗೆ ಎರಡು ಸಾಲಿನಲ್ಲಿ ವಿವರಿಸಿ."
+   ],
+   "check": "ಉತ್ತರಗಳು: ಒಟ್ಟಾರೆ ಸುಮಾರು ಅರ್ಧ head; ಸರಣಿಯ ನಂತರವೂ ಮುಂದಿನದು ಸುಮಾರು ಅರ್ಧ head; P(ಮೊತ್ತ 7) = 6/36 = 1/6; P(ಕನಿಷ್ಠ ಒಂದು head) = 1 - 1/8 = 7/8. ನಿಮ್ಮ ವಿವರಣೆಯಲ್ಲಿ ಪ್ರತಿ ಪ್ರಯತ್ನ ಸ್ವತಂತ್ರ ಎಂಬ ಅಂಶ ಇರಬೇಕು."
+  },
+  "tested": "ನೀವು 8 adaptive ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತೀರಿ, ಉದಾ: ಸತತ 5 head ನಂತರ ಮುಂದಿನ head ಸಾಧ್ಯತೆ. ಬೇಕಾದರೆ open task P14 ತೆಗೆದುಕೊಳ್ಳಿ: 19 ಸೋಲಿನ ನಂತರ ಮುಂದಿನ scratch card ಖಚಿತವಾಗಿ ಗೆಲ್ಲುತ್ತದೆಯೇ ಎಂದು ಅಂಗಡಿಯವರಿಗೆ ವಿವರಿಸಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ಮೊದಲೇ ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ ಸಿಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "Khan Academy: Probability",
+   "url": "https://www.khanacademy.org/math/statistics-probability/probability-library"
+  },
+  {
+   "title": "Seeing Theory: Basic probability",
+   "url": "https://seeing-theory.brown.edu/basic-probability/index.html"
+  },
+  {
+   "title": "OpenStax: Introductory Statistics 2e, Probability topics",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-introduction"
+  }
+ ]
+}

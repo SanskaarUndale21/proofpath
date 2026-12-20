@@ -1,0 +1,215 @@
+{
+ "skill_id": "S17",
+ "skill": "Explaining ideas clearly",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Explains a simple idea using a guided example and an everyday comparison.",
+  "working": "Explains a work topic alone to a non expert, with a few slips in order or jargon.",
+  "strong": "Adapts the explanation to any listener, checks understanding and fixes confusion on the spot."
+ },
+ "next": [
+  "S26"
+ ],
+ "en": {
+  "what": "Explaining ideas clearly means helping another person understand something new, in words they already know. It is not about sounding clever. It is about the listener walking away able to use the idea.",
+  "why": "Every job has moments where you must explain: a developer explaining a delay, a support agent explaining a fix, an accountant explaining an EMI to a client. Indian employers in IT services, banking and retail list clear communication in almost every job post because unclear explanations cost time and customers.",
+  "concepts": [
+   {
+    "name": "Know your listener",
+    "text": "Before you speak, ask who is listening and what they already know. A shop owner and a software engineer need different words for the same idea."
+   },
+   {
+    "name": "Big picture first",
+    "text": "Start with one line that says what the idea is and why it matters to the listener. Details come after the listener knows where you are going."
+   },
+   {
+    "name": "Everyday comparison",
+    "text": "Link the new idea to something familiar. A database index is like the index at the back of a textbook: it tells you the page so you do not read every page."
+   },
+   {
+    "name": "One idea at a time",
+    "text": "Use short sentences and finish one point before starting the next. Replace jargon with plain words, or explain the term once when you must use it."
+   },
+   {
+    "name": "Check understanding",
+    "text": "Do not ask 'Did you understand?' because people say yes. Ask them to say it back in their words or apply it to a small case."
+   },
+   {
+    "name": "Explain the why",
+    "text": "When you explain a decision, give the reason, the option you did not choose, and what it means for the listener."
+   }
+  ],
+  "example": {
+   "title": "Worked example: explaining EMI to a shop owner",
+   "steps": [
+    "Listener: a small shop owner who wants a Rs 2,00,000 loan at 14% a year for 3 years. He knows money well but not loan maths.",
+    "Big picture: 'EMI is the fixed amount you pay the bank every month until the loan and its interest are fully paid.'",
+    "Comparison: 'It is like paying for a fridge in monthly instalments, but the bank also charges rent on the money you still owe.'",
+    "Numbers: the EMI comes to about Rs 6,836 a month. Over 36 months he pays about Rs 2,46,000, so about Rs 46,000 is interest.",
+    "What to check: the processing fee, whether the rate is fixed or floating, and the charge for paying off early.",
+    "Check understanding: 'If your monthly profit drops to Rs 5,000 in a bad month, what happens?' His answer shows if he got it."
+   ],
+   "code": "EMI = P x r x (1+r)^n / ((1+r)^n - 1), with P = 200000, r = 0.14/12, n = 36, gives about Rs 6,836"
+  },
+  "mistakes": [
+   "Starting with details and jargon. Fix: open with one plain sentence on what it is and why the listener should care.",
+   "Asking 'Is that clear?' and moving on. Fix: ask the listener to explain it back or try a small example.",
+   "Using a comparison that does not fit. Fix: test the comparison on yourself; say where it breaks if it is only partly right.",
+   "Talking too long. Fix: stop after each main point and let the listener react.",
+   "Repeating the same words louder when someone is confused. Fix: try a different example or a simpler step instead."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Explain what a database index is to someone who has never used a computer, then test them.",
+   "steps": [
+    "Write one sentence that says what an index does, with no technical words.",
+    "Pick an everyday comparison, for example a textbook index or a phone contact list sorted by name.",
+    "Write three more short sentences: why it helps, what it costs (extra space, slower saving), and when it matters.",
+    "Read it aloud to a family member or friend in under 90 seconds.",
+    "Ask them to explain it back to you in their own words and note what they got wrong."
+   ],
+   "check": "Your listener can explain the idea back correctly in their own words, and your explanation has no word they had to ask about."
+  },
+  "tested": "HireUp gives adaptive questions on how to start an explanation, check understanding and handle a confused listener. You may also get an open task such as explaining a database index to a shop owner, or explaining to a shopkeeper why the next scratch card is not sure to win, followed by follow-up questions. You can answer by speaking or typing in English, Hindi or Kannada, and you are scored with a shown rubric for clarity, accuracy, fit to the listener and checking understanding."
+ },
+ "hi": {
+  "what": "किसी विचार को साफ़ समझाने का मतलब है किसी को नई बात ऐसे शब्दों में समझाना जो वह पहले से जानता है। मकसद होशियार दिखना नहीं है। मकसद यह है कि सुनने वाला बात समझकर उसे इस्तेमाल कर सके।",
+  "why": "हर नौकरी में समझाना पड़ता है: डेवलपर देरी का कारण बताता है, सपोर्ट एजेंट समाधान बताता है, अकाउंटेंट ग्राहक को EMI समझाता है। IT सर्विस, बैंकिंग और रिटेल में भारतीय कंपनियाँ लगभग हर जॉब पोस्ट में साफ़ बातचीत माँगती हैं, क्योंकि उलझी हुई बात से समय और ग्राहक दोनों जाते हैं।",
+  "concepts": [
+   {
+    "name": "सुनने वाले को जानें",
+    "text": "बोलने से पहले सोचें कि कौन सुन रहा है और वह क्या जानता है। दुकानदार और सॉफ़्टवेयर इंजीनियर को एक ही बात अलग शब्दों में समझानी होगी।"
+   },
+   {
+    "name": "पहले बड़ी तस्वीर",
+    "text": "एक लाइन से शुरू करें: यह क्या है और सुनने वाले के लिए क्यों ज़रूरी है। बारीकियाँ बाद में।"
+   },
+   {
+    "name": "रोज़मर्रा की मिसाल",
+    "text": "नई बात को किसी जानी पहचानी चीज़ से जोड़ें। database index किताब के पीछे दी गई सूची जैसा है: पेज नंबर बताता है ताकि हर पन्ना न पढ़ना पड़े।"
+   },
+   {
+    "name": "एक समय में एक बात",
+    "text": "छोटे वाक्य बोलें और एक बात पूरी करके अगली शुरू करें। तकनीकी शब्दों की जगह आसान शब्द लें, या ज़रूरी हो तो उसे एक बार समझा दें।"
+   },
+   {
+    "name": "समझ जाँचें",
+    "text": "'समझ गए?' न पूछें, लोग हाँ कह देते हैं। उनसे कहें कि अपने शब्दों में दोहराएँ या किसी छोटे उदाहरण पर लगाकर दिखाएँ।"
+   },
+   {
+    "name": "क्यों भी बताएँ",
+    "text": "किसी फ़ैसले को समझाते समय कारण, जो विकल्प नहीं चुना वह, और सुनने वाले पर उसका असर बताएँ।"
+   }
+  ],
+  "example": {
+   "title": "हल किया हुआ उदाहरण: दुकानदार को EMI समझाना",
+   "steps": [
+    "सुनने वाला: एक छोटा दुकानदार जो 3 साल के लिए 14% सालाना ब्याज पर Rs 2,00,000 का लोन चाहता है। पैसों की समझ है, लोन का हिसाब नहीं।",
+    "बड़ी तस्वीर: 'EMI वह तय रकम है जो आप हर महीने बैंक को देते हैं, जब तक लोन और ब्याज पूरा न चुक जाए।'",
+    "मिसाल: 'यह किस्तों पर फ्रिज लेने जैसा है, बस बैंक बचे हुए पैसों पर किराया भी लेता है।'",
+    "आँकड़े: EMI लगभग Rs 6,836 महीना बनती है। 36 महीनों में कुल लगभग Rs 2,46,000, यानी करीब Rs 46,000 ब्याज।",
+    "क्या जाँचें: प्रोसेसिंग फ़ीस, ब्याज दर फ़िक्स है या बदलने वाली, और जल्दी चुकाने पर चार्ज।",
+    "समझ जाँचें: 'किसी खराब महीने में मुनाफ़ा Rs 5,000 रह जाए तो क्या होगा?' उनका जवाब बताएगा कि बात समझ आई या नहीं।"
+   ],
+   "code": "EMI = P x r x (1+r)^n / ((1+r)^n - 1), with P = 200000, r = 0.14/12, n = 36, gives about Rs 6,836"
+  },
+  "mistakes": [
+   "बारीकियों और कठिन शब्दों से शुरू करना। सुधार: एक आसान वाक्य से शुरू करें कि यह क्या है और क्यों ज़रूरी है।",
+   "'साफ़ है?' पूछकर आगे बढ़ जाना। सुधार: सुनने वाले से दोहराने या छोटा उदाहरण हल करने को कहें।",
+   "ऐसी मिसाल देना जो ठीक न बैठे। सुधार: पहले खुद जाँचें; अगर मिसाल आधी ही सही है तो बताएँ कहाँ तक लागू होती है।",
+   "बहुत देर तक बोलते रहना। सुधार: हर मुख्य बात के बाद रुकें और सामने वाले को बोलने दें।",
+   "उलझन होने पर वही बात और ज़ोर से दोहराना। सुधार: नई मिसाल या और आसान कदम आज़माएँ।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ऐसे व्यक्ति को database index समझाएँ जिसने कभी कंप्यूटर नहीं चलाया, फिर जाँचें।",
+   "steps": [
+    "एक वाक्य लिखें कि index क्या करता है, बिना किसी तकनीकी शब्द के।",
+    "रोज़मर्रा की मिसाल चुनें, जैसे किताब की सूची या नाम से छँटी फ़ोन कॉन्टैक्ट लिस्ट।",
+    "तीन छोटे वाक्य और लिखें: यह क्यों मदद करता है, इसकी कीमत क्या है (ज़्यादा जगह, धीमी सेविंग), और कब ज़रूरी है।",
+    "इसे 90 सेकंड से कम में परिवार के किसी सदस्य या दोस्त को सुनाएँ।",
+    "उनसे अपने शब्दों में वापस समझाने को कहें और जो गलत समझा उसे नोट करें।"
+   ],
+   "check": "सुनने वाला अपने शब्दों में बात सही दोहरा पाता है, और आपकी व्याख्या में ऐसा कोई शब्द नहीं था जिसका मतलब उसे पूछना पड़ा।"
+  },
+  "tested": "HireUp आपसे adaptive सवाल पूछता है: व्याख्या कैसे शुरू करें, समझ कैसे जाँचें, उलझे हुए श्रोता से कैसे निपटें। आपको खुला काम भी मिल सकता है, जैसे दुकानदार को database index समझाना, या दुकानदार को बताना कि अगला scratch card पक्का नहीं जीतेगा, और उसके बाद follow-up सवाल। आप English, हिंदी या ಕನ್ನಡ में बोलकर या लिखकर जवाब दे सकते हैं, और स्कोर एक दिखाए गए rubric से मिलता है: स्पष्टता, सही जानकारी, श्रोता के हिसाब से भाषा, और समझ की जाँच।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ವಿಚಾರವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ವಿವರಿಸುವುದು ಎಂದರೆ ಹೊಸ ವಿಷಯವನ್ನು ಕೇಳುವವರಿಗೆ ಈಗಾಗಲೇ ಗೊತ್ತಿರುವ ಪದಗಳಲ್ಲಿ ಅರ್ಥ ಮಾಡಿಸುವುದು. ಜಾಣರಂತೆ ಕಾಣುವುದು ಗುರಿಯಲ್ಲ. ಕೇಳಿದವರು ಆ ವಿಚಾರವನ್ನು ಬಳಸುವಷ್ಟು ಅರ್ಥ ಮಾಡಿಕೊಳ್ಳುವುದೇ ಗುರಿ.",
+  "why": "ಪ್ರತಿ ಕೆಲಸದಲ್ಲೂ ವಿವರಿಸಬೇಕಾಗುತ್ತದೆ: ಡೆವಲಪರ್ ತಡವಾದ ಕಾರಣ ಹೇಳುತ್ತಾನೆ, ಸಪೋರ್ಟ್ ಏಜೆಂಟ್ ಪರಿಹಾರ ಹೇಳುತ್ತಾನೆ, ಅಕೌಂಟೆಂಟ್ ಗ್ರಾಹಕರಿಗೆ EMI ವಿವರಿಸುತ್ತಾನೆ. IT ಸೇವೆ, ಬ್ಯಾಂಕಿಂಗ್ ಮತ್ತು ರಿಟೇಲ್‌ನ ಭಾರತೀಯ ಕಂಪನಿಗಳು ಬಹುತೇಕ ಎಲ್ಲಾ ಉದ್ಯೋಗ ಜಾಹೀರಾತುಗಳಲ್ಲಿ ಸ್ಪಷ್ಟ ಸಂವಹನ ಕೇಳುತ್ತವೆ, ಏಕೆಂದರೆ ಅಸ್ಪಷ್ಟ ವಿವರಣೆ ಸಮಯ ಮತ್ತು ಗ್ರಾಹಕರನ್ನು ಕಳೆದುಕೊಳ್ಳುತ್ತದೆ.",
+  "concepts": [
+   {
+    "name": "ಕೇಳುವವರನ್ನು ತಿಳಿಯಿರಿ",
+    "text": "ಮಾತನಾಡುವ ಮೊದಲು ಯಾರು ಕೇಳುತ್ತಿದ್ದಾರೆ, ಅವರಿಗೆ ಏನು ಗೊತ್ತಿದೆ ಎಂದು ಯೋಚಿಸಿ. ಅಂಗಡಿ ಮಾಲೀಕರಿಗೂ ಸಾಫ್ಟ್‌ವೇರ್ ಇಂಜಿನಿಯರ್‌ಗೂ ಒಂದೇ ವಿಷಯಕ್ಕೆ ಬೇರೆ ಪದಗಳು ಬೇಕು."
+   },
+   {
+    "name": "ಮೊದಲು ದೊಡ್ಡ ಚಿತ್ರ",
+    "text": "ಇದು ಏನು, ಕೇಳುವವರಿಗೆ ಏಕೆ ಮುಖ್ಯ ಎಂಬ ಒಂದು ವಾಕ್ಯದಿಂದ ಶುರು ಮಾಡಿ. ವಿವರಗಳು ನಂತರ."
+   },
+   {
+    "name": "ದಿನನಿತ್ಯದ ಹೋಲಿಕೆ",
+    "text": "ಹೊಸ ವಿಚಾರವನ್ನು ಪರಿಚಿತ ವಸ್ತುವಿಗೆ ಜೋಡಿಸಿ. database index ಪುಸ್ತಕದ ಕೊನೆಯ ಸೂಚಿಯಂತೆ: ಪುಟ ಸಂಖ್ಯೆ ತೋರಿಸುತ್ತದೆ, ಎಲ್ಲಾ ಪುಟ ಓದಬೇಕಾಗಿಲ್ಲ."
+   },
+   {
+    "name": "ಒಮ್ಮೆಗೆ ಒಂದು ವಿಷಯ",
+    "text": "ಚಿಕ್ಕ ವಾಕ್ಯಗಳನ್ನು ಬಳಸಿ, ಒಂದು ಅಂಶ ಮುಗಿಸಿ ನಂತರ ಮುಂದಿನದು. ತಾಂತ್ರಿಕ ಪದಗಳ ಬದಲು ಸರಳ ಪದ ಬಳಸಿ, ಅಗತ್ಯವಿದ್ದರೆ ಒಮ್ಮೆ ಅರ್ಥ ಹೇಳಿ."
+   },
+   {
+    "name": "ಅರ್ಥವಾಯಿತೇ ಪರಿಶೀಲಿಸಿ",
+    "text": "'ಅರ್ಥ ಆಯ್ತಾ?' ಎಂದು ಕೇಳಬೇಡಿ, ಜನ ಹೌದು ಎನ್ನುತ್ತಾರೆ. ಅವರ ಮಾತಿನಲ್ಲಿ ಮತ್ತೆ ಹೇಳಲು ಅಥವಾ ಸಣ್ಣ ಉದಾಹರಣೆಗೆ ಅನ್ವಯಿಸಲು ಕೇಳಿ."
+   },
+   {
+    "name": "ಕಾರಣವನ್ನೂ ಹೇಳಿ",
+    "text": "ಒಂದು ನಿರ್ಧಾರ ವಿವರಿಸುವಾಗ ಕಾರಣ, ಆಯ್ಕೆ ಮಾಡದ ದಾರಿ, ಮತ್ತು ಕೇಳುವವರ ಮೇಲಿನ ಪರಿಣಾಮ ಹೇಳಿ."
+   }
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಅಂಗಡಿ ಮಾಲೀಕರಿಗೆ EMI ವಿವರಿಸುವುದು",
+   "steps": [
+    "ಕೇಳುವವರು: 3 ವರ್ಷಕ್ಕೆ ವರ್ಷಕ್ಕೆ 14% ಬಡ್ಡಿಯಲ್ಲಿ Rs 2,00,000 ಸಾಲ ಬೇಕಾದ ಸಣ್ಣ ಅಂಗಡಿ ಮಾಲೀಕ. ಹಣದ ಅರಿವಿದೆ, ಸಾಲದ ಲೆಕ್ಕ ಗೊತ್ತಿಲ್ಲ.",
+    "ದೊಡ್ಡ ಚಿತ್ರ: 'EMI ಎಂದರೆ ಸಾಲ ಮತ್ತು ಬಡ್ಡಿ ಪೂರ್ತಿ ತೀರುವವರೆಗೆ ಪ್ರತಿ ತಿಂಗಳು ಬ್ಯಾಂಕಿಗೆ ಕಟ್ಟುವ ನಿಗದಿತ ಮೊತ್ತ.'",
+    "ಹೋಲಿಕೆ: 'ಕಂತಿನಲ್ಲಿ ಫ್ರಿಜ್ ಕೊಂಡಂತೆ, ಆದರೆ ಉಳಿದ ಬಾಕಿ ಹಣಕ್ಕೆ ಬ್ಯಾಂಕ್ ಬಾಡಿಗೆಯನ್ನೂ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.'",
+    "ಅಂಕಿಗಳು: EMI ತಿಂಗಳಿಗೆ ಸುಮಾರು Rs 6,836. 36 ತಿಂಗಳಲ್ಲಿ ಒಟ್ಟು ಸುಮಾರು Rs 2,46,000, ಅಂದರೆ ಸುಮಾರು Rs 46,000 ಬಡ್ಡಿ.",
+    "ಏನು ಪರಿಶೀಲಿಸಬೇಕು: ಪ್ರೊಸೆಸಿಂಗ್ ಶುಲ್ಕ, ಬಡ್ಡಿ ದರ ಸ್ಥಿರವೋ ಬದಲಾಗುವುದೋ, ಮತ್ತು ಬೇಗ ತೀರಿಸಿದರೆ ಶುಲ್ಕ.",
+    "ಅರ್ಥ ಪರಿಶೀಲನೆ: 'ಕೆಟ್ಟ ತಿಂಗಳಲ್ಲಿ ಲಾಭ Rs 5,000 ಕ್ಕೆ ಇಳಿದರೆ ಏನಾಗುತ್ತದೆ?' ಅವರ ಉತ್ತರ ಅರ್ಥವಾಯಿತೇ ಎಂದು ತೋರಿಸುತ್ತದೆ."
+   ],
+   "code": "EMI = P x r x (1+r)^n / ((1+r)^n - 1), with P = 200000, r = 0.14/12, n = 36, gives about Rs 6,836"
+  },
+  "mistakes": [
+   "ವಿವರ ಮತ್ತು ಕಠಿಣ ಪದಗಳಿಂದ ಶುರು ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಇದು ಏನು, ಏಕೆ ಮುಖ್ಯ ಎಂಬ ಒಂದು ಸರಳ ವಾಕ್ಯದಿಂದ ಶುರು ಮಾಡಿ.",
+   "'ಸ್ಪಷ್ಟವಾಯಿತೇ?' ಎಂದು ಕೇಳಿ ಮುಂದೆ ಹೋಗುವುದು. ಸರಿಪಡಿಸಿ: ಮತ್ತೆ ವಿವರಿಸಲು ಅಥವಾ ಸಣ್ಣ ಉದಾಹರಣೆ ಮಾಡಲು ಕೇಳಿ.",
+   "ಹೊಂದದ ಹೋಲಿಕೆ ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲು ನೀವೇ ಪರೀಕ್ಷಿಸಿ; ಭಾಗಶಃ ಸರಿಯಿದ್ದರೆ ಎಲ್ಲಿ ತಪ್ಪುತ್ತದೆ ಎಂದು ಹೇಳಿ.",
+   "ತುಂಬಾ ಹೊತ್ತು ಮಾತನಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಮುಖ್ಯ ಅಂಶದ ನಂತರ ನಿಲ್ಲಿಸಿ, ಕೇಳುವವರಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಲು ಬಿಡಿ.",
+   "ಗೊಂದಲವಾದಾಗ ಅದೇ ಮಾತನ್ನು ಜೋರಾಗಿ ಹೇಳುವುದು. ಸರಿಪಡಿಸಿ: ಬೇರೆ ಉದಾಹರಣೆ ಅಥವಾ ಇನ್ನೂ ಸರಳ ಹೆಜ್ಜೆ ಬಳಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಕಂಪ್ಯೂಟರ್ ಬಳಸದ ವ್ಯಕ್ತಿಗೆ database index ಅನ್ನು ವಿವರಿಸಿ, ನಂತರ ಪರೀಕ್ಷಿಸಿ.",
+   "steps": [
+    "ತಾಂತ್ರಿಕ ಪದವಿಲ್ಲದೆ index ಏನು ಮಾಡುತ್ತದೆ ಎಂದು ಒಂದು ವಾಕ್ಯ ಬರೆಯಿರಿ.",
+    "ದಿನನಿತ್ಯದ ಹೋಲಿಕೆ ಆರಿಸಿ, ಉದಾಹರಣೆಗೆ ಪುಸ್ತಕದ ಸೂಚಿ ಅಥವಾ ಹೆಸರಿನಂತೆ ಜೋಡಿಸಿದ ಫೋನ್ ಕಾಂಟ್ಯಾಕ್ಟ್ ಪಟ್ಟಿ.",
+    "ಇನ್ನೂ ಮೂರು ಚಿಕ್ಕ ವಾಕ್ಯ ಬರೆಯಿರಿ: ಏಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ, ಅದರ ಬೆಲೆ ಏನು (ಹೆಚ್ಚು ಜಾಗ, ನಿಧಾನ ಸೇವ್), ಯಾವಾಗ ಮುಖ್ಯ.",
+    "ಅದನ್ನು 90 ಸೆಕೆಂಡಿಗಿಂತ ಕಡಿಮೆ ಸಮಯದಲ್ಲಿ ಮನೆಯವರಿಗೆ ಅಥವಾ ಸ್ನೇಹಿತರಿಗೆ ಓದಿ ಹೇಳಿ.",
+    "ಅವರ ಮಾತಿನಲ್ಲಿ ಮತ್ತೆ ವಿವರಿಸಲು ಕೇಳಿ, ತಪ್ಪಾಗಿ ತಿಳಿದದ್ದನ್ನು ಬರೆದುಕೊಳ್ಳಿ."
+   ],
+   "check": "ಕೇಳಿದವರು ತಮ್ಮ ಮಾತಿನಲ್ಲಿ ಸರಿಯಾಗಿ ಮತ್ತೆ ಹೇಳುತ್ತಾರೆ, ಮತ್ತು ನಿಮ್ಮ ವಿವರಣೆಯಲ್ಲಿ ಅವರು ಅರ್ಥ ಕೇಳಬೇಕಾದ ಯಾವ ಪದವೂ ಇರಲಿಲ್ಲ."
+  },
+  "tested": "HireUp adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ: ವಿವರಣೆ ಹೇಗೆ ಶುರು ಮಾಡಬೇಕು, ಅರ್ಥವಾಯಿತೇ ಹೇಗೆ ಪರಿಶೀಲಿಸಬೇಕು, ಗೊಂದಲದಲ್ಲಿರುವ ಕೇಳುಗರನ್ನು ಹೇಗೆ ನಿಭಾಯಿಸಬೇಕು. ಅಂಗಡಿ ಮಾಲೀಕರಿಗೆ database index ವಿವರಿಸುವುದು, ಅಥವಾ ಮುಂದಿನ scratch card ಖಚಿತವಾಗಿ ಗೆಲ್ಲುವುದಿಲ್ಲ ಎಂದು ವಿವರಿಸುವಂತಹ ಮುಕ್ತ ಕೆಲಸವೂ ಬರಬಹುದು, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳು. English, हिंदी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ಮತ್ತು ತೋರಿಸಲಾದ rubric ಪ್ರಕಾರ ಅಂಕ ಸಿಗುತ್ತದೆ: ಸ್ಪಷ್ಟತೆ, ಸರಿಯಾದ ಮಾಹಿತಿ, ಕೇಳುಗರಿಗೆ ಹೊಂದುವ ಭಾಷೆ, ಮತ್ತು ಅರ್ಥ ಪರಿಶೀಲನೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "Google Technical Writing One",
+   "url": "https://developers.google.com/tech-writing/one"
+  },
+  {
+   "title": "The Feynman Technique",
+   "url": "https://fs.blog/feynman-technique/"
+  },
+  {
+   "title": "Digital.gov: Plain language guide",
+   "url": "https://digital.gov/guides/plain-language"
+  }
+ ]
+}

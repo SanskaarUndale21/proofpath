@@ -1,0 +1,89 @@
+{
+ "skill_id": "S29",
+ "skill": "Frontend development",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Builds a static page with HTML and CSS by following a guided example.",
+  "working": "Builds responsive, accessible pages with JavaScript or React that fetch data from an API.",
+  "strong": "Builds fast, tested interfaces for low-end phones, manages state well and explains design choices."
+ },
+ "next": [
+  "S28",
+  "S08"
+ ],
+ "en": {
+  "what": "Frontend development is building the part of a website or web app that people see and use in the browser, with HTML for structure, CSS for style and JavaScript (often React) for behaviour. It turns designs and data into screens that work on every device.",
+  "why": "Most Indian users browse on phones, often low-end ones with slow data. Startups, e-commerce, banks and IT service firms hire frontend developers to build fast, accessible screens that work for all of them.",
+  "concepts": [
+   {
+    "name": "Responsive design",
+    "text": "The page adjusts to the screen size, from a small phone to a laptop. Use flexible widths, the viewport meta tag and media queries, and design mobile first."
+   },
+   {
+    "name": "Flexbox and grid",
+    "text": "display: flex lines items up in a row or column and spaces them; grid places items in rows and columns. Together they replace old float tricks."
+   },
+   {
+    "name": "Accessibility",
+    "text": "Use real buttons and labels, enough colour contrast, and alt text on images so screen reader users and people on poor connections know what an image shows."
+   },
+   {
+    "name": "Components and state",
+    "text": "In React, the UI is split into small components. State is data that changes, like a cart count; when state changes, React redraws that part."
+   },
+   {
+    "name": "Fetching data",
+    "text": "The frontend calls backend APIs with fetch, shows a loading state, then the data, or a friendly error if the network fails."
+   },
+   {
+    "name": "Performance",
+    "text": "Compress images, lazy-load images below the fold and ship less JavaScript, so pages load quickly on 3G and save the user's data."
+   }
+  ],
+  "example": {
+   "title": "Worked example: a responsive product card",
+   "steps": [
+    "Write the HTML: an image with alt text, a product name, a price and a real <button>.",
+    "Add loading='lazy' on the image so it downloads only when scrolled into view.",
+    "Use flexbox to stack cards in one column on phones.",
+    "Add a media query so screens wider than 600px show cards in a row.",
+    "Test in the browser's device mode at 360px width and on a slow 3G setting."
+   ],
+   "code": "<div class=\"cards\">\n  <article class=\"card\">\n    <img src=\"saree.jpg\" alt=\"Red cotton saree with gold border\" loading=\"lazy\" width=\"300\" height=\"300\">\n    <h3>Cotton saree</h3><p>Rs 1,499</p>\n    <button type=\"button\">Add to cart</button>\n  </article>\n</div>\n<style>\n.cards { display: flex; flex-direction: column; gap: 12px; }\n@media (min-width: 600px) { .cards { flex-direction: row; flex-wrap: wrap; } }\n.card img { max-width: 100%; height: auto; }\n</style>"
+  },
+  "mistakes": [
+   "Fixed pixel widths that break on small phones. Fix: use max-width: 100%, percentages and flexbox.",
+   "Clickable divs instead of buttons. Fix: use <button> and <a> so keyboards and screen readers work.",
+   "Missing alt text. Fix: describe what the image shows, or use alt=\"\" for decoration only.",
+   "Huge uncompressed images. Fix: resize, compress, use modern formats and lazy-load them.",
+   "No loading or error state. Fix: show a spinner or skeleton and a retry message when fetch fails."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Make a contact card page that looks right on a phone and a laptop.",
+   "steps": [
+    "Create index.html with a name, a photo with alt text, a phone number link (tel:) and a button.",
+    "Add the viewport meta tag in the head.",
+    "Use flexbox to place the photo above the text on phones.",
+    "Add one media query so on wide screens the photo sits beside the text.",
+    "Open it in a browser and resize the window, or use device mode at 360px."
+   ],
+   "check": "At 360px nothing scrolls sideways and text is readable without zooming; at wide sizes the photo moves beside the text."
+  },
+  "tested": "HireUp tests frontend development with adaptive questions such as what responsive design means, what display: flex is used for, how an alt attribute helps, and why to lazy-load large images on mobile. The questions adjust to your level, can be answered in English, Hindi or Kannada, and the scoring rubric is shown with your result."
+ },
+ "sources": [
+  {
+   "title": "MDN: Responsive design",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+  },
+  {
+   "title": "web.dev: Learn Responsive Design",
+   "url": "https://web.dev/learn/design"
+  },
+  {
+   "title": "React: Learn React",
+   "url": "https://react.dev/learn"
+  }
+ ]
+}

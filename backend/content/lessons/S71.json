@@ -1,0 +1,59 @@
+{
+ "skill_id": "S71",
+ "skill": "Incident response",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can name the stages of incident response and follow a checklist for a simple case with a guided example.",
+  "working": "Can lead the first hour of a common incident such as a phished account or infected laptop alone, with some slips.",
+  "strong": "Can handle new incident types, make containment trade offs, meet reporting deadlines and run a useful lessons learned review."
+ },
+ "next": ["S69"],
+ "en": {
+  "what": "Incident response is the planned way an organisation handles a security event, such as a stolen password, malware or a data leak. The aim is to limit damage, remove the cause, restore normal work and learn from it. In India, many incidents must also be reported to CERT-In within 6 hours of being noticed.",
+  "why": "Every organisation will face incidents, and a calm, fast response can save money, data and reputation. SOC analysts, IT managers, security engineers and managed service providers need these steps. CERT-In directions make timely reporting and log keeping a legal duty for many organisations.",
+  "concepts": [
+   {"name": "Lifecycle", "text": "Prepare, detect and analyse, contain, eradicate, recover, and review lessons learned. NIST SP 800-61 describes these steps in detail."},
+   {"name": "Containment first", "text": "Once an incident is confirmed, the first goal is to stop it spreading: isolate an infected device from the network, disable a compromised account, block a bad IP. Do this before full cleanup."},
+   {"name": "Evidence and timeline", "text": "Keep a written timeline of what was seen, done and decided, with times. Preserve logs and, where possible, take images before wiping, so the cause can be found and legal needs met."},
+   {"name": "Reporting in India", "text": "CERT-In directions of April 2022 require listed cyber incidents to be reported within 6 hours of noticing them. Personal data breaches also go to the Data Protection Board and affected people under the DPDP Act, and fraud victims can call 1930."},
+   {"name": "Roles and communication", "text": "Decide who leads, who fixes, who talks to management and who handles staff or customers. Use a channel the attacker cannot read if email may be compromised."},
+   {"name": "Lessons learned", "text": "After recovery, meet to find the root cause and fix gaps in tools, training or process. Without this the same incident tends to repeat."}
+  ],
+  "example": {
+   "title": "Worked example: accounts employee entered a password on a fake bank page at 4 pm",
+   "steps": [
+    "4:00: start a timeline. Ask the employee what they clicked, what they typed and whether they entered any OTP.",
+    "4:05: contain: reset the password, end all active sessions and check MFA is on. If bank credentials were typed, call the bank's fraud line to block online access.",
+    "4:15: check impact: review email sign-in logs for unknown IPs, look for new mail forwarding rules and check for sent phishing to colleagues.",
+    "4:30: block the phishing domain, remove the email from all inboxes and warn staff.",
+    "4:45: if money moved, call 1930 and file on cybercrime.gov.in at once. If the incident is a reportable type, prepare the CERT-In report well within 6 hours.",
+    "5:00: update management with facts, actions and next steps; plan a lessons learned review."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Wiping an infected laptop straight away. Fix: isolate it first and save evidence, then clean or reimage.",
+   "Using possibly hacked email to coordinate. Fix: switch to phone or a separate channel.",
+   "Not writing anything down. Fix: keep a timeline from minute one.",
+   "Missing the 6 hour CERT-In window. Fix: know who files the report and keep the format ready.",
+   "Skipping the review. Fix: hold a short lessons learned meeting within a week."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write a one page first hour plan for a ransomware pop up on one PC.",
+   "steps": [
+    "Scenario: at 11 am a billing PC shows a ransom note and files have strange extensions.",
+    "Write the first five actions in order with who does each.",
+    "Mark which action is containment and which keeps evidence.",
+    "Write who must be informed and by when."
+   ],
+   "check": "First actions should isolate the PC from the network (pull the cable or disable Wi-Fi) without switching it off, check other PCs and shared drives, keep the ransom note and logs, inform the IT lead and management, and plan reporting to CERT-In within 6 hours. Paying the ransom should not be a first step."
+  },
+  "tested": "HireUp asks adaptive questions on the first goal after an incident, why to keep a timeline, how to contain an infected laptop and where to report in India. You may get the open case task P22 about an employee who typed their password into a fake bank page at 4 pm, with follow-up questions. You can type or speak in English, Hindi or Kannada, and your answer is scored with a rubric that is shown to you."
+ },
+ "sources": [
+  {"title": "NIST SP 800-61 Rev 3", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"},
+  {"title": "CERT-In Directions 28 April 2022", "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"},
+  {"title": "NCSC: incident management", "url": "https://www.ncsc.gov.uk/collection/incident-management"}
+ ]
+}

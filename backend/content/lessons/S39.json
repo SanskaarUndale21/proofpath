@@ -1,0 +1,147 @@
+{
+ "skill_id": "S39",
+ "skill": "AC circuits and power",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "States Indian supply values (230 V, 50 Hz single phase, 415 V three phase) and works out simple power and energy bills by following an example.",
+  "working": "Calculates real, reactive and apparent power, power factor and three phase line and phase values, with occasional slips.",
+  "strong": "Analyses new AC loads, sizes power factor correction, explains three phase balance and diagnoses overload or voltage problems safely."
+ },
+ "next": ["S40", "S42"],
+ "en": {
+  "what": "In alternating current (AC) the voltage and current reverse direction many times a second. In India the mains supply is 50 Hz, about 230 V for single phase homes and 415 V between lines for three phase supply in shops and factories. AC circuit work covers RMS values, impedance, phase angle, power factor and three phase systems.",
+  "why": "Electricians, maintenance engineers, energy auditors and utility staff work with AC every day. Employers such as state DISCOMs and ESCOMs, NTPC, Tata Power, Larsen & Toubro, Siemens and factory maintenance teams need people who can read meters, calculate loads and keep the power factor high to avoid penalties.",
+  "concepts": [
+   {"name": "RMS values", "text": "The 230 V on a socket is the RMS value, the steady DC voltage that would give the same heating. The peak is about 1.414 x 230, roughly 325 V."},
+   {"name": "Impedance and phase", "text": "Resistors keep current in step with voltage. Inductors make current lag and capacitors make it lead. Impedance Z combines resistance and reactance."},
+   {"name": "Real, reactive and apparent power", "text": "Real power P (kW) does useful work. Reactive power Q (kVAR) flows back and forth in motors and capacitors. Apparent power S (kVA) = V x I combines both."},
+   {"name": "Power factor", "text": "Power factor = P / S = cos(phase angle). Motors give a lagging power factor, often 0.7 to 0.8. Capacitor banks are added to raise it towards 1."},
+   {"name": "Three phase supply", "text": "Three phases are 120 degrees apart. In star, line voltage = 1.732 x phase voltage (415 V = 1.732 x 240 V). Total power = 1.732 x V_line x I_line x pf."},
+   {"name": "Energy and units", "text": "One unit on an Indian electricity bill is 1 kWh: 1000 W used for one hour. Energy = power x time."}
+  ],
+  "example": {
+   "title": "Worked example: three phase motor current and power factor correction",
+   "steps": [
+    "A pump motor draws 10 kW of real power from a 415 V three phase supply at power factor 0.75 lagging.",
+    "Apparent power S = P / pf = 10 / 0.75, about 13.3 kVA.",
+    "Line current I = S / (1.732 x V) = 13,300 / (1.732 x 415), about 18.5 A.",
+    "If capacitors raise pf to 0.95, S = 10 / 0.95, about 10.5 kVA, and the current falls to about 14.6 A.",
+    "Lower current means less heating in cables, less voltage drop and no low power factor penalty on the bill."
+   ],
+   "code": "S = P / pf = 10 / 0.75 = 13.3 kVA\nI = S / (1.732 x V_L) = 13300 / (1.732 x 415) = 18.5 A\nAt pf 0.95: S = 10.5 kVA, I = 14.6 A"
+  },
+  "mistakes": [
+   "Using peak voltage where RMS is meant. Fix: meter readings and nameplates are RMS unless stated otherwise.",
+   "Calculating three phase power as V x I. Fix: use 1.732 x V_line x I_line x pf for a balanced load.",
+   "Mixing kW and kVA. Fix: kW is useful power, kVA is what the cables and transformer must carry; divide kW by pf to get kVA.",
+   "Thinking low power factor means low energy use. Fix: it means extra current for the same work, which wastes energy in wiring.",
+   "Working on a three phase panel after isolating only one phase. Fix: isolate all phases, lock off and prove dead."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Work out a monthly bill and the current for a small workshop.",
+   "steps": [
+    "A workshop runs a 2 kW single phase heater for 4 hours a day for 30 days. Find the units used.",
+    "At Rs 8 per unit, find the energy cost.",
+    "Find the heater current at 230 V (pf 1).",
+    "A 3 kW single phase motor at pf 0.8 is added. Find its current at 230 V.",
+    "Say which load needs the thicker cable and why."
+   ],
+   "check": "Units = 2 x 4 x 30 = 240 kWh, cost Rs 1,920. Heater current about 8.7 A. Motor current = 3000 / (230 x 0.8), about 16.3 A, so the motor needs the thicker cable because of its higher current."
+  },
+  "tested": "HireUp asks about 11 adaptive questions, such as the Indian mains frequency, the nominal single phase voltage, typical factory power factor and how to improve it. You may instead get open case task P10: a 3 phase pump motor trips its overload relay every afternoon and you explain how to find the cause safely, with follow-up questions. You can answer by voice or typing in English, Hindi or Kannada, and the scoring rubric is shown."
+ },
+ "hi": {
+  "machine_drafted": true,
+  "what": "प्रत्यावर्ती धारा (AC) में वोल्टेज और करंट एक सेकंड में कई बार दिशा बदलते हैं। भारत में मेन सप्लाई 50 Hz है, घरों के लिए सिंगल फेज़ लगभग 230 V और दुकानों व फैक्ट्रियों के थ्री फेज़ में लाइनों के बीच 415 V। AC सर्किट में RMS मान, impedance, phase angle, power factor और थ्री फेज़ सिस्टम आते हैं।",
+  "why": "इलेक्ट्रीशियन, मेंटेनेंस इंजीनियर, एनर्जी ऑडिटर और बिजली कंपनी के कर्मचारी रोज़ AC के साथ काम करते हैं। राज्य DISCOM, NTPC, Tata Power, L&T, Siemens और फैक्ट्री मेंटेनेंस टीमें ऐसे लोग चाहती हैं जो मीटर पढ़ सकें, लोड की गणना कर सकें और जुर्माने से बचने के लिए power factor ऊंचा रख सकें।",
+  "concepts": [
+   {"name": "RMS मान", "text": "सॉकेट का 230 V उसका RMS मान है, यानी वह DC वोल्टेज जो उतनी ही गर्मी दे। पीक लगभग 1.414 x 230, यानी करीब 325 V होता है।"},
+   {"name": "Impedance और phase", "text": "रेज़िस्टर में करंट वोल्टेज के साथ चलता है। Inductor करंट को पीछे (lag) और capacitor आगे (lead) करता है। Impedance Z रेज़िस्टेंस और reactance को जोड़ता है।"},
+   {"name": "Real, reactive और apparent power", "text": "Real power P (kW) उपयोगी काम करती है। Reactive power Q (kVAR) मोटर और capacitor में आती जाती है। Apparent power S (kVA) = V x I दोनों को जोड़ती है।"},
+   {"name": "Power factor", "text": "Power factor = P / S = cos(phase angle)। मोटर lagging power factor देती हैं, अक्सर 0.7 से 0.8। इसे 1 के करीब लाने के लिए capacitor bank लगाए जाते हैं।"},
+   {"name": "थ्री फेज़ सप्लाई", "text": "तीनों फेज़ 120 डिग्री के अंतर पर होते हैं। Star में line voltage = 1.732 x phase voltage (415 V = 1.732 x 240 V)। कुल पावर = 1.732 x V_line x I_line x pf।"},
+   {"name": "ऊर्जा और यूनिट", "text": "बिजली बिल की एक यूनिट 1 kWh है: 1000 W एक घंटे तक। ऊर्जा = पावर x समय।"}
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: थ्री फेज़ मोटर का करंट और power factor सुधार",
+   "steps": [
+    "एक पंप मोटर 415 V थ्री फेज़ सप्लाई से 0.75 lagging power factor पर 10 kW real power लेती है।",
+    "Apparent power S = P / pf = 10 / 0.75, लगभग 13.3 kVA।",
+    "Line करंट I = S / (1.732 x V) = 13,300 / (1.732 x 415), लगभग 18.5 A।",
+    "अगर capacitor से pf 0.95 हो जाए, तो S = 10 / 0.95, लगभग 10.5 kVA, और करंट लगभग 14.6 A रह जाता है।",
+    "कम करंट से केबल कम गर्म होती है, वोल्टेज ड्रॉप घटता है और बिल पर कम power factor का जुर्माना नहीं लगता।"
+   ],
+   "code": "S = P / pf = 10 / 0.75 = 13.3 kVA\nI = S / (1.732 x V_L) = 13300 / (1.732 x 415) = 18.5 A\nAt pf 0.95: S = 10.5 kVA, I = 14.6 A"
+  },
+  "mistakes": [
+   "जहां RMS चाहिए वहां पीक वोल्टेज लेना। सुधार: मीटर रीडिंग और नेमप्लेट RMS में होते हैं, जब तक अलग न लिखा हो।",
+   "थ्री फेज़ पावर को V x I मान लेना। सुधार: संतुलित लोड के लिए 1.732 x V_line x I_line x pf लगाएं।",
+   "kW और kVA में गड़बड़। सुधार: kW उपयोगी पावर है, kVA वह है जो केबल और ट्रांसफॉर्मर को उठानी है; kW को pf से भाग दें।",
+   "यह सोचना कि कम power factor यानी कम ऊर्जा खर्च। सुधार: इसका मतलब उसी काम के लिए ज़्यादा करंट, जो वायरिंग में ऊर्जा बर्बाद करता है।",
+   "केवल एक फेज़ बंद करके थ्री फेज़ पैनल पर काम करना। सुधार: सभी फेज़ अलग करें, lock off करें और dead साबित करें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "एक छोटी वर्कशॉप का मासिक बिल और करंट निकालें।",
+   "steps": [
+    "वर्कशॉप में 2 kW सिंगल फेज़ हीटर रोज़ 4 घंटे, 30 दिन चलता है। यूनिट निकालें।",
+    "Rs 8 प्रति यूनिट पर ऊर्जा खर्च निकालें।",
+    "230 V पर हीटर का करंट निकालें (pf 1)।",
+    "0.8 pf वाली 3 kW सिंगल फेज़ मोटर जोड़ी गई। 230 V पर उसका करंट निकालें।",
+    "बताएं किस लोड को मोटी केबल चाहिए और क्यों।"
+   ],
+   "check": "यूनिट = 2 x 4 x 30 = 240 kWh, खर्च Rs 1,920। हीटर करंट लगभग 8.7 A। मोटर करंट = 3000 / (230 x 0.8), लगभग 16.3 A, इसलिए मोटर को मोटी केबल चाहिए क्योंकि उसका करंट ज़्यादा है।"
+  },
+  "tested": "HireUp लगभग 11 adaptive प्रश्न पूछता है, जैसे भारत में मेन फ्रीक्वेंसी, सिंगल फेज़ का सामान्य वोल्टेज, फैक्ट्री का आम power factor और उसे कैसे सुधारें। या आपको खुला केस P10 मिल सकता है: थ्री फेज़ पंप मोटर का overload relay हर दोपहर ट्रिप होता है, और आप बताते हैं कि कारण सुरक्षित तरीके से कैसे ढूंढेंगे, फिर follow-up प्रश्न। अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दें; scoring rubric दिखाई जाती है।"
+ },
+ "kn": {
+  "machine_drafted": true,
+  "what": "ಪರ್ಯಾಯ ವಿದ್ಯುತ್ (AC) ನಲ್ಲಿ ವೋಲ್ಟೇಜ್ ಮತ್ತು ಕರೆಂಟ್ ಒಂದು ಸೆಕೆಂಡಿನಲ್ಲಿ ಹಲವು ಬಾರಿ ದಿಕ್ಕು ಬದಲಿಸುತ್ತವೆ. ಭಾರತದಲ್ಲಿ ಮೇನ್ ಸಪ್ಲೈ 50 Hz, ಮನೆಗಳಿಗೆ ಸಿಂಗಲ್ ಫೇಸ್ ಸುಮಾರು 230 V, ಅಂಗಡಿ ಮತ್ತು ಕಾರ್ಖಾನೆಗಳ ಮೂರು ಫೇಸ್‌ನಲ್ಲಿ ಲೈನ್‌ಗಳ ನಡುವೆ 415 V. AC ಸರ್ಕ್ಯೂಟ್‌ನಲ್ಲಿ RMS ಮೌಲ್ಯ, impedance, phase angle, power factor ಮತ್ತು ಮೂರು ಫೇಸ್ ವ್ಯವಸ್ಥೆ ಬರುತ್ತವೆ.",
+  "why": "ಎಲೆಕ್ಟ್ರೀಷಿಯನ್, ನಿರ್ವಹಣಾ ಇಂಜಿನಿಯರ್, ಎನರ್ಜಿ ಆಡಿಟರ್ ಮತ್ತು ವಿದ್ಯುತ್ ಸಂಸ್ಥೆ ಸಿಬ್ಬಂದಿ ಪ್ರತಿದಿನ AC ಜೊತೆ ಕೆಲಸ ಮಾಡುತ್ತಾರೆ. BESCOM ನಂತಹ ESCOM ಗಳು, NTPC, Tata Power, L&T, Siemens ಮತ್ತು ಕಾರ್ಖಾನೆ ನಿರ್ವಹಣಾ ತಂಡಗಳು ಮೀಟರ್ ಓದಬಲ್ಲ, ಲೋಡ್ ಲೆಕ್ಕ ಹಾಕಬಲ್ಲ ಮತ್ತು ದಂಡ ತಪ್ಪಿಸಲು power factor ಹೆಚ್ಚಿಡಬಲ್ಲವರನ್ನು ಬಯಸುತ್ತವೆ.",
+  "concepts": [
+   {"name": "RMS ಮೌಲ್ಯ", "text": "ಸಾಕೆಟ್‌ನ 230 V ಅದರ RMS ಮೌಲ್ಯ, ಅಂದರೆ ಅಷ್ಟೇ ಶಾಖ ಕೊಡುವ DC ವೋಲ್ಟೇಜ್. ಪೀಕ್ ಸುಮಾರು 1.414 x 230, ಅಂದರೆ ಸುಮಾರು 325 V."},
+   {"name": "Impedance ಮತ್ತು phase", "text": "ರೆಸಿಸ್ಟರ್‌ನಲ್ಲಿ ಕರೆಂಟ್ ವೋಲ್ಟೇಜ್ ಜೊತೆ ಸಾಗುತ್ತದೆ. Inductor ಕರೆಂಟ್ ಅನ್ನು ಹಿಂದೆ (lag), capacitor ಮುಂದೆ (lead) ಮಾಡುತ್ತದೆ. Impedance Z ರೆಸಿಸ್ಟೆನ್ಸ್ ಮತ್ತು reactance ಎರಡನ್ನೂ ಸೇರಿಸುತ್ತದೆ."},
+   {"name": "Real, reactive ಮತ್ತು apparent power", "text": "Real power P (kW) ಉಪಯುಕ್ತ ಕೆಲಸ ಮಾಡುತ್ತದೆ. Reactive power Q (kVAR) ಮೋಟರ್ ಮತ್ತು capacitor ಗಳಲ್ಲಿ ಹೋಗಿ ಬರುತ್ತದೆ. Apparent power S (kVA) = V x I ಎರಡನ್ನೂ ಸೇರಿಸುತ್ತದೆ."},
+   {"name": "Power factor", "text": "Power factor = P / S = cos(phase angle). ಮೋಟರ್‌ಗಳು lagging power factor ಕೊಡುತ್ತವೆ, ಹೆಚ್ಚಾಗಿ 0.7 ರಿಂದ 0.8. ಅದನ್ನು 1 ರ ಹತ್ತಿರ ತರಲು capacitor bank ಸೇರಿಸುತ್ತಾರೆ."},
+   {"name": "ಮೂರು ಫೇಸ್ ಸಪ್ಲೈ", "text": "ಮೂರು ಫೇಸ್‌ಗಳು 120 ಡಿಗ್ರಿ ಅಂತರದಲ್ಲಿರುತ್ತವೆ. Star ನಲ್ಲಿ line voltage = 1.732 x phase voltage (415 V = 1.732 x 240 V). ಒಟ್ಟು ಪವರ್ = 1.732 x V_line x I_line x pf."},
+   {"name": "ಶಕ್ತಿ ಮತ್ತು ಯೂನಿಟ್", "text": "ವಿದ್ಯುತ್ ಬಿಲ್‌ನ ಒಂದು ಯೂನಿಟ್ 1 kWh: 1000 W ಒಂದು ಗಂಟೆ. ಶಕ್ತಿ = ಪವರ್ x ಸಮಯ."}
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: ಮೂರು ಫೇಸ್ ಮೋಟರ್ ಕರೆಂಟ್ ಮತ್ತು power factor ಸುಧಾರಣೆ",
+   "steps": [
+    "ಒಂದು ಪಂಪ್ ಮೋಟರ್ 415 V ಮೂರು ಫೇಸ್ ಸಪ್ಲೈನಿಂದ 0.75 lagging power factor ನಲ್ಲಿ 10 kW real power ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.",
+    "Apparent power S = P / pf = 10 / 0.75, ಸುಮಾರು 13.3 kVA.",
+    "Line ಕರೆಂಟ್ I = S / (1.732 x V) = 13,300 / (1.732 x 415), ಸುಮಾರು 18.5 A.",
+    "Capacitor ಗಳಿಂದ pf 0.95 ಆದರೆ S = 10 / 0.95, ಸುಮಾರು 10.5 kVA, ಕರೆಂಟ್ ಸುಮಾರು 14.6 A ಗೆ ಇಳಿಯುತ್ತದೆ.",
+    "ಕಡಿಮೆ ಕರೆಂಟ್ ಎಂದರೆ ಕೇಬಲ್ ಕಡಿಮೆ ಬಿಸಿ, ಕಡಿಮೆ ವೋಲ್ಟೇಜ್ ಡ್ರಾಪ್, ಬಿಲ್‌ನಲ್ಲಿ ಕಡಿಮೆ power factor ದಂಡ ಇಲ್ಲ."
+   ],
+   "code": "S = P / pf = 10 / 0.75 = 13.3 kVA\nI = S / (1.732 x V_L) = 13300 / (1.732 x 415) = 18.5 A\nAt pf 0.95: S = 10.5 kVA, I = 14.6 A"
+  },
+  "mistakes": [
+   "RMS ಬೇಕಾದಲ್ಲಿ ಪೀಕ್ ವೋಲ್ಟೇಜ್ ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ಮೀಟರ್ ರೀಡಿಂಗ್ ಮತ್ತು ನೇಮ್‌ಪ್ಲೇಟ್ RMS ನಲ್ಲಿರುತ್ತವೆ.",
+   "ಮೂರು ಫೇಸ್ ಪವರ್ ಅನ್ನು V x I ಎಂದು ಲೆಕ್ಕಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಸಮತೋಲಿತ ಲೋಡ್‌ಗೆ 1.732 x V_line x I_line x pf ಬಳಸಿ.",
+   "kW ಮತ್ತು kVA ಗೊಂದಲ. ಸರಿಪಡಿಸಿ: kW ಉಪಯುಕ್ತ ಪವರ್, kVA ಕೇಬಲ್ ಮತ್ತು ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್ ಹೊರಬೇಕಾದದ್ದು; kW ಅನ್ನು pf ನಿಂದ ಭಾಗಿಸಿ.",
+   "ಕಡಿಮೆ power factor ಎಂದರೆ ಕಡಿಮೆ ಶಕ್ತಿ ಬಳಕೆ ಎಂದು ಭಾವಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಅದೇ ಕೆಲಸಕ್ಕೆ ಹೆಚ್ಚು ಕರೆಂಟ್, ವೈರಿಂಗ್‌ನಲ್ಲಿ ಶಕ್ತಿ ವ್ಯರ್ಥ.",
+   "ಒಂದೇ ಫೇಸ್ ಆಫ್ ಮಾಡಿ ಮೂರು ಫೇಸ್ ಪ್ಯಾನಲ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಎಲ್ಲಾ ಫೇಸ್ ಪ್ರತ್ಯೇಕಿಸಿ, lock off ಮಾಡಿ, dead ಎಂದು ಸಾಬೀತುಪಡಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಒಂದು ಸಣ್ಣ ವರ್ಕ್‌ಶಾಪ್‌ನ ಮಾಸಿಕ ಬಿಲ್ ಮತ್ತು ಕರೆಂಟ್ ಲೆಕ್ಕ ಹಾಕಿ.",
+   "steps": [
+    "ವರ್ಕ್‌ಶಾಪ್‌ನಲ್ಲಿ 2 kW ಸಿಂಗಲ್ ಫೇಸ್ ಹೀಟರ್ ದಿನಕ್ಕೆ 4 ಗಂಟೆ, 30 ದಿನ ನಡೆಯುತ್ತದೆ. ಯೂನಿಟ್ ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "ಯೂನಿಟ್‌ಗೆ Rs 8 ದರದಲ್ಲಿ ಖರ್ಚು ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "230 V ನಲ್ಲಿ ಹೀಟರ್ ಕರೆಂಟ್ ಕಂಡುಹಿಡಿಯಿರಿ (pf 1).",
+    "0.8 pf ಇರುವ 3 kW ಸಿಂಗಲ್ ಫೇಸ್ ಮೋಟರ್ ಸೇರಿಸಲಾಗಿದೆ. 230 V ನಲ್ಲಿ ಅದರ ಕರೆಂಟ್ ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "ಯಾವ ಲೋಡ್‌ಗೆ ದಪ್ಪ ಕೇಬಲ್ ಬೇಕು, ಏಕೆ ಎಂದು ಹೇಳಿ."
+   ],
+   "check": "ಯೂನಿಟ್ = 2 x 4 x 30 = 240 kWh, ಖರ್ಚು Rs 1,920. ಹೀಟರ್ ಕರೆಂಟ್ ಸುಮಾರು 8.7 A. ಮೋಟರ್ ಕರೆಂಟ್ = 3000 / (230 x 0.8), ಸುಮಾರು 16.3 A, ಹೆಚ್ಚು ಕರೆಂಟ್ ಇರುವುದರಿಂದ ಮೋಟರ್‌ಗೆ ದಪ್ಪ ಕೇಬಲ್ ಬೇಕು."
+  },
+  "tested": "HireUp ಸುಮಾರು 11 adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಉದಾ. ಭಾರತದ ಮೇನ್ ಫ್ರೀಕ್ವೆನ್ಸಿ, ಸಿಂಗಲ್ ಫೇಸ್ ವೋಲ್ಟೇಜ್, ಕಾರ್ಖಾನೆಯ ಸಾಮಾನ್ಯ power factor ಮತ್ತು ಅದನ್ನು ಸುಧಾರಿಸುವ ವಿಧಾನ. ಅಥವಾ ತೆರೆದ ಕೇಸ್ P10 ಬರಬಹುದು: ಮೂರು ಫೇಸ್ ಪಂಪ್ ಮೋಟರ್‌ನ overload relay ಪ್ರತಿ ಮಧ್ಯಾಹ್ನ ಟ್ರಿಪ್ ಆಗುತ್ತದೆ, ಕಾರಣವನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಹೇಗೆ ಹುಡುಕುತ್ತೀರಿ ಎಂದು ವಿವರಿಸಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು; rubric ತೋರಿಸಲಾಗುತ್ತದೆ."
+ },
+ "sources": [
+  {"title": "Khan Academy: AC analysis", "url": "https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-ac-analysis"},
+  {"title": "Lessons in Electric Circuits Vol II: Power factor", "url": "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_II_-_Alternating_Current_(Kuphaldt)/11%3A_Power_Factor"},
+  {"title": "NPTEL: Fundamentals of Electrical Engineering (IIT Kharagpur)", "url": "https://nptel.ac.in/courses/108105112"}
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "skill_id": "S35",
+ "skill": "Microcontrollers and embedded C",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Uploads and edits a ready made Arduino sketch to blink an LED or read a button by following an example.",
+  "working": "Writes embedded C that reads sensors through the ADC, uses timers and interrupts, and drives outputs, with some bugs to fix.",
+  "strong": "Designs firmware for a new board, explains choices like volatile, debouncing and sampling, and debugs noisy or timing faults on their own."
+ },
+ "next": ["S37", "S38"],
+ "en": {
+  "what": "A microcontroller is a small computer on one chip, with a CPU, flash memory for the program, RAM, and pins for inputs and outputs. Embedded C is the C language written to control that hardware directly: setting pins, reading sensors and responding to events in real time.",
+  "why": "Microcontrollers run washing machines, two wheeler dashboards, smart meters, medical devices and factory sensors. Firms like Bosch, Tata Elxsi, L&T Technology Services, Ather and many IoT startups hire embedded engineers and firmware testers who can write and debug this code.",
+  "concepts": [
+   {"name": "Memory types", "text": "The program is stored in flash, which keeps it after power off. Variables live in RAM, which is lost at power off. Some chips also have EEPROM for small saved settings."},
+   {"name": "GPIO", "text": "General purpose input output pins are set as input or output. Writing 1 or 0 to an output pin turns an LED or relay on or off."},
+   {"name": "ADC", "text": "The analog to digital converter turns a sensor voltage into a number. A 10 bit ADC with a 5 V reference gives 0 to 1023, so each step is about 4.9 mV."},
+   {"name": "Interrupts and ISR", "text": "An interrupt makes the CPU pause the main loop and run an interrupt service routine (ISR) when an event happens, like a pin change or a timer tick. Keep ISRs short."},
+   {"name": "volatile", "text": "A variable changed inside an ISR and read in main() must be declared volatile, so the compiler reads its real value each time instead of a cached copy."},
+   {"name": "Timers and delays", "text": "Hardware timers count clock ticks to measure time or make PWM. Long blocking delays freeze the program, so use timers or millis() for timing."}
+  ],
+  "example": {
+   "title": "Worked example: a smooth temperature reading",
+   "steps": [
+    "An LM35 sensor gives 10 mV per degree Celsius and is wired to analog pin A0.",
+    "Read the ADC 16 times in a loop and add the readings, then divide by 16 to average out noise.",
+    "Convert the average to volts: volts = reading x 5.0 / 1023.",
+    "Convert volts to degrees: temperature = volts x 100.",
+    "Print the value once a second using millis() instead of a long delay."
+   ],
+   "code": "long sum = 0;\nfor (int i = 0; i < 16; i++) { sum += analogRead(A0); }\nfloat volts = (sum / 16.0) * 5.0 / 1023.0;\nfloat tempC = volts * 100.0;  // LM35: 10 mV per degree"
+  },
+  "mistakes": [
+   "Forgetting volatile on a flag set in an ISR, so the main loop never sees the change. Fix: declare shared variables volatile.",
+   "Putting Serial prints or long delays inside an ISR. Fix: set a flag in the ISR and do the slow work in the main loop.",
+   "Reading a noisy ADC once and trusting it. Fix: average several samples, add a small capacitor near the input and keep sensor ground close to the ADC ground.",
+   "Reading a button without debouncing, so one press counts many times. Fix: ignore changes for about 20 to 50 ms after the first edge.",
+   "Driving a motor or relay straight from a pin. Fix: use a transistor or driver and a flyback diode."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write a button counter with an interrupt on paper or in a free online simulator.",
+   "steps": [
+    "Declare volatile int count = 0;",
+    "Write an ISR that increases count by 1.",
+    "In setup(), set the button pin as INPUT_PULLUP and attach the ISR on the FALLING edge.",
+    "In loop(), print count only when it changes.",
+    "Add a 50 ms debounce check using millis() inside the ISR."
+   ],
+   "check": "Each press adds exactly 1 to the count, the count variable is volatile, the ISR has no delay or print, and the loop prints only on change."
+  },
+  "tested": "HireUp asks about 9 adaptive questions, for example what ISR stands for, where firmware is stored, and why volatile is needed. You may also get the open case task P9: a microcontroller reads a temperature sensor through its ADC and the value jumps by 5 to 10 degrees, and you explain how you would find and fix the cause, followed by follow-up questions. Answer by voice or typing in English, Hindi or Kannada; scoring uses a rubric you can see."
+ },
+ "sources": [
+  {"title": "Arduino reference: attachInterrupt", "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/"},
+  {"title": "Arduino built in examples", "url": "https://docs.arduino.cc/built-in-examples/"},
+  {"title": "NPTEL: Embedded System Design with ARM", "url": "https://nptel.ac.in/courses/106105193"}
+ ]
+}

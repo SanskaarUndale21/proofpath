@@ -1,0 +1,147 @@
+{
+ "skill_id": "S75",
+ "skill": "Patient care and infection control",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can do hand hygiene correctly, use basic PPE and put waste and sharps in the right bins with a guided example.",
+  "working": "Can follow standard precautions, patient identification and biomedical waste rules through a full shift alone, with some slips.",
+  "strong": "Can apply precautions to new situations, coach others, spot risky practice and explain the reason behind each rule."
+ },
+ "next": ["S73"],
+ "en": {
+  "what": "Infection control is the set of everyday practices that stop germs spreading between patients, staff and visitors in a health setting. Patient care basics add safety steps such as checking identity, preventing falls and handling sharps safely. In India these are guided by MoHFW national infection control guidelines and the Bio-Medical Waste Management Rules 2016.",
+  "why": "Hospitals, nursing homes, labs, clinics and home care agencies in India must meet NABH and Kayakalp standards, so every general duty assistant, nursing aide, ward attendant, lab assistant and housekeeping worker is trained and audited on these steps. Infections picked up in hospital cost lives and money. Good practice also protects staff from needle stick injuries.",
+  "concepts": [
+   {"name": "Hand hygiene", "text": "The single most effective way to stop infections spreading in a hospital. Use alcohol hand rub for about 20 to 30 seconds, or soap and water for about 40 to 60 seconds when hands are visibly dirty."},
+   {"name": "WHO 5 moments", "text": "Clean hands before touching a patient, before a clean or aseptic task, after risk of body fluid exposure, after touching a patient, and after touching the patient's surroundings."},
+   {"name": "Standard precautions and PPE", "text": "Treat all blood and body fluids as possibly infectious. Choose gloves, gown, mask or eye protection based on the task, put them on and take them off in the right order, and clean hands after removing them."},
+   {"name": "Sharps safety", "text": "Never recap a used needle. Drop it straight into a puncture proof sharps container at the point of use, and report any needle stick injury at once for follow-up."},
+   {"name": "Biomedical waste colour coding", "text": "Under the 2016 Rules: yellow for anatomical waste and items soiled with blood or body fluids such as dressings and cotton; red for contaminated recyclable plastics such as tubing, gloves and IV sets; white puncture proof containers for sharps; blue for glassware and metal implants."},
+   {"name": "Patient identification", "text": "Before any test, medicine or procedure, confirm identity with at least two identifiers, such as full name and date of birth or hospital ID. Never use the bed number as an identifier."}
+  ],
+  "example": {
+   "title": "Worked example: taking a blood sample in a ward",
+   "steps": [
+    "Check the request and confirm the patient's identity with two identifiers by asking them to say their name and date of birth, and match the wristband.",
+    "Clean hands (moment 1: before touching the patient) and put on gloves.",
+    "Prepare the site and draw the sample using aseptic technique (moment 2).",
+    "Drop the needle directly into the sharps container without recapping. Put blood-soaked cotton in the yellow bag.",
+    "Remove gloves, put them in the red bag, and clean hands (moments 3 and 4).",
+    "Label the tube at the bedside in front of the patient, then clean hands again after touching the bed rail or table (moment 5)."
+   ],
+   "code": "Yellow = soiled dressings, cotton, anatomical | Red = contaminated plastics, gloves, tubing | White = sharps | Blue = glass, metal implants"
+  },
+  "mistakes": [
+   "Wearing gloves instead of hand hygiene. Fix: clean hands before putting on and after taking off gloves.",
+   "Recapping needles. Fix: dispose of them straight into the sharps box at the point of use.",
+   "Putting soiled cotton in the red bag. Fix: items soiled with blood or body fluid go in yellow.",
+   "Checking identity by bed number or by asking 'Are you Mr Rao?'. Fix: ask the patient to state name and date of birth and match two identifiers.",
+   "Labelling tubes away from the bedside. Fix: label in front of the patient right after drawing."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Sort ten waste items and list the 5 moments.",
+   "steps": [
+    "Write: used syringe needle, blood-soaked gauze, used gloves, IV tubing, broken glass ampoule, empty plastic water bottle (not contaminated), placenta, urine catheter, expired tablets, used lancet.",
+    "Put each item into yellow, red, white, blue or general waste.",
+    "Write the WHO 5 moments of hand hygiene from memory.",
+    "Check against the NIOS biomedical waste lesson."
+   ],
+   "check": "Yellow: gauze, placenta, expired tablets. Red: gloves, IV tubing, catheter. White: needle, lancet. Blue: glass ampoule. General: the clean water bottle. All 5 moments listed in order means you are ready."
+  },
+  "tested": "HireUp asks adaptive questions on hand hygiene, sharps disposal, patient identification and biomedical waste colour codes. You may also get the open case task P24 about a high potassium result in a patient who looks well after a hard blood draw, with follow-up questions on safe sample handling. You can type or speak in English, Hindi or Kannada, and your answer is scored with a rubric that is shown to you."
+ },
+ "hi": {
+  "what": "संक्रमण नियंत्रण रोज़ की उन प्रथाओं का समूह है जो स्वास्थ्य केंद्र में मरीज़ों, स्टाफ और आगंतुकों के बीच कीटाणु फैलने से रोकती हैं। मरीज़ देखभाल की बुनियादी बातों में पहचान जांचना, गिरने से बचाना और सुई जैसी नुकीली चीज़ें सुरक्षित संभालना शामिल है। भारत में ये MoHFW के राष्ट्रीय संक्रमण नियंत्रण दिशानिर्देश और Bio-Medical Waste Management Rules 2016 से निर्देशित हैं।",
+  "why": "भारत के अस्पताल, नर्सिंग होम, लैब, क्लिनिक और होम केयर एजेंसियों को NABH और Kayakalp मानक पूरे करने होते हैं, इसलिए हर जनरल ड्यूटी असिस्टेंट, नर्सिंग सहायक, वार्ड अटेंडेंट, लैब सहायक और हाउसकीपिंग कर्मी को इन पर प्रशिक्षित और जांचा जाता है। अस्पताल से लगने वाले संक्रमण जान और पैसे दोनों का नुकसान करते हैं। अच्छी प्रथा स्टाफ को सुई चुभने की चोट से भी बचाती है।",
+  "concepts": [
+   {"name": "हाथों की सफ़ाई", "text": "अस्पताल में संक्रमण रोकने का सबसे असरदार तरीका। अल्कोहल हैंड रब लगभग 20 से 30 सेकंड, या हाथ दिखने में गंदे हों तो साबुन पानी से लगभग 40 से 60 सेकंड।"},
+   {"name": "WHO के 5 क्षण", "text": "मरीज़ को छूने से पहले, साफ़ या एसेप्टिक काम से पहले, शरीर के द्रव के संपर्क के जोखिम के बाद, मरीज़ को छूने के बाद, और मरीज़ के आसपास की चीज़ें छूने के बाद हाथ साफ़ करें।"},
+   {"name": "स्टैंडर्ड प्रिकॉशन और PPE", "text": "सभी खून और शरीर के द्रवों को संभावित संक्रामक मानें। काम के अनुसार दस्ताने, गाउन, मास्क या आंखों की सुरक्षा चुनें, सही क्रम में पहनें और उतारें, और उतारने के बाद हाथ साफ़ करें।"},
+   {"name": "नुकीली चीज़ों की सुरक्षा", "text": "इस्तेमाल की गई सुई पर कभी कैप वापस न लगाएं। उसे वहीं पंक्चर-प्रूफ़ शार्प्स कंटेनर में डालें, और सुई चुभने की चोट तुरंत रिपोर्ट करें।"},
+   {"name": "बायोमेडिकल कचरे के रंग", "text": "2016 नियमों के अनुसार: पीला, शरीर के अंगों और खून या द्रव से सनी चीज़ों जैसे ड्रेसिंग और रुई के लिए; लाल, दूषित रिसाइकिल योग्य प्लास्टिक जैसे ट्यूबिंग, दस्ताने और IV सेट के लिए; सफ़ेद पंक्चर-प्रूफ़ कंटेनर सुई आदि के लिए; नीला, कांच और धातु इम्प्लांट के लिए।"},
+   {"name": "मरीज़ की पहचान", "text": "किसी भी जांच, दवा या प्रक्रिया से पहले कम से कम दो पहचान चिह्नों से पहचान पक्की करें, जैसे पूरा नाम और जन्म तिथि या अस्पताल ID। बेड नंबर को कभी पहचान न मानें।"}
+  ],
+  "example": {
+   "title": "उदाहरण: वार्ड में खून का नमूना लेना",
+   "steps": [
+    "अनुरोध जांचें और मरीज़ से नाम और जन्म तिथि बुलवाकर तथा रिस्टबैंड से मिलाकर दो पहचान चिह्नों से पहचान पक्की करें।",
+    "हाथ साफ़ करें (क्षण 1: मरीज़ को छूने से पहले) और दस्ताने पहनें।",
+    "जगह तैयार करें और एसेप्टिक तरीके से नमूना लें (क्षण 2)।",
+    "सुई पर कैप लगाए बिना सीधे शार्प्स कंटेनर में डालें। खून से सनी रुई पीले बैग में डालें।",
+    "दस्ताने उतारकर लाल बैग में डालें और हाथ साफ़ करें (क्षण 3 और 4)।",
+    "मरीज़ के सामने बेड के पास ही ट्यूब पर लेबल लगाएं, फिर बेड की रेलिंग या मेज़ छूने के बाद दोबारा हाथ साफ़ करें (क्षण 5)।"
+   ],
+   "code": "Yellow = soiled dressings, cotton, anatomical | Red = contaminated plastics, gloves, tubing | White = sharps | Blue = glass, metal implants"
+  },
+  "mistakes": [
+   "हाथ साफ़ करने की जगह सिर्फ़ दस्ताने पहनना। सुधार: दस्ताने पहनने से पहले और उतारने के बाद हाथ साफ़ करें।",
+   "सुई पर दोबारा कैप लगाना। सुधार: उपयोग की जगह पर ही सीधे शार्प्स बॉक्स में डालें।",
+   "सनी हुई रुई लाल बैग में डालना। सुधार: खून या द्रव से सनी चीज़ें पीले बैग में जाती हैं।",
+   "बेड नंबर से या 'क्या आप राव जी हैं?' पूछकर पहचान करना। सुधार: मरीज़ से नाम और जन्म तिथि बुलवाएं और दो पहचान चिह्न मिलाएं।",
+   "बेड से दूर ट्यूब पर लेबल लगाना। सुधार: नमूना लेते ही मरीज़ के सामने लेबल लगाएं।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "दस कचरा वस्तुएं छांटें और 5 क्षण लिखें।",
+   "steps": [
+    "लिखें: इस्तेमाल की गई सिरिंज की सुई, खून से सनी गॉज़, इस्तेमाल किए दस्ताने, IV ट्यूबिंग, टूटी कांच की एम्प्यूल, खाली साफ़ प्लास्टिक पानी की बोतल, प्लेसेंटा, पेशाब कैथेटर, एक्सपायर्ड गोलियां, इस्तेमाल की गई लैंसेट।",
+    "हर वस्तु को पीले, लाल, सफ़ेद, नीले या सामान्य कचरे में रखें।",
+    "याद से WHO के हाथ सफ़ाई के 5 क्षण लिखें।",
+    "NIOS के बायोमेडिकल कचरा पाठ से मिलाएं।"
+   ],
+   "check": "पीला: गॉज़, प्लेसेंटा, एक्सपायर्ड गोलियां। लाल: दस्ताने, IV ट्यूबिंग, कैथेटर। सफ़ेद: सुई, लैंसेट। नीला: कांच की एम्प्यूल। सामान्य: साफ़ पानी की बोतल। सभी 5 क्षण सही क्रम में लिखे हों तो आप तैयार हैं।"
+  },
+  "tested": "HireUp हाथों की सफ़ाई, सुई निपटान, मरीज़ की पहचान और बायोमेडिकल कचरे के रंगों पर अनुकूली प्रश्न पूछता है। आपको खुला केस कार्य P24 भी मिल सकता है: कठिन सैंपलिंग के बाद ठीक दिख रहे मरीज़ का पोटैशियम बहुत अधिक आता है, और सुरक्षित नमूना संभालने पर अनुवर्ती प्रश्न। आप अंग्रेज़ी, हिंदी या कन्नड़ में लिखकर या बोलकर उत्तर दे सकते हैं, और दिखाई गई रूब्रिक से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಸೋಂಕು ನಿಯಂತ್ರಣ ಎಂದರೆ ಆರೋಗ್ಯ ಕೇಂದ್ರದಲ್ಲಿ ರೋಗಿಗಳು, ಸಿಬ್ಬಂದಿ ಮತ್ತು ಸಂದರ್ಶಕರ ನಡುವೆ ರೋಗಾಣು ಹರಡುವುದನ್ನು ತಡೆಯುವ ದಿನನಿತ್ಯದ ಅಭ್ಯಾಸಗಳು. ರೋಗಿ ಆರೈಕೆಯ ಮೂಲಗಳಲ್ಲಿ ಗುರುತು ಪರಿಶೀಲನೆ, ಬೀಳುವುದನ್ನು ತಡೆಯುವುದು ಮತ್ತು ಸೂಜಿಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ನಿರ್ವಹಿಸುವುದು ಸೇರಿವೆ. ಭಾರತದಲ್ಲಿ ಇವು MoHFW ರಾಷ್ಟ್ರೀಯ ಸೋಂಕು ನಿಯಂತ್ರಣ ಮಾರ್ಗಸೂಚಿ ಮತ್ತು Bio-Medical Waste Management Rules 2016 ಪ್ರಕಾರ ನಡೆಯುತ್ತವೆ.",
+  "why": "ಭಾರತದ ಆಸ್ಪತ್ರೆ, ನರ್ಸಿಂಗ್ ಹೋಮ್, ಲ್ಯಾಬ್, ಕ್ಲಿನಿಕ್ ಮತ್ತು ಹೋಮ್ ಕೇರ್ ಏಜೆನ್ಸಿಗಳು NABH ಮತ್ತು Kayakalp ಮಾನದಂಡ ಪೂರೈಸಬೇಕು; ಆದ್ದರಿಂದ ಪ್ರತಿ ಜನರಲ್ ಡ್ಯೂಟಿ ಅಸಿಸ್ಟೆಂಟ್, ನರ್ಸಿಂಗ್ ಸಹಾಯಕ, ವಾರ್ಡ್ ಅಟೆಂಡೆಂಟ್, ಲ್ಯಾಬ್ ಸಹಾಯಕ ಮತ್ತು ಹೌಸ್‌ಕೀಪಿಂಗ್ ಸಿಬ್ಬಂದಿಗೆ ಇವುಗಳ ತರಬೇತಿ ಮತ್ತು ಪರಿಶೀಲನೆ ಇರುತ್ತದೆ. ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ತಗುಲುವ ಸೋಂಕು ಜೀವ ಮತ್ತು ಹಣ ಎರಡನ್ನೂ ಕಳೆಯುತ್ತದೆ. ಉತ್ತಮ ಅಭ್ಯಾಸ ಸಿಬ್ಬಂದಿಯನ್ನು ಸೂಜಿ ಚುಚ್ಚುವ ಗಾಯದಿಂದಲೂ ರಕ್ಷಿಸುತ್ತದೆ.",
+  "concepts": [
+   {"name": "ಕೈ ಸ್ವಚ್ಛತೆ", "text": "ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಸೋಂಕು ತಡೆಯುವ ಅತ್ಯಂತ ಪರಿಣಾಮಕಾರಿ ವಿಧಾನ. ಆಲ್ಕೋಹಾಲ್ ಹ್ಯಾಂಡ್ ರಬ್ ಸುಮಾರು 20 ರಿಂದ 30 ಸೆಕೆಂಡ್, ಅಥವಾ ಕೈ ಕೊಳಕಾಗಿ ಕಂಡರೆ ಸಾಬೂನು ನೀರಿನಿಂದ ಸುಮಾರು 40 ರಿಂದ 60 ಸೆಕೆಂಡ್."},
+   {"name": "WHO ದ 5 ಕ್ಷಣಗಳು", "text": "ರೋಗಿಯನ್ನು ಮುಟ್ಟುವ ಮೊದಲು, ಸ್ವಚ್ಛ ಅಥವಾ ಅಸೆಪ್ಟಿಕ್ ಕೆಲಸದ ಮೊದಲು, ದೇಹದ ದ್ರವ ಸಂಪರ್ಕದ ಅಪಾಯದ ನಂತರ, ರೋಗಿಯನ್ನು ಮುಟ್ಟಿದ ನಂತರ, ರೋಗಿಯ ಸುತ್ತಲಿನ ವಸ್ತುಗಳನ್ನು ಮುಟ್ಟಿದ ನಂತರ ಕೈ ಸ್ವಚ್ಛಗೊಳಿಸಿ."},
+   {"name": "ಸ್ಟ್ಯಾಂಡರ್ಡ್ ಮುನ್ನೆಚ್ಚರಿಕೆ ಮತ್ತು PPE", "text": "ಎಲ್ಲ ರಕ್ತ ಮತ್ತು ದೇಹದ ದ್ರವಗಳನ್ನು ಸೋಂಕಿನ ಸಾಧ್ಯತೆ ಇರುವವು ಎಂದು ಭಾವಿಸಿ. ಕೆಲಸಕ್ಕೆ ತಕ್ಕಂತೆ ಕೈಗವಸು, ಗೌನ್, ಮಾಸ್ಕ್ ಅಥವಾ ಕಣ್ಣಿನ ರಕ್ಷಣೆ ಆರಿಸಿ, ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಧರಿಸಿ ಮತ್ತು ತೆಗೆಯಿರಿ, ತೆಗೆದ ನಂತರ ಕೈ ಸ್ವಚ್ಛಗೊಳಿಸಿ."},
+   {"name": "ಸೂಜಿ ಸುರಕ್ಷತೆ", "text": "ಬಳಸಿದ ಸೂಜಿಗೆ ಮತ್ತೆ ಕ್ಯಾಪ್ ಹಾಕಬೇಡಿ. ಬಳಸಿದ ಸ್ಥಳದಲ್ಲೇ ಪಂಕ್ಚರ್ ಪ್ರೂಫ್ ಶಾರ್ಪ್ಸ್ ಕಂಟೇನರ್‌ಗೆ ಹಾಕಿ, ಸೂಜಿ ಚುಚ್ಚಿದರೆ ತಕ್ಷಣ ವರದಿ ಮಾಡಿ."},
+   {"name": "ಬಯೋಮೆಡಿಕಲ್ ತ್ಯಾಜ್ಯದ ಬಣ್ಣಗಳು", "text": "2016 ನಿಯಮಗಳ ಪ್ರಕಾರ: ಹಳದಿ, ದೇಹದ ಭಾಗಗಳು ಮತ್ತು ರಕ್ತ ಅಥವಾ ದ್ರವದಿಂದ ಕಲುಷಿತವಾದ ಡ್ರೆಸ್ಸಿಂಗ್, ಹತ್ತಿ ಇತ್ಯಾದಿ; ಕೆಂಪು, ಕಲುಷಿತ ಮರುಬಳಕೆ ಪ್ಲಾಸ್ಟಿಕ್ ಉದಾ: ಟ್ಯೂಬಿಂಗ್, ಕೈಗವಸು, IV ಸೆಟ್; ಬಿಳಿ ಪಂಕ್ಚರ್ ಪ್ರೂಫ್ ಕಂಟೇನರ್ ಸೂಜಿಗಳಿಗೆ; ನೀಲಿ, ಗಾಜು ಮತ್ತು ಲೋಹದ ಇಂಪ್ಲಾಂಟ್‌ಗಳಿಗೆ."},
+   {"name": "ರೋಗಿಯ ಗುರುತು", "text": "ಯಾವುದೇ ಪರೀಕ್ಷೆ, ಔಷಧ ಅಥವಾ ಪ್ರಕ್ರಿಯೆಯ ಮೊದಲು ಕನಿಷ್ಠ ಎರಡು ಗುರುತುಗಳಿಂದ ಖಚಿತಪಡಿಸಿ, ಉದಾ: ಪೂರ್ಣ ಹೆಸರು ಮತ್ತು ಜನ್ಮ ದಿನಾಂಕ ಅಥವಾ ಆಸ್ಪತ್ರೆ ID. ಬೆಡ್ ಸಂಖ್ಯೆಯನ್ನು ಗುರುತಾಗಿ ಬಳಸಬೇಡಿ."}
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ವಾರ್ಡ್‌ನಲ್ಲಿ ರಕ್ತದ ಮಾದರಿ ತೆಗೆದುಕೊಳ್ಳುವುದು",
+   "steps": [
+    "ವಿನಂತಿ ಪರಿಶೀಲಿಸಿ, ರೋಗಿಯಿಂದ ಹೆಸರು ಮತ್ತು ಜನ್ಮ ದಿನಾಂಕ ಹೇಳಿಸಿ, ರಿಸ್ಟ್‌ಬ್ಯಾಂಡ್ ಜೊತೆ ಹೊಂದಿಸಿ ಎರಡು ಗುರುತುಗಳಿಂದ ಖಚಿತಪಡಿಸಿ.",
+    "ಕೈ ಸ್ವಚ್ಛಗೊಳಿಸಿ (ಕ್ಷಣ 1: ರೋಗಿಯನ್ನು ಮುಟ್ಟುವ ಮೊದಲು) ಮತ್ತು ಕೈಗವಸು ಧರಿಸಿ.",
+    "ಜಾಗ ಸಿದ್ಧಪಡಿಸಿ ಅಸೆಪ್ಟಿಕ್ ವಿಧಾನದಲ್ಲಿ ಮಾದರಿ ತೆಗೆಯಿರಿ (ಕ್ಷಣ 2).",
+    "ಸೂಜಿಗೆ ಕ್ಯಾಪ್ ಹಾಕದೆ ನೇರವಾಗಿ ಶಾರ್ಪ್ಸ್ ಕಂಟೇನರ್‌ಗೆ ಹಾಕಿ. ರಕ್ತದಿಂದ ಒದ್ದೆಯಾದ ಹತ್ತಿ ಹಳದಿ ಚೀಲಕ್ಕೆ.",
+    "ಕೈಗವಸು ತೆಗೆದು ಕೆಂಪು ಚೀಲಕ್ಕೆ ಹಾಕಿ, ಕೈ ಸ್ವಚ್ಛಗೊಳಿಸಿ (ಕ್ಷಣ 3 ಮತ್ತು 4).",
+    "ರೋಗಿಯ ಎದುರೇ ಬೆಡ್ ಬಳಿ ಟ್ಯೂಬ್‌ಗೆ ಲೇಬಲ್ ಹಾಕಿ, ಬೆಡ್ ರೇಲಿಂಗ್ ಅಥವಾ ಮೇಜು ಮುಟ್ಟಿದ ನಂತರ ಮತ್ತೆ ಕೈ ಸ್ವಚ್ಛಗೊಳಿಸಿ (ಕ್ಷಣ 5)."
+   ],
+   "code": "Yellow = soiled dressings, cotton, anatomical | Red = contaminated plastics, gloves, tubing | White = sharps | Blue = glass, metal implants"
+  },
+  "mistakes": [
+   "ಕೈ ಸ್ವಚ್ಛತೆಯ ಬದಲು ಕೈಗವಸು ಮಾತ್ರ ಧರಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಕೈಗವಸು ಧರಿಸುವ ಮೊದಲು ಮತ್ತು ತೆಗೆದ ನಂತರ ಕೈ ಸ್ವಚ್ಛಗೊಳಿಸಿ.",
+   "ಸೂಜಿಗೆ ಮತ್ತೆ ಕ್ಯಾಪ್ ಹಾಕುವುದು. ಸರಿಪಡಿಸಿ: ಬಳಸಿದ ಸ್ಥಳದಲ್ಲೇ ಶಾರ್ಪ್ಸ್ ಬಾಕ್ಸ್‌ಗೆ ಹಾಕಿ.",
+   "ಕಲುಷಿತ ಹತ್ತಿಯನ್ನು ಕೆಂಪು ಚೀಲಕ್ಕೆ ಹಾಕುವುದು. ಸರಿಪಡಿಸಿ: ರಕ್ತ ಅಥವಾ ದ್ರವದಿಂದ ಕಲುಷಿತ ವಸ್ತುಗಳು ಹಳದಿ ಚೀಲಕ್ಕೆ.",
+   "ಬೆಡ್ ಸಂಖ್ಯೆಯಿಂದ ಅಥವಾ 'ನೀವು ರಾವ್ ಅವರೇ?' ಎಂದು ಕೇಳಿ ಗುರುತಿಸುವುದು. ಸರಿಪಡಿಸಿ: ರೋಗಿಯಿಂದ ಹೆಸರು ಮತ್ತು ಜನ್ಮ ದಿನಾಂಕ ಹೇಳಿಸಿ ಎರಡು ಗುರುತು ಹೊಂದಿಸಿ.",
+   "ಬೆಡ್‌ನಿಂದ ದೂರದಲ್ಲಿ ಟ್ಯೂಬ್ ಲೇಬಲ್ ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಮಾದರಿ ತೆಗೆದ ತಕ್ಷಣ ರೋಗಿಯ ಎದುರೇ ಲೇಬಲ್ ಹಾಕಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಹತ್ತು ತ್ಯಾಜ್ಯ ವಸ್ತುಗಳನ್ನು ವಿಂಗಡಿಸಿ ಮತ್ತು 5 ಕ್ಷಣಗಳನ್ನು ಬರೆಯಿರಿ.",
+   "steps": [
+    "ಬರೆಯಿರಿ: ಬಳಸಿದ ಸಿರಿಂಜ್ ಸೂಜಿ, ರಕ್ತದಿಂದ ಒದ್ದೆಯಾದ ಗಾಜ್, ಬಳಸಿದ ಕೈಗವಸು, IV ಟ್ಯೂಬಿಂಗ್, ಒಡೆದ ಗಾಜಿನ ಆಂಪ್ಯೂಲ್, ಖಾಲಿ ಸ್ವಚ್ಛ ಪ್ಲಾಸ್ಟಿಕ್ ನೀರಿನ ಬಾಟಲ್, ಪ್ಲಾಸೆಂಟಾ, ಮೂತ್ರ ಕ್ಯಾಥೆಟರ್, ಅವಧಿ ಮೀರಿದ ಮಾತ್ರೆಗಳು, ಬಳಸಿದ ಲ್ಯಾನ್ಸೆಟ್.",
+    "ಪ್ರತಿ ವಸ್ತುವನ್ನು ಹಳದಿ, ಕೆಂಪು, ಬಿಳಿ, ನೀಲಿ ಅಥವಾ ಸಾಮಾನ್ಯ ತ್ಯಾಜ್ಯಕ್ಕೆ ಹಾಕಿ.",
+    "ನೆನಪಿನಿಂದ WHO ದ ಕೈ ಸ್ವಚ್ಛತೆಯ 5 ಕ್ಷಣ ಬರೆಯಿರಿ.",
+    "NIOS ಬಯೋಮೆಡಿಕಲ್ ತ್ಯಾಜ್ಯ ಪಾಠದೊಂದಿಗೆ ಹೋಲಿಸಿ."
+   ],
+   "check": "ಹಳದಿ: ಗಾಜ್, ಪ್ಲಾಸೆಂಟಾ, ಅವಧಿ ಮೀರಿದ ಮಾತ್ರೆ. ಕೆಂಪು: ಕೈಗವಸು, IV ಟ್ಯೂಬಿಂಗ್, ಕ್ಯಾಥೆಟರ್. ಬಿಳಿ: ಸೂಜಿ, ಲ್ಯಾನ್ಸೆಟ್. ನೀಲಿ: ಗಾಜಿನ ಆಂಪ್ಯೂಲ್. ಸಾಮಾನ್ಯ: ಸ್ವಚ್ಛ ನೀರಿನ ಬಾಟಲ್. ಎಲ್ಲ 5 ಕ್ಷಣಗಳು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿದ್ದರೆ ನೀವು ಸಿದ್ಧ."
+  },
+  "tested": "HireUp ಕೈ ಸ್ವಚ್ಛತೆ, ಸೂಜಿ ವಿಲೇವಾರಿ, ರೋಗಿ ಗುರುತು ಮತ್ತು ಬಯೋಮೆಡಿಕಲ್ ತ್ಯಾಜ್ಯ ಬಣ್ಣಗಳ ಮೇಲೆ ಹೊಂದಾಣಿಕೆಯ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತದೆ. ತೆರೆದ ಕೇಸ್ ಕಾರ್ಯ P24 ಕೂಡ ಬರಬಹುದು: ಕಷ್ಟದ ರಕ್ತ ಸಂಗ್ರಹದ ನಂತರ ಚೆನ್ನಾಗಿ ಕಾಣುವ ರೋಗಿಯ ಪೊಟ್ಯಾಸಿಯಂ ಅತಿ ಹೆಚ್ಚು, ಸುರಕ್ಷಿತ ಮಾದರಿ ನಿರ್ವಹಣೆಯ ಅನುಸರಣಾ ಪ್ರಶ್ನೆಗಳೊಂದಿಗೆ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಬರೆದು ಅಥವಾ ಮಾತನಾಡಿ ಉತ್ತರಿಸಬಹುದು; ತೋರಿಸಿದ ರೂಬ್ರಿಕ್ ಪ್ರಕಾರ ಅಂಕ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {"title": "WHO Guidelines on Hand Hygiene in Health Care", "url": "https://www.who.int/publications/i/item/9789241597906"},
+  {"title": "National Guidelines for Infection Prevention and Control in Healthcare Facilities (MoHFW 2020)", "url": "https://cdn.who.int/media/docs/default-source/searo/india/antimicrobial-resistance/ipcguidelines-web-sep2020.pdf"},
+  {"title": "NIOS DMLT Microbiology lesson 5: biomedical waste management", "url": "https://nios.ac.in/media/documents/dmlt/Microbiology/Lesson-05.pdf"}
+ ]
+}

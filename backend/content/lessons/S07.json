@@ -1,0 +1,88 @@
+{
+ "skill_id": "S07",
+ "skill": "Debugging",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Reads an error message, finds the line it points to and fixes simple typos by following hints.",
+  "working": "Reproduces a bug, uses prints or a debugger to narrow it down and fixes it alone.",
+  "strong": "Forms and tests hypotheses, writes a test that catches the bug and explains the root cause to the team."
+ },
+ "next": [
+  "S09",
+  "S23"
+ ],
+ "en": {
+  "what": "Debugging is the skill of finding why a program does the wrong thing and fixing the real cause. It is a calm, step by step search: reproduce the problem, narrow it down, fix it and check the fix.",
+  "why": "Developers spend a large share of their time fixing bugs, and support and QA engineers hunt them too. Interviewers in India often show broken code and ask what is wrong, because it shows how you think under pressure.",
+  "concepts": [
+   {
+    "name": "Reproduce first",
+    "text": "Find the exact steps and input that cause the bug every time. A bug you cannot repeat is a bug you cannot prove is fixed."
+   },
+   {
+    "name": "Read the traceback",
+    "text": "The last line names the error type and message. The lines above show the path of calls, so start from the bottom and find your own file."
+   },
+   {
+    "name": "Narrow it down",
+    "text": "Print values or use breakpoints to see where the data first goes wrong. Cut the problem in half until one line is left."
+   },
+   {
+    "name": "Hypothesis and test",
+    "text": "Guess a cause, then predict what you will see if the guess is right. Check it, and change only one thing at a time."
+   },
+   {
+    "name": "Root cause, not symptom",
+    "text": "Wrapping everything in try and except hides the bug. Fix why the bad value appeared in the first place."
+   },
+   {
+    "name": "Guard the fix",
+    "text": "Add a small test or a check for the case that failed so the same bug cannot quietly return."
+   }
+  ],
+  "example": {
+   "title": "Worked example: average of an empty list crashes",
+   "steps": [
+    "Run the code and read the error: ZeroDivisionError on the line with sum(marks) / len(marks).",
+    "Reproduce: it only fails when the list of marks is empty, for example a new student.",
+    "Root cause: dividing by len(marks) which is 0.",
+    "Fix: decide what an empty list should return, then handle it before dividing.",
+    "Test both a normal list and an empty list."
+   ],
+   "code": "def average(marks):\n    if not marks:\n        return 0  # or None, agreed with the team\n    return sum(marks) / len(marks)\n\nprint(average([70, 80]))  # 75.0\nprint(average([]))        # 0"
+  },
+  "mistakes": [
+   "Changing many lines at once and not knowing which change helped. Fix: change one thing, run again.",
+   "Ignoring the error message. Fix: read the last line of the traceback slowly and search for the exact error type.",
+   "Hiding errors with a bare except. Fix: catch the specific error and handle it on purpose.",
+   "Assuming the bug is in someone else's code. Fix: check your own inputs and assumptions first.",
+   "Not testing the fix with the original failing input. Fix: re-run the exact reproduction steps."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Find and fix three planted bugs in a short script.",
+   "steps": [
+    "Write: prices = {'tea': 10}; print(prices['coffee']); total = '5' + 3; items = []; print(items[0])",
+    "Run it, read the first error and fix only that line.",
+    "Run again and repeat for the next error.",
+    "For each fix, write one line saying the root cause."
+   ],
+   "check": "The script runs without errors, and your notes name KeyError, TypeError and IndexError with a correct cause for each."
+  },
+  "tested": "HireUp asks adaptive debugging questions and may give you open task P6, where code crashes and you explain why and how to make it safe, or task P3, where you describe a project you built, your part and what went wrong. Follow-up questions probe your reasoning. You can speak or type in English, Hindi or Kannada and the rubric is shown."
+ },
+ "sources": [
+  {
+   "title": "MIT Missing Semester: Debugging and Profiling",
+   "url": "https://missing.csail.mit.edu/2020/debugging-profiling/"
+  },
+  {
+   "title": "How to debug small programs",
+   "url": "https://ericlippert.com/2014/03/05/how-to-debug-small-programs/"
+  },
+  {
+   "title": "Python tutorial: Errors and Exceptions",
+   "url": "https://docs.python.org/3/tutorial/errors.html"
+  }
+ ]
+}

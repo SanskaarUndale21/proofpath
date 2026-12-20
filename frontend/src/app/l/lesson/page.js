@@ -1,25 +1,28 @@
 'use client'
 // Lesson: one real free resource for one skill (open link), what you can do after, then mark done and prove it.
+// A roadmap step 'notes:<skill>' is the HireUp notes: it opens the Read page. Every resource has a report-broken-link button.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { Icon, LevelDots, Sheet, SkelCard, useUI } from '@/components/ui'
 import { fmtTime } from '@/components/path/road'
+import { ReportLink } from '@/components/learn/ResourceCard'
 import '@/components/path/path.css'
 
 const CAN_DO = { 1: 'follow a guided example with help', 2: 'finish a normal task alone, with a few slips',
   3: 'handle new variations, explain your choices and fix your own mistakes', 4: 'design, teach others and handle hard cases' }
 
 export default function Lesson() {
-  const t = useT(), q = useSearchParams()
+  const t = useT(), q = useSearchParams(), router = useRouter()
   const { user } = useAuth()
   const { toast } = useUI()
   const sid = q.get('skill'), ref = q.get('ref') || 'practice'
   const [s, setS] = useState(null), [secs, setSecs] = useState(0), [offer, setOffer] = useState(false), [busy, setBusy] = useState(false), [done, setDone] = useState(false)
-  useEffect(() => { api.skill(user.learner_id, sid).then(setS) }, [sid])
+  const notes = ref.startsWith('notes:')
+  useEffect(() => { if (notes) router.replace(`/l/read?skill=${sid}`); else api.skill(user.learner_id, sid).then(setS) }, [sid, notes])
   useEffect(() => { const h = setInterval(() => setSecs(x => x + 1), 1000); return () => clearInterval(h) }, [])
   if (!s) return <SkelCard />
   const l = s.lessons.find(x => x.ref === ref) || { ref: 'practice', title: t('lesson.practiceTitle', { skill: s.skill }), minutes: 15, language: '', data_use: 'low', type: 'practice' }
@@ -59,6 +62,7 @@ export default function Lesson() {
           <button className="btn ghost" disabled={busy || isDone} onClick={finish}><Icon n="tick" size={18} /> {isDone ? t('done') : t('markDone')}</button>
           <Link className="btn ghost" href={`/l/challenge?skill=${sid}`}><Icon n="bolt" size={18} /> {t('lesson.proveNow')}</Link>
         </div>
+        {l.url && <div className="lr-foot"><Link className="note" href={`/l/read?skill=${sid}`}>{t('lrn.readNotes')}</Link><ReportLink rid={l.ref} /></div>}
       </section>
 
       <div className="card">

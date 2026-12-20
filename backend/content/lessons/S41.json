@@ -1,0 +1,148 @@
+{
+ "skill_id": "S41",
+ "skill": "Electrical safety",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Follows basic rules: never works live, uses PPE, knows how to switch off and call for help in a shock emergency.",
+  "working": "Carries out lockout tagout and proves a circuit dead before work, picks the right extinguisher and reports unsafe equipment.",
+  "strong": "Plans safe isolation for new jobs, leads permit to work, investigates shocks and near misses and explains which rule or regulation applies."
+ },
+ "next": ["S42"],
+ "en": {
+  "what": "Electrical safety is the set of habits, devices and rules that stop electricity from causing shock, burns, fire or explosion. Its core is simple: treat every conductor as live until you have isolated it, locked it off and proved it dead with a tested instrument.",
+  "why": "Every electrician, technician, maintenance engineer and site supervisor must work safely; one mistake can kill. In India the Central Electricity Authority safety regulations and the Factories Act place clear duties on employers and workers, and companies such as DISCOMs, EPC contractors, factories and builders check safety knowledge before letting anyone near a panel.",
+  "concepts": [
+   {"name": "How shock harms", "text": "Current through the body, not voltage alone, causes harm. A few tens of milliamps across the chest can stop the heart, and wet skin lowers body resistance so the same voltage drives more current."},
+   {"name": "Safe isolation", "text": "Switch off, isolate with the correct isolator, lock it, tag it with your name, then test with an approved voltage tester that you check on a known live source before and after the test."},
+   {"name": "Lockout tagout (LOTO)", "text": "LOTO stops anyone from switching the supply back on while you work. Each worker puts on their own lock and keeps the key; tags say who is working and why."},
+   {"name": "Earthing and RCDs", "text": "Earthing gives fault current an easy path so the fuse or breaker trips. A residual current device (RCD, RCCB, ELCB) trips fast when current leaks to earth, protecting people from shock."},
+   {"name": "PPE and tools", "text": "Use insulated tools, rubber gloves and mats of the right voltage class, safety shoes and face protection where arc flash is possible. Inspect PPE before each use."},
+   {"name": "Emergency response", "text": "If someone is stuck to a live conductor, do not touch them. Switch off the supply first, or push them free with a dry non conducting object, then call 112 and start CPR if trained. Use CO2 or dry powder on electrical fires, never water."}
+  ],
+  "example": {
+   "title": "Worked example: a worker feels a mild shock from a drilling machine",
+   "steps": [
+    "Stop work at once and tell everyone not to touch the machine.",
+    "Switch off and unplug or isolate the machine, then lock and tag it as faulty so nobody uses it.",
+    "Check the worker: even a mild shock can cause burns or heart rhythm problems, so send them for medical checking and record the incident.",
+    "With the machine isolated, a competent person checks the plug, cable, earth wire continuity from plug to metal body, and insulation resistance with an insulation tester.",
+    "Check that the socket circuit has a working earth and RCD by pressing its test button; repair the fault, test again and only then return the machine to use."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Trusting a switch position or a lamp being off as proof of dead. Fix: always prove dead with a tested voltage detector at the point of work.",
+   "Grabbing a person who is being shocked. Fix: cut the supply first or use a dry wooden or plastic object.",
+   "Using water or a foam extinguisher on a live panel. Fix: use CO2 or dry powder, and isolate the supply if it is safe.",
+   "Sharing one padlock for a team. Fix: every worker puts on a personal lock, using a multi lock hasp.",
+   "Ignoring a mild shock or tingling as minor. Fix: it signals a broken earth or insulation fault; tag out the equipment and report it."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write a lockout tagout plan for changing a light fitting in a workshop.",
+   "steps": [
+    "List who must be told before work starts.",
+    "Name the energy source and the isolating device you will use.",
+    "Write the lock and tag steps, including what the tag will say.",
+    "Write how you will prove dead, including checking the tester before and after.",
+    "Write how you will remove locks and restore power safely at the end."
+   ],
+   "check": "Your plan should include: inform affected people, isolate at the correct MCB or isolator, personal lock and named tag, prove dead with a tester checked on a known live source before and after, then remove tools, warn people, remove your own lock and restore power."
+  },
+  "tested": "HireUp asks about 8 adaptive questions, such as your first action when a co-worker is stuck to a live wire, which extinguisher suits a live panel fire, why LOTO is used and what you must do after locking before touching. You may instead get open case task P10 (a pump motor tripping on overload) or P11 (a worker feels a shock from a drill body), with follow-up questions. Answer by voice or typing in English, Hindi or Kannada; scoring uses a rubric you can see."
+ },
+ "hi": {
+  "machine_drafted": true,
+  "what": "विद्युत सुरक्षा वे आदतें, उपकरण और नियम हैं जो बिजली से झटका, जलना, आग या विस्फोट रोकते हैं। इसका मूल सरल है: हर तार को तब तक चालू मानें जब तक आपने उसे अलग न किया हो, ताला न लगाया हो और जांचे हुए उपकरण से dead साबित न किया हो।",
+  "why": "हर इलेक्ट्रीशियन, टेक्नीशियन, मेंटेनेंस इंजीनियर और साइट सुपरवाइज़र को सुरक्षित काम करना होता है; एक गलती जान ले सकती है। भारत में केंद्रीय विद्युत प्राधिकरण (CEA) के सुरक्षा नियम और Factories Act मालिक और कर्मचारी दोनों पर स्पष्ट ज़िम्मेदारी डालते हैं, और DISCOM, EPC ठेकेदार, फैक्ट्रियां और बिल्डर पैनल के पास भेजने से पहले सुरक्षा ज्ञान जांचते हैं।",
+  "concepts": [
+   {"name": "झटका कैसे नुकसान करता है", "text": "नुकसान शरीर से बहने वाले करंट से होता है, केवल वोल्टेज से नहीं। छाती के आर-पार कुछ दस milliamp भी दिल रोक सकते हैं, और गीली त्वचा प्रतिरोध घटाकर करंट बढ़ा देती है।"},
+   {"name": "सुरक्षित isolation", "text": "स्विच बंद करें, सही isolator से अलग करें, ताला लगाएं, अपने नाम का टैग लगाएं, फिर मान्य voltage tester से जांचें, जिसे जांच से पहले और बाद में किसी ज्ञात चालू स्रोत पर परखें।"},
+   {"name": "Lockout tagout (LOTO)", "text": "LOTO किसी को भी आपके काम के दौरान सप्लाई वापस चालू करने से रोकता है। हर कर्मचारी अपना ताला लगाता है और चाबी अपने पास रखता है; टैग बताता है कौन और क्यों काम कर रहा है।"},
+   {"name": "Earthing और RCD", "text": "Earthing फॉल्ट करंट को आसान रास्ता देती है ताकि फ्यूज़ या ब्रेकर ट्रिप हो। RCD (RCCB, ELCB) अर्थ में करंट रिसने पर तुरंत ट्रिप होकर लोगों को झटके से बचाता है।"},
+   {"name": "PPE और औज़ार", "text": "सही वोल्टेज श्रेणी के insulated औज़ार, रबर दस्ताने और मैट, सेफ्टी जूते, और arc flash के खतरे में चेहरे की सुरक्षा पहनें। हर बार उपयोग से पहले PPE जांचें।"},
+   {"name": "आपातकालीन कदम", "text": "अगर कोई चालू तार से चिपका है तो उसे न छुएं। पहले सप्लाई बंद करें या सूखी गैर चालक वस्तु से उसे अलग करें, फिर 112 पर कॉल करें और प्रशिक्षित हों तो CPR दें। बिजली की आग पर CO2 या dry powder लगाएं, पानी कभी नहीं।"}
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: ड्रिलिंग मशीन से कर्मचारी को हल्का झटका",
+   "steps": [
+    "तुरंत काम रोकें और सबको मशीन न छूने को कहें।",
+    "मशीन बंद करके प्लग निकालें या isolate करें, फिर उस पर ताला और 'खराब' टैग लगाएं ताकि कोई उपयोग न करे।",
+    "कर्मचारी की जांच कराएं: हल्का झटका भी जलन या दिल की धड़कन की समस्या कर सकता है, इसलिए डॉक्टर से जांच कराएं और घटना दर्ज करें।",
+    "मशीन अलग होने पर योग्य व्यक्ति प्लग, केबल, प्लग से धातु बॉडी तक earth तार की continuity और insulation tester से insulation जांचे।",
+    "सॉकेट सर्किट में earth और RCD का test बटन दबाकर जांचें; खराबी ठीक करें, फिर से टेस्ट करें और तभी मशीन वापस उपयोग में दें।"
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "स्विच की स्थिति या बल्ब बंद होने को dead का सबूत मानना। सुधार: काम की जगह पर हमेशा जांचे हुए voltage detector से dead साबित करें।",
+   "झटका खा रहे व्यक्ति को पकड़ लेना। सुधार: पहले सप्लाई काटें या सूखी लकड़ी या प्लास्टिक की वस्तु इस्तेमाल करें।",
+   "चालू पैनल पर पानी या फोम extinguisher चलाना। सुधार: CO2 या dry powder लें, और सुरक्षित हो तो सप्लाई अलग करें।",
+   "पूरी टीम का एक ही ताला। सुधार: multi lock hasp से हर कर्मचारी अपना निजी ताला लगाए।",
+   "हल्के झटके या झनझनाहट को मामूली मानना। सुधार: यह टूटी earth या insulation खराबी का संकेत है; उपकरण tag out करें और रिपोर्ट करें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "वर्कशॉप में लाइट फिटिंग बदलने के लिए lockout tagout योजना लिखें।",
+   "steps": [
+    "काम शुरू करने से पहले किसे बताना है, लिखें।",
+    "ऊर्जा स्रोत और जिस isolating उपकरण का उपयोग करेंगे, उसका नाम लिखें।",
+    "ताला और टैग के कदम लिखें, टैग पर क्या लिखा होगा यह भी।",
+    "Dead कैसे साबित करेंगे लिखें, tester को पहले और बाद में जांचना भी।",
+    "अंत में ताले हटाकर सुरक्षित रूप से पावर कैसे वापस देंगे, लिखें।"
+   ],
+   "check": "योजना में होना चाहिए: प्रभावित लोगों को बताना, सही MCB या isolator पर अलग करना, निजी ताला और नाम वाला टैग, ज्ञात चालू स्रोत पर पहले और बाद में जांचे tester से dead साबित करना, फिर औज़ार हटाना, लोगों को चेतावनी देना, अपना ताला हटाना और पावर बहाल करना।"
+  },
+  "tested": "HireUp लगभग 8 adaptive प्रश्न पूछता है, जैसे साथी चालू तार से चिपका हो तो पहला कदम, चालू पैनल की आग पर कौन सा extinguisher, LOTO क्यों, और ताला लगाने के बाद छूने से पहले क्या करें। या आपको खुला केस P10 (overload पर ट्रिप होती पंप मोटर) या P11 (ड्रिल बॉडी से झटका) मिल सकता है, फिर follow-up प्रश्न। अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दें; अंक दिखाई गई rubric से मिलते हैं।"
+ },
+ "kn": {
+  "machine_drafted": true,
+  "what": "ವಿದ್ಯುತ್ ಸುರಕ್ಷತೆ ಎಂದರೆ ವಿದ್ಯುತ್‌ನಿಂದ ಶಾಕ್, ಸುಟ್ಟಗಾಯ, ಬೆಂಕಿ ಅಥವಾ ಸ್ಫೋಟ ತಡೆಯುವ ಅಭ್ಯಾಸಗಳು, ಸಾಧನಗಳು ಮತ್ತು ನಿಯಮಗಳು. ಇದರ ಮೂಲ ಸರಳ: ಪ್ರತ್ಯೇಕಿಸಿ, ಬೀಗ ಹಾಕಿ, ಪರೀಕ್ಷಿತ ಉಪಕರಣದಿಂದ dead ಎಂದು ಸಾಬೀತುಪಡಿಸುವವರೆಗೆ ಪ್ರತಿಯೊಂದು ತಂತಿಯನ್ನೂ live ಎಂದೇ ತಿಳಿಯಿರಿ.",
+  "why": "ಪ್ರತಿ ಎಲೆಕ್ಟ್ರೀಷಿಯನ್, ಟೆಕ್ನೀಷಿಯನ್, ನಿರ್ವಹಣಾ ಇಂಜಿನಿಯರ್ ಮತ್ತು ಸೈಟ್ ಸೂಪರ್‌ವೈಸರ್ ಸುರಕ್ಷಿತವಾಗಿ ಕೆಲಸ ಮಾಡಬೇಕು; ಒಂದು ತಪ್ಪು ಪ್ರಾಣ ತೆಗೆಯಬಹುದು. ಭಾರತದಲ್ಲಿ ಕೇಂದ್ರ ವಿದ್ಯುತ್ ಪ್ರಾಧಿಕಾರದ (CEA) ಸುರಕ್ಷತಾ ನಿಯಮಗಳು ಮತ್ತು Factories Act ಮಾಲೀಕ ಹಾಗೂ ಕಾರ್ಮಿಕರ ಮೇಲೆ ಸ್ಪಷ್ಟ ಜವಾಬ್ದಾರಿ ಹಾಕುತ್ತವೆ; ESCOM ಗಳು, EPC ಗುತ್ತಿಗೆದಾರರು, ಕಾರ್ಖಾನೆಗಳು ಪ್ಯಾನಲ್ ಹತ್ತಿರ ಕಳುಹಿಸುವ ಮೊದಲು ಸುರಕ್ಷತಾ ಜ್ಞಾನ ಪರೀಕ್ಷಿಸುತ್ತವೆ.",
+  "concepts": [
+   {"name": "ಶಾಕ್ ಹೇಗೆ ಹಾನಿ ಮಾಡುತ್ತದೆ", "text": "ದೇಹದ ಮೂಲಕ ಹರಿಯುವ ಕರೆಂಟ್ ಹಾನಿ ಮಾಡುತ್ತದೆ, ವೋಲ್ಟೇಜ್ ಮಾತ್ರವಲ್ಲ. ಎದೆಯ ಅಡ್ಡಲಾಗಿ ಕೆಲವು ಹತ್ತು milliamp ಸಾಕು ಹೃದಯ ನಿಲ್ಲಿಸಲು, ಒದ್ದೆ ಚರ್ಮ ಪ್ರತಿರೋಧ ಕಡಿಮೆ ಮಾಡಿ ಕರೆಂಟ್ ಹೆಚ್ಚಿಸುತ್ತದೆ."},
+   {"name": "ಸುರಕ್ಷಿತ isolation", "text": "ಸ್ವಿಚ್ ಆಫ್ ಮಾಡಿ, ಸರಿಯಾದ isolator ನಿಂದ ಪ್ರತ್ಯೇಕಿಸಿ, ಬೀಗ ಹಾಕಿ, ನಿಮ್ಮ ಹೆಸರಿನ ಟ್ಯಾಗ್ ಹಾಕಿ, ನಂತರ ಮಾನ್ಯ voltage tester ನಿಂದ ಪರೀಕ್ಷಿಸಿ; tester ಅನ್ನು ಮೊದಲು ಮತ್ತು ನಂತರ ಗೊತ್ತಿರುವ live ಮೂಲದಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ."},
+   {"name": "Lockout tagout (LOTO)", "text": "ನೀವು ಕೆಲಸ ಮಾಡುವಾಗ ಯಾರೂ ಸಪ್ಲೈ ಮತ್ತೆ ಆನ್ ಮಾಡದಂತೆ LOTO ತಡೆಯುತ್ತದೆ. ಪ್ರತಿ ಕಾರ್ಮಿಕ ತನ್ನದೇ ಬೀಗ ಹಾಕಿ ಕೀ ಇಟ್ಟುಕೊಳ್ಳುತ್ತಾನೆ; ಟ್ಯಾಗ್ ಯಾರು, ಏಕೆ ಎಂದು ತಿಳಿಸುತ್ತದೆ."},
+   {"name": "Earthing ಮತ್ತು RCD", "text": "Earthing ಫಾಲ್ಟ್ ಕರೆಂಟ್‌ಗೆ ಸುಲಭ ದಾರಿ ಕೊಟ್ಟು ಫ್ಯೂಸ್ ಅಥವಾ ಬ್ರೇಕರ್ ಟ್ರಿಪ್ ಮಾಡಿಸುತ್ತದೆ. RCD (RCCB, ELCB) ಅರ್ಥ್‌ಗೆ ಕರೆಂಟ್ ಸೋರಿದಾಗ ತಕ್ಷಣ ಟ್ರಿಪ್ ಆಗಿ ಜನರನ್ನು ಶಾಕ್‌ನಿಂದ ರಕ್ಷಿಸುತ್ತದೆ."},
+   {"name": "PPE ಮತ್ತು ಉಪಕರಣಗಳು", "text": "ಸರಿಯಾದ ವೋಲ್ಟೇಜ್ ವರ್ಗದ insulated ಉಪಕರಣ, ರಬ್ಬರ್ ಕೈಗವಸು ಮತ್ತು ಮ್ಯಾಟ್, ಸೇಫ್ಟಿ ಶೂ, arc flash ಅಪಾಯವಿದ್ದರೆ ಮುಖ ರಕ್ಷಣೆ ಬಳಸಿ. ಪ್ರತಿ ಬಳಕೆಗೆ ಮೊದಲು PPE ಪರಿಶೀಲಿಸಿ."},
+   {"name": "ತುರ್ತು ಕ್ರಮ", "text": "ಯಾರಾದರೂ live ತಂತಿಗೆ ಅಂಟಿಕೊಂಡಿದ್ದರೆ ಅವರನ್ನು ಮುಟ್ಟಬೇಡಿ. ಮೊದಲು ಸಪ್ಲೈ ಆಫ್ ಮಾಡಿ ಅಥವಾ ಒಣ ವಿದ್ಯುತ್ ವಾಹಕವಲ್ಲದ ವಸ್ತುವಿನಿಂದ ಬಿಡಿಸಿ, 112 ಗೆ ಕರೆ ಮಾಡಿ, ತರಬೇತಿ ಇದ್ದರೆ CPR ಕೊಡಿ. ವಿದ್ಯುತ್ ಬೆಂಕಿಗೆ CO2 ಅಥವಾ dry powder, ನೀರು ಎಂದಿಗೂ ಬೇಡ."}
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: ಡ್ರಿಲ್ಲಿಂಗ್ ಯಂತ್ರದಿಂದ ಕಾರ್ಮಿಕನಿಗೆ ಸಣ್ಣ ಶಾಕ್",
+   "steps": [
+    "ತಕ್ಷಣ ಕೆಲಸ ನಿಲ್ಲಿಸಿ, ಯಂತ್ರ ಮುಟ್ಟಬೇಡಿ ಎಂದು ಎಲ್ಲರಿಗೂ ಹೇಳಿ.",
+    "ಯಂತ್ರ ಆಫ್ ಮಾಡಿ ಪ್ಲಗ್ ತೆಗೆಯಿರಿ ಅಥವಾ isolate ಮಾಡಿ, ಯಾರೂ ಬಳಸದಂತೆ ಬೀಗ ಮತ್ತು 'ದೋಷಪೂರಿತ' ಟ್ಯಾಗ್ ಹಾಕಿ.",
+    "ಕಾರ್ಮಿಕನನ್ನು ಪರೀಕ್ಷಿಸಿ: ಸಣ್ಣ ಶಾಕ್ ಕೂಡ ಸುಟ್ಟಗಾಯ ಅಥವಾ ಹೃದಯ ಬಡಿತ ಸಮಸ್ಯೆ ಮಾಡಬಹುದು, ವೈದ್ಯಕೀಯ ಪರೀಕ್ಷೆಗೆ ಕಳುಹಿಸಿ ಘಟನೆ ದಾಖಲಿಸಿ.",
+    "ಯಂತ್ರ ಪ್ರತ್ಯೇಕವಾಗಿರುವಾಗ ಅರ್ಹ ವ್ಯಕ್ತಿ ಪ್ಲಗ್, ಕೇಬಲ್, ಪ್ಲಗ್‌ನಿಂದ ಲೋಹದ ಬಾಡಿವರೆಗೆ earth ತಂತಿ continuity ಮತ್ತು insulation tester ನಿಂದ insulation ಪರೀಕ್ಷಿಸಬೇಕು.",
+    "ಸಾಕೆಟ್ ಸರ್ಕ್ಯೂಟ್‌ನ earth ಮತ್ತು RCD test ಬಟನ್ ಒತ್ತಿ ಪರೀಕ್ಷಿಸಿ; ದೋಷ ಸರಿಪಡಿಸಿ, ಮತ್ತೆ ಪರೀಕ್ಷಿಸಿ, ನಂತರವೇ ಯಂತ್ರ ಬಳಕೆಗೆ ಕೊಡಿ."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "ಸ್ವಿಚ್ ಸ್ಥಿತಿ ಅಥವಾ ಬಲ್ಬ್ ಆರಿರುವುದನ್ನು dead ಎಂಬ ಪುರಾವೆ ಎಂದು ನಂಬುವುದು. ಸರಿಪಡಿಸಿ: ಕೆಲಸದ ಜಾಗದಲ್ಲಿ ಪರೀಕ್ಷಿತ voltage detector ನಿಂದ ಯಾವಾಗಲೂ dead ಸಾಬೀತುಪಡಿಸಿ.",
+   "ಶಾಕ್ ಹೊಡೆಯುತ್ತಿರುವವರನ್ನು ಹಿಡಿಯುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲು ಸಪ್ಲೈ ಕತ್ತರಿಸಿ ಅಥವಾ ಒಣ ಮರ ಅಥವಾ ಪ್ಲಾಸ್ಟಿಕ್ ವಸ್ತು ಬಳಸಿ.",
+   "Live ಪ್ಯಾನಲ್ ಮೇಲೆ ನೀರು ಅಥವಾ ಫೋಮ್ extinguisher. ಸರಿಪಡಿಸಿ: CO2 ಅಥವಾ dry powder ಬಳಸಿ, ಸುರಕ್ಷಿತವಾಗಿದ್ದರೆ ಸಪ್ಲೈ ಪ್ರತ್ಯೇಕಿಸಿ.",
+   "ಇಡೀ ತಂಡಕ್ಕೆ ಒಂದೇ ಬೀಗ. ಸರಿಪಡಿಸಿ: multi lock hasp ಬಳಸಿ ಪ್ರತಿಯೊಬ್ಬರೂ ತಮ್ಮದೇ ಬೀಗ ಹಾಕಲಿ.",
+   "ಸಣ್ಣ ಶಾಕ್ ಅಥವಾ ಜುಮ್ಮೆನಿಸುವಿಕೆಯನ್ನು ಕಡೆಗಣಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಇದು ಮುರಿದ earth ಅಥವಾ insulation ದೋಷದ ಸೂಚನೆ; ಉಪಕರಣ tag out ಮಾಡಿ ವರದಿ ಮಾಡಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ವರ್ಕ್‌ಶಾಪ್‌ನಲ್ಲಿ ಲೈಟ್ ಫಿಟ್ಟಿಂಗ್ ಬದಲಿಸಲು lockout tagout ಯೋಜನೆ ಬರೆಯಿರಿ.",
+   "steps": [
+    "ಕೆಲಸ ಶುರುವಾಗುವ ಮೊದಲು ಯಾರಿಗೆ ತಿಳಿಸಬೇಕು ಬರೆಯಿರಿ.",
+    "ಶಕ್ತಿ ಮೂಲ ಮತ್ತು ಬಳಸುವ isolating ಸಾಧನದ ಹೆಸರು ಬರೆಯಿರಿ.",
+    "ಬೀಗ ಮತ್ತು ಟ್ಯಾಗ್ ಹಂತಗಳು, ಟ್ಯಾಗ್ ಮೇಲೆ ಏನು ಬರೆಯುತ್ತೀರಿ ಬರೆಯಿರಿ.",
+    "Dead ಹೇಗೆ ಸಾಬೀತುಪಡಿಸುತ್ತೀರಿ, tester ಅನ್ನು ಮೊದಲು ಮತ್ತು ನಂತರ ಪರೀಕ್ಷಿಸುವುದನ್ನು ಸೇರಿಸಿ.",
+    "ಕೊನೆಯಲ್ಲಿ ಬೀಗ ತೆಗೆದು ಸುರಕ್ಷಿತವಾಗಿ ಪವರ್ ಹೇಗೆ ಮರಳಿಸುತ್ತೀರಿ ಬರೆಯಿರಿ."
+   ],
+   "check": "ಯೋಜನೆಯಲ್ಲಿ ಇರಬೇಕು: ಸಂಬಂಧಿತರಿಗೆ ತಿಳಿಸುವುದು, ಸರಿಯಾದ MCB ಅಥವಾ isolator ನಲ್ಲಿ ಪ್ರತ್ಯೇಕಿಸುವುದು, ವೈಯಕ್ತಿಕ ಬೀಗ ಮತ್ತು ಹೆಸರಿನ ಟ್ಯಾಗ್, ಗೊತ್ತಿರುವ live ಮೂಲದಲ್ಲಿ ಮೊದಲು ಮತ್ತು ನಂತರ ಪರೀಕ್ಷಿತ tester ನಿಂದ dead ಸಾಬೀತು, ನಂತರ ಉಪಕರಣ ತೆಗೆದು, ಜನರಿಗೆ ಎಚ್ಚರಿಸಿ, ನಿಮ್ಮ ಬೀಗ ತೆಗೆದು ಪವರ್ ಮರಳಿಸುವುದು."
+  },
+  "tested": "HireUp ಸುಮಾರು 8 adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಉದಾ. ಸಹೋದ್ಯೋಗಿ live ತಂತಿಗೆ ಅಂಟಿದಾಗ ಮೊದಲ ಕ್ರಮ, live ಪ್ಯಾನಲ್ ಬೆಂಕಿಗೆ ಯಾವ extinguisher, LOTO ಏಕೆ, ಬೀಗ ಹಾಕಿದ ನಂತರ ಮುಟ್ಟುವ ಮೊದಲು ಏನು ಮಾಡಬೇಕು. ಅಥವಾ ತೆರೆದ ಕೇಸ್ P10 (overload ನಲ್ಲಿ ಟ್ರಿಪ್ ಆಗುವ ಪಂಪ್ ಮೋಟರ್) ಅಥವಾ P11 (ಡ್ರಿಲ್ ಬಾಡಿಯಿಂದ ಶಾಕ್) ಬರಬಹುದು, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಬರೆದು ಉತ್ತರಿಸಿ; ತೋರಿಸಿದ rubric ನಿಂದ ಅಂಕ."
+ },
+ "sources": [
+  {"title": "OSHA 3120: Control of Hazardous Energy (Lockout/Tagout)", "url": "https://www.osha.gov/sites/default/files/publications/OSHA3120.pdf"},
+  {"title": "HSE INDG231: Electrical safety and you", "url": "https://www.hse.gov.uk/pubns/indg231.pdf"},
+  {"title": "HSE HSG85: Electricity at work, safe working practices", "url": "https://www.hse.gov.uk/pubns/books/hsg85.htm"},
+  {"title": "CEA (Measures relating to Safety and Electric Supply) Regulations, 2023, Gazette text", "url": "https://kseb.in/uploads/Downloadtemsuppy/Central%20Electricity%20Authority%20(Measures%20relating%20to%20Safety%20and%20Electric%20Supply)%20Regulations,%202023-1699594973944568556.pdf"}
+ ]
+}

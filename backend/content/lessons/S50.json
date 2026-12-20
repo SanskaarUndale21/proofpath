@@ -1,0 +1,87 @@
+{
+ "skill_id": "S50",
+ "skill": "Linear algebra basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Reads matrix sizes and adds or multiplies small matrices by following an example.",
+  "working": "Multiplies matrices, finds 2x2 determinants and solves small systems alone, with occasional slips.",
+  "strong": "Uses matrices to model new problems, explains when an inverse exists, and checks own work."
+ },
+ "next": [
+  "S51"
+ ],
+ "en": {
+  "what": "Linear algebra is the maths of vectors (lists of numbers) and matrices (tables of numbers). It gives you one neat way to handle many numbers at once, such as all the marks of a class or all the pixels of a photo. Matrix multiplication, determinants and solving systems of equations are the core tools.",
+  "why": "Data science, machine learning, computer graphics, engineering simulation and economics all run on matrices. Data analysts, ML engineers, game developers and civil or electrical engineers use it, and it is asked in GATE and many technical interviews.",
+  "concepts": [
+   {
+    "name": "Vectors",
+    "text": "A vector is an ordered list like (3, 4). It can mean a point, a direction or a row of data. Its length is sqrt(3^2 + 4^2) = 5."
+   },
+   {
+    "name": "Matrices and size",
+    "text": "A matrix with m rows and n columns is m x n. A 2x3 matrix has 2 rows and 3 columns."
+   },
+   {
+    "name": "Matrix multiplication",
+    "text": "AB works only when columns of A equal rows of B. If A is 2x3 and B is 3x4, AB is 2x4. Each entry is a row of A times a column of B, added up."
+   },
+   {
+    "name": "Identity matrix",
+    "text": "I has 1s on the diagonal and 0s elsewhere. AI = IA = A, just like multiplying a number by 1."
+   },
+   {
+    "name": "Determinant and inverse",
+    "text": "The determinant of [[a, b], [c, d]] is ad - bc. If it is 0 the matrix has no inverse and the system has no single solution."
+   },
+   {
+    "name": "Systems of equations",
+    "text": "Many linear equations can be written as Ax = b and solved together with elimination or with the inverse when it exists."
+   }
+  ],
+  "example": {
+   "title": "Worked example: shop bill with a matrix",
+   "steps": [
+    "A shop sells rice at Rs 50 a kg and dal at Rs 120 a kg. Two customers buy (2 kg rice, 1 kg dal) and (5 kg rice, 2 kg dal).",
+    "Write quantities as a 2x2 matrix Q = [[2, 1], [5, 2]] and prices as a 2x1 vector p = [50, 120].",
+    "Q is 2x2 and p is 2x1, so Qp is 2x1: one bill per customer.",
+    "Row 1: 2x50 + 1x120 = 220. Row 2: 5x50 + 2x120 = 490.",
+    "Bills are Rs 220 and Rs 490. Check one by hand to confirm."
+   ],
+   "code": "Q = [[2,1],[5,2]], p = [50,120]\nQp = [2*50+1*120, 5*50+2*120] = [220, 490]"
+  },
+  "mistakes": [
+   "Multiplying matrices whose sizes do not match. Fix: write the sizes first; inner numbers must be equal.",
+   "Assuming AB = BA. Fix: matrix multiplication order matters, so keep the order given.",
+   "Multiplying entry by entry instead of row times column. Fix: each answer entry is a sum of products along a row and a column.",
+   "Trying to invert a matrix with determinant 0. Fix: compute the determinant first."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Practise matrix sizes and products on paper.",
+   "steps": [
+    "Write the size of A = [[1, 2, 3], [4, 5, 6]].",
+    "If A is 2x3 and B is 3x4, write the size of AB and say if BA exists.",
+    "Multiply [[1, 2], [3, 4]] by [[1, 0], [0, 1]].",
+    "Find the determinant of [[2, 1], [4, 2]] and say if it has an inverse.",
+    "Solve x + y = 10 and x - y = 2 by elimination."
+   ],
+   "check": "Answers: 2x3; AB is 2x4 and BA does not exist (4 is not 2); the same matrix back; determinant 0, so no inverse; x = 6, y = 4."
+  },
+  "tested": "HireUp tests this skill with 8 adaptive questions that change difficulty with your answers, for example the size of AB when A is 2x3 and B is 3x4, or what multiplying by the identity matrix gives. You can answer in English, Hindi or Kannada, and the scoring rubric is shown to you."
+ },
+ "sources": [
+  {
+   "title": "Khan Academy: Linear algebra",
+   "url": "https://www.khanacademy.org/math/linear-algebra"
+  },
+  {
+   "title": "3Blue1Brown: Essence of linear algebra (playlist)",
+   "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"
+  },
+  {
+   "title": "Immersive Linear Algebra (interactive book)",
+   "url": "https://immersivemath.com/ila/index.html"
+  }
+ ]
+}

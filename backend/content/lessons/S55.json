@@ -1,0 +1,212 @@
+{
+ "skill_id": "S55",
+ "skill": "Prompt engineering and LLM apps",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Writes clear prompts with role, task and format and explains hallucination by following an example.",
+  "working": "Builds a simple RAG app with grounded prompts and a small test set, with occasional slips.",
+  "strong": "Designs evaluated, injection-aware LLM apps, explains design trade-offs and fixes failures from test results."
+ },
+ "next": [
+  "S56"
+ ],
+ "en": {
+  "what": "Prompt engineering is writing clear instructions, context and examples so a large language model (LLM) gives useful, reliable answers. LLM apps wrap the model in code: they fetch the right documents, build the prompt, call the model, check the answer and log results. Retrieval-augmented generation (RAG) is the most common pattern for answering from company documents.",
+  "why": "Companies in banking, insurance, e-commerce, IT services and government services are building support bots, document search and summarisers. Developers, ML engineers and product analysts who can make these apps accurate, safe and testable are in demand.",
+  "concepts": [
+   {
+    "name": "Tokens and context window",
+    "text": "Models read text as tokens, small chunks of words. The context window limits how many tokens of prompt plus answer fit in one call, and cost grows with tokens."
+   },
+   {
+    "name": "Clear instructions and few-shot",
+    "text": "State the role, the task, the format and the limits. Adding 2 or 3 worked examples in the prompt (few-shot prompting) shows the model exactly what you want."
+   },
+   {
+    "name": "Hallucination",
+    "text": "The model can state false or made-up facts confidently. Reduce it by giving the source text, asking it to answer only from that text, and to say 'I don't know' otherwise."
+   },
+   {
+    "name": "RAG",
+    "text": "Split documents into chunks, store their embeddings, find the chunks closest to the question, and put them in the prompt. The answer should cite the chunk it used."
+   },
+   {
+    "name": "Prompt injection and safety",
+    "text": "User text or documents may contain instructions like 'ignore your rules'. Keep system rules separate, never let the model run actions without checks, and filter personal data."
+   },
+   {
+    "name": "Evaluation",
+    "text": "Build a test set of real questions with expected answers, including ones the documents cannot answer. Measure correctness, citation accuracy and refusal rate before launch."
+   }
+  ],
+  "example": {
+   "title": "Worked example: policy PDF chatbot that must not make things up (task P17)",
+   "steps": [
+    "Split the 200-page policy PDF into chunks of about 300 to 500 words, keeping the section title and page number with each chunk.",
+    "For each question, retrieve the top 3 to 5 chunks by embedding similarity.",
+    "Prompt: 'Answer only from the policy extracts below. Quote the section and page. If the answer is not there, say you do not know and give the helpline.'",
+    "Test before launch: write 50 to 100 real customer questions with correct answers, including 10 to 20 that the policy does not cover. Check each answer for correctness, correct citation and proper refusal.",
+    "After launch: log questions and answers, review a sample every week, and add failures to the test set."
+   ],
+   "code": "SYSTEM: You answer questions about the company leave policy.\nUse ONLY the extracts below. Cite section and page.\nIf the extracts do not contain the answer, reply: \"I don't know. Please call the HR helpline.\"\nEXTRACTS: {top_chunks}\nQUESTION: {user_question}"
+  },
+  "mistakes": [
+   "Trusting the model's own knowledge for company facts. Fix: ground answers in retrieved documents and ask for citations.",
+   "Testing with a few easy questions. Fix: build a written test set with unanswerable and tricky questions and score it.",
+   "Writing vague prompts. Fix: state role, task, format, length and what to do when unsure.",
+   "Ignoring prompt injection. Fix: treat user and document text as data, keep rules in the system message and check outputs before any action.",
+   "Chunks that are too big or lose their headings. Fix: use medium chunks and keep the section title and page with each chunk."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write and test a grounded prompt on paper.",
+   "steps": [
+    "Copy a short paragraph from any rule book, for example a bus pass or library rule.",
+    "Write a prompt that tells the model to answer only from that paragraph and to say 'I don't know' otherwise.",
+    "Write 5 test questions: 3 answerable from the paragraph, 2 not answerable.",
+    "Write the correct expected answer for each, including the refusal for the 2.",
+    "If you have access to any free LLM, run the prompt and mark each answer right or wrong."
+   ],
+   "check": "Your prompt names the source, the refusal rule and the output format. Your test set has expected answers for all 5 questions, including 2 refusals. If an answer adds facts not in the paragraph, tighten the prompt and test again."
+  },
+  "tested": "You answer 9 adaptive questions, for example what hallucination means, what a token is, what few-shot prompting is and what RAG means. You may instead take open case P17: how to stop a policy PDF chatbot making up answers and how to test it before launch, then answer follow-up questions. You can speak or type in English, Hindi or Kannada, scored with a rubric shown to you first."
+ },
+ "hi": {
+  "what": "Prompt engineering का मतलब है साफ निर्देश, संदर्भ और उदाहरण लिखना ताकि large language model (LLM) उपयोगी और भरोसेमंद उत्तर दे। LLM app model के चारों ओर code होता है: सही दस्तावेज़ ढूँढना, prompt बनाना, model को call करना, उत्तर जाँचना और नतीजे log करना। कंपनी के दस्तावेज़ों से उत्तर देने का सबसे आम तरीका retrieval-augmented generation (RAG) है।",
+  "why": "बैंकिंग, बीमा, e-commerce, IT services और सरकारी सेवाओं की कंपनियाँ support bot, document search और summariser बना रही हैं। जो developer, ML engineer और product analyst इन apps को सटीक, सुरक्षित और testable बना सकें, उनकी माँग है।",
+  "concepts": [
+   {
+    "name": "Tokens और context window",
+    "text": "Model text को tokens यानी शब्दों के छोटे टुकड़ों में पढ़ता है। Context window तय करता है कि एक call में prompt और उत्तर के कितने tokens आएँगे, और लागत tokens के साथ बढ़ती है।"
+   },
+   {
+    "name": "साफ निर्देश और few-shot",
+    "text": "भूमिका, काम, format और सीमाएँ लिखें। Prompt में 2 या 3 हल किए उदाहरण देना (few-shot prompting) model को ठीक-ठीक दिखाता है कि आप क्या चाहते हैं।"
+   },
+   {
+    "name": "Hallucination",
+    "text": "Model गलत या मनगढ़ंत बातें भी पूरे भरोसे से कह सकता है। इसे घटाने के लिए स्रोत text दें, सिर्फ उसी से उत्तर देने को कहें, वरना 'मुझे नहीं पता' कहने को कहें।"
+   },
+   {
+    "name": "RAG",
+    "text": "दस्तावेज़ों को chunks में बाँटें, उनके embeddings रखें, प्रश्न के सबसे पास वाले chunks ढूँढें और उन्हें prompt में डालें। उत्तर में इस्तेमाल हुए chunk का हवाला होना चाहिए।"
+   },
+   {
+    "name": "Prompt injection और सुरक्षा",
+    "text": "User text या दस्तावेज़ में 'अपने नियम भूल जाओ' जैसे निर्देश हो सकते हैं। System नियम अलग रखें, बिना जाँच के model से कोई action न करवाएँ, और निजी डेटा छाँटें।"
+   },
+   {
+    "name": "Evaluation",
+    "text": "असली प्रश्नों और अपेक्षित उत्तरों का test set बनाएँ, जिसमें ऐसे प्रश्न भी हों जिनका उत्तर दस्तावेज़ में नहीं है। Launch से पहले सटीकता, सही हवाला और मना करने की दर मापें।"
+   }
+  ],
+  "example": {
+   "title": "हल किया उदाहरण: policy PDF chatbot जो बातें न गढ़े (task P17)",
+   "steps": [
+    "200 पेज की policy PDF को लगभग 300 से 500 शब्दों के chunks में बाँटें, हर chunk के साथ section का नाम और page number रखें।",
+    "हर प्रश्न के लिए embedding similarity से सबसे पास के 3 से 5 chunks निकालें।",
+    "Prompt: 'सिर्फ नीचे दिए policy अंशों से उत्तर दें। Section और page बताएँ। उत्तर न मिले तो कहें कि पता नहीं और helpline दें।'",
+    "Launch से पहले test: 50 से 100 असली ग्राहक प्रश्न सही उत्तरों के साथ लिखें, जिनमें 10 से 20 ऐसे हों जो policy में नहीं हैं। हर उत्तर की सटीकता, सही हवाला और सही इनकार जाँचें।",
+    "Launch के बाद: प्रश्न और उत्तर log करें, हर हफ्ते कुछ नमूने देखें, और गलतियों को test set में जोड़ें।"
+   ],
+   "code": "SYSTEM: You answer questions about the company leave policy.\nUse ONLY the extracts below. Cite section and page.\nIf the extracts do not contain the answer, reply: \"I don't know. Please call the HR helpline.\"\nEXTRACTS: {top_chunks}\nQUESTION: {user_question}"
+  },
+  "mistakes": [
+   "कंपनी की बातों के लिए model के अपने ज्ञान पर भरोसा करना। सुधार: उत्तर को निकाले गए दस्तावेज़ों पर आधारित करें और हवाला माँगें।",
+   "कुछ आसान प्रश्नों से test करना। सुधार: बिना उत्तर वाले और कठिन प्रश्नों सहित लिखित test set बनाकर अंक दें।",
+   "अस्पष्ट prompt लिखना। सुधार: भूमिका, काम, format, लंबाई और अनिश्चित होने पर क्या करें, यह लिखें।",
+   "Prompt injection को नज़रअंदाज़ करना। सुधार: user और दस्तावेज़ text को डेटा मानें, नियम system message में रखें और किसी action से पहले output जाँचें।",
+   "बहुत बड़े chunks या heading खो देना। सुधार: मध्यम chunks रखें और हर chunk के साथ section का नाम और page रखें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "कागज़ पर एक grounded prompt लिखें और उसका test बनाएँ।",
+   "steps": [
+    "किसी नियम पुस्तिका का एक छोटा पैराग्राफ लें, जैसे bus pass या library का नियम।",
+    "ऐसा prompt लिखें जो model को सिर्फ उसी पैराग्राफ से उत्तर देने और बाकी पर 'मुझे नहीं पता' कहने को कहे।",
+    "5 test प्रश्न लिखें: 3 जिनका उत्तर पैराग्राफ में है, 2 जिनका नहीं।",
+    "हर प्रश्न का सही अपेक्षित उत्तर लिखें, 2 के लिए इनकार सहित।",
+    "अगर कोई मुफ्त LLM उपलब्ध है तो prompt चलाकर हर उत्तर को सही या गलत चिह्नित करें।"
+   ],
+   "check": "आपके prompt में स्रोत, इनकार का नियम और output format है। Test set में सभी 5 प्रश्नों के अपेक्षित उत्तर हैं, 2 इनकार सहित। अगर कोई उत्तर पैराग्राफ से बाहर की बात जोड़े तो prompt कसें और फिर test करें।"
+  },
+  "tested": "आप 9 adaptive प्रश्नों के उत्तर देते हैं, जैसे hallucination क्या है, token क्या है, few-shot prompting क्या है और RAG का मतलब क्या है। चाहें तो open case P17 लें: policy PDF chatbot को बातें गढ़ने से कैसे रोकें और launch से पहले कैसे test करें, फिर follow-up प्रश्नों के उत्तर दें। आप अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दे सकते हैं, पहले दिखाए गए rubric से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "Prompt engineering ಎಂದರೆ large language model (LLM) ಉಪಯುಕ್ತ ಮತ್ತು ನಂಬಲರ್ಹ ಉತ್ತರ ಕೊಡುವಂತೆ ಸ್ಪಷ್ಟ ಸೂಚನೆ, ಸಂದರ್ಭ ಮತ್ತು ಉದಾಹರಣೆ ಬರೆಯುವುದು. LLM app ಎಂದರೆ model ಸುತ್ತಲಿನ code: ಸರಿಯಾದ ದಾಖಲೆ ಹುಡುಕುವುದು, prompt ಕಟ್ಟುವುದು, model call ಮಾಡುವುದು, ಉತ್ತರ ಪರಿಶೀಲಿಸುವುದು ಮತ್ತು log ಮಾಡುವುದು. ಕಂಪನಿ ದಾಖಲೆಗಳಿಂದ ಉತ್ತರಿಸಲು retrieval-augmented generation (RAG) ಅತ್ಯಂತ ಸಾಮಾನ್ಯ ವಿಧಾನ.",
+  "why": "ಬ್ಯಾಂಕಿಂಗ್, ವಿಮೆ, e-commerce, IT services ಮತ್ತು ಸರ್ಕಾರಿ ಸೇವೆಗಳ ಕಂಪನಿಗಳು support bot, document search ಮತ್ತು summariser ನಿರ್ಮಿಸುತ್ತಿವೆ. ಈ apps ಅನ್ನು ನಿಖರ, ಸುರಕ್ಷಿತ ಮತ್ತು testable ಮಾಡಬಲ್ಲ developer, ML engineer ಮತ್ತು product analyst ಗಳಿಗೆ ಬೇಡಿಕೆ ಇದೆ.",
+  "concepts": [
+   {
+    "name": "Tokens ಮತ್ತು context window",
+    "text": "Model ಪಠ್ಯವನ್ನು tokens ಅಂದರೆ ಪದಗಳ ಸಣ್ಣ ತುಂಡುಗಳಾಗಿ ಓದುತ್ತದೆ. ಒಂದು call ನಲ್ಲಿ prompt ಮತ್ತು ಉತ್ತರದ ಎಷ್ಟು tokens ಹಿಡಿಯುತ್ತವೆ ಎಂದು context window ನಿರ್ಧರಿಸುತ್ತದೆ, ವೆಚ್ಚ tokens ಜೊತೆ ಹೆಚ್ಚುತ್ತದೆ."
+   },
+   {
+    "name": "ಸ್ಪಷ್ಟ ಸೂಚನೆ ಮತ್ತು few-shot",
+    "text": "ಪಾತ್ರ, ಕೆಲಸ, format ಮತ್ತು ಮಿತಿಗಳನ್ನು ಬರೆಯಿರಿ. Prompt ನಲ್ಲಿ 2 ಅಥವಾ 3 ಬಿಡಿಸಿದ ಉದಾಹರಣೆ ಕೊಡುವುದು (few-shot prompting) ನಿಮಗೆ ಏನು ಬೇಕು ಎಂದು model ಗೆ ತೋರಿಸುತ್ತದೆ."
+   },
+   {
+    "name": "Hallucination",
+    "text": "Model ತಪ್ಪು ಅಥವಾ ಕಲ್ಪಿತ ವಿಷಯವನ್ನೂ ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಹೇಳಬಹುದು. ಮೂಲ ಪಠ್ಯ ಕೊಟ್ಟು, ಅದರಿಂದ ಮಾತ್ರ ಉತ್ತರಿಸಲು ಮತ್ತು ಇಲ್ಲದಿದ್ದರೆ 'ಗೊತ್ತಿಲ್ಲ' ಎನ್ನಲು ಹೇಳಿ ಇದನ್ನು ಕಡಿಮೆ ಮಾಡಿ."
+   },
+   {
+    "name": "RAG",
+    "text": "ದಾಖಲೆಗಳನ್ನು chunks ಆಗಿ ವಿಭಜಿಸಿ, ಅವುಗಳ embeddings ಸಂಗ್ರಹಿಸಿ, ಪ್ರಶ್ನೆಗೆ ಹತ್ತಿರದ chunks ಹುಡುಕಿ prompt ಗೆ ಸೇರಿಸಿ. ಉತ್ತರ ಬಳಸಿದ chunk ಅನ್ನು ಉಲ್ಲೇಖಿಸಬೇಕು."
+   },
+   {
+    "name": "Prompt injection ಮತ್ತು ಸುರಕ್ಷತೆ",
+    "text": "User ಪಠ್ಯ ಅಥವಾ ದಾಖಲೆಗಳಲ್ಲಿ 'ನಿಮ್ಮ ನಿಯಮ ಮರೆತುಬಿಡಿ' ಎಂಬಂತಹ ಸೂಚನೆ ಇರಬಹುದು. System ನಿಯಮ ಪ್ರತ್ಯೇಕವಾಗಿಡಿ, ಪರಿಶೀಲನೆ ಇಲ್ಲದೆ model ನಿಂದ action ಮಾಡಿಸಬೇಡಿ, ವೈಯಕ್ತಿಕ ಡೇಟಾ ಫಿಲ್ಟರ್ ಮಾಡಿ."
+   },
+   {
+    "name": "Evaluation",
+    "text": "ನಿಜವಾದ ಪ್ರಶ್ನೆ ಮತ್ತು ನಿರೀಕ್ಷಿತ ಉತ್ತರಗಳ test set ಮಾಡಿ, ದಾಖಲೆಗಳಲ್ಲಿ ಉತ್ತರ ಇಲ್ಲದ ಪ್ರಶ್ನೆಗಳನ್ನೂ ಸೇರಿಸಿ. Launch ಮೊದಲು ನಿಖರತೆ, ಸರಿಯಾದ ಉಲ್ಲೇಖ ಮತ್ತು ನಿರಾಕರಣೆ ದರ ಅಳೆಯಿರಿ."
+   }
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: ವಿಷಯ ಕಲ್ಪಿಸದ policy PDF chatbot (task P17)",
+   "steps": [
+    "200 ಪುಟದ policy PDF ಅನ್ನು ಸುಮಾರು 300 ರಿಂದ 500 ಪದಗಳ chunks ಆಗಿ ವಿಭಜಿಸಿ, ಪ್ರತಿ chunk ಜೊತೆ section ಹೆಸರು ಮತ್ತು page number ಇಡಿ.",
+    "ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ embedding similarity ಯಿಂದ ಹತ್ತಿರದ 3 ರಿಂದ 5 chunks ಪಡೆಯಿರಿ.",
+    "Prompt: 'ಕೆಳಗಿನ policy ಭಾಗಗಳಿಂದ ಮಾತ್ರ ಉತ್ತರಿಸಿ. Section ಮತ್ತು page ತಿಳಿಸಿ. ಉತ್ತರ ಇಲ್ಲದಿದ್ದರೆ ಗೊತ್ತಿಲ್ಲ ಎಂದು ಹೇಳಿ helpline ಕೊಡಿ.'",
+    "Launch ಮೊದಲು test: 50 ರಿಂದ 100 ನಿಜವಾದ ಗ್ರಾಹಕ ಪ್ರಶ್ನೆಗಳನ್ನು ಸರಿಯಾದ ಉತ್ತರದ ಜೊತೆ ಬರೆಯಿರಿ, ಅವುಗಳಲ್ಲಿ 10 ರಿಂದ 20 policy ಯಲ್ಲಿ ಇಲ್ಲದವು. ಪ್ರತಿ ಉತ್ತರದ ನಿಖರತೆ, ಸರಿಯಾದ ಉಲ್ಲೇಖ ಮತ್ತು ಸರಿಯಾದ ನಿರಾಕರಣೆ ಪರಿಶೀಲಿಸಿ.",
+    "Launch ನಂತರ: ಪ್ರಶ್ನೆ ಮತ್ತು ಉತ್ತರಗಳನ್ನು log ಮಾಡಿ, ಪ್ರತಿ ವಾರ ಮಾದರಿ ನೋಡಿ, ತಪ್ಪುಗಳನ್ನು test set ಗೆ ಸೇರಿಸಿ."
+   ],
+   "code": "SYSTEM: You answer questions about the company leave policy.\nUse ONLY the extracts below. Cite section and page.\nIf the extracts do not contain the answer, reply: \"I don't know. Please call the HR helpline.\"\nEXTRACTS: {top_chunks}\nQUESTION: {user_question}"
+  },
+  "mistakes": [
+   "ಕಂಪನಿ ವಿಷಯಗಳಿಗೆ model ನ ಸ್ವಂತ ಜ್ಞಾನ ನಂಬುವುದು. ಸರಿಪಡಿಸಿ: ಪಡೆದ ದಾಖಲೆಗಳ ಆಧಾರದ ಮೇಲೆ ಉತ್ತರಿಸಿ, ಉಲ್ಲೇಖ ಕೇಳಿ.",
+   "ಕೆಲವು ಸುಲಭ ಪ್ರಶ್ನೆಗಳಿಂದ test ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಉತ್ತರ ಇಲ್ಲದ ಮತ್ತು ಕಠಿಣ ಪ್ರಶ್ನೆಗಳ ಸಹಿತ ಬರಹದ test set ಮಾಡಿ ಅಂಕ ಕೊಡಿ.",
+   "ಅಸ್ಪಷ್ಟ prompt ಬರೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಪಾತ್ರ, ಕೆಲಸ, format, ಉದ್ದ ಮತ್ತು ಖಚಿತವಿಲ್ಲದಾಗ ಏನು ಮಾಡಬೇಕು ಎಂದು ಬರೆಯಿರಿ.",
+   "Prompt injection ಕಡೆಗಣಿಸುವುದು. ಸರಿಪಡಿಸಿ: user ಮತ್ತು ದಾಖಲೆ ಪಠ್ಯವನ್ನು ಡೇಟಾ ಎಂದು ನೋಡಿ, ನಿಯಮ system message ನಲ್ಲಿಡಿ, action ಮೊದಲು output ಪರಿಶೀಲಿಸಿ.",
+   "ತುಂಬಾ ದೊಡ್ಡ chunks ಅಥವಾ heading ಕಳೆದುಕೊಳ್ಳುವುದು. ಸರಿಪಡಿಸಿ: ಮಧ್ಯಮ ಗಾತ್ರದ chunks ಬಳಸಿ, ಪ್ರತಿ chunk ಜೊತೆ section ಹೆಸರು ಮತ್ತು page ಇಡಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಕಾಗದದ ಮೇಲೆ grounded prompt ಬರೆದು ಅದರ test ಮಾಡಿ.",
+   "steps": [
+    "ಯಾವುದೇ ನಿಯಮ ಪುಸ್ತಕದ ಸಣ್ಣ ಪ್ಯಾರಾ ತೆಗೆದುಕೊಳ್ಳಿ, ಉದಾ: bus pass ಅಥವಾ library ನಿಯಮ.",
+    "ಆ ಪ್ಯಾರಾದಿಂದ ಮಾತ್ರ ಉತ್ತರಿಸಲು ಮತ್ತು ಇಲ್ಲದಿದ್ದರೆ 'ಗೊತ್ತಿಲ್ಲ' ಎನ್ನಲು model ಗೆ ಹೇಳುವ prompt ಬರೆಯಿರಿ.",
+    "5 test ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ: 3 ಪ್ಯಾರಾದಲ್ಲಿ ಉತ್ತರ ಇರುವವು, 2 ಇಲ್ಲದವು.",
+    "ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ ಸರಿಯಾದ ನಿರೀಕ್ಷಿತ ಉತ್ತರ ಬರೆಯಿರಿ, 2 ಕ್ಕೆ ನಿರಾಕರಣೆ ಸಹಿತ.",
+    "ಯಾವುದಾದರೂ ಉಚಿತ LLM ಸಿಕ್ಕರೆ prompt ಓಡಿಸಿ ಪ್ರತಿ ಉತ್ತರವನ್ನು ಸರಿ ಅಥವಾ ತಪ್ಪು ಎಂದು ಗುರುತಿಸಿ."
+   ],
+   "check": "ನಿಮ್ಮ prompt ನಲ್ಲಿ ಮೂಲ, ನಿರಾಕರಣೆ ನಿಯಮ ಮತ್ತು output format ಇದೆ. Test set ನಲ್ಲಿ ಎಲ್ಲ 5 ಪ್ರಶ್ನೆಗಳ ನಿರೀಕ್ಷಿತ ಉತ್ತರ, 2 ನಿರಾಕರಣೆ ಸಹಿತ ಇದೆ. ಯಾವುದಾದರೂ ಉತ್ತರ ಪ್ಯಾರಾದ ಹೊರಗಿನ ವಿಷಯ ಸೇರಿಸಿದರೆ prompt ಬಿಗಿಗೊಳಿಸಿ ಮತ್ತೆ test ಮಾಡಿ."
+  },
+  "tested": "ನೀವು 9 adaptive ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತೀರಿ, ಉದಾ: hallucination ಎಂದರೇನು, token ಎಂದರೇನು, few-shot prompting ಎಂದರೇನು, RAG ಅರ್ಥವೇನು. ಬೇಕಾದರೆ open case P17 ತೆಗೆದುಕೊಳ್ಳಿ: policy PDF chatbot ವಿಷಯ ಕಲ್ಪಿಸದಂತೆ ಹೇಗೆ ತಡೆಯುವುದು ಮತ್ತು launch ಮೊದಲು ಹೇಗೆ test ಮಾಡುವುದು, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ಮೊದಲೇ ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ ಸಿಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "Prompt Engineering Guide (DAIR.AI)",
+   "url": "https://www.promptingguide.ai/"
+  },
+  {
+   "title": "Hugging Face LLM Course",
+   "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+  },
+  {
+   "title": "OWASP Top 10 for LLM Applications",
+   "url": "https://genai.owasp.org/llm-top-10/"
+  }
+ ]
+}

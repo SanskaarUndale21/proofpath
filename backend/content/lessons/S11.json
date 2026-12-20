@@ -1,0 +1,88 @@
+{
+ "skill_id": "S11",
+ "skill": "Statistics basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Calculates mean, median, mode and range for a small data set by following an example.",
+  "working": "Chooses the right summary, reads spread and percentages, and spots misleading numbers alone.",
+  "strong": "Explains sampling, correlation versus causation and uncertainty, and checks claims with data."
+ },
+ "next": [
+  "S15",
+  "S12"
+ ],
+ "en": {
+  "what": "Statistics is the craft of summarising data and drawing fair conclusions from it. Basic statistics covers averages, spread, percentages, simple probability and how to compare groups without fooling yourself.",
+  "why": "Analysts, business executives, marketers, quality engineers and public health workers in India use statistics to make decisions. Any job that reads reports or dashboards needs you to tell a real change from random noise.",
+  "concepts": [
+   {
+    "name": "Mean, median and mode",
+    "text": "The mean is the total divided by the count. The median is the middle value when sorted, and it is not pulled by a few huge values. The mode is the most common value."
+   },
+   {
+    "name": "Spread",
+    "text": "Range is max minus min. Standard deviation says how far values typically sit from the mean. Two shops can have the same average sales but very different spread."
+   },
+   {
+    "name": "Percent and percentage points",
+    "text": "Going from 10 percent to 12 percent is a rise of 2 percentage points but 20 percent in relative terms. Always say which you mean."
+   },
+   {
+    "name": "Sample and population",
+    "text": "A sample is the part you measured. It must be chosen fairly, or the result will not represent everyone."
+   },
+   {
+    "name": "Correlation is not causation",
+    "text": "Two things moving together does not prove one causes the other. A third factor, like season, may drive both."
+   },
+   {
+    "name": "Probability",
+    "text": "Probability is a number from 0 to 1 for how likely something is. It helps you judge whether a change could just be chance."
+   }
+  ],
+  "example": {
+   "title": "Worked example: is a sales drop real?",
+   "steps": [
+    "Monthly sales were 50, 52, 48, 51 thousand, then 40 thousand last month.",
+    "Mean of the first four months is 50.25 thousand, and they vary by only about 2.",
+    "The drop to 40 is 20 percent below the usual level and far outside normal variation.",
+    "Before blaming anything, check data problems, season, stock outs, price changes and website issues.",
+    "Compare with the same month last year to remove seasonal effects."
+   ],
+   "code": "Mean = (50 + 52 + 48 + 51) / 4 = 50.25\nDrop = (50 - 40) / 50 = 0.20, so 20 percent"
+  },
+  "mistakes": [
+   "Using the mean when a few extreme values distort it, such as salaries. Fix: report the median too.",
+   "Mixing up percent change and percentage points. Fix: write both the old and new values.",
+   "Drawing conclusions from a tiny or biased sample. Fix: state the sample size and how it was chosen.",
+   "Treating correlation as proof of cause. Fix: look for other explanations or a fair comparison group.",
+   "Ignoring normal ups and downs. Fix: compare a change against usual variation before calling it real."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Summarise one week of your phone data use or daily spending.",
+   "steps": [
+    "Write down 7 daily numbers.",
+    "Calculate the mean, median and range.",
+    "Find which day is furthest from the mean.",
+    "Write one sentence on whether that day is unusual and one possible reason."
+   ],
+   "check": "Your median is the 4th value after sorting, the range is max minus min, and your sentence gives a reason, not just the number."
+  },
+  "tested": "HireUp asks adaptive questions on averages, spread, percentages and fair comparisons, and may give you open case task P2: a small online shop's sales dropped 20 percent last month, so what would you check first and why. Follow-up questions test your reasoning. You can speak or type in English, Hindi or Kannada and the rubric is shown."
+ },
+ "sources": [
+  {
+   "title": "OpenIntro Statistics",
+   "url": "https://www.openintro.org/book/os/"
+  },
+  {
+   "title": "Seeing Theory",
+   "url": "https://seeing-theory.brown.edu/"
+  },
+  {
+   "title": "Khan Academy: Statistics and probability",
+   "url": "https://www.khanacademy.org/math/statistics-probability"
+  }
+ ]
+}

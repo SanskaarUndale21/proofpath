@@ -1,0 +1,213 @@
+{
+ "skill_id": "S48",
+ "skill": "Algebra and functions",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Solves one-step and two-step linear equations by following a worked example.",
+  "working": "Sets up and solves linear and simple quadratic equations from word problems, with occasional slips.",
+  "strong": "Models new situations with functions, explains each step, and checks and fixes own answers."
+ },
+ "next": [
+  "S49",
+  "S50"
+ ],
+ "en": {
+  "what": "Algebra uses letters such as x and y to stand for unknown numbers, so you can write a rule once and use it for any value. A function is a rule that turns each input into exactly one output, like price = 50 x quantity. Linear and quadratic equations are the most common types you will solve.",
+  "why": "Almost every job with numbers needs algebra: setting a price, working out a break-even point, building a spreadsheet formula or reading a growth chart. Banks, retail chains, data teams, engineering firms and aptitude tests for government and IT jobs all check it.",
+  "concepts": [
+   {
+    "name": "Variables and expressions",
+    "text": "A variable is a letter that holds a number you do not know yet. An expression like 3x + 5 combines variables and numbers without an equals sign."
+   },
+   {
+    "name": "Solving linear equations",
+    "text": "Do the same operation on both sides until x is alone. For 3x + 5 = 20, subtract 5 to get 3x = 15, then divide by 3 to get x = 5."
+   },
+   {
+    "name": "Functions and graphs",
+    "text": "A function f(x) gives one output for each input. The graph of y = mx + c is a straight line where m is the slope (change per step) and c is where it crosses the y axis."
+   },
+   {
+    "name": "Quadratic equations",
+    "text": "An equation with x squared, like x^2 - 5x + 6 = 0. Solve it by factoring into (x - 2)(x - 3) = 0, or with the formula x = (-b +/- sqrt(b^2 - 4ac)) / 2a."
+   },
+   {
+    "name": "Percentages as multipliers",
+    "text": "A rise of 20% means multiply by 1.2, a fall of 20% means multiply by 0.8. Chained changes multiply, they do not add."
+   },
+   {
+    "name": "Checking your answer",
+    "text": "Put your answer back into the original equation. If both sides match, the answer is right."
+   }
+  ],
+  "example": {
+   "title": "Worked example: break-even for a tea stall",
+   "steps": [
+    "A tea stall pays Rs 600 a day for rent and gas. Each cup costs Rs 4 to make and sells for Rs 10.",
+    "Let x be the number of cups sold. Profit = income minus costs = 10x - (600 + 4x).",
+    "Break-even means profit is zero: 10x - 4x - 600 = 0, so 6x = 600.",
+    "Divide both sides by 6: x = 100 cups.",
+    "Check: 100 cups give Rs 1,000 income and costs of 600 + 400 = Rs 1,000. Profit is zero, so the answer is right."
+   ],
+   "code": "Profit(x) = 10x - (600 + 4x) = 6x - 600\n6x - 600 = 0  ->  x = 100"
+  },
+  "mistakes": [
+   "Doing an operation on only one side of the equation. Fix: whatever you do to the left side, do to the right side too.",
+   "Adding percentage changes, for example +20% then -20% = 0%. Fix: turn each change into a multiplier (1.2 and 0.8) and multiply.",
+   "Losing the minus sign when moving a term across the equals sign. Fix: write each step on a new line and check signs.",
+   "Taking only one root of a quadratic. Fix: a quadratic can have two answers, so write both and check which fits the real situation.",
+   "Never checking the answer. Fix: always substitute the answer back into the original equation."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Solve five equations on paper and test each answer by putting it back in.",
+   "steps": [
+    "Solve 4x - 7 = 21.",
+    "Solve 2(x + 3) = 5x - 9.",
+    "Solve x^2 - 7x + 12 = 0 by factoring.",
+    "A mobile plan costs Rs 199 a month plus Rs 2 per extra GB. Write cost as a function of extra GB g, then find g when the bill is Rs 249.",
+    "Sales are Rs 50,000. They rise 10% then fall 10%. Find the final value."
+   ],
+   "check": "Answers: x = 7; x = 5; x = 3 or 4; cost = 199 + 2g and g = 25; Rs 49,500. If your substituted answers make both sides equal, you got it."
+  },
+  "tested": "You answer 8 adaptive questions that get harder or easier based on your answers. You may instead take open task P15: a shop's sales rise 20% in March and fall 20% in April, and you show with numbers whether April is back to February's level, then answer follow-up questions. You can speak or type in English, Hindi or Kannada, and you are scored with a rubric shown to you before you start."
+ },
+ "hi": {
+  "what": "बीजगणित (Algebra) में x और y जैसे अक्षर अज्ञात संख्याओं के लिए इस्तेमाल होते हैं, ताकि एक नियम हर मान पर लागू हो सके। फलन (function) एक नियम है जो हर इनपुट को ठीक एक आउटपुट देता है, जैसे कीमत = 50 x मात्रा। रैखिक (linear) और द्विघात (quadratic) समीकरण सबसे आम हैं।",
+  "why": "संख्याओं से जुड़े लगभग हर काम में बीजगणित चाहिए: कीमत तय करना, break-even निकालना, spreadsheet formula बनाना या growth chart पढ़ना। बैंक, रिटेल, डेटा टीम, इंजीनियरिंग कंपनियाँ और सरकारी व IT नौकरियों के aptitude test इसे जाँचते हैं।",
+  "concepts": [
+   {
+    "name": "चर और व्यंजक",
+    "text": "चर (variable) एक अक्षर है जो अभी अज्ञात संख्या रखता है। 3x + 5 जैसा व्यंजक बिना बराबर चिह्न के चर और संख्याओं को जोड़ता है।"
+   },
+   {
+    "name": "रैखिक समीकरण हल करना",
+    "text": "दोनों तरफ एक जैसी क्रिया करें जब तक x अकेला न रह जाए। 3x + 5 = 20 में 5 घटाएँ, 3x = 15, फिर 3 से भाग दें, x = 5।"
+   },
+   {
+    "name": "फलन और ग्राफ",
+    "text": "f(x) हर इनपुट के लिए एक आउटपुट देता है। y = mx + c का ग्राफ सीधी रेखा है, m ढलान (slope) है और c वह बिंदु जहाँ रेखा y अक्ष को काटती है।"
+   },
+   {
+    "name": "द्विघात समीकरण",
+    "text": "x के वर्ग वाला समीकरण, जैसे x^2 - 5x + 6 = 0। इसे (x - 2)(x - 3) = 0 में गुणनखंड करके या सूत्र x = (-b +/- sqrt(b^2 - 4ac)) / 2a से हल करें।"
+   },
+   {
+    "name": "प्रतिशत को गुणक की तरह",
+    "text": "20% बढ़त मतलब 1.2 से गुणा, 20% घटत मतलब 0.8 से गुणा। लगातार बदलाव गुणा होते हैं, जुड़ते नहीं।"
+   },
+   {
+    "name": "उत्तर की जाँच",
+    "text": "उत्तर को मूल समीकरण में वापस रखें। दोनों तरफ बराबर हों तो उत्तर सही है।"
+   }
+  ],
+  "example": {
+   "title": "हल किया उदाहरण: चाय की दुकान का break-even",
+   "steps": [
+    "एक चाय की दुकान का रोज़ का किराया और गैस Rs 600 है। एक कप बनाने में Rs 4 लगते हैं और बिकता Rs 10 में है।",
+    "बिके कपों की संख्या x मानें। लाभ = आय घटा लागत = 10x - (600 + 4x)।",
+    "Break-even पर लाभ शून्य है: 10x - 4x - 600 = 0, यानी 6x = 600।",
+    "दोनों तरफ 6 से भाग दें: x = 100 कप।",
+    "जाँच: 100 कप से आय Rs 1,000 और लागत 600 + 400 = Rs 1,000। लाभ शून्य, उत्तर सही।"
+   ],
+   "code": "Profit(x) = 10x - (600 + 4x) = 6x - 600\n6x - 600 = 0  ->  x = 100"
+  },
+  "mistakes": [
+   "समीकरण के सिर्फ एक तरफ क्रिया करना। सुधार: बाएँ तरफ जो करें वही दाएँ तरफ भी करें।",
+   "प्रतिशत बदलावों को जोड़ देना, जैसे +20% फिर -20% = 0%। सुधार: हर बदलाव को गुणक (1.2 और 0.8) बनाकर गुणा करें।",
+   "बराबर चिह्न के पार ले जाते समय ऋण चिह्न भूल जाना। सुधार: हर कदम नई लाइन में लिखें और चिह्न जाँचें।",
+   "द्विघात का केवल एक मूल लेना। सुधार: दोनों उत्तर लिखें और देखें कि असली स्थिति में कौन सा सही बैठता है।",
+   "उत्तर की जाँच न करना। सुधार: उत्तर को हमेशा मूल समीकरण में रखकर देखें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "कागज़ पर पाँच समीकरण हल करें और हर उत्तर को वापस रखकर जाँचें।",
+   "steps": [
+    "4x - 7 = 21 हल करें।",
+    "2(x + 3) = 5x - 9 हल करें।",
+    "x^2 - 7x + 12 = 0 को गुणनखंड से हल करें।",
+    "एक मोबाइल प्लान Rs 199 महीना और हर extra GB पर Rs 2 है। extra GB g के रूप में खर्च का फलन लिखें, फिर बिल Rs 249 हो तो g निकालें।",
+    "बिक्री Rs 50,000 है। यह 10% बढ़ती है फिर 10% घटती है। अंतिम मान निकालें।"
+   ],
+   "check": "उत्तर: x = 7; x = 5; x = 3 या 4; खर्च = 199 + 2g और g = 25; Rs 49,500। वापस रखने पर दोनों तरफ बराबर हों तो आपने सही किया।"
+  },
+  "tested": "आप 8 adaptive प्रश्नों के उत्तर देते हैं जो आपके उत्तरों के अनुसार कठिन या आसान होते हैं। चाहें तो open task P15 लें: दुकान की बिक्री मार्च में 20% बढ़ी और अप्रैल में 20% घटी, संख्याओं से दिखाएँ कि अप्रैल फरवरी के बराबर है या नहीं, फिर follow-up प्रश्नों के उत्तर दें। आप अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दे सकते हैं, और शुरू से पहले दिखाए गए rubric से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಬೀಜಗಣಿತ (Algebra) ದಲ್ಲಿ x ಮತ್ತು y ಮುಂತಾದ ಅಕ್ಷರಗಳು ಗೊತ್ತಿಲ್ಲದ ಸಂಖ್ಯೆಗಳನ್ನು ಸೂಚಿಸುತ್ತವೆ, ಹೀಗಾಗಿ ಒಂದು ನಿಯಮವನ್ನು ಯಾವುದೇ ಮೌಲ್ಯಕ್ಕೆ ಬಳಸಬಹುದು. ಫಲನ (function) ಪ್ರತಿ ಇನ್‌ಪುಟ್‌ಗೆ ಒಂದೇ ಔಟ್‌ಪುಟ್ ಕೊಡುವ ನಿಯಮ, ಉದಾ: ಬೆಲೆ = 50 x ಪ್ರಮಾಣ. ರೇಖೀಯ (linear) ಮತ್ತು ವರ್ಗ (quadratic) ಸಮೀಕರಣಗಳು ಹೆಚ್ಚು ಬಳಕೆಯಲ್ಲಿವೆ.",
+  "why": "ಸಂಖ್ಯೆಗಳ ಜೊತೆ ಕೆಲಸ ಮಾಡುವ ಬಹುತೇಕ ಉದ್ಯೋಗಗಳಿಗೆ ಬೀಜಗಣಿತ ಬೇಕು: ಬೆಲೆ ನಿಗದಿ, break-even ಲೆಕ್ಕ, spreadsheet formula, growth chart ಓದುವುದು. ಬ್ಯಾಂಕ್, ರಿಟೇಲ್, ಡೇಟಾ ತಂಡಗಳು, ಎಂಜಿನಿಯರಿಂಗ್ ಕಂಪನಿಗಳು ಮತ್ತು ಸರ್ಕಾರಿ ಹಾಗೂ IT ಉದ್ಯೋಗಗಳ aptitude test ಇದನ್ನು ಪರೀಕ್ಷಿಸುತ್ತವೆ.",
+  "concepts": [
+   {
+    "name": "ಚರ ಮತ್ತು ಅಭಿವ್ಯಕ್ತಿ",
+    "text": "ಚರ (variable) ಇನ್ನೂ ಗೊತ್ತಿಲ್ಲದ ಸಂಖ್ಯೆಯನ್ನು ಹಿಡಿದಿಡುವ ಅಕ್ಷರ. 3x + 5 ಎಂಬ ಅಭಿವ್ಯಕ್ತಿ ಸಮ ಚಿಹ್ನೆ ಇಲ್ಲದೆ ಚರ ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ."
+   },
+   {
+    "name": "ರೇಖೀಯ ಸಮೀಕರಣ ಬಿಡಿಸುವುದು",
+    "text": "x ಒಂಟಿಯಾಗುವವರೆಗೆ ಎರಡೂ ಬದಿಗೆ ಒಂದೇ ಕ್ರಿಯೆ ಮಾಡಿ. 3x + 5 = 20 ರಲ್ಲಿ 5 ಕಳೆಯಿರಿ, 3x = 15, ನಂತರ 3 ರಿಂದ ಭಾಗಿಸಿ, x = 5."
+   },
+   {
+    "name": "ಫಲನ ಮತ್ತು ಗ್ರಾಫ್",
+    "text": "f(x) ಪ್ರತಿ ಇನ್‌ಪುಟ್‌ಗೆ ಒಂದು ಔಟ್‌ಪುಟ್ ಕೊಡುತ್ತದೆ. y = mx + c ಯ ಗ್ರಾಫ್ ನೇರ ರೇಖೆ, m ಇಳಿಜಾರು (slope), c ರೇಖೆ y ಅಕ್ಷವನ್ನು ಛೇದಿಸುವ ಬಿಂದು."
+   },
+   {
+    "name": "ವರ್ಗ ಸಮೀಕರಣ",
+    "text": "x ನ ವರ್ಗ ಇರುವ ಸಮೀಕರಣ, ಉದಾ: x^2 - 5x + 6 = 0. ಇದನ್ನು (x - 2)(x - 3) = 0 ಎಂದು ಅಪವರ್ತಿಸಿ ಅಥವಾ x = (-b +/- sqrt(b^2 - 4ac)) / 2a ಸೂತ್ರದಿಂದ ಬಿಡಿಸಿ."
+   },
+   {
+    "name": "ಶೇಕಡಾವನ್ನು ಗುಣಕವಾಗಿ",
+    "text": "20% ಏರಿಕೆ ಎಂದರೆ 1.2 ರಿಂದ ಗುಣಿಸುವುದು, 20% ಇಳಿಕೆ ಎಂದರೆ 0.8 ರಿಂದ ಗುಣಿಸುವುದು. ಸತತ ಬದಲಾವಣೆಗಳು ಗುಣಿಸಲ್ಪಡುತ್ತವೆ, ಕೂಡುವುದಿಲ್ಲ."
+   },
+   {
+    "name": "ಉತ್ತರ ಪರಿಶೀಲನೆ",
+    "text": "ಉತ್ತರವನ್ನು ಮೂಲ ಸಮೀಕರಣದಲ್ಲಿ ಹಾಕಿ. ಎರಡೂ ಬದಿ ಸಮವಾದರೆ ಉತ್ತರ ಸರಿ."
+   }
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: ಟೀ ಅಂಗಡಿಯ break-even",
+   "steps": [
+    "ಒಂದು ಟೀ ಅಂಗಡಿಗೆ ದಿನಕ್ಕೆ ಬಾಡಿಗೆ ಮತ್ತು ಗ್ಯಾಸ್ Rs 600. ಒಂದು ಕಪ್ ಮಾಡಲು Rs 4, ಮಾರಾಟ ಬೆಲೆ Rs 10.",
+    "ಮಾರಿದ ಕಪ್‌ಗಳ ಸಂಖ್ಯೆ x ಎನ್ನೋಣ. ಲಾಭ = ಆದಾಯ ಮೈನಸ್ ವೆಚ್ಚ = 10x - (600 + 4x).",
+    "Break-even ನಲ್ಲಿ ಲಾಭ ಶೂನ್ಯ: 10x - 4x - 600 = 0, ಅಂದರೆ 6x = 600.",
+    "ಎರಡೂ ಬದಿಯನ್ನು 6 ರಿಂದ ಭಾಗಿಸಿ: x = 100 ಕಪ್.",
+    "ಪರಿಶೀಲನೆ: 100 ಕಪ್‌ಗೆ ಆದಾಯ Rs 1,000, ವೆಚ್ಚ 600 + 400 = Rs 1,000. ಲಾಭ ಶೂನ್ಯ, ಉತ್ತರ ಸರಿ."
+   ],
+   "code": "Profit(x) = 10x - (600 + 4x) = 6x - 600\n6x - 600 = 0  ->  x = 100"
+  },
+  "mistakes": [
+   "ಸಮೀಕರಣದ ಒಂದೇ ಬದಿಗೆ ಕ್ರಿಯೆ ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಎಡಕ್ಕೆ ಮಾಡಿದ್ದನ್ನು ಬಲಕ್ಕೂ ಮಾಡಿ.",
+   "ಶೇಕಡಾ ಬದಲಾವಣೆಗಳನ್ನು ಕೂಡುವುದು, ಉದಾ: +20% ನಂತರ -20% = 0%. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಬದಲಾವಣೆಯನ್ನು ಗುಣಕವಾಗಿ (1.2 ಮತ್ತು 0.8) ಮಾಡಿ ಗುಣಿಸಿ.",
+   "ಸಮ ಚಿಹ್ನೆಯ ಆಚೆಗೆ ಪದ ಸರಿಸುವಾಗ ಮೈನಸ್ ಚಿಹ್ನೆ ಮರೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಹಂತವನ್ನು ಹೊಸ ಸಾಲಿನಲ್ಲಿ ಬರೆದು ಚಿಹ್ನೆ ನೋಡಿ.",
+   "ವರ್ಗ ಸಮೀಕರಣದ ಒಂದೇ ಮೂಲ ತೆಗೆದುಕೊಳ್ಳುವುದು. ಸರಿಪಡಿಸಿ: ಎರಡೂ ಉತ್ತರ ಬರೆದು ನಿಜ ಸ್ಥಿತಿಗೆ ಯಾವುದು ಹೊಂದುತ್ತದೆ ನೋಡಿ.",
+   "ಉತ್ತರ ಪರಿಶೀಲಿಸದಿರುವುದು. ಸರಿಪಡಿಸಿ: ಯಾವಾಗಲೂ ಉತ್ತರವನ್ನು ಮೂಲ ಸಮೀಕರಣದಲ್ಲಿ ಹಾಕಿ ನೋಡಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಕಾಗದದ ಮೇಲೆ ಐದು ಸಮೀಕರಣ ಬಿಡಿಸಿ, ಪ್ರತಿ ಉತ್ತರವನ್ನು ಹಿಂದೆ ಹಾಕಿ ಪರಿಶೀಲಿಸಿ.",
+   "steps": [
+    "4x - 7 = 21 ಬಿಡಿಸಿ.",
+    "2(x + 3) = 5x - 9 ಬಿಡಿಸಿ.",
+    "x^2 - 7x + 12 = 0 ಅನ್ನು ಅಪವರ್ತನದಿಂದ ಬಿಡಿಸಿ.",
+    "ಮೊಬೈಲ್ ಪ್ಲಾನ್ ತಿಂಗಳಿಗೆ Rs 199 ಮತ್ತು ಪ್ರತಿ extra GB ಗೆ Rs 2. extra GB g ಆಗಿ ವೆಚ್ಚದ ಫಲನ ಬರೆಯಿರಿ, ಬಿಲ್ Rs 249 ಆದಾಗ g ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "ಮಾರಾಟ Rs 50,000. ಅದು 10% ಏರಿ ನಂತರ 10% ಇಳಿಯುತ್ತದೆ. ಅಂತಿಮ ಮೌಲ್ಯ ಕಂಡುಹಿಡಿಯಿರಿ."
+   ],
+   "check": "ಉತ್ತರಗಳು: x = 7; x = 5; x = 3 ಅಥವಾ 4; ವೆಚ್ಚ = 199 + 2g ಮತ್ತು g = 25; Rs 49,500. ಹಿಂದೆ ಹಾಕಿದಾಗ ಎರಡೂ ಬದಿ ಸಮವಾದರೆ ನೀವು ಸರಿ ಮಾಡಿದ್ದೀರಿ."
+  },
+  "tested": "ನಿಮ್ಮ ಉತ್ತರಗಳಿಗೆ ತಕ್ಕಂತೆ ಕಷ್ಟ ಅಥವಾ ಸುಲಭವಾಗುವ 8 adaptive ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತೀರಿ. ಬೇಕಾದರೆ open task P15 ತೆಗೆದುಕೊಳ್ಳಿ: ಅಂಗಡಿಯ ಮಾರಾಟ ಮಾರ್ಚ್‌ನಲ್ಲಿ 20% ಏರಿ ಏಪ್ರಿಲ್‌ನಲ್ಲಿ 20% ಇಳಿಯಿತು, ಏಪ್ರಿಲ್ ಫೆಬ್ರವರಿಯ ಮಟ್ಟಕ್ಕೆ ಬಂತೇ ಎಂದು ಸಂಖ್ಯೆಗಳಿಂದ ತೋರಿಸಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ಮೊದಲೇ ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ ಸಿಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "Khan Academy: Algebra 1",
+   "url": "https://www.khanacademy.org/math/algebra"
+  },
+  {
+   "title": "Paul's Online Notes: Algebra",
+   "url": "https://tutorial.math.lamar.edu/classes/alg/alg.aspx"
+  },
+  {
+   "title": "OpenStax: College Algebra 2e",
+   "url": "https://openstax.org/details/books/college-algebra-2e"
+  }
+ ]
+}

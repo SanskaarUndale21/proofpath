@@ -1,0 +1,147 @@
+{
+ "skill_id": "S34",
+ "skill": "Digital logic",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Writes truth tables for AND, OR, NOT, NAND, NOR and XOR gates by following an example.",
+  "working": "Simplifies Boolean expressions and K-maps and builds small combinational circuits and flip-flop based counters, with some slips.",
+  "strong": "Designs new combinational and sequential circuits from a word problem, explains timing on clock edges and finds faults in a design."
+ },
+ "next": ["S35"],
+ "en": {
+  "what": "Digital logic is the study of circuits that work with only two values, 0 and 1. Logic gates combine these values using Boolean algebra, and flip-flops store them, so together they build adders, counters, memories and full processors.",
+  "why": "Chip design, embedded systems, PLC automation and hardware testing all need it. Companies such as Intel India, Qualcomm, Texas Instruments, Tata Elxsi and many VLSI service firms in Bengaluru and Hyderabad test digital logic in interviews for design, verification and test roles.",
+  "concepts": [
+   {"name": "Logic gates", "text": "AND gives 1 only when all inputs are 1, OR gives 1 when any input is 1, NOT flips the input. XOR gives 1 when the inputs are different."},
+   {"name": "Universal gates", "text": "NAND and NOR are called universal because any logic circuit can be built from only NAND gates, or only NOR gates."},
+   {"name": "Boolean algebra", "text": "Rules like A + A = A, A x 1 = A and De Morgan's laws, NOT(A x B) = NOT A + NOT B, let you shrink an expression to fewer gates."},
+   {"name": "Karnaugh map", "text": "A K-map is a grid of the truth table where you circle groups of 1s in sizes 1, 2, 4 or 8 to read off the simplest expression."},
+   {"name": "Combinational vs sequential", "text": "Combinational circuits (adders, multiplexers) depend only on present inputs. Sequential circuits (counters, registers) also depend on stored past values."},
+   {"name": "Flip-flops and clock", "text": "An edge-triggered D flip-flop copies D to its output Q only at the clock edge, usually the rising edge, and holds it until the next edge."}
+  ],
+  "example": {
+   "title": "Worked example: design a half adder",
+   "steps": [
+    "A half adder adds two bits A and B and gives a Sum and a Carry.",
+    "Write the truth table: 0+0 gives Sum 0 Carry 0, 0+1 and 1+0 give Sum 1 Carry 0, 1+1 gives Sum 0 Carry 1.",
+    "Sum is 1 only when the inputs differ, so Sum = A XOR B.",
+    "Carry is 1 only when both are 1, so Carry = A AND B.",
+    "Build it with one XOR and one AND gate and check all four rows."
+   ],
+   "code": "A B | Sum Carry\n0 0 |  0    0\n0 1 |  1    0\n1 0 |  1    0\n1 1 |  0    1\nSum = A XOR B, Carry = A AND B"
+  },
+  "mistakes": [
+   "Mixing up XOR and OR for the case where both inputs are 1. Fix: OR gives 1, XOR gives 0; write the full truth table.",
+   "Making K-map groups of 3 or 6 cells. Fix: groups must be powers of two and can wrap around the edges.",
+   "Applying De Morgan's law without flipping the operator. Fix: when you break the bar, AND becomes OR and OR becomes AND.",
+   "Thinking a D flip-flop output follows D at all times. Fix: an edge-triggered flip-flop changes only at the active clock edge.",
+   "Leaving unused inputs floating on real chips. Fix: tie them to 0 or 1 as the gate needs."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Build a 3 input majority circuit and prove it with a truth table.",
+   "steps": [
+    "Write the truth table for a 3 input majority function Y that is 1 when at least two of A, B, C are 1.",
+    "Draw a 3 variable K-map and fill in the 1s.",
+    "Circle the three pairs of 1s and write Y as a sum of products.",
+    "Draw the circuit with AND and OR gates.",
+    "Redraw it using only NAND gates."
+   ],
+   "check": "You should get Y = AB + BC + AC, with four rows giving 1 (011, 101, 110, 111). The NAND version uses three 2 input NAND gates feeding one 3 input NAND gate."
+  },
+  "tested": "HireUp tests this skill with about 9 adaptive questions on gates, Boolean rules, K-maps and flip-flops, such as when an XOR gives 1 or which gate is universal. Questions get harder as you answer correctly. You can answer in English, Hindi or Kannada, by voice or typing, and the scoring rubric is shown to you."
+ },
+ "hi": {
+  "machine_drafted": true,
+  "what": "डिजिटल लॉजिक उन सर्किट का अध्ययन है जो केवल दो मान, 0 और 1, से काम करते हैं। लॉजिक गेट Boolean algebra से इन मानों को जोड़ते हैं और flip-flop इन्हें स्टोर करते हैं, और मिलकर adder, counter, memory और पूरा processor बनाते हैं।",
+  "why": "चिप डिज़ाइन, embedded systems, PLC ऑटोमेशन और हार्डवेयर टेस्टिंग में इसकी ज़रूरत है। Intel India, Qualcomm, Texas Instruments, Tata Elxsi और बेंगलुरु व हैदराबाद की कई VLSI कंपनियां डिज़ाइन, वेरिफिकेशन और टेस्ट नौकरियों के इंटरव्यू में डिजिटल लॉजिक जांचती हैं।",
+  "concepts": [
+   {"name": "लॉजिक गेट", "text": "AND तभी 1 देता है जब सभी इनपुट 1 हों, OR तब 1 देता है जब कोई भी इनपुट 1 हो, NOT इनपुट को उलट देता है। XOR तब 1 देता है जब इनपुट अलग हों।"},
+   {"name": "यूनिवर्सल गेट", "text": "NAND और NOR यूनिवर्सल हैं क्योंकि कोई भी लॉजिक सर्किट केवल NAND या केवल NOR से बनाया जा सकता है।"},
+   {"name": "Boolean algebra", "text": "A + A = A, A x 1 = A और De Morgan के नियम, NOT(A x B) = NOT A + NOT B, जैसे नियम expression को कम गेट में छोटा करते हैं।"},
+   {"name": "K-map", "text": "K-map truth table का ग्रिड है जिसमें 1, 2, 4 या 8 के समूह में 1 को घेरकर सबसे सरल expression पढ़ा जाता है।"},
+   {"name": "Combinational और sequential", "text": "Combinational सर्किट (adder, multiplexer) केवल वर्तमान इनपुट पर चलते हैं। Sequential सर्किट (counter, register) पहले स्टोर हुए मान पर भी निर्भर करते हैं।"},
+   {"name": "Flip-flop और clock", "text": "Edge-triggered D flip-flop केवल clock edge पर, आमतौर पर rising edge पर, D को Q में कॉपी करता है और अगली edge तक रखता है।"}
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: half adder बनाना",
+   "steps": [
+    "Half adder दो bit A और B जोड़कर Sum और Carry देता है।",
+    "Truth table लिखें: 0+0 पर Sum 0 Carry 0, 0+1 और 1+0 पर Sum 1 Carry 0, 1+1 पर Sum 0 Carry 1।",
+    "Sum तभी 1 है जब इनपुट अलग हों, इसलिए Sum = A XOR B।",
+    "Carry तभी 1 है जब दोनों 1 हों, इसलिए Carry = A AND B।",
+    "एक XOR और एक AND गेट से बनाएं और चारों पंक्तियां जांचें।"
+   ],
+   "code": "A B | Sum Carry\n0 0 |  0    0\n0 1 |  1    0\n1 0 |  1    0\n1 1 |  0    1\nSum = A XOR B, Carry = A AND B"
+  },
+  "mistakes": [
+   "दोनों इनपुट 1 होने पर XOR और OR में गड़बड़ करना। सुधार: OR 1 देता है, XOR 0 देता है; पूरी truth table लिखें।",
+   "K-map में 3 या 6 खानों के समूह बनाना। सुधार: समूह 2 की घात में होने चाहिए और किनारों से घूम सकते हैं।",
+   "De Morgan लगाते समय operator न बदलना। सुधार: bar तोड़ने पर AND, OR बन जाता है और OR, AND बन जाता है।",
+   "यह सोचना कि D flip-flop का आउटपुट हर समय D के साथ बदलता है। सुधार: यह केवल active clock edge पर बदलता है।",
+   "असली चिप में खाली इनपुट को खुला छोड़ देना। सुधार: उन्हें ज़रूरत के अनुसार 0 या 1 से जोड़ें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Majority circuit बनाएं और truth table से साबित करें।",
+   "steps": [
+    "3 इनपुट majority function Y की truth table लिखें, जो तब 1 है जब A, B, C में से कम से कम दो 1 हों।",
+    "3 variable का K-map बनाकर 1 भरें।",
+    "1 के तीन जोड़े घेरें और Y को sum of products में लिखें।",
+    "AND और OR गेट से सर्किट बनाएं।",
+    "इसे केवल NAND गेट से दोबारा बनाएं।"
+   ],
+   "check": "Y = AB + BC + AC आना चाहिए, और चार पंक्तियों (011, 101, 110, 111) पर 1 आएगा। NAND रूप में तीन 2 इनपुट NAND एक 3 इनपुट NAND को चलाते हैं।"
+  },
+  "tested": "HireUp इस skill को लगभग 9 adaptive प्रश्नों से जांचता है, जैसे XOR कब 1 देता है या कौन सा गेट यूनिवर्सल है। सही उत्तर पर प्रश्न कठिन होते जाते हैं। आप अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दे सकते हैं, और scoring rubric आपको दिखाई जाती है।"
+ },
+ "kn": {
+  "machine_drafted": true,
+  "what": "ಡಿಜಿಟಲ್ ಲಾಜಿಕ್ ಎಂದರೆ 0 ಮತ್ತು 1 ಎಂಬ ಎರಡೇ ಮೌಲ್ಯಗಳಿಂದ ಕೆಲಸ ಮಾಡುವ ಸರ್ಕ್ಯೂಟ್‌ಗಳ ಅಧ್ಯಯನ. ಲಾಜಿಕ್ ಗೇಟ್‌ಗಳು Boolean algebra ಬಳಸಿ ಇವುಗಳನ್ನು ಸಂಯೋಜಿಸುತ್ತವೆ, flip-flop ಗಳು ಸಂಗ್ರಹಿಸುತ್ತವೆ, ಒಟ್ಟಾಗಿ adder, counter, memory ಮತ್ತು processor ನಿರ್ಮಿಸುತ್ತವೆ.",
+  "why": "ಚಿಪ್ ಡಿಸೈನ್, embedded systems, PLC ಆಟೊಮೇಷನ್ ಮತ್ತು ಹಾರ್ಡ್‌ವೇರ್ ಟೆಸ್ಟಿಂಗ್‌ಗೆ ಇದು ಬೇಕು. Intel India, Qualcomm, Texas Instruments, Tata Elxsi ಮತ್ತು ಬೆಂಗಳೂರಿನ ಅನೇಕ VLSI ಸಂಸ್ಥೆಗಳು ಡಿಸೈನ್, ವೆರಿಫಿಕೇಶನ್ ಹಾಗೂ ಟೆಸ್ಟ್ ಹುದ್ದೆಗಳ ಸಂದರ್ಶನದಲ್ಲಿ ಇದನ್ನು ಪರೀಕ್ಷಿಸುತ್ತವೆ.",
+  "concepts": [
+   {"name": "ಲಾಜಿಕ್ ಗೇಟ್‌ಗಳು", "text": "ಎಲ್ಲಾ ಇನ್‌ಪುಟ್ 1 ಆದಾಗ ಮಾತ್ರ AND 1 ಕೊಡುತ್ತದೆ, ಯಾವುದಾದರೂ ಒಂದು 1 ಆದರೆ OR 1 ಕೊಡುತ್ತದೆ, NOT ತಿರುಗಿಸುತ್ತದೆ. ಇನ್‌ಪುಟ್‌ಗಳು ಬೇರೆ ಆದಾಗ XOR 1 ಕೊಡುತ್ತದೆ."},
+   {"name": "ಯೂನಿವರ್ಸಲ್ ಗೇಟ್", "text": "NAND ಮತ್ತು NOR ಯೂನಿವರ್ಸಲ್, ಏಕೆಂದರೆ ಯಾವುದೇ ಸರ್ಕ್ಯೂಟ್ ಅನ್ನು ಕೇವಲ NAND ಅಥವಾ ಕೇವಲ NOR ನಿಂದ ಕಟ್ಟಬಹುದು."},
+   {"name": "Boolean algebra", "text": "A + A = A, A x 1 = A ಮತ್ತು De Morgan ನಿಯಮ NOT(A x B) = NOT A + NOT B ಮುಂತಾದ ನಿಯಮಗಳು expression ಅನ್ನು ಕಡಿಮೆ ಗೇಟ್‌ಗಳಿಗೆ ಇಳಿಸುತ್ತವೆ."},
+   {"name": "K-map", "text": "K-map truth table ನ ಗ್ರಿಡ್. 1, 2, 4 ಅಥವಾ 8 ಗಾತ್ರದ ಗುಂಪುಗಳಲ್ಲಿ 1 ಗಳನ್ನು ಸುತ್ತುವರಿದು ಅತಿ ಸರಳ expression ಓದುತ್ತೇವೆ."},
+   {"name": "Combinational ಮತ್ತು sequential", "text": "Combinational ಸರ್ಕ್ಯೂಟ್ (adder, multiplexer) ಈಗಿನ ಇನ್‌ಪುಟ್ ಮೇಲೆ ಮಾತ್ರ ಅವಲಂಬಿತ. Sequential ಸರ್ಕ್ಯೂಟ್ (counter, register) ಹಿಂದಿನ ಸಂಗ್ರಹಿತ ಮೌಲ್ಯದ ಮೇಲೂ ಅವಲಂಬಿತ."},
+   {"name": "Flip-flop ಮತ್ತು clock", "text": "Edge-triggered D flip-flop clock edge ನಲ್ಲಿ ಮಾತ್ರ, ಸಾಮಾನ್ಯವಾಗಿ rising edge ನಲ್ಲಿ, D ಯನ್ನು Q ಗೆ ನಕಲಿಸಿ ಮುಂದಿನ edge ವರೆಗೆ ಹಿಡಿದಿಡುತ್ತದೆ."}
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: half adder ವಿನ್ಯಾಸ",
+   "steps": [
+    "Half adder ಎರಡು bit A ಮತ್ತು B ಕೂಡಿಸಿ Sum ಮತ್ತು Carry ಕೊಡುತ್ತದೆ.",
+    "Truth table ಬರೆಯಿರಿ: 0+0 ಗೆ Sum 0 Carry 0, 0+1 ಮತ್ತು 1+0 ಗೆ Sum 1 Carry 0, 1+1 ಗೆ Sum 0 Carry 1.",
+    "ಇನ್‌ಪುಟ್ ಬೇರೆ ಆದಾಗ ಮಾತ್ರ Sum 1, ಆದ್ದರಿಂದ Sum = A XOR B.",
+    "ಎರಡೂ 1 ಆದಾಗ ಮಾತ್ರ Carry 1, ಆದ್ದರಿಂದ Carry = A AND B.",
+    "ಒಂದು XOR ಮತ್ತು ಒಂದು AND ಗೇಟ್‌ನಿಂದ ಕಟ್ಟಿ ನಾಲ್ಕೂ ಸಾಲು ಪರಿಶೀಲಿಸಿ."
+   ],
+   "code": "A B | Sum Carry\n0 0 |  0    0\n0 1 |  1    0\n1 0 |  1    0\n1 1 |  0    1\nSum = A XOR B, Carry = A AND B"
+  },
+  "mistakes": [
+   "ಎರಡೂ ಇನ್‌ಪುಟ್ 1 ಆದಾಗ XOR ಮತ್ತು OR ಗೊಂದಲ. ಸರಿಪಡಿಸಿ: OR 1 ಕೊಡುತ್ತದೆ, XOR 0 ಕೊಡುತ್ತದೆ; ಪೂರ್ಣ truth table ಬರೆಯಿರಿ.",
+   "K-map ನಲ್ಲಿ 3 ಅಥವಾ 6 ಕೋಶಗಳ ಗುಂಪು ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಗುಂಪು 2 ರ ಘಾತದಲ್ಲಿರಬೇಕು, ಅಂಚುಗಳನ್ನು ದಾಟಿ ಸುತ್ತಬಹುದು.",
+   "De Morgan ಬಳಸುವಾಗ operator ಬದಲಿಸದಿರುವುದು. ಸರಿಪಡಿಸಿ: bar ಮುರಿದಾಗ AND, OR ಆಗುತ್ತದೆ; OR, AND ಆಗುತ್ತದೆ.",
+   "D flip-flop ಔಟ್‌ಪುಟ್ ಯಾವಾಗಲೂ D ಯನ್ನು ಹಿಂಬಾಲಿಸುತ್ತದೆ ಎಂದು ಭಾವಿಸುವುದು. ಸರಿಪಡಿಸಿ: active clock edge ನಲ್ಲಿ ಮಾತ್ರ ಬದಲಾಗುತ್ತದೆ.",
+   "ನಿಜವಾದ ಚಿಪ್‌ನಲ್ಲಿ ಬಳಸದ ಇನ್‌ಪುಟ್ ತೆರೆದಿಡುವುದು. ಸರಿಪಡಿಸಿ: ಅಗತ್ಯದಂತೆ 0 ಅಥವಾ 1 ಗೆ ಜೋಡಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Majority ಸರ್ಕ್ಯೂಟ್ ಕಟ್ಟಿ truth table ನಿಂದ ಸಾಬೀತುಪಡಿಸಿ.",
+   "steps": [
+    "A, B, C ಯಲ್ಲಿ ಕನಿಷ್ಠ ಎರಡು 1 ಆದಾಗ 1 ಕೊಡುವ 3 ಇನ್‌ಪುಟ್ majority function Y ನ truth table ಬರೆಯಿರಿ.",
+    "3 variable K-map ಬರೆದು 1 ಗಳನ್ನು ತುಂಬಿ.",
+    "1 ಗಳ ಮೂರು ಜೋಡಿಗಳನ್ನು ಸುತ್ತುವರಿದು Y ಅನ್ನು sum of products ಆಗಿ ಬರೆಯಿರಿ.",
+    "AND ಮತ್ತು OR ಗೇಟ್‌ಗಳಿಂದ ಸರ್ಕ್ಯೂಟ್ ಬರೆಯಿರಿ.",
+    "ಕೇವಲ NAND ಗೇಟ್‌ಗಳಿಂದ ಮತ್ತೆ ಬರೆಯಿರಿ."
+   ],
+   "check": "Y = AB + BC + AC ಬರಬೇಕು, ನಾಲ್ಕು ಸಾಲುಗಳಲ್ಲಿ (011, 101, 110, 111) 1. NAND ರೂಪದಲ್ಲಿ ಮೂರು 2 ಇನ್‌ಪುಟ್ NAND ಗಳು ಒಂದು 3 ಇನ್‌ಪುಟ್ NAND ಗೆ ಹೋಗುತ್ತವೆ."
+  },
+  "tested": "HireUp ಈ skill ಅನ್ನು ಸುಮಾರು 9 adaptive ಪ್ರಶ್ನೆಗಳಿಂದ ಪರೀಕ್ಷಿಸುತ್ತದೆ, ಉದಾ. XOR ಯಾವಾಗ 1 ಕೊಡುತ್ತದೆ ಅಥವಾ ಯಾವ ಗೇಟ್ ಯೂನಿವರ್ಸಲ್. ಸರಿಯುತ್ತರಕ್ಕೆ ಪ್ರಶ್ನೆಗಳು ಕಠಿಣವಾಗುತ್ತವೆ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, scoring rubric ತೋರಿಸಲಾಗುತ್ತದೆ."
+ },
+ "sources": [
+  {"title": "NPTEL: Digital Electronic Circuits (IIT Kharagpur)", "url": "https://nptel.ac.in/courses/108105132"},
+  {"title": "CircuitVerse interactive book", "url": "https://learn.circuitverse.org/"},
+  {"title": "Neso Academy: Digital Electronics playlist", "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm"}
+ ]
+}

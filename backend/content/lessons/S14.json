@@ -1,0 +1,88 @@
+{
+ "skill_id": "S14",
+ "skill": "Pandas",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Loads a CSV into a DataFrame and looks at it with head, shape and describe by following an example.",
+  "working": "Filters rows, picks columns, groups and summarises data and handles missing values alone.",
+  "strong": "Merges tables, reshapes data, writes efficient vectorised code and checks results for errors."
+ },
+ "next": [
+  "S12",
+  "S15"
+ ],
+ "en": {
+  "what": "pandas is a Python library for working with tables of data. Its main object, the DataFrame, is like a spreadsheet you control with code, which makes analysis repeatable and able to handle lakhs of rows.",
+  "why": "Data analysts, data scientists and backend developers in India use pandas to clean, combine and summarise data before reporting or machine learning. It appears in most data analyst and data science job descriptions.",
+  "concepts": [
+   {
+    "name": "DataFrame and Series",
+    "text": "A DataFrame is a table with named columns. A single column is a Series. pd.read_csv('file.csv') loads a table."
+   },
+   {
+    "name": "Looking at data",
+    "text": "df.head() shows the first 5 rows, df.shape gives rows and columns, df.info() shows types and blanks, and df.describe() gives quick statistics."
+   },
+   {
+    "name": "Selecting and filtering",
+    "text": "df['city'] picks a column. df[df['amount'] > 1000] keeps only rows where amount is more than 1000."
+   },
+   {
+    "name": "Counting values",
+    "text": "df['city'].value_counts() returns how many rows each city has, sorted from most to least."
+   },
+   {
+    "name": "groupby",
+    "text": "df.groupby('city')['amount'].sum() splits rows by city and adds up the amount for each one."
+   },
+   {
+    "name": "Merge",
+    "text": "pd.merge joins two DataFrames on a shared key, like a SQL JOIN. Check the row count before and after."
+   }
+  ],
+  "example": {
+   "title": "Worked example: top cities by order value",
+   "steps": [
+    "Load orders.csv into a DataFrame.",
+    "Check shape and blanks.",
+    "Keep only orders above Rs 1000.",
+    "Group by city and sum the amount.",
+    "Sort and show the top 3."
+   ],
+   "code": "import pandas as pd\ndf = pd.read_csv('orders.csv')\nprint(df.shape, df.isna().sum().sum())\nbig = df[df['amount'] > 1000]\ntop = big.groupby('city')['amount'].sum().sort_values(ascending=False)\nprint(top.head(3))"
+  },
+  "mistakes": [
+   "Using 'and' or 'or' in filters and getting an error. Fix: use & and | with brackets: df[(df.a > 1) & (df.b < 5)].",
+   "Changing a slice and seeing a SettingWithCopyWarning. Fix: use .loc or .copy() when you create the subset.",
+   "Looping over rows with for. Fix: use column operations, which are much faster.",
+   "Merging on keys with different types, like text and numbers. Fix: convert both to the same type first.",
+   "Forgetting that most methods return a new DataFrame. Fix: assign the result back to a variable."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Build a tiny DataFrame by hand and answer three questions.",
+   "steps": [
+    "Create df = pd.DataFrame({'city': ['Pune','Mysuru','Pune','Delhi'], 'amount': [500, 1500, 2500, 800]}).",
+    "Show rows where amount is more than 1000.",
+    "Count orders per city with value_counts.",
+    "Get the total amount per city with groupby."
+   ],
+   "check": "Filtering gives 2 rows, Pune has 2 orders, and the totals are Pune 3000, Mysuru 1500 and Delhi 800."
+  },
+  "tested": "HireUp asks adaptive questions such as what df.head() shows, what value_counts() returns, how to keep rows where amount is more than 1000 and what groupby with sum gives. Difficulty adjusts as you answer. You can answer in English, Hindi or Kannada with the rubric shown."
+ },
+ "sources": [
+  {
+   "title": "10 minutes to pandas",
+   "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
+  },
+  {
+   "title": "pandas: Getting started tutorials",
+   "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+  },
+  {
+   "title": "Kaggle Learn: Pandas",
+   "url": "https://www.kaggle.com/learn/pandas"
+  }
+ ]
+}

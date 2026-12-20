@@ -1,0 +1,93 @@
+{
+ "skill_id": "S28",
+ "skill": "Backend development",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Runs a starter API that returns JSON by following a tutorial.",
+  "working": "Builds a small REST API with a database, correct status codes and input checks.",
+  "strong": "Designs secure, tested APIs with authentication, safe queries and clear error handling, and explains trade offs."
+ },
+ "next": [
+  "S22",
+  "S09"
+ ],
+ "en": {
+  "what": "Backend development is building the server side of an app: the code that receives requests, applies business rules, talks to the database and sends back data, usually as JSON over HTTP. Users never see it, but every login, payment and search depends on it.",
+  "why": "Indian product companies, fintech, e-commerce and IT service firms hire backend developers in Python, Java, Node.js and Go. These jobs build APIs for mobile apps and websites, and must keep data correct and safe.",
+  "concepts": [
+   {
+    "name": "HTTP methods",
+    "text": "GET reads data, POST creates, PUT or PATCH updates, DELETE removes. In a REST API, creating a new order usually uses POST /orders."
+   },
+   {
+    "name": "Status codes",
+    "text": "200 OK, 201 Created, 400 bad input, 401 not logged in, 403 logged in but not allowed, 404 not found, 500 server error. Correct codes help the app react properly."
+   },
+   {
+    "name": "Routes and handlers",
+    "text": "A route maps a URL and method to a function. The function checks input, does the work and returns a response."
+   },
+   {
+    "name": "Database access",
+    "text": "The backend reads and writes a database such as PostgreSQL or MySQL. Always use parameterised queries so user input cannot change the SQL (SQL injection)."
+   },
+   {
+    "name": "Validation",
+    "text": "Never trust input. Check types, lengths and ranges, and return 400 with a clear message when something is wrong."
+   },
+   {
+    "name": "Authentication",
+    "text": "Authentication checks who the user is (login, tokens). Authorisation checks what they may do. Store passwords only as salted hashes."
+   }
+  ],
+  "example": {
+   "title": "Worked example: a tiny orders API with FastAPI",
+   "steps": [
+    "Install: pip install fastapi uvicorn.",
+    "Define the shape of an order with Pydantic so bad input gets a 422 or 400 automatically.",
+    "POST /orders saves the order using a parameterised query and returns 201 with the new id.",
+    "GET /orders/{id} returns the order or 404 if it does not exist.",
+    "Run uvicorn main:app --reload and open /docs to try both endpoints in the browser."
+   ],
+   "code": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\nimport sqlite3\n\napp = FastAPI()\ndb = sqlite3.connect('shop.db', check_same_thread=False)\ndb.execute('CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY, item TEXT, qty INTEGER)')\n\nclass Order(BaseModel):\n    item: str\n    qty: int\n\n@app.post('/orders', status_code=201)\ndef create(o: Order):\n    cur = db.execute('INSERT INTO orders (item, qty) VALUES (?, ?)', (o.item, o.qty))\n    db.commit()\n    return {'id': cur.lastrowid}\n\n@app.get('/orders/{oid}')\ndef read(oid: int):\n    row = db.execute('SELECT item, qty FROM orders WHERE id = ?', (oid,)).fetchone()\n    if not row:\n        raise HTTPException(404, 'order not found')\n    return {'id': oid, 'item': row[0], 'qty': row[1]}"
+  },
+  "mistakes": [
+   "Building SQL with string joining. Fix: always use parameterised queries with placeholders.",
+   "Returning 200 for every response. Fix: use 201, 400, 401, 403, 404 and 500 correctly.",
+   "Storing passwords in plain text. Fix: store salted hashes using bcrypt or argon2.",
+   "Putting secrets like database passwords in code. Fix: read them from environment variables.",
+   "No input checks. Fix: validate every field and return a clear error message."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "On paper, design the API for a library book lending app.",
+   "steps": [
+    "List the resources: books, members, loans.",
+    "Write the method and URL for: list books, add a book, lend a book, return a book.",
+    "For 'lend a book', write the JSON body you expect.",
+    "Write the status code for success, book not found, member not logged in, and member not allowed (already has 3 books).",
+    "Write one validation rule for each field in your JSON body."
+   ],
+   "check": "You used POST for creating a loan, GET for listing, 404 for a missing book, 401 for not logged in and 403 for not allowed."
+  },
+  "tested": "HireUp tests backend development with adaptive questions such as what status 404 or 403 means, which method creates a new record in a REST API, and why parameterised queries are safer than building SQL strings. The questions adjust to your level, can be answered in English, Hindi or Kannada, and the scoring rubric is shown with your result."
+ },
+ "sources": [
+  {
+   "title": "MDN: Server-side website programming",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+  },
+  {
+   "title": "MDN: HTTP response status codes",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+  },
+  {
+   "title": "OWASP: SQL injection prevention",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+  },
+  {
+   "title": "FastAPI tutorial",
+   "url": "https://fastapi.tiangolo.com/tutorial/"
+  }
+ ]
+}

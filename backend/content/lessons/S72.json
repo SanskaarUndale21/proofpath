@@ -1,0 +1,216 @@
+{
+ "skill_id": "S72",
+ "skill": "Medical terminology",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can split common medical words into prefix, root and suffix and read basic prescription abbreviations with a guided example.",
+  "working": "Can read a discharge summary or lab request alone and explain most terms and abbreviations, with some slips.",
+  "strong": "Can work out unfamiliar terms from their parts, spot risky abbreviations and explain terms simply to patients or coders."
+ },
+ "next": [
+  "S73",
+  "S76"
+ ],
+ "en": {
+  "what": "Medical terminology is the shared language of health care. Most medical words are built from a few Greek and Latin parts: a prefix at the start, a root for the body part, and a suffix at the end. Knowing these parts lets you understand thousands of words, plus the standard abbreviations used on charts and prescriptions.",
+  "why": "Hospitals, diagnostic labs, pharmacies, insurance TPAs and medical coding companies in India all need staff who read clinical notes correctly. Medical coders, billing executives, lab assistants, ward clerks, pharmacy assistants and nursing aides use these terms every shift. One misread word or abbreviation can cause a wrong claim or a patient safety error.",
+  "concepts": [
+   {
+    "name": "Word parts",
+    "text": "Root: the main meaning, often a body part (cardi = heart, gastr = stomach, nephr = kidney). Prefix: changes the meaning at the start. Suffix: adds a condition or procedure at the end. A combining vowel, usually 'o', joins parts (cardi-o-logy)."
+   },
+   {
+    "name": "Common prefixes",
+    "text": "hyper- above normal, hypo- below normal, tachy- fast, brady- slow, dys- painful or abnormal, a- or an- without, peri- around, poly- many."
+   },
+   {
+    "name": "Common suffixes",
+    "text": "-itis inflammation, -ectomy surgical removal, -otomy cutting into, -scopy looking inside, -algia pain, -emia blood condition, -megaly enlargement, -logy study of."
+   },
+   {
+    "name": "Body systems and positions",
+    "text": "Terms are grouped by systems such as cardiovascular, respiratory and digestive. Direction words such as anterior (front), posterior (back), proximal (near the trunk) and distal (far) describe location."
+   },
+   {
+    "name": "Prescription abbreviations",
+    "text": "OD once daily, BD or BID twice daily, TDS or TID three times daily, QID four times daily, HS at bedtime, SOS when needed, PO by mouth, IV into a vein, stat at once."
+   },
+   {
+    "name": "Risky abbreviations",
+    "text": "Some short forms cause errors, such as 'U' for units (read as 0) or a trailing zero like 5.0 mg (read as 50 mg). Many hospitals keep a do-not-use list; write the full word when in doubt."
+   }
+  ],
+  "example": {
+   "title": "Worked example: decoding a discharge note",
+   "steps": [
+    "Note: 'Pt admitted with tachycardia and hyperglycemia. Known case of nephrolithiasis. Advised T. Metformin 500 mg BD PO.'",
+    "Pt = patient. Tachy (fast) + cardia (heart) = fast heart rate.",
+    "Hyper (above normal) + glyc (sugar) + emia (blood condition) = high blood sugar.",
+    "Nephro (kidney) + lith (stone) + iasis (condition) = kidney stones.",
+    "T. = tablet; BD = twice a day; PO = by mouth.",
+    "Plain summary: the patient came with a fast heartbeat and high blood sugar, has kidney stones, and was told to take one 500 mg metformin tablet by mouth twice a day.",
+    "This is a reading exercise for training only, not advice: always follow the prescriber and local protocol."
+   ],
+   "code": "tachy + cardia = fast heart | hyper + glyc + emia = high blood sugar | nephro + lith + iasis = kidney stones"
+  },
+  "mistakes": [
+   "Mixing hyper and hypo. Fix: hyper is above (higher), hypo is below (lower); say the plain meaning aloud.",
+   "Confusing -ectomy and -otomy. Fix: -ectomy removes, -otomy only cuts into.",
+   "Guessing an abbreviation from context. Fix: check the hospital list or ask; never assume.",
+   "Reading 'OD' the same everywhere. Fix: on Indian prescriptions OD usually means once daily, but in eye care it can mean right eye; confirm in context.",
+   "Ignoring spelling. Fix: ileum (gut) and ilium (hip bone) differ by one letter; read slowly."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Break down ten terms into parts.",
+   "steps": [
+    "Write: gastritis, bradycardia, hepatomegaly, appendectomy, hypotension, arthralgia, colonoscopy, polyuria, dyspnea, cardiology.",
+    "For each, split into prefix, root and suffix.",
+    "Write the plain English meaning in a few words.",
+    "Cover your answers and test yourself again after five minutes."
+   ],
+   "check": "Answers: stomach inflammation, slow heart rate, liver enlargement, removal of the appendix, low blood pressure, joint pain, looking inside the colon, passing a lot of urine, difficult breathing, study of the heart. Eight or more correct means you are ready to move on."
+  },
+  "tested": "HireUp asks adaptive questions on prefixes, suffixes, terms like tachycardia and prescription short forms like BD. You may also get the open case task P23: a clinic's insurance claims keep getting rejected and you, as the new medical coder, explain how to find out why and stop it, with follow-up questions. You can type or speak in English, Hindi or Kannada, and your answer is scored with a rubric that is shown to you."
+ },
+ "hi": {
+  "what": "मेडिकल टर्मिनोलॉजी स्वास्थ्य सेवा की साझा भाषा है। अधिकतर चिकित्सा शब्द कुछ ग्रीक और लैटिन हिस्सों से बनते हैं: शुरू में उपसर्ग (prefix), शरीर के अंग के लिए मूल (root), और अंत में प्रत्यय (suffix)। इन हिस्सों को जानकर आप हज़ारों शब्द और चार्ट व पर्चे के मानक संक्षेप समझ सकते हैं।",
+  "why": "भारत के अस्पताल, डायग्नोस्टिक लैब, फार्मेसी, बीमा TPA और मेडिकल कोडिंग कंपनियों को ऐसे कर्मचारी चाहिए जो क्लिनिकल नोट सही पढ़ें। मेडिकल कोडर, बिलिंग एग्ज़िक्यूटिव, लैब असिस्टेंट, वार्ड क्लर्क, फार्मेसी असिस्टेंट और नर्सिंग सहायक हर शिफ्ट में इनका उपयोग करते हैं। एक गलत पढ़ा शब्द या संक्षेप गलत क्लेम या मरीज़ की सुरक्षा में गलती करवा सकता है।",
+  "concepts": [
+   {
+    "name": "शब्द के हिस्से",
+    "text": "मूल: मुख्य अर्थ, अक्सर शरीर का अंग (cardi = हृदय, gastr = पेट, nephr = गुर्दा)। उपसर्ग शुरू में अर्थ बदलता है। प्रत्यय अंत में बीमारी या प्रक्रिया जोड़ता है। जोड़ने वाला स्वर, आम तौर पर 'o', हिस्सों को जोड़ता है (cardi-o-logy)।"
+   },
+   {
+    "name": "आम उपसर्ग",
+    "text": "hyper- सामान्य से अधिक, hypo- सामान्य से कम, tachy- तेज़, brady- धीमा, dys- दर्दनाक या असामान्य, a- या an- बिना, peri- आसपास, poly- अनेक।"
+   },
+   {
+    "name": "आम प्रत्यय",
+    "text": "-itis सूजन, -ectomy शल्य द्वारा निकालना, -otomy चीरा लगाना, -scopy अंदर देखना, -algia दर्द, -emia रक्त की स्थिति, -megaly बढ़ जाना, -logy अध्ययन।"
+   },
+   {
+    "name": "शरीर तंत्र और स्थिति",
+    "text": "शब्द हृदय-संवहनी, श्वसन और पाचन जैसे तंत्रों में बंटे हैं। anterior (आगे), posterior (पीछे), proximal (धड़ के पास) और distal (दूर) जैसे शब्द स्थान बताते हैं।"
+   },
+   {
+    "name": "पर्चे के संक्षेप",
+    "text": "OD दिन में एक बार, BD या BID दिन में दो बार, TDS या TID तीन बार, QID चार बार, HS सोते समय, SOS ज़रूरत पर, PO मुंह से, IV नस में, stat तुरंत।"
+   },
+   {
+    "name": "जोखिम भरे संक्षेप",
+    "text": "कुछ संक्षेप गलती कराते हैं, जैसे units के लिए 'U' (0 पढ़ा जा सकता है) या 5.0 mg जैसा पीछे का शून्य (50 mg पढ़ा जा सकता है)। कई अस्पताल 'उपयोग न करें' सूची रखते हैं; संदेह हो तो पूरा शब्द लिखें।"
+   }
+  ],
+  "example": {
+   "title": "उदाहरण: डिस्चार्ज नोट समझना",
+   "steps": [
+    "नोट: 'Pt admitted with tachycardia and hyperglycemia. Known case of nephrolithiasis. Advised T. Metformin 500 mg BD PO.'",
+    "Pt = मरीज़। Tachy (तेज़) + cardia (हृदय) = तेज़ धड़कन।",
+    "Hyper (अधिक) + glyc (शर्करा) + emia (रक्त की स्थिति) = रक्त में अधिक शुगर।",
+    "Nephro (गुर्दा) + lith (पथरी) + iasis (स्थिति) = गुर्दे की पथरी।",
+    "T. = टैबलेट; BD = दिन में दो बार; PO = मुंह से।",
+    "सरल सारांश: मरीज़ तेज़ धड़कन और बढ़ी शुगर के साथ आया, उसे गुर्दे की पथरी है, और उसे दिन में दो बार मुंह से metformin 500 mg की एक गोली लेने की सलाह दी गई।",
+    "यह केवल प्रशिक्षण के लिए पढ़ने का अभ्यास है, सलाह नहीं: हमेशा डॉक्टर के पर्चे और स्थानीय प्रोटोकॉल का पालन करें (always follow the prescriber and local protocol)।"
+   ],
+   "code": "tachy + cardia = fast heart | hyper + glyc + emia = high blood sugar | nephro + lith + iasis = kidney stones"
+  },
+  "mistakes": [
+   "hyper और hypo में उलझना। सुधार: hyper ऊपर (अधिक), hypo नीचे (कम); सरल अर्थ ज़ोर से बोलें।",
+   "-ectomy और -otomy में भ्रम। सुधार: -ectomy निकालना है, -otomy सिर्फ चीरा लगाना।",
+   "संदर्भ से संक्षेप का अनुमान लगाना। सुधार: अस्पताल की सूची देखें या पूछें; कभी मान न लें।",
+   "'OD' को हर जगह एक जैसा पढ़ना। सुधार: भारतीय पर्चों पर OD आम तौर पर दिन में एक बार है, पर आंख के इलाज में इसका अर्थ दाहिनी आंख हो सकता है; संदर्भ से पुष्टि करें।",
+   "वर्तनी को अनदेखा करना। सुधार: ileum (आंत) और ilium (कूल्हे की हड्डी) में एक अक्षर का फर्क है; धीरे पढ़ें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "दस शब्दों को हिस्सों में तोड़ें।",
+   "steps": [
+    "लिखें: gastritis, bradycardia, hepatomegaly, appendectomy, hypotension, arthralgia, colonoscopy, polyuria, dyspnea, cardiology।",
+    "हर शब्द को उपसर्ग, मूल और प्रत्यय में बांटें।",
+    "कुछ शब्दों में सरल अर्थ लिखें।",
+    "उत्तर ढककर पांच मिनट बाद फिर से खुद को परखें।"
+   ],
+   "check": "उत्तर: पेट की सूजन, धीमी धड़कन, लिवर का बढ़ना, अपेंडिक्स निकालना, कम ब्लड प्रेशर, जोड़ों का दर्द, कोलन के अंदर देखना, बहुत पेशाब आना, सांस लेने में कठिनाई, हृदय का अध्ययन। आठ या अधिक सही हों तो आप आगे बढ़ सकते हैं।"
+  },
+  "tested": "HireUp उपसर्ग, प्रत्यय, tachycardia जैसे शब्दों और BD जैसे पर्चे के संक्षेपों पर अनुकूली प्रश्न पूछता है। आपको खुला केस कार्य P23 भी मिल सकता है: क्लिनिक के बीमा क्लेम बार-बार अस्वीकार हो रहे हैं और नए मेडिकल कोडर के रूप में आप बताते हैं कि कारण कैसे खोजेंगे और कैसे रोकेंगे, फिर अनुवर्ती प्रश्न। आप अंग्रेज़ी, हिंदी या कन्नड़ में लिखकर या बोलकर उत्तर दे सकते हैं, और दिखाई गई रूब्रिक से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ವೈದ್ಯಕೀಯ ಪರಿಭಾಷೆ ಆರೋಗ್ಯ ಸೇವೆಯ ಸಾಮಾನ್ಯ ಭಾಷೆ. ಹೆಚ್ಚಿನ ವೈದ್ಯಕೀಯ ಪದಗಳು ಕೆಲವು ಗ್ರೀಕ್ ಮತ್ತು ಲ್ಯಾಟಿನ್ ಭಾಗಗಳಿಂದ ಬರುತ್ತವೆ: ಆರಂಭದಲ್ಲಿ ಪೂರ್ವಪ್ರತ್ಯಯ (prefix), ದೇಹದ ಭಾಗಕ್ಕೆ ಮೂಲ (root), ಕೊನೆಯಲ್ಲಿ ಪ್ರತ್ಯಯ (suffix). ಈ ಭಾಗಗಳನ್ನು ತಿಳಿದರೆ ಸಾವಿರಾರು ಪದಗಳು ಮತ್ತು ಚಾರ್ಟ್, ಪ್ರಿಸ್ಕ್ರಿಪ್ಶನ್‌ಗಳ ಸಂಕ್ಷಿಪ್ತ ರೂಪಗಳು ಅರ್ಥವಾಗುತ್ತವೆ.",
+  "why": "ಭಾರತದ ಆಸ್ಪತ್ರೆಗಳು, ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಲ್ಯಾಬ್‌ಗಳು, ಫಾರ್ಮಸಿಗಳು, ವಿಮಾ TPA ಮತ್ತು ಮೆಡಿಕಲ್ ಕೋಡಿಂಗ್ ಕಂಪನಿಗಳಿಗೆ ಕ್ಲಿನಿಕಲ್ ನೋಟ್ ಸರಿಯಾಗಿ ಓದುವ ಸಿಬ್ಬಂದಿ ಬೇಕು. ಮೆಡಿಕಲ್ ಕೋಡರ್, ಬಿಲ್ಲಿಂಗ್ ಎಕ್ಸಿಕ್ಯೂಟಿವ್, ಲ್ಯಾಬ್ ಸಹಾಯಕ, ವಾರ್ಡ್ ಕ್ಲರ್ಕ್, ಫಾರ್ಮಸಿ ಸಹಾಯಕ ಮತ್ತು ನರ್ಸಿಂಗ್ ಸಹಾಯಕರು ಪ್ರತಿ ಶಿಫ್ಟ್‌ನಲ್ಲಿ ಇವನ್ನು ಬಳಸುತ್ತಾರೆ. ಒಂದು ತಪ್ಪಾಗಿ ಓದಿದ ಪದ ತಪ್ಪು ಕ್ಲೇಮ್ ಅಥವಾ ರೋಗಿ ಸುರಕ್ಷತಾ ದೋಷಕ್ಕೆ ಕಾರಣವಾಗಬಹುದು.",
+  "concepts": [
+   {
+    "name": "ಪದದ ಭಾಗಗಳು",
+    "text": "ಮೂಲ: ಮುಖ್ಯ ಅರ್ಥ, ಸಾಮಾನ್ಯವಾಗಿ ದೇಹದ ಭಾಗ (cardi = ಹೃದಯ, gastr = ಹೊಟ್ಟೆ, nephr = ಮೂತ್ರಪಿಂಡ). ಪೂರ್ವಪ್ರತ್ಯಯ ಆರಂಭದಲ್ಲಿ ಅರ್ಥ ಬದಲಿಸುತ್ತದೆ. ಪ್ರತ್ಯಯ ಕೊನೆಯಲ್ಲಿ ಸ್ಥಿತಿ ಅಥವಾ ಪ್ರಕ್ರಿಯೆ ಸೇರಿಸುತ್ತದೆ. ಜೋಡಿಸುವ ಸ್ವರ, ಸಾಮಾನ್ಯವಾಗಿ 'o', ಭಾಗಗಳನ್ನು ಜೋಡಿಸುತ್ತದೆ (cardi-o-logy)."
+   },
+   {
+    "name": "ಸಾಮಾನ್ಯ ಪೂರ್ವಪ್ರತ್ಯಯಗಳು",
+    "text": "hyper- ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚು, hypo- ಕಡಿಮೆ, tachy- ವೇಗ, brady- ನಿಧಾನ, dys- ನೋವಿನ ಅಥವಾ ಅಸಹಜ, a- ಅಥವಾ an- ಇಲ್ಲದೆ, peri- ಸುತ್ತಲೂ, poly- ಅನೇಕ."
+   },
+   {
+    "name": "ಸಾಮಾನ್ಯ ಪ್ರತ್ಯಯಗಳು",
+    "text": "-itis ಉರಿಯೂತ, -ectomy ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯಿಂದ ತೆಗೆಯುವುದು, -otomy ಕತ್ತರಿಸುವುದು, -scopy ಒಳಗೆ ನೋಡುವುದು, -algia ನೋವು, -emia ರಕ್ತದ ಸ್ಥಿತಿ, -megaly ದೊಡ್ಡದಾಗುವುದು, -logy ಅಧ್ಯಯನ."
+   },
+   {
+    "name": "ದೇಹ ವ್ಯವಸ್ಥೆ ಮತ್ತು ಸ್ಥಾನ",
+    "text": "ಪದಗಳು ಹೃದಯ-ರಕ್ತನಾಳ, ಉಸಿರಾಟ, ಜೀರ್ಣ ವ್ಯವಸ್ಥೆಗಳಾಗಿ ವಿಂಗಡಣೆಯಾಗಿವೆ. anterior (ಮುಂದೆ), posterior (ಹಿಂದೆ), proximal (ದೇಹದ ಹತ್ತಿರ), distal (ದೂರ) ಸ್ಥಾನ ತಿಳಿಸುತ್ತವೆ."
+   },
+   {
+    "name": "ಪ್ರಿಸ್ಕ್ರಿಪ್ಶನ್ ಸಂಕ್ಷಿಪ್ತ ರೂಪಗಳು",
+    "text": "OD ದಿನಕ್ಕೆ ಒಮ್ಮೆ, BD ಅಥವಾ BID ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ, TDS ಅಥವಾ TID ಮೂರು ಬಾರಿ, QID ನಾಲ್ಕು ಬಾರಿ, HS ಮಲಗುವಾಗ, SOS ಅಗತ್ಯವಿದ್ದಾಗ, PO ಬಾಯಿಯ ಮೂಲಕ, IV ರಕ್ತನಾಳಕ್ಕೆ, stat ತಕ್ಷಣ."
+   },
+   {
+    "name": "ಅಪಾಯಕಾರಿ ಸಂಕ್ಷಿಪ್ತ ರೂಪಗಳು",
+    "text": "ಕೆಲವು ಸಂಕ್ಷಿಪ್ತ ರೂಪಗಳು ತಪ್ಪಿಗೆ ಕಾರಣ, ಉದಾ: units ಗೆ 'U' (0 ಎಂದು ಓದಬಹುದು) ಅಥವಾ 5.0 mg ತರಹದ ಹಿಂದಿನ ಸೊನ್ನೆ (50 mg ಎಂದು ಓದಬಹುದು). ಹಲವು ಆಸ್ಪತ್ರೆಗಳು 'ಬಳಸಬೇಡಿ' ಪಟ್ಟಿ ಇಡುತ್ತವೆ; ಸಂದೇಹವಿದ್ದರೆ ಪೂರ್ಣ ಪದ ಬರೆಯಿರಿ."
+   }
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಡಿಸ್ಚಾರ್ಜ್ ನೋಟ್ ಅರ್ಥೈಸುವುದು",
+   "steps": [
+    "ನೋಟ್: 'Pt admitted with tachycardia and hyperglycemia. Known case of nephrolithiasis. Advised T. Metformin 500 mg BD PO.'",
+    "Pt = ರೋಗಿ. Tachy (ವೇಗ) + cardia (ಹೃದಯ) = ವೇಗದ ಹೃದಯ ಬಡಿತ.",
+    "Hyper (ಹೆಚ್ಚು) + glyc (ಸಕ್ಕರೆ) + emia (ರಕ್ತದ ಸ್ಥಿತಿ) = ರಕ್ತದಲ್ಲಿ ಹೆಚ್ಚು ಸಕ್ಕರೆ.",
+    "Nephro (ಮೂತ್ರಪಿಂಡ) + lith (ಕಲ್ಲು) + iasis (ಸ್ಥಿತಿ) = ಮೂತ್ರಪಿಂಡದ ಕಲ್ಲು.",
+    "T. = ಮಾತ್ರೆ; BD = ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ; PO = ಬಾಯಿಯ ಮೂಲಕ.",
+    "ಸರಳ ಸಾರಾಂಶ: ರೋಗಿ ವೇಗದ ಹೃದಯ ಬಡಿತ ಮತ್ತು ಹೆಚ್ಚು ಸಕ್ಕರೆಯೊಂದಿಗೆ ಬಂದರು, ಮೂತ್ರಪಿಂಡದ ಕಲ್ಲು ಇದೆ, ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ಬಾಯಿಯ ಮೂಲಕ metformin 500 mg ಒಂದು ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲು ಸಲಹೆ.",
+    "ಇದು ತರಬೇತಿಗಾಗಿ ಮಾತ್ರ ಓದುವ ಅಭ್ಯಾಸ, ಸಲಹೆಯಲ್ಲ: ಯಾವಾಗಲೂ ವೈದ್ಯರ ಪ್ರಿಸ್ಕ್ರಿಪ್ಶನ್ ಮತ್ತು ಸ್ಥಳೀಯ ಪ್ರೋಟೋಕಾಲ್ ಪಾಲಿಸಿ (always follow the prescriber and local protocol)."
+   ],
+   "code": "tachy + cardia = fast heart | hyper + glyc + emia = high blood sugar | nephro + lith + iasis = kidney stones"
+  },
+  "mistakes": [
+   "hyper ಮತ್ತು hypo ಗೊಂದಲ. ಸರಿಪಡಿಸಿ: hyper ಮೇಲೆ (ಹೆಚ್ಚು), hypo ಕೆಳಗೆ (ಕಡಿಮೆ); ಸರಳ ಅರ್ಥವನ್ನು ಜೋರಾಗಿ ಹೇಳಿ.",
+   "-ectomy ಮತ್ತು -otomy ಗೊಂದಲ. ಸರಿಪಡಿಸಿ: -ectomy ತೆಗೆಯುವುದು, -otomy ಕೇವಲ ಕತ್ತರಿಸುವುದು.",
+   "ಸಂದರ್ಭದಿಂದ ಸಂಕ್ಷಿಪ್ತ ರೂಪ ಊಹಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಆಸ್ಪತ್ರೆ ಪಟ್ಟಿ ನೋಡಿ ಅಥವಾ ಕೇಳಿ; ಊಹಿಸಬೇಡಿ.",
+   "'OD' ಎಲ್ಲೆಡೆ ಒಂದೇ ಎಂದು ಓದುವುದು. ಸರಿಪಡಿಸಿ: ಭಾರತೀಯ ಪ್ರಿಸ್ಕ್ರಿಪ್ಶನ್‌ನಲ್ಲಿ OD ಸಾಮಾನ್ಯವಾಗಿ ದಿನಕ್ಕೆ ಒಮ್ಮೆ, ಆದರೆ ಕಣ್ಣಿನ ಚಿಕಿತ್ಸೆಯಲ್ಲಿ ಬಲಗಣ್ಣು ಎಂದಾಗಬಹುದು; ಸಂದರ್ಭದಿಂದ ದೃಢಪಡಿಸಿ.",
+   "ಕಾಗುಣಿತ ನಿರ್ಲಕ್ಷಿಸುವುದು. ಸರಿಪಡಿಸಿ: ileum (ಕರುಳು) ಮತ್ತು ilium (ಸೊಂಟದ ಮೂಳೆ) ನಡುವೆ ಒಂದು ಅಕ್ಷರ ವ್ಯತ್ಯಾಸ; ನಿಧಾನವಾಗಿ ಓದಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಹತ್ತು ಪದಗಳನ್ನು ಭಾಗಗಳಾಗಿ ವಿಭಜಿಸಿ.",
+   "steps": [
+    "ಬರೆಯಿರಿ: gastritis, bradycardia, hepatomegaly, appendectomy, hypotension, arthralgia, colonoscopy, polyuria, dyspnea, cardiology.",
+    "ಪ್ರತಿಯೊಂದನ್ನು ಪೂರ್ವಪ್ರತ್ಯಯ, ಮೂಲ ಮತ್ತು ಪ್ರತ್ಯಯಗಳಾಗಿ ವಿಭಜಿಸಿ.",
+    "ಕೆಲವು ಪದಗಳಲ್ಲಿ ಸರಳ ಅರ್ಥ ಬರೆಯಿರಿ.",
+    "ಉತ್ತರ ಮುಚ್ಚಿ ಐದು ನಿಮಿಷದ ನಂತರ ಮತ್ತೆ ಪರೀಕ್ಷಿಸಿಕೊಳ್ಳಿ."
+   ],
+   "check": "ಉತ್ತರ: ಹೊಟ್ಟೆಯ ಉರಿಯೂತ, ನಿಧಾನ ಹೃದಯ ಬಡಿತ, ಯಕೃತ್ ದೊಡ್ಡದಾಗುವುದು, ಅಪೆಂಡಿಕ್ಸ್ ತೆಗೆಯುವುದು, ಕಡಿಮೆ ರಕ್ತದೊತ್ತಡ, ಕೀಲು ನೋವು, ಕೊಲನ್ ಒಳಗೆ ನೋಡುವುದು, ಹೆಚ್ಚು ಮೂತ್ರ, ಉಸಿರಾಟದ ತೊಂದರೆ, ಹೃದಯದ ಅಧ್ಯಯನ. ಎಂಟು ಅಥವಾ ಹೆಚ್ಚು ಸರಿಯಾದರೆ ಮುಂದುವರಿಯಬಹುದು."
+  },
+  "tested": "HireUp ಪೂರ್ವಪ್ರತ್ಯಯ, ಪ್ರತ್ಯಯ, tachycardia ತರಹದ ಪದಗಳು ಮತ್ತು BD ತರಹದ ಸಂಕ್ಷಿಪ್ತ ರೂಪಗಳ ಮೇಲೆ ಹೊಂದಾಣಿಕೆಯ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತದೆ. ತೆರೆದ ಕೇಸ್ ಕಾರ್ಯ P23 ಬರಬಹುದು: ಕ್ಲಿನಿಕ್‌ನ ವಿಮಾ ಕ್ಲೇಮ್‌ಗಳು ಮತ್ತೆ ಮತ್ತೆ ತಿರಸ್ಕೃತವಾಗುತ್ತಿವೆ, ಹೊಸ ಮೆಡಿಕಲ್ ಕೋಡರ್ ಆಗಿ ಕಾರಣ ಹೇಗೆ ಹುಡುಕುತ್ತೀರಿ ಮತ್ತು ಹೇಗೆ ತಡೆಯುತ್ತೀರಿ ಎಂದು ವಿವರಿಸಿ, ನಂತರ ಅನುಸರಣಾ ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಬರೆದು ಅಥವಾ ಮಾತನಾಡಿ ಉತ್ತರಿಸಬಹುದು; ತೋರಿಸಿದ ರೂಬ್ರಿಕ್ ಪ್ರಕಾರ ಅಂಕ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "MedlinePlus: Understanding Medical Words tutorial",
+   "url": "https://medlineplus.gov/medwords/"
+  },
+  {
+   "title": "MedlinePlus: medical word parts list",
+   "url": "https://medlineplus.gov/appendixa.html"
+  },
+  {
+   "title": "Medical Terminology open textbook",
+   "url": "https://idaho.pressbooks.pub/csimedterm/"
+  }
+ ]
+}

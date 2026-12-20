@@ -1,0 +1,88 @@
+{
+ "skill_id": "S04",
+ "skill": "Git and version control",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Initialises a repo, adds and commits files and pushes to GitHub by following steps.",
+  "working": "Uses branches, pulls changes, resolves simple merge conflicts and writes clear commit messages alone.",
+  "strong": "Reviews history, reverts safely, rebases with care and explains a team branching workflow."
+ },
+ "next": [
+  "S28",
+  "S09"
+ ],
+ "en": {
+  "what": "Git is a tool that records every saved version of your project, called a commit. You can go back to old versions, work on features in separate branches and merge work from many people. GitHub and GitLab host Git projects online.",
+  "why": "Every software team in India uses Git, from service companies to startups. Developers, testers, data scientists and DevOps engineers all need it, and recruiters often look at your GitHub profile as proof of work.",
+  "concepts": [
+   {
+    "name": "Repository and commit",
+    "text": "A repository is a project folder that Git tracks. A commit is a saved snapshot with a message saying what changed and why."
+   },
+   {
+    "name": "Staging area",
+    "text": "git add picks which changes go into the next commit. This lets you commit related changes together and leave others for later."
+   },
+   {
+    "name": "Branches",
+    "text": "A branch is a separate line of work. You build a feature on its own branch so the main branch stays working."
+   },
+   {
+    "name": "Merge and conflicts",
+    "text": "Merging joins a branch back. If two people changed the same lines, Git marks a conflict and you choose the correct final text."
+   },
+   {
+    "name": "Remote, push and pull",
+    "text": "A remote is the online copy, usually called origin. push sends your commits up and pull brings others' commits down."
+   },
+   {
+    "name": "Undoing safely",
+    "text": "git revert makes a new commit that undoes an old one, which is safe on shared branches. Avoid rewriting history others already pulled."
+   }
+  ],
+  "example": {
+   "title": "Worked example: add a feature on a branch",
+   "steps": [
+    "Check you are up to date: git pull on the main branch.",
+    "Create a branch: git switch -c add-gst-total.",
+    "Edit the file, then stage and commit it with a clear message.",
+    "Push the branch and open a pull request on GitHub.",
+    "After review, merge it and delete the branch."
+   ],
+   "code": "git switch main\ngit pull\ngit switch -c add-gst-total\ngit add billing.py\ngit commit -m \"Add GST to invoice total\"\ngit push -u origin add-gst-total"
+  },
+  "mistakes": [
+   "Committing passwords or .env files. Fix: add them to .gitignore before the first commit, and rotate any leaked secret.",
+   "Vague messages like 'update'. Fix: say what changed and why, for example 'Fix crash when cart is empty'.",
+   "Working directly on main. Fix: create a branch for each change.",
+   "Panicking at a merge conflict. Fix: open the file, keep the right lines between the markers, remove the markers, then add and commit.",
+   "Using force push on a shared branch. Fix: use git revert, or agree with the team first."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Practise the basic cycle on your own machine with a tiny notes file.",
+   "steps": [
+    "Make a folder, run git init and create notes.txt.",
+    "Add and commit it with the message 'Add notes'.",
+    "Create a branch called idea, change one line, commit.",
+    "Switch back to main, change the same line differently, commit, then merge idea and resolve the conflict."
+   ],
+   "check": "git log --oneline --graph shows both branches joined by a merge commit and notes.txt has no conflict markers left."
+  },
+  "tested": "HireUp asks adaptive questions about commits, branches, merging, conflicts and safe ways to undo work. Questions adjust to your level as you go. You can answer in English, Hindi or Kannada and you see the scoring rubric."
+ },
+ "sources": [
+  {
+   "title": "Pro Git book",
+   "url": "https://git-scm.com/book/en/v2"
+  },
+  {
+   "title": "Software Carpentry: Version Control with Git",
+   "url": "https://swcarpentry.github.io/git-novice/"
+  },
+  {
+   "title": "Learn Git Branching",
+   "url": "https://learngitbranching.js.org/"
+  }
+ ]
+}

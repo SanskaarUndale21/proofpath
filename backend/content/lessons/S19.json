@@ -1,0 +1,89 @@
+{
+ "skill_id": "S19",
+ "skill": "Time management",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Keeps a simple to-do list and finishes tasks with reminders.",
+  "working": "Prioritises tasks by urgency and importance and meets most deadlines alone.",
+  "strong": "Plans the week, protects focus time, renegotiates deadlines early and adjusts when plans change."
+ },
+ "next": [
+  "S32"
+ ],
+ "en": {
+  "what": "Time management is choosing what to work on, when, and for how long, so that the important things get done on time. It is less about working more hours and more about working on the right thing.",
+  "why": "Every employer depends on deadlines: a report for a client, a ticket that must be closed within its SLA, a shipment that must leave today. People who plan their time, warn early about delays and finish what they start are trusted with bigger work and promoted faster.",
+  "concepts": [
+   {
+    "name": "Urgent vs important",
+    "text": "Urgent means it needs attention now; important means it moves your real goals. Do urgent and important first, schedule important but not urgent, and delegate or drop the rest."
+   },
+   {
+    "name": "Break big tasks down",
+    "text": "A big task feels scary because you cannot see where to start. Split it into steps of 30 to 60 minutes and start the first one today."
+   },
+   {
+    "name": "Time blocking",
+    "text": "Time blocking means giving each task a fixed slot in your day, like a meeting with yourself. It stops small requests eating the whole day."
+   },
+   {
+    "name": "Focus sprints",
+    "text": "The Pomodoro method uses 25 minutes of focused work then a 5 minute break. Phone away, one task only."
+   },
+   {
+    "name": "Estimate and buffer",
+    "text": "Most people underestimate how long work takes. Add a buffer, track how long tasks really take, and use that to plan better next time."
+   },
+   {
+    "name": "Warn early",
+    "text": "If you will miss a deadline, tell the person as soon as you know, with what is done, what is left and a new date."
+   }
+  ],
+  "example": {
+   "title": "Worked example: three tasks due, one day left",
+   "steps": [
+    "Tasks: (A) fix a bug blocking a client demo tomorrow, (B) write next month's training plan due Friday, (C) reply to 20 routine emails.",
+    "Sort: A is urgent and important, B is important but not urgent, C is urgent looking but low importance.",
+    "Plan: 9:30 to 12:00 work only on A. 12:00 to 12:30 clear the emails that need a reply in under 2 minutes.",
+    "Block 3:00 to 4:00 for B's first draft so it does not slip to Friday night.",
+    "At 4:00 the bug fix is still not done. Message the manager now: 'Fix 80% done, will finish by 7 pm, demo safe.'",
+    "End of day: note how long each task really took to plan tomorrow better."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Doing easy tasks first to feel busy. Fix: do the most important task in your best energy hours.",
+   "Keeping the plan only in your head. Fix: write a short list every morning with the top three tasks.",
+   "Telling the manager about a missed deadline on the day. Fix: warn as soon as you see the risk, with a new date.",
+   "Checking the phone every few minutes. Fix: use 25 minute focus blocks with notifications off.",
+   "Planning every minute with no slack. Fix: leave about 20% of the day free for surprises."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Sort tomorrow's tasks into an urgent and important grid and block time for them.",
+   "steps": [
+    "List every task you need to do tomorrow, big or small.",
+    "Draw a 2 by 2 grid: urgent and important, important not urgent, urgent not important, neither.",
+    "Put each task in one box.",
+    "Give the top two important tasks a fixed time slot on paper.",
+    "Tomorrow night, tick what you finished and note what pushed other tasks aside."
+   ],
+   "check": "Your grid has no more than three tasks in the urgent and important box, and you finished at least the first time-blocked task the next day."
+  },
+  "tested": "HireUp tests time management with adaptive questions: which task to do first, how to start an overwhelming task, what to do when you will miss a deadline, and what time blocking means. Questions get harder or easier based on your answers, can be answered in English, Hindi or Kannada, and the scoring rubric is shown with your result."
+ },
+ "sources": [
+  {
+   "title": "Todoist: Eisenhower matrix",
+   "url": "https://www.todoist.com/productivity-methods/eisenhower-matrix"
+  },
+  {
+   "title": "Todoist: Pomodoro technique",
+   "url": "https://www.todoist.com/productivity-methods/pomodoro-technique"
+  },
+  {
+   "title": "Todoist: Time blocking",
+   "url": "https://www.todoist.com/productivity-methods/time-blocking"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "skill_id": "S37",
+ "skill": "PCB design",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Draws a simple schematic and places parts on a board in KiCad by following a tutorial.",
+  "working": "Routes a two layer board, fixes DRC errors and exports Gerber files for a fab house, with some rework.",
+  "strong": "Plans layout for current, noise and heat, chooses track widths and grounding, and explains design choices to a reviewer."
+ },
+ "next": ["S38"],
+ "en": {
+  "what": "PCB design is turning a circuit diagram into a printed circuit board: copper tracks on a board that connect the parts. You draw the schematic, give each part a footprint, place parts, route tracks, check the design, and send manufacturing files to a fabricator.",
+  "why": "Every electronic product needs a board. Indian EMS companies (Dixon, Kaynes, SFO), design houses, defence labs and hardware startups hire PCB layout engineers, and many small firms want engineers who can design and order a prototype board quickly and cheaply.",
+  "concepts": [
+   {"name": "Schematic and netlist", "text": "The schematic shows how parts connect. The netlist is the list of those connections that the layout tool follows."},
+   {"name": "Footprints", "text": "A footprint is the copper pad pattern for a real part. A wrong footprint means the part will not fit, so check it against the datasheet."},
+   {"name": "Tracks and vias", "text": "Tracks carry current on a copper layer. A via is a plated hole that connects a track on one layer to another layer."},
+   {"name": "Track width", "text": "Wider tracks carry more current with less heating. Power tracks need to be much wider than signal tracks."},
+   {"name": "Ground plane", "text": "A solid copper area for ground gives a low resistance return path and reduces noise. Keep return paths short under fast signals."},
+   {"name": "DRC and Gerbers", "text": "Design Rule Check (DRC) finds spacing and connection errors. Gerber and drill files are what you send to the PCB fabricator."}
+  ],
+  "example": {
+   "title": "Worked example: from schematic to order for an LED board",
+   "steps": [
+    "Draw a schematic: a 2 pin input connector, a 330 ohm resistor and an LED used as a power indicator.",
+    "Run the electrical rules check and fix any unconnected pins.",
+    "Assign footprints: 0805 or through hole resistor, 5 mm LED, 2.54 mm pitch connector.",
+    "Place parts, draw the board outline, route tracks at 0.5 mm, and add a ground fill on the bottom layer.",
+    "Run DRC until it shows zero errors, then export Gerbers and drill files and open them in a Gerber viewer before ordering."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Using the wrong footprint or pin order for a part. Fix: compare every footprint with the datasheet drawing before routing.",
+   "Thin power tracks that overheat. Fix: use a track width calculator for the expected current and copper thickness.",
+   "Ignoring DRC warnings. Fix: clear every error, or understand and document why it is safe.",
+   "Sending only some Gerber layers. Fix: export all copper, mask, silkscreen, outline and drill files and check them in a viewer."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Plan a small board layout on paper.",
+   "steps": [
+    "Draw the schematic for a 9 V battery, a switch, a 7805 regulator with two capacitors, and an LED with resistor.",
+    "List each part with a likely footprint.",
+    "Sketch a 40 mm x 30 mm board and place parts in signal flow order, input on the left, output on the right.",
+    "Mark which tracks carry the main current and make them wider.",
+    "Mark where the capacitors must sit relative to the regulator pins."
+   ],
+   "check": "Parts flow left to right, capacitors are right next to the regulator pins, power and ground tracks are marked wider than LED signal tracks, and every part has a footprint."
+  },
+  "tested": "HireUp tests PCB design with about 10 adaptive questions, such as what a via does, what DRC stands for, where Gerber files go and what to change first when a track must carry more current. Questions adapt to your answers. You can answer in English, Hindi or Kannada, typed or spoken, and the scoring rubric is shown."
+ },
+ "sources": [
+  {"title": "KiCad 9: Getting started in KiCad", "url": "https://docs.kicad.org/9.0/en/getting_started_in_kicad/getting_started_in_kicad.html"},
+  {"title": "SparkFun: PCB basics", "url": "https://learn.sparkfun.com/tutorials/pcb-basics"},
+  {"title": "SparkFun: Designing PCBs, advanced SMD", "url": "https://learn.sparkfun.com/tutorials/designing-pcbs-advanced-smd"}
+ ]
+}

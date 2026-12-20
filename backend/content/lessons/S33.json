@@ -1,0 +1,147 @@
+{
+ "skill_id": "S33",
+ "skill": "Circuit analysis",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Uses Ohm's law to find voltage, current or resistance in a simple series circuit by following a worked example.",
+  "working": "Solves series, parallel and mixed circuits with KCL and KVL, and finds power in each part, with occasional slips.",
+  "strong": "Analyses new multi loop circuits with nodal or mesh methods, explains each step and checks answers with a power balance."
+ },
+ "next": ["S38", "S39"],
+ "en": {
+  "what": "Circuit analysis means working out the voltage, current and power in every part of an electric circuit. It rests on Ohm's law (V = I x R) and Kirchhoff's two laws about currents at a junction and voltages around a loop. With these few rules you can predict how any DC circuit will behave before you build it.",
+  "why": "Every electronics and electrical job starts here: design engineers size resistors, service technicians find faults, and test engineers check readings against expected values. Employers such as BEL, Tata Electronics, state electricity boards and mobile repair chains expect fresh hires to solve simple circuits quickly.",
+  "concepts": [
+   {"name": "Ohm's law", "text": "Voltage across a resistor equals current times resistance: V = I x R. If you know any two, you can find the third."},
+   {"name": "Series and parallel", "text": "In series the same current flows through every part and resistances add. In parallel every branch has the same voltage and the currents add."},
+   {"name": "Kirchhoff's current law (KCL)", "text": "At any node, the total current flowing in equals the total current flowing out. Charge does not pile up at a junction."},
+   {"name": "Kirchhoff's voltage law (KVL)", "text": "Around any closed loop, the voltage rises add up to the voltage drops, so the sum is zero. Energy given by the source is used by the loads."},
+   {"name": "Power", "text": "Power is P = V x I, which also equals I squared x R. It tells you how hot a part gets and whether its wattage rating is enough."},
+   {"name": "Nodal and mesh analysis", "text": "For bigger circuits, write KCL at each node (nodal) or KVL around each loop (mesh) and solve the equations together."}
+  ],
+  "example": {
+   "title": "Worked example: current through an LED circuit",
+   "steps": [
+    "The circuit is a 5 V supply, a 330 ohm resistor and a red LED in series.",
+    "A red LED drops about 2 V when it is on. By KVL the resistor gets the rest: 5 V minus 2 V = 3 V.",
+    "By Ohm's law the current is I = 3 V / 330 ohm, which is about 0.009 A or 9 mA.",
+    "Power in the resistor is P = V x I = 3 x 0.009, about 0.027 W, so a normal 0.25 W resistor is safe.",
+    "Check: 9 mA is below the usual 20 mA LED limit, so the LED will glow without burning out."
+   ],
+   "code": "V_R = 5 - 2 = 3 V\nI = V_R / R = 3 / 330 = 0.0091 A (about 9 mA)\nP_R = V_R x I = 3 x 0.0091 = 0.027 W"
+  },
+  "mistakes": [
+   "Adding resistances in parallel like series ones. Fix: for parallel use 1/R = 1/R1 + 1/R2, so the total is always smaller than the smallest branch.",
+   "Mixing up signs when going round a loop in KVL. Fix: pick one direction, mark plus and minus on each part, and stay consistent.",
+   "Forgetting units, for example using kilo ohms as ohms. Fix: convert everything to volts, amperes and ohms before you calculate.",
+   "Thinking the brighter bulb always has more watts. Fix: in series the same current flows, so the bulb with higher resistance (the lower rated 60 W one) drops more voltage and glows brighter.",
+   "Skipping the final check. Fix: confirm that the source power equals the sum of the load powers."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Solve a two resistor series and parallel circuit on paper.",
+   "steps": [
+    "Draw a 12 V battery with a 100 ohm resistor in series with two 200 ohm resistors that are in parallel with each other.",
+    "Find the parallel combination of the two 200 ohm resistors.",
+    "Add the 100 ohm resistor to get the total resistance, then find the total current.",
+    "Find the voltage across the 100 ohm resistor and across the parallel pair.",
+    "Find the current in each 200 ohm resistor and check KCL at the junction."
+   ],
+   "check": "Parallel pair = 100 ohm, total = 200 ohm, current = 60 mA, each part gets 6 V, each 200 ohm branch carries 30 mA, and 30 + 30 = 60 mA so KCL holds."
+  },
+  "tested": "HireUp asks about 10 adaptive questions on Ohm's law, KCL, KVL and power, getting harder as you answer correctly. You may instead get the open workplace task P8: an LED on a new board with a 5 V supply and 330 ohm resistor does not light, and you explain how you would debug it, followed by follow-up questions. You can speak or type in English, Hindi or Kannada, and the answer is scored with a rubric you can see."
+ },
+ "hi": {
+  "machine_drafted": true,
+  "what": "सर्किट एनालिसिस का मतलब है किसी विद्युत सर्किट के हर हिस्से में वोल्टेज, करंट और पावर निकालना। यह Ohm के नियम (V = I x R) और Kirchhoff के दो नियमों पर टिका है, जो जंक्शन पर करंट और लूप में वोल्टेज के बारे में हैं। इन कुछ नियमों से आप सर्किट बनाने से पहले ही बता सकते हैं कि वह कैसे काम करेगा।",
+  "why": "हर इलेक्ट्रॉनिक्स और इलेक्ट्रिकल नौकरी यहीं से शुरू होती है: डिज़ाइन इंजीनियर रेज़िस्टर चुनते हैं, सर्विस टेक्नीशियन खराबी ढूंढते हैं और टेस्ट इंजीनियर रीडिंग जांचते हैं। BEL, Tata Electronics, राज्य बिजली बोर्ड और मोबाइल रिपेयर कंपनियां चाहती हैं कि नए कर्मचारी सरल सर्किट जल्दी हल कर सकें।",
+  "concepts": [
+   {"name": "Ohm का नियम", "text": "रेज़िस्टर पर वोल्टेज = करंट x रेज़िस्टेंस, यानी V = I x R। कोई दो पता हों तो तीसरा निकाल सकते हैं।"},
+   {"name": "सीरीज़ और पैरेलल", "text": "सीरीज़ में हर हिस्से से एक ही करंट बहता है और रेज़िस्टेंस जुड़ते हैं। पैरेलल में हर शाखा पर वोल्टेज एक जैसा होता है और करंट जुड़ते हैं।"},
+   {"name": "KCL", "text": "किसी भी नोड पर अंदर आने वाला कुल करंट बाहर जाने वाले कुल करंट के बराबर होता है।"},
+   {"name": "KVL", "text": "किसी भी बंद लूप में वोल्टेज की बढ़त और गिरावट का कुल योग शून्य होता है। स्रोत की दी हुई ऊर्जा लोड में खर्च होती है।"},
+   {"name": "पावर", "text": "पावर P = V x I होती है, जो I का वर्ग x R के बराबर भी है। इससे पता चलता है कि पार्ट कितना गर्म होगा और उसकी वॉट रेटिंग काफी है या नहीं।"},
+   {"name": "नोडल और मेश एनालिसिस", "text": "बड़े सर्किट में हर नोड पर KCL (नोडल) या हर लूप में KVL (मेश) लिखें और समीकरण साथ में हल करें।"}
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: LED सर्किट में करंट",
+   "steps": [
+    "सर्किट में 5 V सप्लाई, 330 ohm रेज़िस्टर और लाल LED सीरीज़ में हैं।",
+    "जलने पर लाल LED लगभग 2 V लेती है। KVL से रेज़िस्टर को बाकी मिलता है: 5 V - 2 V = 3 V।",
+    "Ohm के नियम से करंट I = 3 V / 330 ohm, लगभग 9 mA।",
+    "रेज़िस्टर में पावर P = 3 x 0.009, लगभग 0.027 W, इसलिए सामान्य 0.25 W रेज़िस्टर सुरक्षित है।",
+    "जांच: 9 mA, LED की सामान्य 20 mA सीमा से कम है, इसलिए LED जलेगी पर खराब नहीं होगी।"
+   ],
+   "code": "V_R = 5 - 2 = 3 V\nI = V_R / R = 3 / 330 = 0.0091 A (about 9 mA)\nP_R = V_R x I = 3 x 0.0091 = 0.027 W"
+  },
+  "mistakes": [
+   "पैरेलल रेज़िस्टेंस को सीरीज़ की तरह जोड़ देना। सुधार: पैरेलल में 1/R = 1/R1 + 1/R2 लगाएं, कुल हमेशा सबसे छोटी शाखा से भी कम होगा।",
+   "KVL में लूप घूमते समय चिह्न गड़बड़ करना। सुधार: एक दिशा चुनें, हर पार्ट पर प्लस और माइनस लिखें और उसी पर टिके रहें।",
+   "यूनिट भूल जाना, जैसे kilo ohm को ohm मान लेना। सुधार: गणना से पहले सब कुछ volt, ampere और ohm में बदलें।",
+   "यह मान लेना कि ज़्यादा वॉट वाला बल्ब हमेशा ज़्यादा चमकेगा। सुधार: सीरीज़ में करंट एक है, इसलिए ज़्यादा रेज़िस्टेंस वाला (60 W) बल्ब ज़्यादा वोल्टेज लेकर ज़्यादा चमकता है।",
+   "आखिरी जांच छोड़ देना। सुधार: देखें कि स्रोत की पावर सभी लोड की पावर के योग के बराबर है।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "कागज़ पर एक सीरीज़ और पैरेलल वाला सर्किट हल करें।",
+   "steps": [
+    "12 V बैटरी बनाएं, उसके साथ सीरीज़ में 100 ohm, और फिर दो 200 ohm रेज़िस्टर आपस में पैरेलल में।",
+    "दोनों 200 ohm का पैरेलल मान निकालें।",
+    "100 ohm जोड़कर कुल रेज़िस्टेंस और फिर कुल करंट निकालें।",
+    "100 ohm पर और पैरेलल जोड़ी पर वोल्टेज निकालें।",
+    "हर 200 ohm में करंट निकालें और जंक्शन पर KCL जांचें।"
+   ],
+   "check": "पैरेलल जोड़ी = 100 ohm, कुल = 200 ohm, करंट = 60 mA, दोनों हिस्सों पर 6 V, हर 200 ohm में 30 mA, और 30 + 30 = 60 mA, यानी KCL सही है।"
+  },
+  "tested": "HireUp लगभग 10 adaptive प्रश्न पूछता है, जो सही उत्तर पर कठिन होते जाते हैं। या आपको खुला कार्य P8 मिल सकता है: 5 V सप्लाई और 330 ohm रेज़िस्टर वाली नई बोर्ड पर LED नहीं जल रही, आप बताते हैं कि खराबी कैसे ढूंढेंगे, फिर follow-up प्रश्न होते हैं। आप अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दे सकते हैं, और अंक दिखाई गई rubric से दिए जाते हैं।"
+ },
+ "kn": {
+  "machine_drafted": true,
+  "what": "ಸರ್ಕ್ಯೂಟ್ ವಿಶ್ಲೇಷಣೆ ಎಂದರೆ ವಿದ್ಯುತ್ ಸರ್ಕ್ಯೂಟ್‌ನ ಪ್ರತಿಯೊಂದು ಭಾಗದಲ್ಲಿ ವೋಲ್ಟೇಜ್, ಕರೆಂಟ್ ಮತ್ತು ಪವರ್ ಕಂಡುಹಿಡಿಯುವುದು. ಇದು Ohm ನಿಯಮ (V = I x R) ಮತ್ತು ಜಂಕ್ಷನ್‌ನ ಕರೆಂಟ್ ಹಾಗೂ ಲೂಪ್‌ನ ವೋಲ್ಟೇಜ್ ಕುರಿತ Kirchhoff ನ ಎರಡು ನಿಯಮಗಳ ಮೇಲೆ ನಿಂತಿದೆ. ಈ ಕೆಲವು ನಿಯಮಗಳಿಂದ ಸರ್ಕ್ಯೂಟ್ ಕಟ್ಟುವ ಮೊದಲೇ ಅದು ಹೇಗೆ ವರ್ತಿಸುತ್ತದೆ ಎಂದು ಹೇಳಬಹುದು.",
+  "why": "ಎಲ್ಲಾ ಇಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ಮತ್ತು ಇಲೆಕ್ಟ್ರಿಕಲ್ ಕೆಲಸಗಳು ಇಲ್ಲಿಂದಲೇ ಶುರು: ಡಿಸೈನ್ ಇಂಜಿನಿಯರ್ ರೆಸಿಸ್ಟರ್ ಆಯ್ಕೆ ಮಾಡುತ್ತಾರೆ, ಸರ್ವೀಸ್ ಟೆಕ್ನೀಷಿಯನ್ ದೋಷ ಹುಡುಕುತ್ತಾರೆ, ಟೆಸ್ಟ್ ಇಂಜಿನಿಯರ್ ರೀಡಿಂಗ್ ಪರಿಶೀಲಿಸುತ್ತಾರೆ. BEL, Tata Electronics, ESCOM ಗಳು ಮತ್ತು ಮೊಬೈಲ್ ರಿಪೇರಿ ಸಂಸ್ಥೆಗಳು ಹೊಸಬರು ಸರಳ ಸರ್ಕ್ಯೂಟ್ ಬೇಗ ಬಿಡಿಸಬೇಕೆಂದು ಬಯಸುತ್ತವೆ.",
+  "concepts": [
+   {"name": "Ohm ನಿಯಮ", "text": "ರೆಸಿಸ್ಟರ್ ಮೇಲಿನ ವೋಲ್ಟೇಜ್ = ಕರೆಂಟ್ x ರೆಸಿಸ್ಟೆನ್ಸ್, ಅಂದರೆ V = I x R. ಯಾವುದೇ ಎರಡು ಗೊತ್ತಿದ್ದರೆ ಮೂರನೆಯದನ್ನು ಕಂಡುಹಿಡಿಯಬಹುದು."},
+   {"name": "ಸೀರೀಸ್ ಮತ್ತು ಪ್ಯಾರಲಲ್", "text": "ಸೀರೀಸ್‌ನಲ್ಲಿ ಎಲ್ಲಾ ಭಾಗಗಳಲ್ಲಿ ಒಂದೇ ಕರೆಂಟ್ ಹರಿಯುತ್ತದೆ ಮತ್ತು ರೆಸಿಸ್ಟೆನ್ಸ್ ಕೂಡುತ್ತವೆ. ಪ್ಯಾರಲಲ್‌ನಲ್ಲಿ ಪ್ರತಿ ಶಾಖೆಗೆ ಒಂದೇ ವೋಲ್ಟೇಜ್, ಕರೆಂಟ್‌ಗಳು ಕೂಡುತ್ತವೆ."},
+   {"name": "KCL", "text": "ಯಾವುದೇ ನೋಡ್‌ನಲ್ಲಿ ಒಳಗೆ ಬರುವ ಒಟ್ಟು ಕರೆಂಟ್ ಹೊರಗೆ ಹೋಗುವ ಒಟ್ಟು ಕರೆಂಟ್‌ಗೆ ಸಮ."},
+   {"name": "KVL", "text": "ಯಾವುದೇ ಮುಚ್ಚಿದ ಲೂಪ್‌ನಲ್ಲಿ ವೋಲ್ಟೇಜ್ ಏರಿಕೆ ಮತ್ತು ಇಳಿಕೆಗಳ ಮೊತ್ತ ಶೂನ್ಯ. ಮೂಲ ಕೊಡುವ ಶಕ್ತಿಯನ್ನು ಲೋಡ್‌ಗಳು ಬಳಸುತ್ತವೆ."},
+   {"name": "ಪವರ್", "text": "ಪವರ್ P = V x I, ಇದು I ವರ್ಗ x R ಗೂ ಸಮ. ಭಾಗ ಎಷ್ಟು ಬಿಸಿಯಾಗುತ್ತದೆ ಮತ್ತು ವ್ಯಾಟ್ ರೇಟಿಂಗ್ ಸಾಕೇ ಎಂದು ಇದು ತಿಳಿಸುತ್ತದೆ."},
+   {"name": "ನೋಡಲ್ ಮತ್ತು ಮೆಶ್ ವಿಶ್ಲೇಷಣೆ", "text": "ದೊಡ್ಡ ಸರ್ಕ್ಯೂಟ್‌ಗಳಲ್ಲಿ ಪ್ರತಿ ನೋಡ್‌ಗೆ KCL (ನೋಡಲ್) ಅಥವಾ ಪ್ರತಿ ಲೂಪ್‌ಗೆ KVL (ಮೆಶ್) ಬರೆದು ಸಮೀಕರಣಗಳನ್ನು ಒಟ್ಟಿಗೆ ಬಿಡಿಸಿ."}
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: LED ಸರ್ಕ್ಯೂಟ್‌ನಲ್ಲಿ ಕರೆಂಟ್",
+   "steps": [
+    "ಸರ್ಕ್ಯೂಟ್‌ನಲ್ಲಿ 5 V ಸಪ್ಲೈ, 330 ohm ರೆಸಿಸ್ಟರ್ ಮತ್ತು ಕೆಂಪು LED ಸೀರೀಸ್‌ನಲ್ಲಿವೆ.",
+    "ಉರಿಯುವಾಗ ಕೆಂಪು LED ಸುಮಾರು 2 V ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. KVL ಪ್ರಕಾರ ರೆಸಿಸ್ಟರ್‌ಗೆ ಉಳಿದದ್ದು: 5 V - 2 V = 3 V.",
+    "Ohm ನಿಯಮದಿಂದ ಕರೆಂಟ್ I = 3 V / 330 ohm, ಸುಮಾರು 9 mA.",
+    "ರೆಸಿಸ್ಟರ್ ಪವರ್ P = 3 x 0.009, ಸುಮಾರು 0.027 W, ಆದ್ದರಿಂದ ಸಾಮಾನ್ಯ 0.25 W ರೆಸಿಸ್ಟರ್ ಸುರಕ್ಷಿತ.",
+    "ಪರಿಶೀಲನೆ: 9 mA ಸಾಮಾನ್ಯ 20 mA LED ಮಿತಿಗಿಂತ ಕಡಿಮೆ, ಆದ್ದರಿಂದ LED ಹಾಳಾಗದೆ ಉರಿಯುತ್ತದೆ."
+   ],
+   "code": "V_R = 5 - 2 = 3 V\nI = V_R / R = 3 / 330 = 0.0091 A (about 9 mA)\nP_R = V_R x I = 3 x 0.0091 = 0.027 W"
+  },
+  "mistakes": [
+   "ಪ್ಯಾರಲಲ್ ರೆಸಿಸ್ಟೆನ್ಸ್‌ಗಳನ್ನು ಸೀರೀಸ್‌ನಂತೆ ಕೂಡಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ಯಾರಲಲ್‌ಗೆ 1/R = 1/R1 + 1/R2 ಬಳಸಿ, ಒಟ್ಟು ಮೊತ್ತ ಅತ್ಯಂತ ಚಿಕ್ಕ ಶಾಖೆಗಿಂತಲೂ ಕಡಿಮೆ.",
+   "KVL ನಲ್ಲಿ ಲೂಪ್ ಸುತ್ತುವಾಗ ಚಿಹ್ನೆ ತಪ್ಪಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಒಂದು ದಿಕ್ಕು ಆರಿಸಿ, ಪ್ರತಿ ಭಾಗಕ್ಕೆ ಪ್ಲಸ್ ಮೈನಸ್ ಗುರುತಿಸಿ, ಅದನ್ನೇ ಪಾಲಿಸಿ.",
+   "ಯೂನಿಟ್ ಮರೆಯುವುದು, ಉದಾ. kilo ohm ಅನ್ನು ohm ಎಂದು ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ಲೆಕ್ಕದ ಮೊದಲು ಎಲ್ಲವನ್ನೂ volt, ampere, ohm ಗೆ ಬದಲಿಸಿ.",
+   "ಹೆಚ್ಚು ವ್ಯಾಟ್ ಬಲ್ಬ್ ಯಾವಾಗಲೂ ಹೆಚ್ಚು ಬೆಳಗುತ್ತದೆ ಎಂದು ಭಾವಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಸೀರೀಸ್‌ನಲ್ಲಿ ಕರೆಂಟ್ ಒಂದೇ, ಹೆಚ್ಚು ರೆಸಿಸ್ಟೆನ್ಸ್ ಇರುವ 60 W ಬಲ್ಬ್ ಹೆಚ್ಚು ವೋಲ್ಟೇಜ್ ಪಡೆದು ಹೆಚ್ಚು ಬೆಳಗುತ್ತದೆ.",
+   "ಕೊನೆಯ ಪರಿಶೀಲನೆ ಬಿಡುವುದು. ಸರಿಪಡಿಸಿ: ಮೂಲದ ಪವರ್ ಎಲ್ಲಾ ಲೋಡ್ ಪವರ್‌ಗಳ ಮೊತ್ತಕ್ಕೆ ಸಮವೇ ನೋಡಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಕಾಗದದ ಮೇಲೆ ಸೀರೀಸ್ ಮತ್ತು ಪ್ಯಾರಲಲ್ ಇರುವ ಸರ್ಕ್ಯೂಟ್ ಬಿಡಿಸಿ.",
+   "steps": [
+    "12 V ಬ್ಯಾಟರಿ, ಅದರ ಜೊತೆ ಸೀರೀಸ್‌ನಲ್ಲಿ 100 ohm, ನಂತರ ಪರಸ್ಪರ ಪ್ಯಾರಲಲ್‌ನಲ್ಲಿ ಎರಡು 200 ohm ರೆಸಿಸ್ಟರ್ ಬರೆಯಿರಿ.",
+    "ಎರಡು 200 ohm ಗಳ ಪ್ಯಾರಲಲ್ ಮೌಲ್ಯ ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "100 ohm ಸೇರಿಸಿ ಒಟ್ಟು ರೆಸಿಸ್ಟೆನ್ಸ್ ಮತ್ತು ಒಟ್ಟು ಕರೆಂಟ್ ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "100 ohm ಮೇಲೆ ಮತ್ತು ಪ್ಯಾರಲಲ್ ಜೋಡಿಯ ಮೇಲೆ ವೋಲ್ಟೇಜ್ ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "ಪ್ರತಿ 200 ohm ನಲ್ಲಿ ಕರೆಂಟ್ ಕಂಡು, ಜಂಕ್ಷನ್‌ನಲ್ಲಿ KCL ಪರಿಶೀಲಿಸಿ."
+   ],
+   "check": "ಪ್ಯಾರಲಲ್ ಜೋಡಿ = 100 ohm, ಒಟ್ಟು = 200 ohm, ಕರೆಂಟ್ = 60 mA, ಎರಡೂ ಭಾಗಗಳಿಗೆ 6 V, ಪ್ರತಿ 200 ohm ನಲ್ಲಿ 30 mA, 30 + 30 = 60 mA ಆದ್ದರಿಂದ KCL ಸರಿ."
+  },
+  "tested": "HireUp ಸುಮಾರು 10 adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಸರಿಯುತ್ತರ ಕೊಟ್ಟಂತೆ ಕಠಿಣವಾಗುತ್ತವೆ. ಅಥವಾ ತೆರೆದ ಕೆಲಸ P8 ಬರಬಹುದು: 5 V ಸಪ್ಲೈ ಮತ್ತು 330 ohm ರೆಸಿಸ್ಟರ್ ಇರುವ ಹೊಸ ಬೋರ್ಡ್‌ನಲ್ಲಿ LED ಉರಿಯುತ್ತಿಲ್ಲ, ದೋಷ ಹೇಗೆ ಹುಡುಕುತ್ತೀರಿ ಎಂದು ವಿವರಿಸಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ ನೀಡಲಾಗುತ್ತದೆ."
+ },
+ "sources": [
+  {"title": "Khan Academy: Circuit analysis", "url": "https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic"},
+  {"title": "NPTEL: Basic Electrical Circuits (IIT Madras)", "url": "https://nptel.ac.in/courses/108106172"},
+  {"title": "MIT OCW 6.002: Circuits and Electronics", "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/"}
+ ]
+}

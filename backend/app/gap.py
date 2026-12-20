@@ -12,7 +12,9 @@ steps the learner already finished (done) are ticked.
   2. Climb from have to need with resources that teach past the current level.
      Pick order: low data first if connectivity is not stable, then preferred language,
      then English (never a third language), then smallest step up, then shortest.
-  3. No resource left -> HireUp practice task for that level.
+  2a. Before the resources: the skill's original HireUp notes (text only, offline, in the learner's language
+      when a translation exists), when content/lessons has them.
+  3. No resource left -> HireUp practice task for that level (the lesson's 10 minute practice first).
   4. Pack steps into weeks by the learner's weekly minutes; each week ends with a checkpoint
      that names how to prove every skill finished that week.
 Every pick carries a plain `why`, plus the resource url, provider and kind when the catalogue has them.
@@ -23,6 +25,7 @@ LANG_NAME = {"en": "English", "hi": "Hindi", "kn": "Kannada"}
 PREREQ_LEVEL = 1          # a prerequisite counts as covered at level 1 (Beginner)
 CHECK_MINUTES = 20
 PRACTICE_MINUTES = 60
+NOTES_MINUTES = 15
 
 
 # ---------------------------------------------------------------- graph helpers
@@ -139,6 +142,14 @@ def _steps_for(row, pref, low_data):
             out.append(_item(f"check:{sid}", f"Show {name} with a small project", sid, CHECK_MINUTES, pref, "low",
                              "Not assessed yet and HireUp has no check for this skill: add a project "
                              "link or ask a mentor to review it"))
+    les = data.lessons().get(sid)
+    if les:  # the original HireUp notes first: short, text only, readable offline, in the learner's language
+        code = next((k for k, v in LANG_NAME.items() if v == pref), "en")
+        lang = pref if code in les else "English"
+        out.append(_item(f"notes:{sid}", f"Read the HireUp notes: {name}", sid, NOTES_MINUTES, lang, "low",
+                         f"Key ideas, a worked example and a 10 minute practice in {lang}; text only, "
+                         + ("save it as PDF on Wi-Fi and read offline" if low_data else "save it as PDF to read offline")))
+        out[-1].update(provider="HireUp", kind="notes", level=row["have"])
     cur, used = row["have"], set()
     while cur < need:
         x = _pick(sid, cur, pref, low_data, used)
@@ -155,7 +166,9 @@ def _steps_for(row, pref, low_data):
             cur = reached
         else:
             cur += 1
-            out.append(_item(f"practice:{sid}:{cur}", f"Practice task: {name} level {cur}", sid, PRACTICE_MINUTES,
+            task = ((les or {}).get("en") or {}).get("practice", {}).get("task")
+            title = f"Practice: {task}" if task and cur == row["have"] + 1 else f"Practice task: {name} level {cur}"
+            out.append(_item(f"practice:{sid}:{cur}", title, sid, PRACTICE_MINUTES,
                              pref, "low", f"No free {pref} or English resource reaches level {cur} for {name}; "
                              f"HireUp practice task in {pref}, works offline"))
             out[-1].update(provider="HireUp", kind="practice", level=cur)
@@ -166,16 +179,25 @@ def _steps_for(row, pref, low_data):
 
 def _pick(sid, cur, pref, low_data, used):
     langs = [pref] if pref == "English" else [pref, "English"]
-    cands = [x for x in data.resources() if x["skill_id"] == sid and x["resource_id"] not in used
-             and x["language"] in langs and x["teaches_up_to_level"] > cur]
+    from . import learn
+    bad = learn.hidden()  # links 3 or more learners reported broken
+    cands = [x for x in data.resources() if x["skill_id"] == sid and x["resource_id"] not in used and x.get("free", True)
+             and x["resource_id"] not in bad
+             and x["url"] and _lang_rank(x, langs) < len(langs) and x["teaches_up_to_level"] > cur]
     if not cands:
         return None
-    return min(cands, key=lambda x: (low_data and x["data_use"] != "low", langs.index(x["language"]),
+    return min(cands, key=lambda x: (low_data and x["data_use"] != "low", _lang_rank(x, langs),
                                      x["teaches_up_to_level"], x["minutes"], x["resource_id"]))
 
 
+def _lang_rank(x, langs):
+    """Position of the best language the resource offers in the learner's order (len(langs) = none of them)."""
+    return min((langs.index(l) for l in x.get("languages") or [x["language"]] if l in langs), default=len(langs))
+
+
 def _why(x, pref, low_data, cur, need):
-    lang = f"{x['language']} (your language)" if x["language"] == pref else f"English (no {pref} option for this step)"
+    mine = pref in (x.get("languages") or [x["language"]])
+    lang = f"{pref} (your language)" if mine else f"English (no {pref} option for this step)"
     if x["data_use"] == "low":
         data_txt = "low data"
     elif low_data:

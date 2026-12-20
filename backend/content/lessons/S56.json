@@ -1,0 +1,88 @@
+{
+ "skill_id": "S56",
+ "skill": "Data pipelines for ML",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Describes extract, transform and load steps and cleans a small dataset by following an example.",
+  "working": "Builds a scikit-learn pipeline with imputing, encoding and scaling and avoids common leakage, with occasional slips.",
+  "strong": "Designs scheduled, validated and monitored pipelines, explains trade-offs and fixes data issues on its own."
+ },
+ "next": [
+  "S53"
+ ],
+ "en": {
+  "what": "A data pipeline for ML is the set of repeatable steps that move raw data into a clean, model-ready form: extract it from sources, clean and transform it, create features, and load it where training or prediction can use it. A good pipeline runs the same way every time, on a schedule, and is monitored.",
+  "why": "Most ML project time goes into data, not models. Data engineers, ML engineers and MLOps engineers at fintechs, e-commerce, logistics and analytics firms build pipelines so models get fresh, correct data and do not break silently.",
+  "concepts": [
+   {
+    "name": "ETL",
+    "text": "Extract, Transform, Load: pull data from sources (databases, files, APIs), clean and reshape it, then store it in a warehouse or feature store."
+   },
+   {
+    "name": "Cleaning and missing values",
+    "text": "Fix types, remove duplicates and handle missing values. For a skewed column with outliers, like income, fill with the median rather than the mean."
+   },
+   {
+    "name": "Encoding categories",
+    "text": "Models need numbers. One-hot encoding turns a city column (Pune, Mysuru, Indore) into separate 0 or 1 columns."
+   },
+   {
+    "name": "Scaling and data leakage",
+    "text": "Fit scalers and encoders on training data only, then apply them to test data. Fitting on all data leaks test information into training."
+   },
+   {
+    "name": "Reusable pipelines",
+    "text": "Tools like scikit-learn Pipeline chain the steps so the exact same transforms run in training and in production."
+   },
+   {
+    "name": "Scheduling and monitoring",
+    "text": "Orchestrators like Apache Airflow run jobs daily and retry failures. Monitor row counts, missing rates and data drift."
+   }
+  ],
+  "example": {
+   "title": "Worked example: daily loan application pipeline",
+   "steps": [
+    "Extract: each night, read new loan applications from the app database into a CSV or table.",
+    "Validate: check row count is not zero, required columns exist and age is between 18 and 100. Stop and alert if checks fail.",
+    "Transform: fill missing income with the training median, one-hot encode city, scale numeric columns with the scaler fitted on training data.",
+    "Load: write the features to a table the scoring model reads, with the run date.",
+    "Schedule and monitor: run it in Airflow at 2 am, log row counts and the share of missing values, and alert if they change sharply."
+   ],
+   "code": "pipe = Pipeline([\n  ('impute', SimpleImputer(strategy='median')),\n  ('scale', StandardScaler()),\n  ('model', LogisticRegression())])\npipe.fit(X_train, y_train)"
+  },
+  "mistakes": [
+   "Fitting the scaler or imputer on the full dataset. Fix: fit on training data only, inside a pipeline.",
+   "Doing transforms by hand in a notebook and differently in production. Fix: save one pipeline object and reuse it.",
+   "Filling skewed columns with the mean. Fix: use the median or a flag column for missing values.",
+   "No checks on incoming data. Fix: add simple validation (row counts, ranges, nulls) that stops the run when broken.",
+   "Using label encoding (1, 2, 3) for unordered categories in linear models. Fix: use one-hot encoding."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Design a pipeline on paper for a small dataset.",
+   "steps": [
+    "Imagine a CSV of shop sales with columns date, city, item, price, quantity. Some prices are blank.",
+    "List the extract step: where the file comes from and how often.",
+    "List three validation checks you would run.",
+    "List the transforms: how you fill blank prices, how you encode city, what new feature you add (for example revenue = price x quantity).",
+    "Say where the output goes and what you would monitor each day."
+   ],
+   "check": "A good answer has all four stages (extract, validate, transform, load), fits fills and encoders on training data only, uses the median or item-level price for blanks, one-hot encodes city, and names at least two monitored numbers such as row count and missing rate."
+  },
+  "tested": "You answer 8 adaptive questions, for example what ETL stands for, how to encode a city column, a safe fill for a skewed income column and which tool schedules daily jobs. You may instead take open case P17 about a policy document chatbot and how its data and tests should be set up, then answer follow-up questions. You can speak or type in English, Hindi or Kannada, scored with a rubric shown to you first."
+ },
+ "sources": [
+  {
+   "title": "scikit-learn: Pipelines and composite estimators",
+   "url": "https://scikit-learn.org/stable/modules/compose.html"
+  },
+  {
+   "title": "Kaggle Learn: Feature Engineering",
+   "url": "https://www.kaggle.com/learn/feature-engineering"
+  },
+  {
+   "title": "Apache Airflow: Fundamentals tutorial",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html"
+  }
+ ]
+}

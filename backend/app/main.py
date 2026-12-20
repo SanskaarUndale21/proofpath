@@ -57,6 +57,10 @@ app.include_router(canvas_lab.router)
 from . import social_api  # noqa: E402
 app.include_router(social_api.router)
 
+# teaching content: learners report a broken resource link; 3 reports from different learners hide it (learn.py)
+from . import learn  # noqa: E402
+app.include_router(learn.router)
+
 # integrity event log for every assessment: batched events, timelines, reviews and appeals (integrity.py)
 from . import integrity  # noqa: E402
 app.include_router(integrity.router)
@@ -766,8 +770,8 @@ def learner_xp(lid: str, u=Depends(auth.current_user)):
 
 
 @app.get("/api/skills/{sid}/notes")
-def skill_notes(sid: str):
-    return _404(tracks.notes, sid)
+def skill_notes(sid: str, lang: str = "en"):
+    return _404(tracks.notes, sid, lang)
 
 
 @app.get("/api/skills/{sid}/videos")

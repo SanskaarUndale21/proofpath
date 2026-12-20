@@ -1,0 +1,210 @@
+{
+ "skill_id": "S16",
+ "skill": "Written communication",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Writes a short, polite email with a clear subject and request by following a template.",
+  "working": "Writes clear bug reports, customer replies and status updates alone, adjusting tone to the reader.",
+  "strong": "Writes structured, persuasive documents for difficult situations and edits others' writing for clarity."
+ },
+ "next": [
+  "S24",
+  "S26"
+ ],
+ "en": {
+  "what": "Written communication is getting your message across in writing so the reader understands it the first time and knows what to do. It covers emails, chat messages, reports, bug reports and customer replies.",
+  "why": "In Indian offices most work happens over email, WhatsApp, Slack and tickets, often with clients abroad. Support executives, developers, testers, analysts and managers are judged by how clearly they write, and it is a top skill recruiters ask for.",
+  "concepts": [
+   {
+    "name": "Know the reader",
+    "text": "Ask who will read it and what they already know. A customer needs plain words; a developer needs exact steps and versions."
+   },
+   {
+    "name": "Main point first",
+    "text": "Start with the purpose or the news, then the details. Busy readers may stop after two lines."
+   },
+   {
+    "name": "Short and specific",
+    "text": "Use short sentences and exact facts: 'delivery moved to 14 March' beats 'there may be some delay'."
+   },
+   {
+    "name": "Clear action",
+    "text": "End with what you need, from whom and by when. One request per email is easiest to act on."
+   },
+   {
+    "name": "Tone",
+    "text": "Be polite and calm, especially when the reader is upset. Say sorry for the trouble, own your part and avoid blame."
+   },
+   {
+    "name": "Structure and proofreading",
+    "text": "Use headings, numbered steps or bullets for anything longer than a paragraph. Read it once more before sending to catch errors and wrong names."
+   }
+  ],
+  "example": {
+   "title": "Worked example: delay email to a customer",
+   "steps": [
+    "Subject states the topic and new date.",
+    "First line apologises and gives the news.",
+    "One line explains the reason without excuses.",
+    "Offer something concrete to make up for it.",
+    "End with the next step and a contact."
+   ],
+   "code": "Subject: Your order #4521: new delivery date 14 March\n\nDear Ms Rao,\nI am sorry, your order will arrive on 14 March, two days later than promised.\nA supplier delay held up the stock.\nWe have waived the delivery charge of Rs 99.\nIf this date does not work, reply here and we will arrange a full refund.\n\nRegards,\nArjun, Customer Support"
+  },
+  "mistakes": [
+   "Burying the main point in the third paragraph. Fix: put the news or request in the first two lines.",
+   "Vague subjects like 'Regarding'. Fix: name the topic and any key date or number.",
+   "Long blocks of text. Fix: break into short paragraphs or numbered steps.",
+   "Blaming or defensive tone with an upset reader. Fix: acknowledge the problem, apologise, then explain the fix.",
+   "No clear ask. Fix: end with who does what by when."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Rewrite a messy message into a clear one.",
+   "steps": [
+    "Start with: 'hi so the thing we talked about the report is not done because data came late so maybe friday or monday not sure let me know'.",
+    "Write a subject line.",
+    "Rewrite in 3 to 4 short sentences: status, reason, new date, what you need.",
+    "Read it aloud and cut any word that adds nothing."
+   ],
+   "check": "Your version states the new date clearly in the first two lines, gives one reason and ends with a single clear request."
+  },
+  "tested": "HireUp asks adaptive questions such as which bug report title is best, how a delay email should start and which sentence is clearest. It may also give open tasks: P4, a bug report for a Pay button that does nothing; P5, replying to an angry customer whose internet failed before a meeting; or P20, listing key points for a reply to a legal notice. Follow-up questions check your choices. You can write or speak in English, Hindi or Kannada, scored with a shown rubric."
+ },
+ "hi": {
+  "what": "लिखित संवाद का मतलब है अपनी बात लिखकर ऐसे पहुँचाना कि पढ़ने वाला पहली बार में समझ जाए और जाने कि उसे क्या करना है। इसमें emails, chat messages, reports, bug reports और ग्राहकों को जवाब शामिल हैं।",
+  "why": "भारतीय offices में ज़्यादातर काम email, WhatsApp, Slack और tickets पर होता है, अक्सर विदेशी clients के साथ। Support executive, developer, tester, analyst और manager को इस पर परखा जाता है कि वे कितना साफ़ लिखते हैं, और recruiters यह skill सबसे ज़्यादा माँगते हैं।",
+  "concepts": [
+   {
+    "name": "पढ़ने वाले को जानें",
+    "text": "सोचें कि कौन पढ़ेगा और उसे पहले से क्या पता है। ग्राहक को सरल शब्द चाहिए; developer को सटीक steps और versions।"
+   },
+   {
+    "name": "मुख्य बात पहले",
+    "text": "पहले उद्देश्य या खबर लिखें, फिर विवरण। व्यस्त पाठक दो lines के बाद रुक सकता है।"
+   },
+   {
+    "name": "छोटा और सटीक",
+    "text": "छोटे वाक्य और सटीक तथ्य लिखें: 'delivery 14 मार्च तक खिसकी' बेहतर है 'शायद थोड़ी देर हो' से।"
+   },
+   {
+    "name": "साफ़ action",
+    "text": "अंत में लिखें कि क्या चाहिए, किससे और कब तक। एक email में एक माँग पर काम करना सबसे आसान है।"
+   },
+   {
+    "name": "Tone",
+    "text": "विनम्र और शांत रहें, खासकर जब पढ़ने वाला नाराज़ हो। परेशानी के लिए माफ़ी माँगें, अपनी ज़िम्मेदारी लें और दोष न दें।"
+   },
+   {
+    "name": "ढाँचा और proofreading",
+    "text": "एक paragraph से लंबी बात के लिए headings, क्रमवार steps या bullets लगाएँ। भेजने से पहले एक बार फिर पढ़ें ताकि गलतियाँ और गलत नाम पकड़े जाएँ।"
+   }
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: ग्राहक को देरी का email",
+   "steps": [
+    "Subject में विषय और नई तारीख हो।",
+    "पहली line में माफ़ी और खबर हो।",
+    "एक line में कारण, बिना बहाने के।",
+    "भरपाई के लिए कुछ ठोस पेशकश करें।",
+    "अगले कदम और संपर्क के साथ खत्म करें।"
+   ],
+   "code": "Subject: Your order #4521: new delivery date 14 March\n\nDear Ms Rao,\nI am sorry, your order will arrive on 14 March, two days later than promised.\nA supplier delay held up the stock.\nWe have waived the delivery charge of Rs 99.\nIf this date does not work, reply here and we will arrange a full refund.\n\nRegards,\nArjun, Customer Support"
+  },
+  "mistakes": [
+   "मुख्य बात तीसरे paragraph में छिपाना। सुधार: खबर या माँग पहली दो lines में रखें।",
+   "'Regarding' जैसे अस्पष्ट subject। सुधार: विषय और कोई ज़रूरी तारीख या संख्या लिखें।",
+   "लंबे text के ढेर। सुधार: छोटे paragraphs या क्रमवार steps में बाँटें।",
+   "नाराज़ पाठक से दोष देने वाला या बचाव वाला tone। सुधार: समस्या मानें, माफ़ी माँगें, फिर समाधान बताएँ।",
+   "कोई साफ़ माँग नहीं। सुधार: अंत में लिखें कौन क्या और कब तक करेगा।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "एक उलझे हुए message को साफ़ message में दोबारा लिखें।",
+   "steps": [
+    "शुरुआत इससे करें: 'hi so the thing we talked about the report is not done because data came late so maybe friday or monday not sure let me know'।",
+    "एक subject line लिखें।",
+    "3 से 4 छोटे वाक्यों में दोबारा लिखें: स्थिति, कारण, नई तारीख, आपको क्या चाहिए।",
+    "ज़ोर से पढ़ें और हर बेकार शब्द हटा दें।"
+   ],
+   "check": "आपके version में नई तारीख पहली दो lines में साफ़ है, एक कारण है और अंत में एक साफ़ माँग है।"
+  },
+  "tested": "HireUp adaptive सवाल पूछता है, जैसे कौन सा bug report title सबसे अच्छा है, देरी का email कैसे शुरू हो और कौन सा वाक्य सबसे साफ़ है। यह open tasks भी दे सकता है: P4, काम न करने वाले Pay button की bug report; P5, meeting से पहले internet बंद होने पर नाराज़ ग्राहक को जवाब; या P20, legal notice के जवाब के मुख्य बिंदु। Follow-up सवाल आपके फ़ैसले जाँचते हैं। आप English, हिंदी या ಕನ್ನಡ में लिख या बोल सकते हैं, और दिखाए गए rubric से score होता है।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಲಿಖಿತ ಸಂವಹನ ಎಂದರೆ ಓದುಗರಿಗೆ ಮೊದಲ ಬಾರಿಗೇ ಅರ್ಥವಾಗುವಂತೆ ಮತ್ತು ಏನು ಮಾಡಬೇಕು ಎಂದು ತಿಳಿಯುವಂತೆ ಬರೆದು ಸಂದೇಶ ತಲುಪಿಸುವುದು. ಇದರಲ್ಲಿ emails, chat messages, reports, bug reports ಮತ್ತು ಗ್ರಾಹಕರಿಗೆ ಉತ್ತರಗಳು ಸೇರುತ್ತವೆ.",
+  "why": "ಭಾರತದ offices ನಲ್ಲಿ ಹೆಚ್ಚಿನ ಕೆಲಸ email, WhatsApp, Slack ಮತ್ತು tickets ಮೂಲಕ ನಡೆಯುತ್ತದೆ, ಅನೇಕ ಬಾರಿ ವಿದೇಶಿ clients ಜೊತೆ. Support executive, developer, tester, analyst ಮತ್ತು manager ಎಷ್ಟು ಸ್ಪಷ್ಟವಾಗಿ ಬರೆಯುತ್ತಾರೆ ಎಂಬುದರ ಮೇಲೆ ಅಳೆಯಲಾಗುತ್ತದೆ, recruiters ಹೆಚ್ಚು ಕೇಳುವ skill ಇದು.",
+  "concepts": [
+   {
+    "name": "ಓದುಗರನ್ನು ತಿಳಿಯಿರಿ",
+    "text": "ಯಾರು ಓದುತ್ತಾರೆ, ಅವರಿಗೆ ಈಗಾಗಲೇ ಏನು ಗೊತ್ತು ಎಂದು ಯೋಚಿಸಿ. ಗ್ರಾಹಕರಿಗೆ ಸರಳ ಪದಗಳು ಬೇಕು; developer ಗೆ ನಿಖರ steps ಮತ್ತು versions ಬೇಕು."
+   },
+   {
+    "name": "ಮುಖ್ಯ ವಿಷಯ ಮೊದಲು",
+    "text": "ಮೊದಲು ಉದ್ದೇಶ ಅಥವಾ ಸುದ್ದಿ, ನಂತರ ವಿವರ. ಬ್ಯುಸಿ ಓದುಗರು ಎರಡು ಸಾಲಿನ ನಂತರ ನಿಲ್ಲಿಸಬಹುದು."
+   },
+   {
+    "name": "ಚಿಕ್ಕದು ಮತ್ತು ನಿಖರ",
+    "text": "ಚಿಕ್ಕ ವಾಕ್ಯಗಳು ಮತ್ತು ನಿಖರ ಸಂಗತಿಗಳನ್ನು ಬಳಸಿ: 'delivery ಮಾರ್ಚ್ 14 ಕ್ಕೆ ಮುಂದೂಡಲಾಗಿದೆ' ಎಂಬುದು 'ಸ್ವಲ್ಪ ತಡವಾಗಬಹುದು' ಎಂಬುದಕ್ಕಿಂತ ಉತ್ತಮ."
+   },
+   {
+    "name": "ಸ್ಪಷ್ಟ action",
+    "text": "ಕೊನೆಯಲ್ಲಿ ಏನು ಬೇಕು, ಯಾರಿಂದ, ಯಾವಾಗದೊಳಗೆ ಎಂದು ಬರೆಯಿರಿ. ಒಂದು email ನಲ್ಲಿ ಒಂದು ಕೋರಿಕೆ ನಿಭಾಯಿಸಲು ಸುಲಭ."
+   },
+   {
+    "name": "Tone",
+    "text": "ವಿನಯದಿಂದ ಮತ್ತು ಶಾಂತವಾಗಿರಿ, ವಿಶೇಷವಾಗಿ ಓದುಗರು ಅಸಮಾಧಾನದಲ್ಲಿದ್ದಾಗ. ತೊಂದರೆಗೆ ಕ್ಷಮೆ ಕೇಳಿ, ನಿಮ್ಮ ಪಾಲು ಒಪ್ಪಿಕೊಳ್ಳಿ, ದೂಷಿಸಬೇಡಿ."
+   },
+   {
+    "name": "ರಚನೆ ಮತ್ತು proofreading",
+    "text": "ಒಂದು paragraph ಗಿಂತ ಉದ್ದವಾದದ್ದಕ್ಕೆ headings, ಕ್ರಮಾಂಕಿತ steps ಅಥವಾ bullets ಬಳಸಿ. ಕಳಿಸುವ ಮೊದಲು ಮತ್ತೊಮ್ಮೆ ಓದಿ, ತಪ್ಪುಗಳು ಮತ್ತು ತಪ್ಪು ಹೆಸರುಗಳನ್ನು ಹಿಡಿಯಿರಿ."
+   }
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಗ್ರಾಹಕರಿಗೆ ವಿಳಂಬದ email",
+   "steps": [
+    "Subject ನಲ್ಲಿ ವಿಷಯ ಮತ್ತು ಹೊಸ ದಿನಾಂಕ ಇರಲಿ.",
+    "ಮೊದಲ ಸಾಲಿನಲ್ಲಿ ಕ್ಷಮೆ ಮತ್ತು ಸುದ್ದಿ.",
+    "ಒಂದು ಸಾಲಿನಲ್ಲಿ ಕಾರಣ, ನೆಪವಿಲ್ಲದೆ.",
+    "ನಷ್ಟ ತುಂಬಲು ಏನಾದರೂ ಸ್ಪಷ್ಟ ಕೊಡುಗೆ ನೀಡಿ.",
+    "ಮುಂದಿನ ಹೆಜ್ಜೆ ಮತ್ತು ಸಂಪರ್ಕದೊಂದಿಗೆ ಮುಗಿಸಿ."
+   ],
+   "code": "Subject: Your order #4521: new delivery date 14 March\n\nDear Ms Rao,\nI am sorry, your order will arrive on 14 March, two days later than promised.\nA supplier delay held up the stock.\nWe have waived the delivery charge of Rs 99.\nIf this date does not work, reply here and we will arrange a full refund.\n\nRegards,\nArjun, Customer Support"
+  },
+  "mistakes": [
+   "ಮುಖ್ಯ ವಿಷಯವನ್ನು ಮೂರನೇ paragraph ನಲ್ಲಿ ಮುಚ್ಚಿಡುವುದು. ಪರಿಹಾರ: ಸುದ್ದಿ ಅಥವಾ ಕೋರಿಕೆಯನ್ನು ಮೊದಲ ಎರಡು ಸಾಲಿನಲ್ಲಿ ಇಡಿ.",
+   "'Regarding' ನಂತಹ ಅಸ್ಪಷ್ಟ subject. ಪರಿಹಾರ: ವಿಷಯ ಮತ್ತು ಮುಖ್ಯ ದಿನಾಂಕ ಅಥವಾ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ.",
+   "ಉದ್ದ text ರಾಶಿ. ಪರಿಹಾರ: ಚಿಕ್ಕ paragraphs ಅಥವಾ ಕ್ರಮಾಂಕಿತ steps ಆಗಿ ವಿಭಜಿಸಿ.",
+   "ಅಸಮಾಧಾನಿತ ಓದುಗರ ಜೊತೆ ದೂಷಿಸುವ ಅಥವಾ ರಕ್ಷಣಾತ್ಮಕ tone. ಪರಿಹಾರ: ಸಮಸ್ಯೆ ಒಪ್ಪಿ, ಕ್ಷಮೆ ಕೇಳಿ, ನಂತರ ಪರಿಹಾರ ತಿಳಿಸಿ.",
+   "ಸ್ಪಷ್ಟ ಕೋರಿಕೆ ಇಲ್ಲದಿರುವುದು. ಪರಿಹಾರ: ಕೊನೆಯಲ್ಲಿ ಯಾರು ಏನು ಯಾವಾಗದೊಳಗೆ ಮಾಡಬೇಕು ಎಂದು ಬರೆಯಿರಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಗೊಂದಲದ ಒಂದು message ಅನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಮತ್ತೆ ಬರೆಯಿರಿ.",
+   "steps": [
+    "ಇದರಿಂದ ಶುರು ಮಾಡಿ: 'hi so the thing we talked about the report is not done because data came late so maybe friday or monday not sure let me know'.",
+    "ಒಂದು subject line ಬರೆಯಿರಿ.",
+    "3 ರಿಂದ 4 ಚಿಕ್ಕ ವಾಕ್ಯಗಳಲ್ಲಿ ಮತ್ತೆ ಬರೆಯಿರಿ: ಸ್ಥಿತಿ, ಕಾರಣ, ಹೊಸ ದಿನಾಂಕ, ನಿಮಗೆ ಏನು ಬೇಕು.",
+    "ಜೋರಾಗಿ ಓದಿ, ಏನೂ ಸೇರಿಸದ ಪ್ರತಿ ಪದ ತೆಗೆಯಿರಿ."
+   ],
+   "check": "ನಿಮ್ಮ version ನಲ್ಲಿ ಹೊಸ ದಿನಾಂಕ ಮೊದಲ ಎರಡು ಸಾಲಿನಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿದೆ, ಒಂದು ಕಾರಣ ಇದೆ, ಕೊನೆಯಲ್ಲಿ ಒಂದೇ ಸ್ಪಷ್ಟ ಕೋರಿಕೆ ಇದೆ."
+  },
+  "tested": "HireUp adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಉದಾ ಯಾವ bug report title ಉತ್ತಮ, ವಿಳಂಬದ email ಹೇಗೆ ಶುರುವಾಗಬೇಕು, ಯಾವ ವಾಕ್ಯ ಹೆಚ್ಚು ಸ್ಪಷ್ಟ. Open tasks ಕೂಡ ಕೊಡಬಹುದು: P4, ಕೆಲಸ ಮಾಡದ Pay button ಬಗ್ಗೆ bug report; P5, meeting ಮೊದಲು internet ನಿಂತ ಅಸಮಾಧಾನಿತ ಗ್ರಾಹಕರಿಗೆ ಉತ್ತರ; ಅಥವಾ P20, legal notice ಗೆ ಉತ್ತರದ ಮುಖ್ಯ ಅಂಶಗಳು. Follow-up ಪ್ರಶ್ನೆಗಳು ನಿಮ್ಮ ಆಯ್ಕೆಗಳನ್ನು ಪರಿಶೀಲಿಸುತ್ತವೆ. English, हिंदी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಬರೆಯಬಹುದು ಅಥವಾ ಮಾತನಾಡಬಹುದು, ತೋರಿಸಿದ rubric ನಿಂದ score ಆಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "Google Technical Writing One",
+   "url": "https://developers.google.com/tech-writing/one"
+  },
+  {
+   "title": "Purdue OWL: Email etiquette",
+   "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/email_etiquette.html"
+  },
+  {
+   "title": "BBC Learning English: English at Work",
+   "url": "https://www.bbc.co.uk/learningenglish/english/features/english-at-work"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "skill_id": "S27",
+ "skill": "Process mapping",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Draws a simple flowchart of a known process using start, step and decision shapes.",
+  "working": "Maps an as-is process with swimlanes and marks hand-offs, delays and decisions alone.",
+  "strong": "Finds bottlenecks, designs an improved to-be process and explains the expected gain."
+ },
+ "next": [
+  "S26",
+  "S32"
+ ],
+ "en": {
+  "what": "Process mapping is drawing the steps of a piece of work, who does each step and where decisions are made. The picture makes it easy to see delays, repeated work and missing steps.",
+  "why": "Business analysts, operations staff, quality teams, and consultants use process maps to improve how banks open accounts, hospitals admit patients or factories ship goods. A clear map is often the first thing a manager asks for before any system or change is planned.",
+  "concepts": [
+   {
+    "name": "Basic shapes",
+    "text": "An oval marks start and end, a rectangle is a step, a diamond is a yes or no decision, and arrows show the flow."
+   },
+   {
+    "name": "As-is and to-be",
+    "text": "An as-is map shows how work really happens today, including messy parts. A to-be map shows the improved process you propose."
+   },
+   {
+    "name": "Swimlanes",
+    "text": "Swimlanes are rows or columns, one per person or team. They show who does each step and where work is handed over."
+   },
+   {
+    "name": "Bottlenecks",
+    "text": "A bottleneck is the slowest step, where work piles up and waits. Improving it speeds up the whole process."
+   },
+   {
+    "name": "Waste and hand-offs",
+    "text": "Look for waiting, re-entering the same data, extra approvals and back and forth. Each hand-off is a chance for delay or error."
+   },
+   {
+    "name": "BPMN",
+    "text": "BPMN is a standard set of symbols for process maps used by many tools, so maps can be shared and even automated."
+   }
+  ],
+  "example": {
+   "title": "Worked example: mapping a tailoring shop order",
+   "steps": [
+    "Start: customer arrives. Lanes: Counter, Tailor, Owner.",
+    "Counter: take measurements and write an order slip, then give a receipt.",
+    "Decision: is the fabric in stock? No, then Owner orders fabric (waits 2 to 3 days). Yes, then go on.",
+    "Tailor: cut and stitch. Counter: call the customer when ready. End: customer collects and pays balance.",
+    "Bottleneck found: slips wait in a pile for the owner to assign them, about 1 day each.",
+    "To-be: counter assigns the tailor directly from a shared due list, saving about a day per order."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Mapping how work should happen instead of how it does. Fix: watch the work or ask the people who do it for the as-is map.",
+   "Too much detail on one page. Fix: keep one level of detail and link sub-processes separately.",
+   "Decisions with only one exit. Fix: every diamond needs at least two labelled paths, such as yes and no.",
+   "No owners on steps. Fix: use swimlanes so every step has a person or team."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Map how you get a book issued at a library or a form attested at college.",
+   "steps": [
+    "List each step from start to end on paper.",
+    "Draw lanes for each person involved (you, clerk, officer).",
+    "Use ovals, rectangles, diamonds and arrows.",
+    "Circle the step where you wait the longest.",
+    "Write one change that would cut that wait."
+   ],
+   "check": "The map has a clear start and end, every decision has two labelled exits, each step sits in someone's lane, and you marked one bottleneck with a fix."
+  },
+  "tested": "HireUp tests process mapping with adaptive questions, such as what a diamond means in a flowchart, what an as-is map shows, what a bottleneck is and what swimlanes show. It may also use the open task about a tailoring shop that wants an app for orders, with follow-up questions. Answers can be spoken or typed in English, Hindi or Kannada, and are scored with a shown rubric."
+ },
+ "sources": [
+  {
+   "title": "IBM: What is process mapping",
+   "url": "https://www.ibm.com/think/topics/process-mapping"
+  },
+  {
+   "title": "Camunda: BPMN tutorial",
+   "url": "https://camunda.com/bpmn/"
+  },
+  {
+   "title": "draw.io diagram tool",
+   "url": "https://app.diagrams.net/"
+  }
+ ]
+}

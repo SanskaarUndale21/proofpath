@@ -1,0 +1,88 @@
+{
+ "skill_id": "S03",
+ "skill": "HTML and CSS",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Builds a simple page with headings, paragraphs, links and images by following an example.",
+  "working": "Builds a clean, mobile friendly page with forms and flexbox layout on their own.",
+  "strong": "Builds responsive layouts with flexbox and grid, writes accessible markup and explains their CSS choices."
+ },
+ "next": [
+  "S29",
+  "S02"
+ ],
+ "en": {
+  "what": "HTML gives a web page its structure: headings, paragraphs, lists, images, links and forms. CSS controls how it looks: colours, fonts, spacing and layout. Together they are the base of every website.",
+  "why": "Web developers, frontend developers, email template designers and even digital marketers use HTML and CSS daily. Indian businesses need fast, mobile friendly pages because most of their customers browse on phones. It is the easiest place to start a web career.",
+  "concepts": [
+   {
+    "name": "Elements and tags",
+    "text": "HTML uses tags like <h1>, <p> and <a> to mark content. Most tags open and close, and they nest inside each other like boxes."
+   },
+   {
+    "name": "Semantic HTML",
+    "text": "Use tags that describe meaning, such as <header>, <nav>, <main> and <button>. Screen readers and search engines understand the page better."
+   },
+   {
+    "name": "Selectors and the cascade",
+    "text": "CSS rules pick elements by tag, class (.card) or id (#top). When two rules clash, the more specific or later one wins."
+   },
+   {
+    "name": "The box model",
+    "text": "Every element is a box: content, then padding, then border, then margin. box-sizing: border-box makes widths easier to reason about."
+   },
+   {
+    "name": "Flexbox and grid",
+    "text": "Flexbox lines items up in a row or column and spaces them. Grid places items in rows and columns at the same time."
+   },
+   {
+    "name": "Responsive design",
+    "text": "Add the viewport meta tag and use media queries so the layout adapts from small phones to laptops."
+   }
+  ],
+  "example": {
+   "title": "Worked example: a product card for a local shop",
+   "steps": [
+    "Write an <article> with an image, a heading, a price and a button.",
+    "Give the article a class called card.",
+    "In CSS, add padding, a border and rounded corners to .card.",
+    "Wrap several cards in a container and make it display: flex with wrap and a gap.",
+    "Shrink the browser window and check the cards move to new rows."
+   ],
+   "code": "<div class=\"shop\">\n  <article class=\"card\">\n    <img src=\"saree.jpg\" alt=\"Cotton saree, blue\">\n    <h2>Cotton saree</h2>\n    <p>Rs 899</p>\n    <button>Add to cart</button>\n  </article>\n</div>\n<style>\n.shop { display: flex; flex-wrap: wrap; gap: 12px; }\n.card { padding: 12px; border: 1px solid #ccc; border-radius: 8px; width: 160px; }\n</style>"
+  },
+  "mistakes": [
+   "Missing alt text on images. Fix: describe the image in alt so screen readers and slow networks still work.",
+   "Forgetting the viewport meta tag, so the page looks tiny on phones. Fix: add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
+   "Using divs for everything, even buttons. Fix: use real <button> and <a> tags so keyboards and screen readers work.",
+   "Fixed pixel widths that overflow small screens. Fix: use max-width, percentages and flex-wrap.",
+   "Fighting the cascade with !important. Fix: use clearer class names and simpler selectors."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Build a one screen contact card for yourself with only a text editor and a browser.",
+   "steps": [
+    "Create card.html with a heading for your name, a paragraph about your skills and a link to your email.",
+    "Add a <style> block that centres the card, adds padding and a border.",
+    "Add the viewport meta tag.",
+    "Open the file in a phone browser or shrink the window to phone width."
+   ],
+   "check": "The card is readable without zooming on a phone, the email link opens your mail app and nothing spills off the screen."
+  },
+  "tested": "HireUp tests HTML and CSS with adaptive questions on structure, selectors, the box model, layout and responsive design. The questions move up or down in difficulty based on your answers. You can answer in English, Hindi or Kannada and you see the scoring rubric."
+ },
+ "sources": [
+  {
+   "title": "MDN: Learn web development",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+  },
+  {
+   "title": "web.dev: Learn CSS",
+   "url": "https://web.dev/learn/css"
+  },
+  {
+   "title": "web.dev: Learn HTML",
+   "url": "https://web.dev/learn/html"
+  }
+ ]
+}

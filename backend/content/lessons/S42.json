@@ -1,0 +1,147 @@
+{
+ "skill_id": "S42",
+ "skill": "Wiring and protection",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Identifies phase, neutral and earth wires and the job of a fuse, MCB and RCCB by following an example.",
+  "working": "Wires a small distribution board and circuits with correct cable sizes, MCB ratings, RCCB and earthing, with some rework.",
+  "strong": "Designs protection for a new installation, coordinates device ratings, tests earth and insulation, and finds causes of tripping or leakage."
+ },
+ "next": ["S40"],
+ "en": {
+  "what": "Wiring is the safe connection of supply to lights, sockets and machines through cables, switches and a distribution board. Protection devices such as fuses, MCBs, RCCBs and earthing disconnect the supply fast when there is an overload, short circuit or leakage to earth.",
+  "why": "House wiring, commercial fit outs, solar rooftop installation and factory maintenance all need this skill. Licensed electrical contractors, builders, EPC firms, solar installers and facility management companies hire wiremen and electricians who wire to Indian rules and can pass an inspector's check.",
+  "concepts": [
+   {"name": "Phase, neutral and earth", "text": "Phase (live) brings the voltage, neutral returns the current and earth is a safety path that normally carries no current. In Indian wiring phase is usually red or brown, neutral black or blue, and earth green or green with yellow stripes."},
+   {"name": "Fuse and MCB", "text": "A fuse or MCB is always placed in the phase conductor. It protects the cable against overload and short circuit by opening the circuit when current is too high for too long."},
+   {"name": "RCCB / RCD", "text": "An RCCB compares current in phase and neutral. If more than its rating leaks to earth, often 30 mA for protection of people, it trips in a fraction of a second."},
+   {"name": "Earthing", "text": "Metal bodies of appliances are connected to an earth electrode, such as pipe or plate earthing, so a fault makes a large current that trips the protection. Earth resistance should be low and tested regularly."},
+   {"name": "Cable sizing", "text": "Choose cable size from load current, length (voltage drop) and installation method. As a rough guide in homes, 1.5 sq mm copper for lights and 2.5 sq mm for 16 A power sockets; check tables before use."},
+   {"name": "Discrimination", "text": "The device nearest the fault should trip first, so a fault in one circuit does not black out the whole building."}
+  ],
+  "example": {
+   "title": "Worked example: choose protection for a kitchen socket circuit",
+   "steps": [
+    "The circuit feeds a 2 kW induction cooker and a 1 kW mixer at 230 V.",
+    "Current = 3000 W / 230 V, about 13 A.",
+    "Choose a 16 A C curve MCB, which is above 13 A but protects 2.5 sq mm copper cable.",
+    "Use 2.5 sq mm copper cable for phase and neutral and a separate earth conductor of suitable size.",
+    "Feed the kitchen circuits through a 30 mA RCCB, and test both the earth and the RCCB test button after wiring."
+   ],
+   "code": "I = P / V = 3000 / 230 = 13 A\nMCB: 16 A (C curve) >= 13 A, and <= cable rating of 2.5 sq mm copper"
+  },
+  "mistakes": [
+   "Putting the switch or fuse in the neutral. Fix: always switch and protect the phase, so the appliance is dead when off.",
+   "Using a bigger MCB to stop nuisance tripping. Fix: find the cause, such as overload or a faulty appliance; the MCB must suit the cable.",
+   "Treating an RCCB as overload protection. Fix: an RCCB detects leakage only; you still need an MCB or RCBO for overcurrent.",
+   "Skipping the earth wire or joining earth to neutral at the socket. Fix: run a proper earth conductor to every metal appliance and socket.",
+   "Never testing earth resistance. Fix: test earth and insulation resistance after installation and at regular intervals."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Plan a small 1 BHK distribution board on paper.",
+   "steps": [
+    "List the circuits: lights, bedroom sockets, kitchen sockets, geyser and AC.",
+    "Estimate the load in watts for each and find the current at 230 V.",
+    "Choose an MCB rating and cable size for each circuit.",
+    "Decide which circuits go through a 30 mA RCCB.",
+    "Draw the board: main switch, RCCB, MCBs, neutral bar and earth bar."
+   ],
+   "check": "Each MCB rating is above the load current but not above the cable rating, lighting uses smaller cable than geyser and AC circuits, wet area and socket circuits sit behind the 30 mA RCCB, and the board has separate neutral and earth bars."
+  },
+  "tested": "HireUp asks about 8 adaptive questions, such as which conductor carries the fuse or MCB, what an MCB protects against, the earth conductor colour and the trip current of an RCCB for people. You may also get case task P11: a worker feels a mild shock from a drilling machine body, and you explain what you do step by step, with follow-up questions. Answer in English, Hindi or Kannada by voice or typing; scoring follows a visible rubric."
+ },
+ "hi": {
+  "machine_drafted": true,
+  "what": "वायरिंग का मतलब है केबल, स्विच और डिस्ट्रीब्यूशन बोर्ड के ज़रिए सप्लाई को लाइट, सॉकेट और मशीनों तक सुरक्षित पहुंचाना। फ्यूज़, MCB, RCCB और earthing जैसे सुरक्षा उपकरण overload, short circuit या अर्थ में रिसाव होने पर सप्लाई तुरंत काट देते हैं।",
+  "why": "घर की वायरिंग, कमर्शियल फिट आउट, सोलर रूफटॉप और फैक्ट्री मेंटेनेंस सबमें यह skill चाहिए। लाइसेंसधारी इलेक्ट्रिकल ठेकेदार, बिल्डर, EPC कंपनियां, सोलर इंस्टॉलर और फैसिलिटी मैनेजमेंट कंपनियां ऐसे वायरमैन और इलेक्ट्रीशियन रखती हैं जो भारतीय नियमों के अनुसार वायरिंग करें और इंस्पेक्टर की जांच पास करें।",
+  "concepts": [
+   {"name": "फेज़, न्यूट्रल और अर्थ", "text": "फेज़ (live) वोल्टेज लाता है, न्यूट्रल करंट लौटाता है, और अर्थ सुरक्षा का रास्ता है जिसमें सामान्यतः करंट नहीं बहता। भारतीय वायरिंग में फेज़ आमतौर पर लाल या भूरा, न्यूट्रल काला या नीला, और अर्थ हरा या हरा पीली धारी वाला होता है।"},
+   {"name": "फ्यूज़ और MCB", "text": "फ्यूज़ या MCB हमेशा फेज़ तार में लगता है। करंट बहुत ज़्यादा या लंबे समय तक होने पर यह सर्किट खोलकर केबल को overload और short circuit से बचाता है।"},
+   {"name": "RCCB / RCD", "text": "RCCB फेज़ और न्यूट्रल के करंट की तुलना करता है। अगर अर्थ में उसकी रेटिंग से ज़्यादा रिसाव हो, लोगों की सुरक्षा के लिए अक्सर 30 mA, तो यह पल भर में ट्रिप होता है।"},
+   {"name": "Earthing", "text": "उपकरणों की धातु बॉडी को pipe या plate earthing जैसे earth electrode से जोड़ा जाता है, ताकि फॉल्ट पर बड़ा करंट बहे और सुरक्षा उपकरण ट्रिप हो। Earth resistance कम होना चाहिए और नियमित जांचना चाहिए।"},
+   {"name": "केबल साइज़", "text": "लोड करंट, लंबाई (वोल्टेज ड्रॉप) और लगाने के तरीके से केबल चुनें। घरों में मोटे तौर पर लाइट के लिए 1.5 sq mm और 16 A सॉकेट के लिए 2.5 sq mm तांबा; उपयोग से पहले टेबल जांचें।"},
+   {"name": "Discrimination", "text": "फॉल्ट के सबसे पास वाला उपकरण पहले ट्रिप होना चाहिए, ताकि एक सर्किट की खराबी से पूरी बिल्डिंग की बिजली न जाए।"}
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: किचन सॉकेट सर्किट की सुरक्षा चुनना",
+   "steps": [
+    "सर्किट 230 V पर 2 kW इंडक्शन कुकर और 1 kW मिक्सर चलाता है।",
+    "करंट = 3000 W / 230 V, लगभग 13 A।",
+    "16 A C curve MCB चुनें, जो 13 A से ऊपर है और 2.5 sq mm तांबे की केबल की रक्षा करता है।",
+    "फेज़ और न्यूट्रल के लिए 2.5 sq mm तांबे की केबल और उचित साइज़ का अलग अर्थ तार लगाएं।",
+    "किचन सर्किट को 30 mA RCCB से होकर दें, और वायरिंग के बाद अर्थ और RCCB का test बटन दोनों जांचें।"
+   ],
+   "code": "I = P / V = 3000 / 230 = 13 A\nMCB: 16 A (C curve) >= 13 A, and <= cable rating of 2.5 sq mm copper"
+  },
+  "mistakes": [
+   "स्विच या फ्यूज़ न्यूट्रल में लगाना। सुधार: हमेशा फेज़ को स्विच और सुरक्षित करें, ताकि बंद होने पर उपकरण में बिजली न रहे।",
+   "बार बार ट्रिप रोकने के लिए बड़ा MCB लगाना। सुधार: कारण ढूंढें, जैसे overload या खराब उपकरण; MCB केबल के अनुसार होना चाहिए।",
+   "RCCB को overload सुरक्षा मानना। सुधार: RCCB केवल रिसाव पकड़ता है; overcurrent के लिए MCB या RCBO भी चाहिए।",
+   "अर्थ तार छोड़ देना या सॉकेट पर अर्थ को न्यूट्रल से जोड़ना। सुधार: हर धातु उपकरण और सॉकेट तक सही अर्थ तार ले जाएं।",
+   "Earth resistance कभी न जांचना। सुधार: इंस्टॉलेशन के बाद और समय समय पर earth और insulation resistance जांचें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "कागज़ पर 1 BHK के डिस्ट्रीब्यूशन बोर्ड की योजना बनाएं।",
+   "steps": [
+    "सर्किट लिखें: लाइट, बेडरूम सॉकेट, किचन सॉकेट, गीज़र और AC।",
+    "हर एक का लोड वॉट में अनुमान लगाएं और 230 V पर करंट निकालें।",
+    "हर सर्किट के लिए MCB रेटिंग और केबल साइज़ चुनें।",
+    "तय करें कौन से सर्किट 30 mA RCCB से होकर जाएंगे।",
+    "बोर्ड बनाएं: मेन स्विच, RCCB, MCB, न्यूट्रल बार और अर्थ बार।"
+   ],
+   "check": "हर MCB रेटिंग लोड करंट से ऊपर पर केबल रेटिंग से नीचे हो, लाइट की केबल गीज़र और AC से पतली हो, गीले क्षेत्र और सॉकेट सर्किट 30 mA RCCB के पीछे हों, और बोर्ड में अलग न्यूट्रल और अर्थ बार हों।"
+  },
+  "tested": "HireUp लगभग 8 adaptive प्रश्न पूछता है, जैसे फ्यूज़ या MCB किस तार में लगता है, MCB किससे बचाता है, अर्थ तार का रंग और लोगों की सुरक्षा के लिए RCCB का ट्रिप करंट। आपको केस P11 भी मिल सकता है: ड्रिलिंग मशीन की बॉडी से कर्मचारी को हल्का झटका लगा, आप क्रम से क्या करेंगे बताएं, फिर follow-up प्रश्न। अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दें; दिखाई गई rubric से अंक मिलते हैं।"
+ },
+ "kn": {
+  "machine_drafted": true,
+  "what": "ವೈರಿಂಗ್ ಎಂದರೆ ಕೇಬಲ್, ಸ್ವಿಚ್ ಮತ್ತು ಡಿಸ್ಟ್ರಿಬ್ಯೂಷನ್ ಬೋರ್ಡ್ ಮೂಲಕ ಲೈಟ್, ಸಾಕೆಟ್ ಮತ್ತು ಯಂತ್ರಗಳಿಗೆ ಸಪ್ಲೈ ಸುರಕ್ಷಿತವಾಗಿ ತಲುಪಿಸುವುದು. ಫ್ಯೂಸ್, MCB, RCCB ಮತ್ತು earthing ನಂತಹ ರಕ್ಷಣಾ ಸಾಧನಗಳು overload, short circuit ಅಥವಾ ಅರ್ಥ್‌ಗೆ ಸೋರಿಕೆ ಆದಾಗ ಸಪ್ಲೈ ತಕ್ಷಣ ಕಡಿತಗೊಳಿಸುತ್ತವೆ.",
+  "why": "ಮನೆ ವೈರಿಂಗ್, ವಾಣಿಜ್ಯ ಕಟ್ಟಡ, ಸೋಲಾರ್ ರೂಫ್‌ಟಾಪ್ ಮತ್ತು ಕಾರ್ಖಾನೆ ನಿರ್ವಹಣೆಗೆ ಈ skill ಬೇಕು. ಲೈಸೆನ್ಸ್ ಹೊಂದಿದ ಇಲೆಕ್ಟ್ರಿಕಲ್ ಗುತ್ತಿಗೆದಾರರು, ಬಿಲ್ಡರ್‌ಗಳು, EPC ಸಂಸ್ಥೆಗಳು, ಸೋಲಾರ್ ಇನ್‌ಸ್ಟಾಲರ್‌ಗಳು ಭಾರತೀಯ ನಿಯಮದಂತೆ ವೈರಿಂಗ್ ಮಾಡಿ ಇನ್‌ಸ್ಪೆಕ್ಟರ್ ಪರಿಶೀಲನೆ ಪಾಸಾಗಬಲ್ಲ ವೈರ್‌ಮನ್ ಮತ್ತು ಎಲೆಕ್ಟ್ರೀಷಿಯನ್‌ರನ್ನು ನೇಮಿಸುತ್ತವೆ.",
+  "concepts": [
+   {"name": "ಫೇಸ್, ನ್ಯೂಟ್ರಲ್ ಮತ್ತು ಅರ್ಥ್", "text": "ಫೇಸ್ (live) ವೋಲ್ಟೇಜ್ ತರುತ್ತದೆ, ನ್ಯೂಟ್ರಲ್ ಕರೆಂಟ್ ಹಿಂತಿರುಗಿಸುತ್ತದೆ, ಅರ್ಥ್ ಸಾಮಾನ್ಯವಾಗಿ ಕರೆಂಟ್ ಹೊರದ ಸುರಕ್ಷತಾ ದಾರಿ. ಭಾರತೀಯ ವೈರಿಂಗ್‌ನಲ್ಲಿ ಫೇಸ್ ಸಾಮಾನ್ಯವಾಗಿ ಕೆಂಪು ಅಥವಾ ಕಂದು, ನ್ಯೂಟ್ರಲ್ ಕಪ್ಪು ಅಥವಾ ನೀಲಿ, ಅರ್ಥ್ ಹಸಿರು ಅಥವಾ ಹಳದಿ ಪಟ್ಟೆಯ ಹಸಿರು."},
+   {"name": "ಫ್ಯೂಸ್ ಮತ್ತು MCB", "text": "ಫ್ಯೂಸ್ ಅಥವಾ MCB ಯಾವಾಗಲೂ ಫೇಸ್ ತಂತಿಯಲ್ಲಿ. ಕರೆಂಟ್ ತುಂಬ ಹೆಚ್ಚಾದಾಗ ಸರ್ಕ್ಯೂಟ್ ತೆರೆದು ಕೇಬಲ್ ಅನ್ನು overload ಮತ್ತು short circuit ನಿಂದ ರಕ್ಷಿಸುತ್ತದೆ."},
+   {"name": "RCCB / RCD", "text": "RCCB ಫೇಸ್ ಮತ್ತು ನ್ಯೂಟ್ರಲ್ ಕರೆಂಟ್ ಹೋಲಿಸುತ್ತದೆ. ಅರ್ಥ್‌ಗೆ ಅದರ ರೇಟಿಂಗ್‌ಗಿಂತ ಹೆಚ್ಚು ಸೋರಿದರೆ, ಜನರ ರಕ್ಷಣೆಗೆ ಸಾಮಾನ್ಯವಾಗಿ 30 mA, ಕ್ಷಣದಲ್ಲಿ ಟ್ರಿಪ್ ಆಗುತ್ತದೆ."},
+   {"name": "Earthing", "text": "ಉಪಕರಣಗಳ ಲೋಹದ ಬಾಡಿಯನ್ನು pipe ಅಥವಾ plate earthing ನಂತಹ earth electrode ಗೆ ಜೋಡಿಸುತ್ತಾರೆ, ಫಾಲ್ಟ್ ಆದಾಗ ದೊಡ್ಡ ಕರೆಂಟ್ ಹರಿದು ರಕ್ಷಣೆ ಟ್ರಿಪ್ ಆಗುತ್ತದೆ. Earth resistance ಕಡಿಮೆ ಇರಬೇಕು, ನಿಯಮಿತವಾಗಿ ಪರೀಕ್ಷಿಸಬೇಕು."},
+   {"name": "ಕೇಬಲ್ ಗಾತ್ರ", "text": "ಲೋಡ್ ಕರೆಂಟ್, ಉದ್ದ (ವೋಲ್ಟೇಜ್ ಡ್ರಾಪ್) ಮತ್ತು ಅಳವಡಿಕೆ ವಿಧಾನದಿಂದ ಕೇಬಲ್ ಆರಿಸಿ. ಮನೆಗಳಲ್ಲಿ ಸ್ಥೂಲವಾಗಿ ಲೈಟ್‌ಗೆ 1.5 sq mm, 16 A ಸಾಕೆಟ್‌ಗೆ 2.5 sq mm ತಾಮ್ರ; ಬಳಸುವ ಮೊದಲು ಟೇಬಲ್ ನೋಡಿ."},
+   {"name": "Discrimination", "text": "ಫಾಲ್ಟ್‌ಗೆ ಹತ್ತಿರದ ಸಾಧನ ಮೊದಲು ಟ್ರಿಪ್ ಆಗಬೇಕು, ಒಂದು ಸರ್ಕ್ಯೂಟ್ ದೋಷದಿಂದ ಇಡೀ ಕಟ್ಟಡದ ವಿದ್ಯುತ್ ಹೋಗಬಾರದು."}
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: ಅಡುಗೆಮನೆ ಸಾಕೆಟ್ ಸರ್ಕ್ಯೂಟ್‌ಗೆ ರಕ್ಷಣೆ ಆಯ್ಕೆ",
+   "steps": [
+    "ಸರ್ಕ್ಯೂಟ್ 230 V ನಲ್ಲಿ 2 kW ಇಂಡಕ್ಷನ್ ಕುಕ್ಕರ್ ಮತ್ತು 1 kW ಮಿಕ್ಸರ್ ನಡೆಸುತ್ತದೆ.",
+    "ಕರೆಂಟ್ = 3000 W / 230 V, ಸುಮಾರು 13 A.",
+    "16 A C curve MCB ಆರಿಸಿ, ಇದು 13 A ಗಿಂತ ಮೇಲು ಮತ್ತು 2.5 sq mm ತಾಮ್ರ ಕೇಬಲ್ ರಕ್ಷಿಸುತ್ತದೆ.",
+    "ಫೇಸ್ ಮತ್ತು ನ್ಯೂಟ್ರಲ್‌ಗೆ 2.5 sq mm ತಾಮ್ರ ಕೇಬಲ್, ಸೂಕ್ತ ಗಾತ್ರದ ಪ್ರತ್ಯೇಕ ಅರ್ಥ್ ತಂತಿ ಬಳಸಿ.",
+    "ಅಡುಗೆಮನೆ ಸರ್ಕ್ಯೂಟ್‌ಗಳನ್ನು 30 mA RCCB ಮೂಲಕ ಕೊಡಿ, ವೈರಿಂಗ್ ನಂತರ ಅರ್ಥ್ ಮತ್ತು RCCB test ಬಟನ್ ಎರಡನ್ನೂ ಪರೀಕ್ಷಿಸಿ."
+   ],
+   "code": "I = P / V = 3000 / 230 = 13 A\nMCB: 16 A (C curve) >= 13 A, and <= cable rating of 2.5 sq mm copper"
+  },
+  "mistakes": [
+   "ಸ್ವಿಚ್ ಅಥವಾ ಫ್ಯೂಸ್ ಅನ್ನು ನ್ಯೂಟ್ರಲ್‌ನಲ್ಲಿ ಹಾಕುವುದು. ಸರಿಪಡಿಸಿ: ಯಾವಾಗಲೂ ಫೇಸ್ ಅನ್ನು ಸ್ವಿಚ್ ಮತ್ತು ರಕ್ಷಿಸಿ, ಆಫ್ ಆದಾಗ ಉಪಕರಣದಲ್ಲಿ ವಿದ್ಯುತ್ ಇರಬಾರದು.",
+   "ಪದೇ ಪದೇ ಟ್ರಿಪ್ ತಡೆಯಲು ದೊಡ್ಡ MCB ಹಾಕುವುದು. ಸರಿಪಡಿಸಿ: overload ಅಥವಾ ದೋಷಪೂರಿತ ಉಪಕರಣದಂತಹ ಕಾರಣ ಹುಡುಕಿ; MCB ಕೇಬಲ್‌ಗೆ ತಕ್ಕಂತಿರಬೇಕು.",
+   "RCCB ಅನ್ನು overload ರಕ್ಷಣೆ ಎಂದು ಭಾವಿಸುವುದು. ಸರಿಪಡಿಸಿ: RCCB ಸೋರಿಕೆ ಮಾತ್ರ ಪತ್ತೆ ಮಾಡುತ್ತದೆ; overcurrent ಗೆ MCB ಅಥವಾ RCBO ಬೇಕು.",
+   "ಅರ್ಥ್ ತಂತಿ ಬಿಡುವುದು ಅಥವಾ ಸಾಕೆಟ್‌ನಲ್ಲಿ ಅರ್ಥ್ ಅನ್ನು ನ್ಯೂಟ್ರಲ್‌ಗೆ ಜೋಡಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಲೋಹದ ಉಪಕರಣ ಮತ್ತು ಸಾಕೆಟ್‌ಗೆ ಸರಿಯಾದ ಅರ್ಥ್ ತಂತಿ ಕೊಡಿ.",
+   "Earth resistance ಎಂದಿಗೂ ಪರೀಕ್ಷಿಸದಿರುವುದು. ಸರಿಪಡಿಸಿ: ಅಳವಡಿಕೆ ನಂತರ ಮತ್ತು ನಿಯಮಿತವಾಗಿ earth ಮತ್ತು insulation resistance ಪರೀಕ್ಷಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಕಾಗದದ ಮೇಲೆ 1 BHK ಮನೆಯ ಡಿಸ್ಟ್ರಿಬ್ಯೂಷನ್ ಬೋರ್ಡ್ ಯೋಜನೆ ಮಾಡಿ.",
+   "steps": [
+    "ಸರ್ಕ್ಯೂಟ್‌ಗಳ ಪಟ್ಟಿ: ಲೈಟ್, ಬೆಡ್‌ರೂಮ್ ಸಾಕೆಟ್, ಅಡುಗೆಮನೆ ಸಾಕೆಟ್, ಗೀಸರ್ ಮತ್ತು AC.",
+    "ಪ್ರತಿಯೊಂದರ ಲೋಡ್ ವ್ಯಾಟ್‌ನಲ್ಲಿ ಅಂದಾಜಿಸಿ 230 V ನಲ್ಲಿ ಕರೆಂಟ್ ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "ಪ್ರತಿ ಸರ್ಕ್ಯೂಟ್‌ಗೆ MCB ರೇಟಿಂಗ್ ಮತ್ತು ಕೇಬಲ್ ಗಾತ್ರ ಆರಿಸಿ.",
+    "ಯಾವ ಸರ್ಕ್ಯೂಟ್‌ಗಳು 30 mA RCCB ಮೂಲಕ ಹೋಗಬೇಕು ನಿರ್ಧರಿಸಿ.",
+    "ಬೋರ್ಡ್ ಬರೆಯಿರಿ: ಮೇನ್ ಸ್ವಿಚ್, RCCB, MCB ಗಳು, ನ್ಯೂಟ್ರಲ್ ಬಾರ್ ಮತ್ತು ಅರ್ಥ್ ಬಾರ್."
+   ],
+   "check": "ಪ್ರತಿ MCB ರೇಟಿಂಗ್ ಲೋಡ್ ಕರೆಂಟ್‌ಗಿಂತ ಮೇಲು ಆದರೆ ಕೇಬಲ್ ರೇಟಿಂಗ್‌ಗಿಂತ ಕೆಳಗೆ, ಲೈಟ್ ಕೇಬಲ್ ಗೀಸರ್ ಮತ್ತು AC ಗಿಂತ ತೆಳು, ಒದ್ದೆ ಜಾಗ ಮತ್ತು ಸಾಕೆಟ್ ಸರ್ಕ್ಯೂಟ್‌ಗಳು 30 mA RCCB ಹಿಂದೆ, ಬೋರ್ಡ್‌ನಲ್ಲಿ ಪ್ರತ್ಯೇಕ ನ್ಯೂಟ್ರಲ್ ಮತ್ತು ಅರ್ಥ್ ಬಾರ್."
+  },
+  "tested": "HireUp ಸುಮಾರು 8 adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಉದಾ. ಫ್ಯೂಸ್ ಅಥವಾ MCB ಯಾವ ತಂತಿಯಲ್ಲಿ, MCB ಯಾವುದರಿಂದ ರಕ್ಷಿಸುತ್ತದೆ, ಅರ್ಥ್ ತಂತಿ ಬಣ್ಣ, ಜನರ ರಕ್ಷಣೆಗೆ RCCB ಟ್ರಿಪ್ ಕರೆಂಟ್. ಕೇಸ್ P11 ಕೂಡ ಬರಬಹುದು: ಡ್ರಿಲ್ಲಿಂಗ್ ಯಂತ್ರದ ಬಾಡಿಯಿಂದ ಕಾರ್ಮಿಕನಿಗೆ ಸಣ್ಣ ಶಾಕ್, ಹಂತ ಹಂತವಾಗಿ ಏನು ಮಾಡುತ್ತೀರಿ ಎಂದು ವಿವರಿಸಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ; ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ."
+ },
+ "sources": [
+  {"title": "CEA (Measures relating to Safety and Electric Supply) Regulations, 2023, Gazette text", "url": "https://kseb.in/uploads/Downloadtemsuppy/Central%20Electricity%20Authority%20(Measures%20relating%20to%20Safety%20and%20Electric%20Supply)%20Regulations,%202023-1699594973944568556.pdf"},
+  {"title": "HSE: Work using electrically powered equipment", "url": "https://www.hse.gov.uk/electricity/electricequip.htm"},
+  {"title": "Lessons in Electric Circuits Vol I: Electrical safety", "url": "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_I_-_Direct_Current_(Kuphaldt)/03%3A_Electrical_Safety"}
+ ]
+}

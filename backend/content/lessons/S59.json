@@ -1,0 +1,212 @@
+{
+ "skill_id": "S59",
+ "skill": "Time value of money",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Calculates simple and compound interest by following a worked example.",
+  "working": "Computes EMI, present value and future value for normal loans and deposits alone, with occasional slips.",
+  "strong": "Compares loans and projects with NPV and total cost, explains the result to a customer, and checks own numbers."
+ },
+ "next": [
+  "S60"
+ ],
+ "en": {
+  "what": "Time value of money means a rupee today is worth more than a rupee later, because today's rupee can earn interest. Compounding moves money forward in time (future value) and discounting brings future money back to today (present value). EMI, NPV and loan comparisons all use this idea.",
+  "why": "Bank loan officers, financial advisors, credit analysts, insurance staff and accountants use it to price loans, compare investments and value projects. Customers also need it to understand EMIs, fixed deposits and SIPs, and it is a common question in banking and finance exams.",
+  "concepts": [
+   {
+    "name": "Simple vs compound interest",
+    "text": "Simple interest is on the principal only: P x r x t. Compound interest also earns on past interest: FV = P x (1 + r)^n."
+   },
+   {
+    "name": "Present value",
+    "text": "PV = FV / (1 + r)^n. Rs 1,000 due in 2 years at 10% is worth about Rs 826 today."
+   },
+   {
+    "name": "EMI",
+    "text": "Equal monthly instalment that repays a loan with interest. EMI = P x r x (1 + r)^n / ((1 + r)^n - 1), with r the monthly rate and n the number of months."
+   },
+   {
+    "name": "Interest share in EMI",
+    "text": "Early EMIs are mostly interest; later EMIs are mostly principal. Prepaying early saves more interest."
+   },
+   {
+    "name": "NPV",
+    "text": "Net present value = sum of discounted future cash flows minus the cost today. NPV above zero means the project beats the discount rate. A higher discount rate lowers NPV."
+   },
+   {
+    "name": "Effective rate and charges",
+    "text": "Compare loans by total cost: interest rate, compounding, processing fee, insurance and prepayment charges, not just the EMI."
+   }
+  ],
+  "example": {
+   "title": "Worked example: Rs 2,00,000 shop loan at 14% for 3 years (task P18)",
+   "steps": [
+    "Monthly rate r = 14% / 12 = 1.1667% = 0.011667. Months n = 36.",
+    "(1 + r)^36 is about 1.5183.",
+    "EMI = 2,00,000 x 0.011667 x 1.5183 / 0.5183, about Rs 6,836 a month.",
+    "Total paid = 6,836 x 36, about Rs 2,46,080. Interest cost is about Rs 46,080.",
+    "In simple words to the owner: 'You pay about Rs 6,840 every month for 3 years. Before signing, check the processing fee, whether the rate is fixed or floating, prepayment charges, any insurance added to the loan, and that Rs 6,840 fits easily in your monthly cash flow.'"
+   ],
+   "code": "r = 0.14/12 = 0.011667, n = 36\nEMI = P*r*(1+r)^n / ((1+r)^n - 1)\n    = 200000*0.011667*1.5183/0.5183 = 6836\nTotal = 6836*36 = 246080; interest = 46080"
+  },
+  "mistakes": [
+   "Using the yearly rate in a monthly formula. Fix: divide the annual rate by 12 and use months for n.",
+   "Comparing loans only by EMI. Fix: compare total cost, including fees and tenure.",
+   "Thinking interest is spread evenly across EMIs. Fix: early EMIs carry more interest; check the amortisation schedule.",
+   "Mixing up compound and simple interest. Fix: compound uses (1 + r)^n, simple uses P x r x t.",
+   "Forgetting that a higher discount rate lowers present value and NPV. Fix: more discounting makes future money worth less today."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Do four money calculations with a phone calculator.",
+   "steps": [
+    "Rs 50,000 in an FD at 7% a year, compounded yearly, for 3 years: find the maturity value.",
+    "You will receive Rs 1,00,000 in 5 years. At 8%, what is it worth today?",
+    "Find the EMI on a Rs 1,00,000 loan at 12% a year for 12 months (r = 0.01).",
+    "A project costs Rs 1,00,000 today and pays Rs 60,000 at the end of each of the next 2 years. Find its NPV at 10%.",
+    "Write one line on whether you would accept the project."
+   ],
+   "check": "Answers: about Rs 61,252; about Rs 68,058; about Rs 8,885; NPV about Rs 4,132 (60,000/1.1 + 60,000/1.21 - 1,00,000), so accept it. Answers within a few rupees are fine."
+  },
+  "tested": "You answer 8 adaptive questions, for example what happens to NPV when the discount rate goes up. You may instead take open task P18: explain EMI to a shop owner taking a Rs 2,00,000 loan at 14% for 3 years, roughly what he pays monthly and in total, and what to check before signing, then answer follow-up questions. You can speak or type in English, Hindi or Kannada, scored with a rubric shown to you first."
+ },
+ "hi": {
+  "what": "पैसे का समय मूल्य (Time value of money) का मतलब है कि आज का एक रुपया बाद के एक रुपये से ज़्यादा कीमती है, क्योंकि आज का रुपया ब्याज कमा सकता है। चक्रवृद्धि (compounding) पैसे को भविष्य में ले जाती है (future value) और छूट (discounting) भविष्य के पैसे को आज पर लाती है (present value)। EMI, NPV और loan की तुलना सब इसी विचार पर हैं।",
+  "why": "बैंक loan officer, financial advisor, credit analyst, बीमा कर्मचारी और accountant इससे loan की कीमत, निवेश की तुलना और project का मूल्य निकालते हैं। ग्राहकों को भी EMI, FD और SIP समझने के लिए यह चाहिए, और बैंकिंग व finance परीक्षाओं में यह अक्सर पूछा जाता है।",
+  "concepts": [
+   {
+    "name": "साधारण बनाम चक्रवृद्धि ब्याज",
+    "text": "साधारण ब्याज सिर्फ मूलधन पर: P x r x t। चक्रवृद्धि ब्याज पिछले ब्याज पर भी: FV = P x (1 + r)^n।"
+   },
+   {
+    "name": "वर्तमान मूल्य",
+    "text": "PV = FV / (1 + r)^n। 10% पर 2 साल बाद मिलने वाले Rs 1,000 आज लगभग Rs 826 के बराबर हैं।"
+   },
+   {
+    "name": "EMI",
+    "text": "बराबर मासिक किस्त जो ब्याज सहित loan चुकाती है। EMI = P x r x (1 + r)^n / ((1 + r)^n - 1), r मासिक दर और n महीनों की संख्या।"
+   },
+   {
+    "name": "EMI में ब्याज का हिस्सा",
+    "text": "शुरुआती EMI में ज़्यादातर ब्याज होता है; बाद की EMI में ज़्यादातर मूलधन। जल्दी prepayment से ज़्यादा ब्याज बचता है।"
+   },
+   {
+    "name": "NPV",
+    "text": "Net present value = भविष्य के discounted नकद प्रवाहों का जोड़ घटा आज की लागत। NPV शून्य से ऊपर हो तो project discount rate से बेहतर है। Discount rate बढ़ने से NPV घटता है।"
+   },
+   {
+    "name": "प्रभावी दर और शुल्क",
+    "text": "Loans की तुलना कुल लागत से करें: ब्याज दर, compounding, processing fee, बीमा और prepayment charges, सिर्फ EMI से नहीं।"
+   }
+  ],
+  "example": {
+   "title": "हल किया उदाहरण: 14% पर 3 साल के लिए Rs 2,00,000 का दुकान loan (task P18)",
+   "steps": [
+    "मासिक दर r = 14% / 12 = 1.1667% = 0.011667। महीने n = 36।",
+    "(1 + r)^36 लगभग 1.5183 है।",
+    "EMI = 2,00,000 x 0.011667 x 1.5183 / 0.5183, लगभग Rs 6,836 महीना।",
+    "कुल भुगतान = 6,836 x 36, लगभग Rs 2,46,080। ब्याज लागत लगभग Rs 46,080।",
+    "मालिक को सरल शब्दों में: 'आप 3 साल तक हर महीने लगभग Rs 6,840 देंगे। Sign करने से पहले processing fee, दर fixed है या floating, prepayment charges, loan के साथ जोड़ा गया कोई बीमा देखें, और पक्का करें कि Rs 6,840 आपकी मासिक कमाई में आराम से निकल जाए।'"
+   ],
+   "code": "r = 0.14/12 = 0.011667, n = 36\nEMI = P*r*(1+r)^n / ((1+r)^n - 1)\n    = 200000*0.011667*1.5183/0.5183 = 6836\nTotal = 6836*36 = 246080; interest = 46080"
+  },
+  "mistakes": [
+   "मासिक सूत्र में सालाना दर लगाना। सुधार: सालाना दर को 12 से भाग दें और n में महीने लें।",
+   "Loans की तुलना सिर्फ EMI से करना। सुधार: fees और अवधि सहित कुल लागत की तुलना करें।",
+   "यह मानना कि ब्याज सभी EMI में बराबर बँटा है। सुधार: शुरुआती EMI में ब्याज ज़्यादा होता है; amortisation schedule देखें।",
+   "चक्रवृद्धि और साधारण ब्याज में उलझना। सुधार: चक्रवृद्धि में (1 + r)^n, साधारण में P x r x t।",
+   "भूल जाना कि ऊँची discount rate से present value और NPV घटते हैं। सुधार: ज़्यादा discounting से भविष्य का पैसा आज कम कीमती होता है।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "फ़ोन calculator से चार पैसों की गणनाएँ करें।",
+   "steps": [
+    "Rs 50,000 की FD 7% सालाना, सालाना चक्रवृद्धि, 3 साल: maturity मूल्य निकालें।",
+    "आपको 5 साल बाद Rs 1,00,000 मिलेंगे। 8% पर आज उनका मूल्य क्या है?",
+    "Rs 1,00,000 के loan की EMI निकालें, 12% सालाना, 12 महीने (r = 0.01)।",
+    "एक project आज Rs 1,00,000 का है और अगले 2 साल हर साल के अंत में Rs 60,000 देता है। 10% पर NPV निकालें।",
+    "एक लाइन लिखें कि आप project लेंगे या नहीं।"
+   ],
+   "check": "उत्तर: लगभग Rs 61,252; लगभग Rs 68,058; लगभग Rs 8,885; NPV लगभग Rs 4,132 (60,000/1.1 + 60,000/1.21 - 1,00,000), इसलिए स्वीकार करें। कुछ रुपये का अंतर ठीक है।"
+  },
+  "tested": "आप 8 adaptive प्रश्नों के उत्तर देते हैं, जैसे discount rate बढ़ने पर NPV का क्या होता है। चाहें तो open task P18 लें: 14% पर 3 साल के लिए Rs 2,00,000 loan लेने वाले दुकानदार को EMI समझाएँ, लगभग मासिक और कुल भुगतान बताएँ, और sign करने से पहले क्या जाँचें, फिर follow-up प्रश्नों के उत्तर दें। आप अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दे सकते हैं, पहले दिखाए गए rubric से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಹಣದ ಕಾಲಮೌಲ್ಯ (Time value of money) ಎಂದರೆ ಇಂದಿನ ಒಂದು ರೂಪಾಯಿ ನಂತರದ ಒಂದು ರೂಪಾಯಿಗಿಂತ ಹೆಚ್ಚು ಬೆಲೆಯದು, ಏಕೆಂದರೆ ಇಂದಿನ ರೂಪಾಯಿ ಬಡ್ಡಿ ಗಳಿಸಬಹುದು. ಚಕ್ರಬಡ್ಡಿ (compounding) ಹಣವನ್ನು ಭವಿಷ್ಯಕ್ಕೆ (future value) ಮತ್ತು ರಿಯಾಯಿತಿ (discounting) ಭವಿಷ್ಯದ ಹಣವನ್ನು ಇಂದಿಗೆ (present value) ತರುತ್ತದೆ. EMI, NPV ಮತ್ತು loan ಹೋಲಿಕೆ ಎಲ್ಲವೂ ಇದೇ ಕಲ್ಪನೆ ಬಳಸುತ್ತವೆ.",
+  "why": "ಬ್ಯಾಂಕ್ loan officer, financial advisor, credit analyst, ವಿಮಾ ಸಿಬ್ಬಂದಿ ಮತ್ತು accountant ಗಳು loan ಬೆಲೆ, ಹೂಡಿಕೆ ಹೋಲಿಕೆ ಮತ್ತು project ಮೌಲ್ಯ ಕಂಡುಹಿಡಿಯಲು ಇದನ್ನು ಬಳಸುತ್ತಾರೆ. ಗ್ರಾಹಕರಿಗೂ EMI, FD ಮತ್ತು SIP ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಇದು ಬೇಕು, ಬ್ಯಾಂಕಿಂಗ್ ಮತ್ತು finance ಪರೀಕ್ಷೆಗಳಲ್ಲಿ ಇದು ಹೆಚ್ಚಾಗಿ ಬರುತ್ತದೆ.",
+  "concepts": [
+   {
+    "name": "ಸರಳ ಮತ್ತು ಚಕ್ರಬಡ್ಡಿ",
+    "text": "ಸರಳ ಬಡ್ಡಿ ಅಸಲಿನ ಮೇಲೆ ಮಾತ್ರ: P x r x t. ಚಕ್ರಬಡ್ಡಿ ಹಿಂದಿನ ಬಡ್ಡಿಯ ಮೇಲೂ: FV = P x (1 + r)^n."
+   },
+   {
+    "name": "ಪ್ರಸ್ತುತ ಮೌಲ್ಯ",
+    "text": "PV = FV / (1 + r)^n. 10% ನಲ್ಲಿ 2 ವರ್ಷದ ನಂತರ ಸಿಗುವ Rs 1,000 ಇಂದು ಸುಮಾರು Rs 826."
+   },
+   {
+    "name": "EMI",
+    "text": "ಬಡ್ಡಿ ಸಹಿತ loan ತೀರಿಸುವ ಸಮಾನ ಮಾಸಿಕ ಕಂತು. EMI = P x r x (1 + r)^n / ((1 + r)^n - 1), r ಮಾಸಿಕ ದರ, n ತಿಂಗಳುಗಳ ಸಂಖ್ಯೆ."
+   },
+   {
+    "name": "EMI ಯಲ್ಲಿ ಬಡ್ಡಿಯ ಪಾಲು",
+    "text": "ಆರಂಭದ EMI ಗಳಲ್ಲಿ ಹೆಚ್ಚಾಗಿ ಬಡ್ಡಿ; ನಂತರದ EMI ಗಳಲ್ಲಿ ಹೆಚ್ಚಾಗಿ ಅಸಲು. ಬೇಗ prepayment ಮಾಡಿದರೆ ಹೆಚ್ಚು ಬಡ್ಡಿ ಉಳಿಯುತ್ತದೆ."
+   },
+   {
+    "name": "NPV",
+    "text": "Net present value = ಭವಿಷ್ಯದ discounted ನಗದು ಹರಿವುಗಳ ಮೊತ್ತ ಮೈನಸ್ ಇಂದಿನ ವೆಚ್ಚ. NPV ಶೂನ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚಿದ್ದರೆ project discount rate ಗಿಂತ ಉತ್ತಮ. Discount rate ಏರಿದರೆ NPV ಇಳಿಯುತ್ತದೆ."
+   },
+   {
+    "name": "ಪರಿಣಾಮಕಾರಿ ದರ ಮತ್ತು ಶುಲ್ಕ",
+    "text": "Loan ಗಳನ್ನು ಒಟ್ಟು ವೆಚ್ಚದಿಂದ ಹೋಲಿಸಿ: ಬಡ್ಡಿ ದರ, compounding, processing fee, ವಿಮೆ ಮತ್ತು prepayment charges, ಕೇವಲ EMI ಯಿಂದ ಅಲ್ಲ."
+   }
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: 14% ನಲ್ಲಿ 3 ವರ್ಷಕ್ಕೆ Rs 2,00,000 ಅಂಗಡಿ loan (task P18)",
+   "steps": [
+    "ಮಾಸಿಕ ದರ r = 14% / 12 = 1.1667% = 0.011667. ತಿಂಗಳು n = 36.",
+    "(1 + r)^36 ಸುಮಾರು 1.5183.",
+    "EMI = 2,00,000 x 0.011667 x 1.5183 / 0.5183, ತಿಂಗಳಿಗೆ ಸುಮಾರು Rs 6,836.",
+    "ಒಟ್ಟು ಪಾವತಿ = 6,836 x 36, ಸುಮಾರು Rs 2,46,080. ಬಡ್ಡಿ ವೆಚ್ಚ ಸುಮಾರು Rs 46,080.",
+    "ಮಾಲೀಕರಿಗೆ ಸರಳವಾಗಿ: 'ನೀವು 3 ವರ್ಷ ಪ್ರತಿ ತಿಂಗಳು ಸುಮಾರು Rs 6,840 ಕಟ್ಟುತ್ತೀರಿ. ಸಹಿ ಮಾಡುವ ಮೊದಲು processing fee, ದರ fixed ಅಥವಾ floating, prepayment charges, loan ಜೊತೆ ಸೇರಿಸಿದ ವಿಮೆ ಇದೆಯೇ ನೋಡಿ, ಮತ್ತು Rs 6,840 ನಿಮ್ಮ ಮಾಸಿಕ ಆದಾಯದಲ್ಲಿ ಸುಲಭವಾಗಿ ಹೊಂದುತ್ತದೆಯೇ ಖಚಿತಪಡಿಸಿ.'"
+   ],
+   "code": "r = 0.14/12 = 0.011667, n = 36\nEMI = P*r*(1+r)^n / ((1+r)^n - 1)\n    = 200000*0.011667*1.5183/0.5183 = 6836\nTotal = 6836*36 = 246080; interest = 46080"
+  },
+  "mistakes": [
+   "ಮಾಸಿಕ ಸೂತ್ರದಲ್ಲಿ ವಾರ್ಷಿಕ ದರ ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ವಾರ್ಷಿಕ ದರವನ್ನು 12 ರಿಂದ ಭಾಗಿಸಿ, n ಗೆ ತಿಂಗಳು ಬಳಸಿ.",
+   "Loan ಗಳನ್ನು ಕೇವಲ EMI ಯಿಂದ ಹೋಲಿಸುವುದು. ಸರಿಪಡಿಸಿ: fees ಮತ್ತು ಅವಧಿ ಸಹಿತ ಒಟ್ಟು ವೆಚ್ಚ ಹೋಲಿಸಿ.",
+   "ಬಡ್ಡಿ ಎಲ್ಲ EMI ಗಳಲ್ಲಿ ಸಮವಾಗಿ ಹಂಚಿದೆ ಎಂದು ತಿಳಿಯುವುದು. ಸರಿಪಡಿಸಿ: ಆರಂಭದ EMI ಗಳಲ್ಲಿ ಬಡ್ಡಿ ಹೆಚ್ಚು; amortisation schedule ನೋಡಿ.",
+   "ಚಕ್ರಬಡ್ಡಿ ಮತ್ತು ಸರಳ ಬಡ್ಡಿ ಗೊಂದಲ. ಸರಿಪಡಿಸಿ: ಚಕ್ರಬಡ್ಡಿಗೆ (1 + r)^n, ಸರಳಕ್ಕೆ P x r x t.",
+   "ಹೆಚ್ಚಿನ discount rate ಪ್ರಸ್ತುತ ಮೌಲ್ಯ ಮತ್ತು NPV ಇಳಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಮರೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಹೆಚ್ಚು discounting ಎಂದರೆ ಭವಿಷ್ಯದ ಹಣ ಇಂದು ಕಡಿಮೆ ಬೆಲೆ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಫೋನ್ calculator ನಿಂದ ನಾಲ್ಕು ಹಣದ ಲೆಕ್ಕ ಮಾಡಿ.",
+   "steps": [
+    "Rs 50,000 FD 7% ವಾರ್ಷಿಕ, ವಾರ್ಷಿಕ ಚಕ್ರಬಡ್ಡಿ, 3 ವರ್ಷ: maturity ಮೌಲ್ಯ ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "5 ವರ್ಷದ ನಂತರ ನಿಮಗೆ Rs 1,00,000 ಸಿಗುತ್ತದೆ. 8% ನಲ್ಲಿ ಇಂದು ಅದರ ಮೌಲ್ಯ ಎಷ್ಟು?",
+    "Rs 1,00,000 loan, 12% ವಾರ್ಷಿಕ, 12 ತಿಂಗಳು (r = 0.01) ಇದರ EMI ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "ಒಂದು project ಇಂದು Rs 1,00,000 ವೆಚ್ಚ, ಮುಂದಿನ 2 ವರ್ಷ ಪ್ರತಿ ವರ್ಷಾಂತ್ಯ Rs 60,000 ಕೊಡುತ್ತದೆ. 10% ನಲ್ಲಿ NPV ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "Project ಒಪ್ಪುತ್ತೀರಾ ಎಂದು ಒಂದು ಸಾಲು ಬರೆಯಿರಿ."
+   ],
+   "check": "ಉತ್ತರಗಳು: ಸುಮಾರು Rs 61,252; ಸುಮಾರು Rs 68,058; ಸುಮಾರು Rs 8,885; NPV ಸುಮಾರು Rs 4,132 (60,000/1.1 + 60,000/1.21 - 1,00,000), ಆದ್ದರಿಂದ ಒಪ್ಪಿ. ಕೆಲವು ರೂಪಾಯಿ ವ್ಯತ್ಯಾಸ ಪರವಾಗಿಲ್ಲ."
+  },
+  "tested": "ನೀವು 8 adaptive ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತೀರಿ, ಉದಾ: discount rate ಏರಿದಾಗ NPV ಗೆ ಏನಾಗುತ್ತದೆ. ಬೇಕಾದರೆ open task P18 ತೆಗೆದುಕೊಳ್ಳಿ: 14% ನಲ್ಲಿ 3 ವರ್ಷಕ್ಕೆ Rs 2,00,000 loan ತೆಗೆದುಕೊಳ್ಳುವ ಅಂಗಡಿಯವರಿಗೆ EMI ವಿವರಿಸಿ, ಸುಮಾರು ಮಾಸಿಕ ಮತ್ತು ಒಟ್ಟು ಪಾವತಿ ಹೇಳಿ, ಸಹಿ ಮಾಡುವ ಮೊದಲು ಏನು ನೋಡಬೇಕು ತಿಳಿಸಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ಮೊದಲೇ ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ ಸಿಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "Khan Academy: Interest and debt",
+   "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/interest-tutorial"
+  },
+  {
+   "title": "Exceljet: PMT function",
+   "url": "https://exceljet.net/functions/pmt-function"
+  },
+  {
+   "title": "Exceljet: NPV function",
+   "url": "https://exceljet.net/functions/npv-function"
+  }
+ ]
+}

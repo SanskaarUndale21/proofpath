@@ -1,0 +1,215 @@
+{
+ "skill_id": "S52",
+ "skill": "Numerical reasoning",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Calculates simple percentages, ratios and averages by following a worked example.",
+  "working": "Solves typical aptitude questions on percentages, profit, ratio and averages alone, with occasional slips.",
+  "strong": "Handles chained changes and tricky bases, explains the reasoning, and catches own errors with estimates."
+ },
+ "next": [
+  "S59"
+ ],
+ "en": {
+  "what": "Numerical reasoning is using everyday maths quickly and correctly: percentages, ratios, averages, profit and loss, and reading numbers from tables and charts. It is less about formulas and more about knowing which calculation answers the question.",
+  "why": "Almost every employer tests it: bank PO and clerk exams, SSC, railway exams and IT campus placements all have a quantitative aptitude section. On the job, shop managers, accountants, sales staff and analysts use it to check bills, targets, discounts and growth.",
+  "concepts": [
+   {
+    "name": "Percentages",
+    "text": "x% of a number means x/100 times it. Percentage change = (new - old) / old x 100."
+   },
+   {
+    "name": "Successive changes",
+    "text": "Chained changes multiply. +20% then -20% gives 1.2 x 0.8 = 0.96, a 4% fall overall, not zero."
+   },
+   {
+    "name": "Ratio and proportion",
+    "text": "A ratio 3:2 splits a total into 5 parts. Rs 10,000 in 3:2 is Rs 6,000 and Rs 4,000."
+   },
+   {
+    "name": "Averages",
+    "text": "Average = total / count. To find a missing value, work from the total, not from the averages."
+   },
+   {
+    "name": "Profit, loss and discount",
+    "text": "Profit % is on cost price. Discount % is on marked price. Keep track of which base you use."
+   },
+   {
+    "name": "Estimation",
+    "text": "Round numbers first to get a rough answer, then calculate exactly. If the two are far apart, recheck."
+   }
+  ],
+  "example": {
+   "title": "Worked example: sales up 20%, then down 20% (task P15)",
+   "steps": [
+    "Take February sales as Rs 1,00,000 (any starting number works).",
+    "March: up 20%, so 1,00,000 x 1.2 = Rs 1,20,000.",
+    "April: down 20% of March, so 1,20,000 x 0.8 = Rs 96,000.",
+    "April is Rs 4,000 lower than February, a 4% fall. The owner is not right.",
+    "Reason: the 20% fall is taken on a bigger number (March), so it removes more rupees than the 20% rise added."
+   ],
+   "code": "Feb = 100000\nMar = 100000 x 1.2 = 120000\nApr = 120000 x 0.8 = 96000  (4% below Feb)"
+  },
+  "mistakes": [
+   "Adding percentage changes. Fix: convert each change to a multiplier and multiply.",
+   "Using the wrong base for a percentage. Fix: ask 'percent of what?' before calculating.",
+   "Averaging averages of groups of different sizes. Fix: go back to totals: total sum / total count.",
+   "Calculating profit % on selling price. Fix: profit % uses cost price unless told otherwise.",
+   "Rushing without an estimate. Fix: make a quick rough guess first to catch big mistakes."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Solve six quick questions in 10 minutes without a calculator.",
+   "steps": [
+    "A Rs 800 item has a 15% discount. Find the price you pay.",
+    "A salary rises from Rs 20,000 to Rs 23,000. Find the percentage rise.",
+    "Split Rs 12,000 between two partners in the ratio 5:3.",
+    "Five tests have an average of 72. What must the sixth score be for an average of 75?",
+    "A trader buys at Rs 400 and sells at Rs 460. Find profit %.",
+    "Price goes up 10% then up 10% again. Find the total percentage rise."
+   ],
+   "check": "Answers: Rs 680; 15%; Rs 7,500 and Rs 4,500; 90; 15%; 21%. 5 or more correct means you are ready for the adaptive questions."
+  },
+  "tested": "You answer 7 adaptive questions that change difficulty with your answers. You may instead take open task P15: show with numbers whether sales that rose 20% and then fell 20% are back to the start, then answer follow-up questions. You can speak or type in English, Hindi or Kannada, and you are scored with a rubric shown to you first."
+ },
+ "hi": {
+  "what": "संख्यात्मक तर्क (Numerical reasoning) रोज़ के गणित को जल्दी और सही इस्तेमाल करना है: प्रतिशत, अनुपात, औसत, लाभ-हानि, और तालिका व चार्ट से संख्याएँ पढ़ना। इसमें सूत्र से ज़्यादा यह समझना ज़रूरी है कि कौन सी गणना प्रश्न का उत्तर देती है।",
+  "why": "लगभग हर नियोक्ता इसे जाँचता है: बैंक PO और clerk परीक्षा, SSC, रेलवे परीक्षा और IT campus placement सबमें quantitative aptitude होता है। काम पर दुकान मैनेजर, accountant, sales staff और analyst इससे बिल, target, discount और growth जाँचते हैं।",
+  "concepts": [
+   {
+    "name": "प्रतिशत",
+    "text": "किसी संख्या का x% मतलब x/100 गुणा वह संख्या। प्रतिशत बदलाव = (नया - पुराना) / पुराना x 100।"
+   },
+   {
+    "name": "लगातार बदलाव",
+    "text": "लगातार बदलाव गुणा होते हैं। +20% फिर -20% = 1.2 x 0.8 = 0.96, यानी कुल 4% की कमी, शून्य नहीं।"
+   },
+   {
+    "name": "अनुपात और समानुपात",
+    "text": "3:2 का अनुपात कुल को 5 भागों में बाँटता है। Rs 10,000 को 3:2 में बाँटें तो Rs 6,000 और Rs 4,000।"
+   },
+   {
+    "name": "औसत",
+    "text": "औसत = कुल / संख्या। कोई छूटा मान निकालना हो तो कुल से काम करें, औसत से नहीं।"
+   },
+   {
+    "name": "लाभ, हानि और छूट",
+    "text": "लाभ % क्रय मूल्य पर होता है। छूट % अंकित मूल्य पर होती है। ध्यान रखें कि आधार कौन सा है।"
+   },
+   {
+    "name": "अनुमान",
+    "text": "पहले संख्याएँ गोल करके मोटा उत्तर निकालें, फिर सटीक गणना करें। दोनों में बड़ा अंतर हो तो दोबारा जाँचें।"
+   }
+  ],
+  "example": {
+   "title": "हल किया उदाहरण: बिक्री 20% बढ़ी, फिर 20% घटी (task P15)",
+   "steps": [
+    "फरवरी की बिक्री Rs 1,00,000 मानें (कोई भी शुरुआती संख्या चलेगी)।",
+    "मार्च: 20% बढ़त, 1,00,000 x 1.2 = Rs 1,20,000।",
+    "अप्रैल: मार्च का 20% घटा, 1,20,000 x 0.8 = Rs 96,000।",
+    "अप्रैल फरवरी से Rs 4,000 कम है, यानी 4% कमी। मालिक सही नहीं है।",
+    "कारण: 20% की कमी बड़ी संख्या (मार्च) पर लगी, इसलिए उसने 20% बढ़त से ज़्यादा रुपये घटाए।"
+   ],
+   "code": "Feb = 100000\nMar = 100000 x 1.2 = 120000\nApr = 120000 x 0.8 = 96000  (4% below Feb)"
+  },
+  "mistakes": [
+   "प्रतिशत बदलाव जोड़ देना। सुधार: हर बदलाव को गुणक बनाकर गुणा करें।",
+   "प्रतिशत का गलत आधार लेना। सुधार: गणना से पहले पूछें 'किसका प्रतिशत?'।",
+   "अलग आकार के समूहों के औसतों का औसत लेना। सुधार: कुल योग / कुल संख्या से निकालें।",
+   "लाभ % को विक्रय मूल्य पर निकालना। सुधार: जब तक न कहा जाए, लाभ % क्रय मूल्य पर होता है।",
+   "बिना अनुमान के जल्दबाज़ी करना। सुधार: पहले मोटा अनुमान लगाएँ ताकि बड़ी गलती पकड़ में आए।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "बिना calculator के 10 मिनट में छह छोटे प्रश्न हल करें।",
+   "steps": [
+    "Rs 800 की चीज़ पर 15% छूट है। आप कितना देंगे?",
+    "वेतन Rs 20,000 से Rs 23,000 हुआ। प्रतिशत बढ़त निकालें।",
+    "Rs 12,000 को दो साझेदारों में 5:3 के अनुपात में बाँटें।",
+    "पाँच टेस्ट का औसत 72 है। छठे में कितने अंक चाहिए कि औसत 75 हो जाए?",
+    "व्यापारी Rs 400 में खरीदकर Rs 460 में बेचता है। लाभ % निकालें।",
+    "कीमत 10% बढ़ी, फिर दोबारा 10% बढ़ी। कुल प्रतिशत बढ़त निकालें।"
+   ],
+   "check": "उत्तर: Rs 680; 15%; Rs 7,500 और Rs 4,500; 90; 15%; 21%। 5 या ज़्यादा सही हों तो आप adaptive प्रश्नों के लिए तैयार हैं।"
+  },
+  "tested": "आप 7 adaptive प्रश्नों के उत्तर देते हैं जो आपके उत्तरों से कठिन या आसान होते हैं। चाहें तो open task P15 लें: संख्याओं से दिखाएँ कि 20% बढ़ी और फिर 20% घटी बिक्री शुरुआती स्तर पर लौटी या नहीं, फिर follow-up प्रश्नों के उत्तर दें। आप अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दे सकते हैं, और पहले दिखाए गए rubric से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಸಂಖ್ಯಾತ್ಮಕ ತಾರ್ಕಿಕತೆ (Numerical reasoning) ಎಂದರೆ ದಿನನಿತ್ಯದ ಗಣಿತವನ್ನು ವೇಗವಾಗಿ ಮತ್ತು ಸರಿಯಾಗಿ ಬಳಸುವುದು: ಶೇಕಡಾ, ಅನುಪಾತ, ಸರಾಸರಿ, ಲಾಭ ನಷ್ಟ, ಮತ್ತು ಕೋಷ್ಟಕ ಹಾಗೂ ಚಾರ್ಟ್‌ಗಳಿಂದ ಸಂಖ್ಯೆ ಓದುವುದು. ಸೂತ್ರಕ್ಕಿಂತ ಯಾವ ಲೆಕ್ಕ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರ ಕೊಡುತ್ತದೆ ಎಂದು ತಿಳಿಯುವುದು ಮುಖ್ಯ.",
+  "why": "ಬಹುತೇಕ ಎಲ್ಲ ಉದ್ಯೋಗದಾತರೂ ಇದನ್ನು ಪರೀಕ್ಷಿಸುತ್ತಾರೆ: ಬ್ಯಾಂಕ್ PO ಮತ್ತು clerk ಪರೀಕ್ಷೆ, SSC, ರೈಲ್ವೆ ಪರೀಕ್ಷೆ ಮತ್ತು IT campus placement ಗಳಲ್ಲಿ quantitative aptitude ಭಾಗ ಇರುತ್ತದೆ. ಕೆಲಸದಲ್ಲಿ ಅಂಗಡಿ ಮ್ಯಾನೇಜರ್, accountant, sales ಸಿಬ್ಬಂದಿ ಮತ್ತು analyst ಗಳು ಬಿಲ್, target, discount ಮತ್ತು growth ಪರಿಶೀಲಿಸಲು ಇದನ್ನು ಬಳಸುತ್ತಾರೆ.",
+  "concepts": [
+   {
+    "name": "ಶೇಕಡಾ",
+    "text": "ಒಂದು ಸಂಖ್ಯೆಯ x% ಎಂದರೆ x/100 ಗುಣಿಸಿ ಆ ಸಂಖ್ಯೆ. ಶೇಕಡಾ ಬದಲಾವಣೆ = (ಹೊಸದು - ಹಳೆಯದು) / ಹಳೆಯದು x 100."
+   },
+   {
+    "name": "ಸತತ ಬದಲಾವಣೆ",
+    "text": "ಸತತ ಬದಲಾವಣೆಗಳು ಗುಣಿಸಲ್ಪಡುತ್ತವೆ. +20% ನಂತರ -20% = 1.2 x 0.8 = 0.96, ಒಟ್ಟು 4% ಇಳಿಕೆ, ಶೂನ್ಯ ಅಲ್ಲ."
+   },
+   {
+    "name": "ಅನುಪಾತ ಮತ್ತು ಸಮಾನುಪಾತ",
+    "text": "3:2 ಅನುಪಾತ ಒಟ್ಟನ್ನು 5 ಭಾಗ ಮಾಡುತ್ತದೆ. Rs 10,000 ಅನ್ನು 3:2 ರಲ್ಲಿ ಹಂಚಿದರೆ Rs 6,000 ಮತ್ತು Rs 4,000."
+   },
+   {
+    "name": "ಸರಾಸರಿ",
+    "text": "ಸರಾಸರಿ = ಒಟ್ಟು / ಸಂಖ್ಯೆ. ಕಾಣೆಯಾದ ಮೌಲ್ಯ ಕಂಡುಹಿಡಿಯಲು ಒಟ್ಟಿನಿಂದ ಲೆಕ್ಕ ಮಾಡಿ, ಸರಾಸರಿಯಿಂದ ಅಲ್ಲ."
+   },
+   {
+    "name": "ಲಾಭ, ನಷ್ಟ ಮತ್ತು ರಿಯಾಯಿತಿ",
+    "text": "ಲಾಭ % ಖರೀದಿ ಬೆಲೆಯ ಮೇಲೆ. ರಿಯಾಯಿತಿ % ಗುರುತಿಸಿದ ಬೆಲೆಯ ಮೇಲೆ. ಯಾವ ಆಧಾರ ಬಳಸುತ್ತಿದ್ದೀರಿ ಎಂದು ಗಮನಿಸಿ."
+   },
+   {
+    "name": "ಅಂದಾಜು",
+    "text": "ಮೊದಲು ಸಂಖ್ಯೆಗಳನ್ನು ಸುತ್ತುಗೊಳಿಸಿ ಸ್ಥೂಲ ಉತ್ತರ ಪಡೆಯಿರಿ, ನಂತರ ನಿಖರ ಲೆಕ್ಕ ಮಾಡಿ. ಎರಡರಲ್ಲಿ ದೊಡ್ಡ ವ್ಯತ್ಯಾಸ ಇದ್ದರೆ ಮತ್ತೆ ನೋಡಿ."
+   }
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: ಮಾರಾಟ 20% ಏರಿಕೆ, ನಂತರ 20% ಇಳಿಕೆ (task P15)",
+   "steps": [
+    "ಫೆಬ್ರವರಿ ಮಾರಾಟ Rs 1,00,000 ಎನ್ನೋಣ (ಯಾವುದೇ ಆರಂಭ ಸಂಖ್ಯೆ ಸರಿ).",
+    "ಮಾರ್ಚ್: 20% ಏರಿಕೆ, 1,00,000 x 1.2 = Rs 1,20,000.",
+    "ಏಪ್ರಿಲ್: ಮಾರ್ಚ್‌ನ 20% ಇಳಿಕೆ, 1,20,000 x 0.8 = Rs 96,000.",
+    "ಏಪ್ರಿಲ್ ಫೆಬ್ರವರಿಗಿಂತ Rs 4,000 ಕಡಿಮೆ, ಅಂದರೆ 4% ಇಳಿಕೆ. ಮಾಲೀಕರು ಸರಿ ಅಲ್ಲ.",
+    "ಕಾರಣ: 20% ಇಳಿಕೆ ದೊಡ್ಡ ಸಂಖ್ಯೆಯ (ಮಾರ್ಚ್) ಮೇಲೆ ಆಯಿತು, ಹಾಗಾಗಿ ಅದು 20% ಏರಿಕೆ ಸೇರಿಸಿದ್ದಕ್ಕಿಂತ ಹೆಚ್ಚು ರೂಪಾಯಿ ಕಳೆಯಿತು."
+   ],
+   "code": "Feb = 100000\nMar = 100000 x 1.2 = 120000\nApr = 120000 x 0.8 = 96000  (4% below Feb)"
+  },
+  "mistakes": [
+   "ಶೇಕಡಾ ಬದಲಾವಣೆಗಳನ್ನು ಕೂಡುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಬದಲಾವಣೆಯನ್ನು ಗುಣಕ ಮಾಡಿ ಗುಣಿಸಿ.",
+   "ಶೇಕಡಾಕ್ಕೆ ತಪ್ಪು ಆಧಾರ ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ಲೆಕ್ಕದ ಮೊದಲು 'ಯಾವುದರ ಶೇಕಡಾ?' ಎಂದು ಕೇಳಿ.",
+   "ಬೇರೆ ಗಾತ್ರದ ಗುಂಪುಗಳ ಸರಾಸರಿಗಳ ಸರಾಸರಿ ತೆಗೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಒಟ್ಟು ಮೊತ್ತ / ಒಟ್ಟು ಸಂಖ್ಯೆ ಬಳಸಿ.",
+   "ಲಾಭ % ಅನ್ನು ಮಾರಾಟ ಬೆಲೆಯ ಮೇಲೆ ಲೆಕ್ಕ ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಹೇಳದಿದ್ದರೆ ಲಾಭ % ಖರೀದಿ ಬೆಲೆಯ ಮೇಲೆ.",
+   "ಅಂದಾಜು ಇಲ್ಲದೆ ಆತುರ ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ದೊಡ್ಡ ತಪ್ಪು ಹಿಡಿಯಲು ಮೊದಲು ಸ್ಥೂಲ ಅಂದಾಜು ಮಾಡಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Calculator ಇಲ್ಲದೆ 10 ನಿಮಿಷದಲ್ಲಿ ಆರು ಸಣ್ಣ ಪ್ರಶ್ನೆ ಬಿಡಿಸಿ.",
+   "steps": [
+    "Rs 800 ವಸ್ತುವಿಗೆ 15% ರಿಯಾಯಿತಿ. ನೀವು ಕೊಡುವ ಬೆಲೆ ಎಷ್ಟು?",
+    "ಸಂಬಳ Rs 20,000 ದಿಂದ Rs 23,000 ಆಯಿತು. ಶೇಕಡಾ ಏರಿಕೆ ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "Rs 12,000 ಅನ್ನು ಇಬ್ಬರು ಪಾಲುದಾರರಿಗೆ 5:3 ಅನುಪಾತದಲ್ಲಿ ಹಂಚಿ.",
+    "ಐದು ಪರೀಕ್ಷೆಗಳ ಸರಾಸರಿ 72. ಸರಾಸರಿ 75 ಆಗಲು ಆರನೆಯದರಲ್ಲಿ ಎಷ್ಟು ಅಂಕ ಬೇಕು?",
+    "ವ್ಯಾಪಾರಿ Rs 400 ಕ್ಕೆ ಖರೀದಿಸಿ Rs 460 ಕ್ಕೆ ಮಾರುತ್ತಾರೆ. ಲಾಭ % ಕಂಡುಹಿಡಿಯಿರಿ.",
+    "ಬೆಲೆ 10% ಏರಿ, ಮತ್ತೆ 10% ಏರಿತು. ಒಟ್ಟು ಶೇಕಡಾ ಏರಿಕೆ ಕಂಡುಹಿಡಿಯಿರಿ."
+   ],
+   "check": "ಉತ್ತರಗಳು: Rs 680; 15%; Rs 7,500 ಮತ್ತು Rs 4,500; 90; 15%; 21%. 5 ಅಥವಾ ಹೆಚ್ಚು ಸರಿಯಾದರೆ ನೀವು adaptive ಪ್ರಶ್ನೆಗಳಿಗೆ ಸಿದ್ಧ."
+  },
+  "tested": "ನಿಮ್ಮ ಉತ್ತರಕ್ಕೆ ತಕ್ಕಂತೆ ಕಷ್ಟ ಬದಲಾಗುವ 7 adaptive ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತೀರಿ. ಬೇಕಾದರೆ open task P15 ತೆಗೆದುಕೊಳ್ಳಿ: 20% ಏರಿ ನಂತರ 20% ಇಳಿದ ಮಾರಾಟ ಆರಂಭದ ಮಟ್ಟಕ್ಕೆ ಬಂತೇ ಎಂದು ಸಂಖ್ಯೆಗಳಿಂದ ತೋರಿಸಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ಮೊದಲೇ ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ ಸಿಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "IndiaBix: Aptitude questions and answers",
+   "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+  },
+  {
+   "title": "Khan Academy: Pre-algebra (ratios, percentages)",
+   "url": "https://www.khanacademy.org/math/pre-algebra"
+  },
+  {
+   "title": "Khan Academy Kannada: Finding percentage change",
+   "url": "https://www.youtube.com/watch?v=TxgXCy2dnFE"
+  }
+ ]
+}

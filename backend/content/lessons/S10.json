@@ -1,0 +1,210 @@
+{
+ "skill_id": "S10",
+ "skill": "Excel and spreadsheets",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Enters data, formats cells and uses SUM, AVERAGE and simple formulas by following an example.",
+  "working": "Uses IF, VLOOKUP or XLOOKUP, sorting, filters and basic charts to answer office questions alone.",
+  "strong": "Builds pivot tables, uses absolute references and SUMIFS correctly and checks reports for errors."
+ },
+ "next": [
+  "S12",
+  "S13"
+ ],
+ "en": {
+  "what": "A spreadsheet is a grid of cells where you store data and write formulas that calculate automatically. Microsoft Excel, Google Sheets and LibreOffice Calc all work the same way at the core.",
+  "why": "Almost every office job in India uses spreadsheets: accounts, MIS reporting, sales tracking, HR attendance and inventory. Data entry operators, analysts, accountants and managers are all expected to be comfortable with Excel.",
+  "concepts": [
+   {
+    "name": "Cells and references",
+    "text": "Each cell has an address like B2. A formula starts with = and can refer to other cells, such as =B2*C2."
+   },
+   {
+    "name": "Relative and absolute references",
+    "text": "When you copy a formula, B2 changes to B3. Put dollar signs, as in $F$1, to lock a cell such as a GST rate."
+   },
+   {
+    "name": "Core functions",
+    "text": "SUM, AVERAGE, COUNT, MIN and MAX summarise ranges. IF chooses between two results based on a test."
+   },
+   {
+    "name": "Lookups",
+    "text": "VLOOKUP or XLOOKUP finds a value in one table and brings back a matching value, such as the price for an item code."
+   },
+   {
+    "name": "Sort, filter and conditional sums",
+    "text": "Filters show only matching rows. SUMIF and SUMIFS add up only rows that meet conditions, such as sales in Mysuru in March."
+   },
+   {
+    "name": "Pivot tables and charts",
+    "text": "A pivot table summarises thousands of rows by category in seconds. Charts turn those summaries into pictures."
+   }
+  ],
+  "example": {
+   "title": "Worked example: invoice with GST",
+   "steps": [
+    "Put item, quantity and rate in columns A, B and C.",
+    "In D2 write =B2*C2 for the amount and copy it down.",
+    "Put the GST rate 18% in F1.",
+    "In E2 write =D2*$F$1 for GST and copy it down. The dollar signs keep F1 fixed.",
+    "At the bottom, use =SUM(D2:D10) and =SUM(E2:E10), then add them for the grand total."
+   ],
+   "code": "D2: =B2*C2\nE2: =D2*$F$1\nTotal amount: =SUM(D2:D10)\nTotal GST: =SUM(E2:E10)\nGrand total: =SUM(D11:E11)"
+  },
+  "mistakes": [
+   "Forgetting dollar signs, so copied formulas point to empty cells. Fix: lock fixed inputs like rates with $.",
+   "Numbers stored as text, so SUM ignores them. Fix: convert with VALUE or Text to Columns, and look for left aligned numbers.",
+   "VLOOKUP returning wrong matches. Fix: use FALSE (or 0) as the last argument for an exact match, or use XLOOKUP.",
+   "Typing totals by hand. Fix: always use formulas so totals update when data changes.",
+   "Merged cells that break sorting and filtering. Fix: avoid merging inside data tables."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Build a monthly household expense sheet.",
+   "steps": [
+    "Make columns Date, Category, Amount with 10 rows of sample spending.",
+    "Use SUM for the monthly total.",
+    "Use SUMIF to get the total for the Food category.",
+    "Use IF to show 'Over' next to any expense above Rs 2000."
+   ],
+   "check": "Your SUMIF total equals the sum of the Food rows added by hand, and only rows above 2000 show 'Over'."
+  },
+  "tested": "HireUp tests spreadsheets with adaptive questions on formulas, references, lookups, conditional sums and pivot tables. Questions adjust to your level as you answer. You can answer in English, Hindi or Kannada and the scoring rubric is shown."
+ },
+ "hi": {
+  "what": "Spreadsheet cells का एक grid है जिसमें आप data रखते हैं और ऐसे formulas लिखते हैं जो अपने आप हिसाब करते हैं। Microsoft Excel, Google Sheets और LibreOffice Calc मूल रूप से एक जैसे काम करते हैं।",
+  "why": "भारत में लगभग हर office job में spreadsheet चलती है: accounts, MIS reporting, sales tracking, HR attendance और inventory। Data entry operator, analyst, accountant और manager सभी से Excel में सहज होने की उम्मीद की जाती है।",
+  "concepts": [
+   {
+    "name": "Cells और references",
+    "text": "हर cell का एक पता होता है, जैसे B2। Formula = से शुरू होता है और दूसरे cells को refer कर सकता है, जैसे =B2*C2।"
+   },
+   {
+    "name": "Relative और absolute references",
+    "text": "Formula copy करने पर B2 बदलकर B3 हो जाता है। GST rate जैसे cell को स्थिर रखने के लिए $F$1 की तरह dollar लगाएँ।"
+   },
+   {
+    "name": "मुख्य functions",
+    "text": "SUM, AVERAGE, COUNT, MIN और MAX किसी range का सार देते हैं। IF एक जाँच के आधार पर दो में से एक नतीजा चुनता है।"
+   },
+   {
+    "name": "Lookups",
+    "text": "VLOOKUP या XLOOKUP एक table में value ढूँढकर उससे जुड़ी value लाते हैं, जैसे item code का दाम।"
+   },
+   {
+    "name": "Sort, filter और शर्त वाले जोड़",
+    "text": "Filter सिर्फ़ मिलती हुई rows दिखाता है। SUMIF और SUMIFS सिर्फ़ शर्त पूरी करने वाली rows जोड़ते हैं, जैसे मार्च में मैसूरु की बिक्री।"
+   },
+   {
+    "name": "Pivot tables और charts",
+    "text": "Pivot table हज़ारों rows का category के हिसाब से सार कुछ ही seconds में बना देती है। Charts उस सार को तस्वीर में बदलते हैं।"
+   }
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: GST के साथ invoice",
+   "steps": [
+    "Item, मात्रा और rate को columns A, B और C में रखें।",
+    "D2 में amount के लिए =B2*C2 लिखें और नीचे तक copy करें।",
+    "GST rate 18% को F1 में रखें।",
+    "E2 में GST के लिए =D2*$F$1 लिखें और नीचे copy करें। Dollar चिह्न F1 को स्थिर रखते हैं।",
+    "नीचे =SUM(D2:D10) और =SUM(E2:E10) लगाएँ, फिर दोनों जोड़कर कुल रकम निकालें।"
+   ],
+   "code": "D2: =B2*C2\nE2: =D2*$F$1\nTotal amount: =SUM(D2:D10)\nTotal GST: =SUM(E2:E10)\nGrand total: =SUM(D11:E11)"
+  },
+  "mistakes": [
+   "Dollar चिह्न भूलना, जिससे copy किए formulas खाली cells की ओर इशारा करते हैं। सुधार: rate जैसे स्थिर inputs को $ से lock करें।",
+   "संख्याएँ text के रूप में रखी हों और SUM उन्हें छोड़ दे। सुधार: VALUE या Text to Columns से बदलें, और बाईं ओर aligned संख्याओं पर ध्यान दें।",
+   "VLOOKUP का गलत match देना। सुधार: exact match के लिए आख़िरी argument FALSE (या 0) रखें, या XLOOKUP इस्तेमाल करें।",
+   "Total हाथ से टाइप करना। सुधार: हमेशा formula लगाएँ ताकि data बदलने पर total भी बदले।",
+   "Merged cells जो sorting और filtering तोड़ देते हैं। सुधार: data tables के अंदर cells merge न करें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "घर के महीने के खर्च की sheet बनाएँ।",
+   "steps": [
+    "Date, Category, Amount columns बनाएँ और 10 rows में नमूना खर्च भरें।",
+    "महीने के total के लिए SUM लगाएँ।",
+    "Food category का total SUMIF से निकालें।",
+    "Rs 2000 से ज़्यादा वाले खर्च के आगे 'Over' दिखाने के लिए IF लगाएँ।"
+   ],
+   "check": "SUMIF का total हाथ से जोड़ी गई Food rows के बराबर है, और सिर्फ़ 2000 से ऊपर वाली rows में 'Over' दिखता है।"
+  },
+  "tested": "HireUp formulas, references, lookups, शर्त वाले जोड़ और pivot tables पर adaptive सवाल पूछता है। आपके जवाबों के साथ सवालों का स्तर बदलता है। आप English, हिंदी या ಕನ್ನಡ में जवाब दे सकते हैं और scoring rubric दिखाया जाता है।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "Spreadsheet ಎಂದರೆ cells ನ ಒಂದು grid, ಅಲ್ಲಿ data ಇಡುತ್ತೀರಿ ಮತ್ತು ತಾನಾಗಿ ಲೆಕ್ಕ ಹಾಕುವ formulas ಬರೆಯುತ್ತೀರಿ. Microsoft Excel, Google Sheets ಮತ್ತು LibreOffice Calc ಮೂಲತಃ ಒಂದೇ ರೀತಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ.",
+  "why": "ಭಾರತದ ಬಹುತೇಕ ಎಲ್ಲ office ಕೆಲಸಗಳಲ್ಲಿ spreadsheet ಬಳಕೆಯಾಗುತ್ತದೆ: accounts, MIS reporting, ಮಾರಾಟ ಲೆಕ್ಕ, HR ಹಾಜರಿ ಮತ್ತು inventory. Data entry operator, analyst, accountant ಮತ್ತು manager ಎಲ್ಲರಿಗೂ Excel ನಲ್ಲಿ ಹಿಡಿತ ಇರಬೇಕು ಎಂದು ನಿರೀಕ್ಷಿಸಲಾಗುತ್ತದೆ.",
+  "concepts": [
+   {
+    "name": "Cells ಮತ್ತು references",
+    "text": "ಪ್ರತಿ cell ಗೆ ಒಂದು ವಿಳಾಸ ಇದೆ, ಉದಾ B2. Formula = ನಿಂದ ಶುರುವಾಗುತ್ತದೆ ಮತ್ತು ಬೇರೆ cells ಅನ್ನು ಸೂಚಿಸಬಹುದು, ಉದಾ =B2*C2."
+   },
+   {
+    "name": "Relative ಮತ್ತು absolute references",
+    "text": "Formula copy ಮಾಡಿದಾಗ B2 ಬದಲಾಗಿ B3 ಆಗುತ್ತದೆ. GST rate ನಂತಹ cell ಸ್ಥಿರವಾಗಿಡಲು $F$1 ನಂತೆ dollar ಹಾಕಿ."
+   },
+   {
+    "name": "ಮುಖ್ಯ functions",
+    "text": "SUM, AVERAGE, COUNT, MIN ಮತ್ತು MAX ಒಂದು range ನ ಸಾರಾಂಶ ಕೊಡುತ್ತವೆ. IF ಒಂದು ಪರೀಕ್ಷೆಯ ಆಧಾರದ ಮೇಲೆ ಎರಡರಲ್ಲಿ ಒಂದು ಫಲಿತಾಂಶ ಆರಿಸುತ್ತದೆ."
+   },
+   {
+    "name": "Lookups",
+    "text": "VLOOKUP ಅಥವಾ XLOOKUP ಒಂದು table ನಲ್ಲಿ value ಹುಡುಕಿ ಅದಕ್ಕೆ ಹೊಂದುವ value ತರುತ್ತವೆ, ಉದಾ item code ನ ಬೆಲೆ."
+   },
+   {
+    "name": "Sort, filter ಮತ್ತು ಷರತ್ತಿನ ಮೊತ್ತಗಳು",
+    "text": "Filter ಹೊಂದುವ rows ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ. SUMIF ಮತ್ತು SUMIFS ಷರತ್ತು ಪೂರೈಸುವ rows ಮಾತ್ರ ಕೂಡಿಸುತ್ತವೆ, ಉದಾ ಮಾರ್ಚ್‌ನಲ್ಲಿ ಮೈಸೂರಿನ ಮಾರಾಟ."
+   },
+   {
+    "name": "Pivot tables ಮತ್ತು charts",
+    "text": "Pivot table ಸಾವಿರಾರು rows ನ ಸಾರಾಂಶವನ್ನು ವರ್ಗದ ಪ್ರಕಾರ ಕೆಲವೇ ಕ್ಷಣಗಳಲ್ಲಿ ಮಾಡುತ್ತದೆ. Charts ಆ ಸಾರಾಂಶವನ್ನು ಚಿತ್ರವಾಗಿಸುತ್ತವೆ."
+   }
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: GST ಸಹಿತ invoice",
+   "steps": [
+    "Item, ಪ್ರಮಾಣ ಮತ್ತು rate ಅನ್ನು A, B ಮತ್ತು C columns ನಲ್ಲಿ ಇಡಿ.",
+    "D2 ನಲ್ಲಿ amount ಗೆ =B2*C2 ಬರೆದು ಕೆಳಗೆ copy ಮಾಡಿ.",
+    "GST rate 18% ಅನ್ನು F1 ನಲ್ಲಿ ಇಡಿ.",
+    "E2 ನಲ್ಲಿ GST ಗೆ =D2*$F$1 ಬರೆದು ಕೆಳಗೆ copy ಮಾಡಿ. Dollar ಚಿಹ್ನೆಗಳು F1 ಅನ್ನು ಸ್ಥಿರವಾಗಿಡುತ್ತವೆ.",
+    "ಕೆಳಗೆ =SUM(D2:D10) ಮತ್ತು =SUM(E2:E10) ಬಳಸಿ, ನಂತರ ಎರಡನ್ನೂ ಕೂಡಿಸಿ ಒಟ್ಟು ಮೊತ್ತ ಪಡೆಯಿರಿ."
+   ],
+   "code": "D2: =B2*C2\nE2: =D2*$F$1\nTotal amount: =SUM(D2:D10)\nTotal GST: =SUM(E2:E10)\nGrand total: =SUM(D11:E11)"
+  },
+  "mistakes": [
+   "Dollar ಚಿಹ್ನೆ ಮರೆತು copy ಮಾಡಿದ formulas ಖಾಲಿ cells ಕಡೆ ತೋರಿಸುವುದು. ಪರಿಹಾರ: rate ನಂತಹ ಸ್ಥಿರ inputs ಅನ್ನು $ ನಿಂದ lock ಮಾಡಿ.",
+   "ಸಂಖ್ಯೆಗಳು text ಆಗಿ ಇದ್ದು SUM ಅವನ್ನು ಬಿಟ್ಟುಬಿಡುವುದು. ಪರಿಹಾರ: VALUE ಅಥವಾ Text to Columns ಬಳಸಿ ಬದಲಿಸಿ, ಎಡಕ್ಕೆ align ಆದ ಸಂಖ್ಯೆಗಳನ್ನು ಗಮನಿಸಿ.",
+   "VLOOKUP ತಪ್ಪು match ಕೊಡುವುದು. ಪರಿಹಾರ: ನಿಖರ match ಗೆ ಕೊನೆಯ argument FALSE (ಅಥವಾ 0) ಇಡಿ, ಅಥವಾ XLOOKUP ಬಳಸಿ.",
+   "Total ಅನ್ನು ಕೈಯಿಂದ ಟೈಪ್ ಮಾಡುವುದು. ಪರಿಹಾರ: ಯಾವಾಗಲೂ formula ಬಳಸಿ, data ಬದಲಾದಾಗ total ಕೂಡ ಬದಲಾಗುತ್ತದೆ.",
+   "Sorting ಮತ್ತು filtering ಮುರಿಯುವ merged cells. ಪರಿಹಾರ: data tables ಒಳಗೆ cells merge ಮಾಡಬೇಡಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಮನೆಯ ತಿಂಗಳ ಖರ್ಚಿನ sheet ಮಾಡಿ.",
+   "steps": [
+    "Date, Category, Amount columns ಮಾಡಿ 10 rows ಮಾದರಿ ಖರ್ಚು ತುಂಬಿ.",
+    "ತಿಂಗಳ total ಗೆ SUM ಬಳಸಿ.",
+    "Food category ಯ total ಅನ್ನು SUMIF ನಿಂದ ಪಡೆಯಿರಿ.",
+    "Rs 2000 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಖರ್ಚಿನ ಪಕ್ಕ 'Over' ತೋರಿಸಲು IF ಬಳಸಿ."
+   ],
+   "check": "SUMIF total ಕೈಯಿಂದ ಕೂಡಿಸಿದ Food rows ಗೆ ಸಮ, ಮತ್ತು 2000 ಮೀರಿದ rows ನಲ್ಲಿ ಮಾತ್ರ 'Over' ಕಾಣುತ್ತದೆ."
+  },
+  "tested": "HireUp formulas, references, lookups, ಷರತ್ತಿನ ಮೊತ್ತಗಳು ಮತ್ತು pivot tables ಬಗ್ಗೆ adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ. ನಿಮ್ಮ ಉತ್ತರಗಳಿಗೆ ತಕ್ಕಂತೆ ಪ್ರಶ್ನೆಗಳ ಮಟ್ಟ ಬದಲಾಗುತ್ತದೆ. English, हिंदी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಉತ್ತರಿಸಬಹುದು, scoring rubric ತೋರಿಸಲಾಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "GCFGlobal: Excel tutorials",
+   "url": "https://edu.gcfglobal.org/en/excel/"
+  },
+  {
+   "title": "Exceljet: Excel functions",
+   "url": "https://exceljet.net/functions"
+  },
+  {
+   "title": "Microsoft Support: Excel help and training",
+   "url": "https://support.microsoft.com/en-us/excel"
+  }
+ ]
+}

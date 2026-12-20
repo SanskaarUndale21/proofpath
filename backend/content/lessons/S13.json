@@ -1,0 +1,87 @@
+{
+ "skill_id": "S13",
+ "skill": "Data visualisation",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Makes a correct bar or line chart from a small table by following an example.",
+  "working": "Chooses the right chart for the question, labels it clearly and avoids misleading axes on their own.",
+  "strong": "Designs a clear dashboard or story, uses colour with purpose and critiques misleading charts."
+ },
+ "next": [
+  "S15"
+ ],
+ "en": {
+  "what": "Data visualisation turns numbers into charts so people can see patterns quickly. A good chart answers one question clearly; a bad one confuses or misleads.",
+  "why": "Managers in Indian companies decide from dashboards and slides, not raw tables. Data analysts, business analysts, marketers and report makers build charts in Excel, Power BI, Tableau or Python every week.",
+  "concepts": [
+   {
+    "name": "Match chart to question",
+    "text": "Line charts show change over time, bar charts compare categories, scatter plots show the relation between two numbers and histograms show a distribution."
+   },
+   {
+    "name": "Pie charts",
+    "text": "Use a pie only for parts of one whole, with few slices. For many categories a sorted bar chart is easier to read."
+   },
+   {
+    "name": "Honest axes",
+    "text": "Bar charts should start at zero. Starting the axis at 900 can make a small difference look huge."
+   },
+   {
+    "name": "Labels and titles",
+    "text": "Every chart needs a title that states the point, labelled axes with units such as Rs lakh, and a source."
+   },
+   {
+    "name": "Colour with purpose",
+    "text": "Use one highlight colour for what matters and grey for the rest. Avoid red and green as the only difference, since many people cannot tell them apart."
+   },
+   {
+    "name": "Less clutter",
+    "text": "Remove 3D effects, heavy grid lines and extra decoration. Every mark should help the reader."
+   }
+  ],
+  "example": {
+   "title": "Worked example: monthly sales line chart",
+   "steps": [
+    "Question: how did sales change over 12 months?",
+    "Pick a line chart because time is on the x axis.",
+    "Put months on the x axis and sales in Rs lakh on the y axis.",
+    "Write a title that states the finding, such as 'Sales doubled after the festive season'.",
+    "Highlight the peak month and add the data source."
+   ],
+   "code": "import matplotlib.pyplot as plt\nmonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']\nsales = [4,4.2,4.5,4.1,4.3,4.6,4.8,5,5.5,8.9,9.4,6]\nplt.plot(months, sales, marker='o')\nplt.title('Sales peaked in Oct and Nov (festive season)')\nplt.ylabel('Sales (Rs lakh)')\nplt.ylim(0)\nplt.show()"
+  },
+  "mistakes": [
+   "A pie chart with 12 slices. Fix: use a sorted bar chart.",
+   "Bar chart axis not starting at zero. Fix: start at zero, or use a line or dot chart if you must zoom.",
+   "Missing units or labels. Fix: label both axes and say the unit.",
+   "Too many colours. Fix: grey for context, one strong colour for the key point.",
+   "A title that only names the data. Fix: write the takeaway as the title."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Sketch two charts on paper from the same small table and judge which is clearer.",
+   "steps": [
+    "Take sales of 5 products: 120, 80, 45, 30, 25 units.",
+    "Sketch a pie chart and a sorted bar chart.",
+    "Ask: which shows the second biggest product more clearly?",
+    "Write a takeaway title for the better chart."
+   ],
+   "check": "The bar chart makes the ranking obvious at a glance, and your title states a finding, not just 'Product sales'."
+  },
+  "tested": "HireUp asks adaptive questions such as the best chart for sales over 12 months, when a pie chart works, what a y axis starting at 900 does and which chart shows whether two numbers are related. Difficulty adjusts to your answers. You can answer in English, Hindi or Kannada, with the rubric shown."
+ },
+ "sources": [
+  {
+   "title": "Fundamentals of Data Visualization",
+   "url": "https://clauswilke.com/dataviz/"
+  },
+  {
+   "title": "From Data to Viz",
+   "url": "https://www.data-to-viz.com/"
+  },
+  {
+   "title": "Matplotlib tutorials",
+   "url": "https://matplotlib.org/stable/tutorials/index.html"
+  }
+ ]
+}

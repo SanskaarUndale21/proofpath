@@ -1,0 +1,216 @@
+{
+ "skill_id": "S57",
+ "skill": "Accounting basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Classifies accounts and writes simple journal entries by following the golden rules in an example.",
+  "working": "Records daily transactions, posts to ledgers and prepares a trial balance and bank reconciliation alone, with occasional slips.",
+  "strong": "Handles unusual transactions, explains each entry, and finds and fixes errors in books and reconciliations."
+ },
+ "next": [
+  "S58",
+  "S60"
+ ],
+ "en": {
+  "what": "Accounting is recording, classifying and summarising a business's money transactions so anyone can see what it earned, spent, owns and owes. Double entry bookkeeping records every transaction in at least two accounts, a debit and an equal credit. Entries go first in the journal, then are posted to ledger accounts, and are checked with a trial balance.",
+  "why": "Every business, from a kirana shop to a large company, must keep books for GST, income tax, banks and owners. Accounts assistants, bookkeepers, Tally operators, audit trainees and bank staff use these basics daily, and they are tested in CA Foundation, B.Com and many job interviews.",
+  "concepts": [
+   {
+    "name": "Double entry",
+    "text": "Every transaction has two sides, a debit and a credit of equal amount. So total debits always equal total credits."
+   },
+   {
+    "name": "Types of accounts",
+    "text": "Personal (people, firms, banks, capital), Real (assets like cash, furniture, stock) and Nominal (expenses, incomes, gains, losses)."
+   },
+   {
+    "name": "Golden rules",
+    "text": "Personal: debit the receiver, credit the giver. Real: debit what comes in, credit what goes out. Nominal: debit expenses and losses, credit incomes and gains."
+   },
+   {
+    "name": "Journal and ledger",
+    "text": "The journal records each transaction in date order. The ledger groups entries by account so you can find each account's balance."
+   },
+   {
+    "name": "Trial balance",
+    "text": "A list of all ledger balances. If debits do not equal credits, there is an error to find. Equal totals do not prove there are no errors."
+   },
+   {
+    "name": "Bank reconciliation",
+    "text": "A bank reconciliation statement explains why the cash book's bank balance differs from the bank statement, such as uncleared cheques or unrecorded bank charges."
+   }
+  ],
+  "example": {
+   "title": "Worked example: cash book bank balance Rs 5,000 higher than the bank statement (task P19)",
+   "steps": [
+    "Cash book shows Rs 50,000 in the bank. Bank statement shows Rs 45,000. Difference Rs 5,000.",
+    "Tick every entry that appears in both the cash book and the statement. Look only at the unticked items.",
+    "Found: a customer's cheque of Rs 6,000 deposited on the 30th, not yet cleared (cash book higher). Bank charges of Rs 500 debited by the bank but not in the cash book (cash book higher). A cheque of Rs 1,500 we issued that the supplier has not yet presented (cash book lower).",
+    "Reconcile: 50,000 - 6,000 - 500 + 1,500 = 45,000, which matches the statement.",
+    "Action: record the Rs 500 bank charges in the cash book (debit Bank charges, credit Bank). The two cheques are timing differences that will clear on their own; follow up if they stay pending."
+   ],
+   "code": "Balance as per cash book          50,000\nLess: cheque deposited, not cleared (6,000)\nLess: bank charges not recorded      (500)\nAdd: cheque issued, not presented   1,500\nBalance as per bank statement      45,000"
+  },
+  "mistakes": [
+   "Applying the wrong golden rule. Fix: first name the account type (personal, real or nominal), then apply its rule.",
+   "Crediting cash for a cash sale. Fix: cash comes in, so debit Cash and credit Sales.",
+   "Treating the owner's capital as income. Fix: capital is the owner's claim, so credit the Capital account.",
+   "Thinking a balanced trial balance means no mistakes. Fix: errors of omission or wrong account can still hide, so check source documents.",
+   "In bank reconciliation, adding when you should subtract. Fix: ask 'does this make the cash book higher or lower than the bank?' for each item."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write journal entries for six transactions and check that debits equal credits.",
+   "steps": [
+    "Owner starts business with Rs 1,00,000 in the bank.",
+    "Buys furniture for Rs 20,000 by cheque.",
+    "Buys goods on credit from Ravi Traders for Rs 30,000.",
+    "Sells goods for cash Rs 5,000.",
+    "Pays rent Rs 8,000 in cash.",
+    "Pays Ravi Traders Rs 30,000 by cheque. Then total your debits and credits."
+   ],
+   "check": "Entries: Bank Dr / Capital Cr 1,00,000; Furniture Dr / Bank Cr 20,000; Purchases Dr / Ravi Traders Cr 30,000; Cash Dr / Sales Cr 5,000; Rent Dr / Cash Cr 8,000; Ravi Traders Dr / Bank Cr 30,000. Debits and credits both total Rs 1,93,000."
+  },
+  "tested": "You answer 13 adaptive questions, for example the journal entry for a cash sale, which account is credited when the owner brings capital, and the golden rule for real accounts. You may instead take open case P19: find and explain why the cash book bank balance is Rs 5,000 higher than the bank statement, then answer follow-up questions. You can speak or type in English, Hindi or Kannada, scored with a rubric shown to you first."
+ },
+ "hi": {
+  "what": "लेखांकन (Accounting) व्यापार के पैसों के लेनदेन को दर्ज करना, वर्गीकृत करना और सारांश बनाना है ताकि दिखे कि व्यापार ने क्या कमाया, खर्च किया, किसका मालिक है और क्या देना है। दोहरी प्रविष्टि (double entry) में हर लेनदेन कम से कम दो खातों में दर्ज होता है, एक debit और बराबर का credit। प्रविष्टियाँ पहले journal में, फिर ledger खातों में जाती हैं, और trial balance से जाँची जाती हैं।",
+  "why": "किराना दुकान से बड़ी कंपनी तक, हर व्यापार को GST, income tax, बैंक और मालिकों के लिए खाते रखने पड़ते हैं। Accounts assistant, bookkeeper, Tally operator, audit trainee और बैंक कर्मचारी ये basics रोज़ इस्तेमाल करते हैं, और CA Foundation, B.Com तथा कई नौकरी interviews में ये पूछे जाते हैं।",
+  "concepts": [
+   {
+    "name": "दोहरी प्रविष्टि",
+    "text": "हर लेनदेन के दो पक्ष होते हैं, बराबर राशि का एक debit और एक credit। इसलिए कुल debit हमेशा कुल credit के बराबर होते हैं।"
+   },
+   {
+    "name": "खातों के प्रकार",
+    "text": "व्यक्तिगत (लोग, फर्म, बैंक, पूँजी), वास्तविक (संपत्ति जैसे नकद, फर्नीचर, स्टॉक) और नाममात्र (खर्च, आय, लाभ, हानि)।"
+   },
+   {
+    "name": "Golden rules",
+    "text": "व्यक्तिगत: पाने वाले को debit, देने वाले को credit। वास्तविक: जो आए उसे debit, जो जाए उसे credit। नाममात्र: खर्च और हानि debit, आय और लाभ credit।"
+   },
+   {
+    "name": "Journal और ledger",
+    "text": "Journal में हर लेनदेन तारीख के क्रम में दर्ज होता है। Ledger में प्रविष्टियाँ खाते के अनुसार समूहित होती हैं ताकि हर खाते का शेष पता चले।"
+   },
+   {
+    "name": "Trial balance",
+    "text": "सभी ledger शेषों की सूची। Debit और credit बराबर न हों तो गलती ढूँढनी है। बराबर होने का मतलब यह नहीं कि कोई गलती नहीं।"
+   },
+   {
+    "name": "बैंक समाधान (BRS)",
+    "text": "Bank reconciliation statement बताता है कि cash book का बैंक शेष bank statement से क्यों अलग है, जैसे जमा cheque का clear न होना या बैंक शुल्क का दर्ज न होना।"
+   }
+  ],
+  "example": {
+   "title": "हल किया उदाहरण: cash book का बैंक शेष bank statement से Rs 5,000 ज़्यादा (task P19)",
+   "steps": [
+    "Cash book में बैंक शेष Rs 50,000 है। Bank statement में Rs 45,000। अंतर Rs 5,000।",
+    "जो प्रविष्टियाँ cash book और statement दोनों में हैं उन पर tick लगाएँ। सिर्फ बिना tick वाली देखें।",
+    "मिला: 30 तारीख को जमा ग्राहक का Rs 6,000 का cheque अभी clear नहीं हुआ (cash book ज़्यादा)। बैंक ने Rs 500 शुल्क काटा जो cash book में नहीं है (cash book ज़्यादा)। हमारा दिया Rs 1,500 का cheque supplier ने अभी जमा नहीं किया (cash book कम)।",
+    "मिलान: 50,000 - 6,000 - 500 + 1,500 = 45,000, जो statement से मेल खाता है।",
+    "कार्रवाई: Rs 500 बैंक शुल्क cash book में दर्ज करें (Bank charges debit, Bank credit)। दोनों cheque समय के अंतर हैं जो खुद clear होंगे; लंबे समय तक pending रहें तो follow up करें।"
+   ],
+   "code": "Balance as per cash book          50,000\nLess: cheque deposited, not cleared (6,000)\nLess: bank charges not recorded      (500)\nAdd: cheque issued, not presented   1,500\nBalance as per bank statement      45,000"
+  },
+  "mistakes": [
+   "गलत golden rule लगाना। सुधार: पहले खाते का प्रकार (व्यक्तिगत, वास्तविक या नाममात्र) पहचानें, फिर उसका नियम लगाएँ।",
+   "नकद बिक्री पर Cash को credit करना। सुधार: नकद आता है, इसलिए Cash debit और Sales credit।",
+   "मालिक की पूँजी को आय मानना। सुधार: पूँजी मालिक का दावा है, इसलिए Capital खाता credit करें।",
+   "Trial balance मिल गया तो कोई गलती नहीं, यह मानना। सुधार: छूटी प्रविष्टि या गलत खाते की गलती फिर भी छिप सकती है, मूल दस्तावेज़ जाँचें।",
+   "BRS में घटाने की जगह जोड़ देना। सुधार: हर मद के लिए पूछें 'इससे cash book बैंक से ज़्यादा हुआ या कम?'।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "छह लेनदेन की journal entries लिखें और जाँचें कि debit और credit बराबर हैं।",
+   "steps": [
+    "मालिक Rs 1,00,000 बैंक में डालकर व्यापार शुरू करता है।",
+    "Rs 20,000 का फर्नीचर cheque से खरीदा।",
+    "Ravi Traders से Rs 30,000 का माल उधार खरीदा।",
+    "Rs 5,000 का माल नकद बेचा।",
+    "Rs 8,000 किराया नकद दिया।",
+    "Ravi Traders को Rs 30,000 cheque से दिए। फिर debit और credit का जोड़ लगाएँ।"
+   ],
+   "check": "Entries: Bank Dr / Capital Cr 1,00,000; Furniture Dr / Bank Cr 20,000; Purchases Dr / Ravi Traders Cr 30,000; Cash Dr / Sales Cr 5,000; Rent Dr / Cash Cr 8,000; Ravi Traders Dr / Bank Cr 30,000। Debit और credit दोनों का जोड़ Rs 1,93,000।"
+  },
+  "tested": "आप 13 adaptive प्रश्नों के उत्तर देते हैं, जैसे नकद बिक्री की journal entry, मालिक पूँजी लाए तो कौन सा खाता credit होगा, और वास्तविक खाते का golden rule। चाहें तो open case P19 लें: cash book का बैंक शेष bank statement से Rs 5,000 ज़्यादा क्यों है, ढूँढें और समझाएँ, फिर follow-up प्रश्नों के उत्तर दें। आप अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दे सकते हैं, पहले दिखाए गए rubric से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಲೆಕ್ಕಶಾಸ್ತ್ರ (Accounting) ಎಂದರೆ ವ್ಯಾಪಾರದ ಹಣದ ವಹಿವಾಟುಗಳನ್ನು ದಾಖಲಿಸುವುದು, ವರ್ಗೀಕರಿಸುವುದು ಮತ್ತು ಸಾರಾಂಶ ಮಾಡುವುದು, ಇದರಿಂದ ವ್ಯಾಪಾರ ಏನು ಗಳಿಸಿತು, ಖರ್ಚು ಮಾಡಿತು, ಏನು ಹೊಂದಿದೆ ಮತ್ತು ಏನು ಕೊಡಬೇಕು ಎಂದು ತಿಳಿಯುತ್ತದೆ. ದ್ವಿನಮೂದು (double entry) ಪದ್ಧತಿಯಲ್ಲಿ ಪ್ರತಿ ವಹಿವಾಟು ಕನಿಷ್ಠ ಎರಡು ಖಾತೆಗಳಲ್ಲಿ, ಒಂದು debit ಮತ್ತು ಸಮಾನ credit ಆಗಿ ದಾಖಲಾಗುತ್ತದೆ. ನಮೂದುಗಳು ಮೊದಲು journal ನಲ್ಲಿ, ನಂತರ ledger ಖಾತೆಗಳಲ್ಲಿ ಹೋಗುತ್ತವೆ, trial balance ನಿಂದ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.",
+  "why": "ಕಿರಾಣಿ ಅಂಗಡಿಯಿಂದ ದೊಡ್ಡ ಕಂಪನಿಯವರೆಗೆ ಪ್ರತಿ ವ್ಯಾಪಾರವೂ GST, income tax, ಬ್ಯಾಂಕ್ ಮತ್ತು ಮಾಲೀಕರಿಗಾಗಿ ಲೆಕ್ಕ ಇಡಬೇಕು. Accounts assistant, bookkeeper, Tally operator, audit trainee ಮತ್ತು ಬ್ಯಾಂಕ್ ಸಿಬ್ಬಂದಿ ಈ basics ದಿನವೂ ಬಳಸುತ್ತಾರೆ, CA Foundation, B.Com ಮತ್ತು ಹಲವು ಉದ್ಯೋಗ interview ಗಳಲ್ಲಿ ಇವುಗಳನ್ನು ಕೇಳಲಾಗುತ್ತದೆ.",
+  "concepts": [
+   {
+    "name": "ದ್ವಿನಮೂದು",
+    "text": "ಪ್ರತಿ ವಹಿವಾಟಿಗೆ ಎರಡು ಬದಿ, ಸಮಾನ ಮೊತ್ತದ ಒಂದು debit ಮತ್ತು ಒಂದು credit. ಆದ್ದರಿಂದ ಒಟ್ಟು debit ಯಾವಾಗಲೂ ಒಟ್ಟು credit ಗೆ ಸಮ."
+   },
+   {
+    "name": "ಖಾತೆಗಳ ವಿಧಗಳು",
+    "text": "ವೈಯಕ್ತಿಕ (ವ್ಯಕ್ತಿಗಳು, ಸಂಸ್ಥೆಗಳು, ಬ್ಯಾಂಕ್, ಬಂಡವಾಳ), ನೈಜ (ನಗದು, ಪೀಠೋಪಕರಣ, ದಾಸ್ತಾನು ಮುಂತಾದ ಆಸ್ತಿ) ಮತ್ತು ನಾಮಮಾತ್ರ (ಖರ್ಚು, ಆದಾಯ, ಲಾಭ, ನಷ್ಟ)."
+   },
+   {
+    "name": "Golden rules",
+    "text": "ವೈಯಕ್ತಿಕ: ಪಡೆಯುವವರನ್ನು debit, ಕೊಡುವವರನ್ನು credit. ನೈಜ: ಒಳಗೆ ಬರುವುದನ್ನು debit, ಹೊರಗೆ ಹೋಗುವುದನ್ನು credit. ನಾಮಮಾತ್ರ: ಖರ್ಚು ಮತ್ತು ನಷ್ಟ debit, ಆದಾಯ ಮತ್ತು ಲಾಭ credit."
+   },
+   {
+    "name": "Journal ಮತ್ತು ledger",
+    "text": "Journal ನಲ್ಲಿ ಪ್ರತಿ ವಹಿವಾಟು ದಿನಾಂಕದ ಕ್ರಮದಲ್ಲಿ ದಾಖಲಾಗುತ್ತದೆ. Ledger ನಲ್ಲಿ ನಮೂದುಗಳನ್ನು ಖಾತೆವಾರು ಗುಂಪು ಮಾಡಲಾಗುತ್ತದೆ, ಪ್ರತಿ ಖಾತೆಯ ಬಾಕಿ ತಿಳಿಯುತ್ತದೆ."
+   },
+   {
+    "name": "Trial balance",
+    "text": "ಎಲ್ಲ ledger ಬಾಕಿಗಳ ಪಟ್ಟಿ. Debit ಮತ್ತು credit ಸಮವಿಲ್ಲದಿದ್ದರೆ ತಪ್ಪು ಹುಡುಕಬೇಕು. ಸಮವಾದರೂ ತಪ್ಪೇ ಇಲ್ಲ ಎಂದರ್ಥವಲ್ಲ."
+   },
+   {
+    "name": "ಬ್ಯಾಂಕ್ ಹೊಂದಾಣಿಕೆ (BRS)",
+    "text": "Bank reconciliation statement ನಗದು ಪುಸ್ತಕದ ಬ್ಯಾಂಕ್ ಬಾಕಿ bank statement ಗಿಂತ ಏಕೆ ಭಿನ್ನ ಎಂದು ವಿವರಿಸುತ್ತದೆ, ಉದಾ: clear ಆಗದ cheque ಅಥವಾ ದಾಖಲಿಸದ ಬ್ಯಾಂಕ್ ಶುಲ್ಕ."
+   }
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: cash book ಬ್ಯಾಂಕ್ ಬಾಕಿ bank statement ಗಿಂತ Rs 5,000 ಹೆಚ್ಚು (task P19)",
+   "steps": [
+    "Cash book ನಲ್ಲಿ ಬ್ಯಾಂಕ್ ಬಾಕಿ Rs 50,000. Bank statement ನಲ್ಲಿ Rs 45,000. ವ್ಯತ್ಯಾಸ Rs 5,000.",
+    "Cash book ಮತ್ತು statement ಎರಡರಲ್ಲೂ ಇರುವ ನಮೂದುಗಳಿಗೆ tick ಹಾಕಿ. tick ಇಲ್ಲದವನ್ನು ಮಾತ್ರ ನೋಡಿ.",
+    "ಸಿಕ್ಕಿದ್ದು: 30ನೇ ತಾರೀಖು ಜಮಾ ಮಾಡಿದ ಗ್ರಾಹಕರ Rs 6,000 cheque ಇನ್ನೂ clear ಆಗಿಲ್ಲ (cash book ಹೆಚ್ಚು). ಬ್ಯಾಂಕ್ Rs 500 ಶುಲ್ಕ ಕಡಿತ ಮಾಡಿದೆ, cash book ನಲ್ಲಿ ಇಲ್ಲ (cash book ಹೆಚ್ಚು). ನಾವು ಕೊಟ್ಟ Rs 1,500 cheque ಅನ್ನು supplier ಇನ್ನೂ ಜಮಾ ಮಾಡಿಲ್ಲ (cash book ಕಡಿಮೆ).",
+    "ಹೊಂದಾಣಿಕೆ: 50,000 - 6,000 - 500 + 1,500 = 45,000, statement ಗೆ ಹೊಂದುತ್ತದೆ.",
+    "ಕ್ರಮ: Rs 500 ಬ್ಯಾಂಕ್ ಶುಲ್ಕವನ್ನು cash book ನಲ್ಲಿ ದಾಖಲಿಸಿ (Bank charges debit, Bank credit). ಎರಡು cheque ಗಳು ಸಮಯದ ವ್ಯತ್ಯಾಸ, ತಾವಾಗಿ clear ಆಗುತ್ತವೆ; ಬಹಳ ದಿನ pending ಇದ್ದರೆ follow up ಮಾಡಿ."
+   ],
+   "code": "Balance as per cash book          50,000\nLess: cheque deposited, not cleared (6,000)\nLess: bank charges not recorded      (500)\nAdd: cheque issued, not presented   1,500\nBalance as per bank statement      45,000"
+  },
+  "mistakes": [
+   "ತಪ್ಪು golden rule ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲು ಖಾತೆಯ ವಿಧ (ವೈಯಕ್ತಿಕ, ನೈಜ ಅಥವಾ ನಾಮಮಾತ್ರ) ಗುರುತಿಸಿ, ನಂತರ ಅದರ ನಿಯಮ ಬಳಸಿ.",
+   "ನಗದು ಮಾರಾಟಕ್ಕೆ Cash ಅನ್ನು credit ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ನಗದು ಒಳಗೆ ಬರುತ್ತದೆ, ಆದ್ದರಿಂದ Cash debit ಮತ್ತು Sales credit.",
+   "ಮಾಲೀಕರ ಬಂಡವಾಳವನ್ನು ಆದಾಯ ಎಂದು ತಿಳಿಯುವುದು. ಸರಿಪಡಿಸಿ: ಬಂಡವಾಳ ಮಾಲೀಕರ ಹಕ್ಕು, Capital ಖಾತೆ credit ಮಾಡಿ.",
+   "Trial balance ಹೊಂದಿದರೆ ತಪ್ಪೇ ಇಲ್ಲ ಎಂದು ಭಾವಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಬಿಟ್ಟುಹೋದ ನಮೂದು ಅಥವಾ ತಪ್ಪು ಖಾತೆಯ ತಪ್ಪು ಅಡಗಿರಬಹುದು, ಮೂಲ ದಾಖಲೆ ಪರಿಶೀಲಿಸಿ.",
+   "BRS ನಲ್ಲಿ ಕಳೆಯಬೇಕಾದಲ್ಲಿ ಕೂಡುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಅಂಶಕ್ಕೂ 'ಇದು cash book ಅನ್ನು ಬ್ಯಾಂಕ್‌ಗಿಂತ ಹೆಚ್ಚು ಮಾಡಿತೇ ಕಡಿಮೆ ಮಾಡಿತೇ?' ಎಂದು ಕೇಳಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಆರು ವಹಿವಾಟುಗಳಿಗೆ journal entries ಬರೆದು debit ಮತ್ತು credit ಸಮವೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
+   "steps": [
+    "ಮಾಲೀಕರು Rs 1,00,000 ಬ್ಯಾಂಕ್‌ಗೆ ಹಾಕಿ ವ್ಯಾಪಾರ ಆರಂಭಿಸುತ್ತಾರೆ.",
+    "Rs 20,000 ಪೀಠೋಪಕರಣ cheque ಮೂಲಕ ಖರೀದಿ.",
+    "Ravi Traders ನಿಂದ Rs 30,000 ಸರಕು ಸಾಲದ ಮೇಲೆ ಖರೀದಿ.",
+    "Rs 5,000 ಸರಕು ನಗದಿಗೆ ಮಾರಾಟ.",
+    "Rs 8,000 ಬಾಡಿಗೆ ನಗದು ಪಾವತಿ.",
+    "Ravi Traders ಗೆ Rs 30,000 cheque ಮೂಲಕ ಪಾವತಿ. ನಂತರ debit ಮತ್ತು credit ಮೊತ್ತ ಕೂಡಿ."
+   ],
+   "check": "Entries: Bank Dr / Capital Cr 1,00,000; Furniture Dr / Bank Cr 20,000; Purchases Dr / Ravi Traders Cr 30,000; Cash Dr / Sales Cr 5,000; Rent Dr / Cash Cr 8,000; Ravi Traders Dr / Bank Cr 30,000. Debit ಮತ್ತು credit ಎರಡರ ಮೊತ್ತ Rs 1,93,000."
+  },
+  "tested": "ನೀವು 13 adaptive ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತೀರಿ, ಉದಾ: ನಗದು ಮಾರಾಟದ journal entry, ಮಾಲೀಕರು ಬಂಡವಾಳ ತಂದಾಗ ಯಾವ ಖಾತೆ credit, ನೈಜ ಖಾತೆಯ golden rule. ಬೇಕಾದರೆ open case P19 ತೆಗೆದುಕೊಳ್ಳಿ: cash book ಬ್ಯಾಂಕ್ ಬಾಕಿ bank statement ಗಿಂತ Rs 5,000 ಏಕೆ ಹೆಚ್ಚು ಎಂದು ಹುಡುಕಿ ವಿವರಿಸಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ಮೊದಲೇ ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ ಸಿಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "ICAI BoS Foundation Paper 1: Accounting, Chapter 2 Accounting Process",
+   "url": "https://boslive.icai.org/sm_unit_details.php?c_id=1369"
+  },
+  {
+   "title": "AccountingCoach: Debits and credits",
+   "url": "https://www.accountingcoach.com/debits-and-credits/explanation"
+  },
+  {
+   "title": "AccountingCoach: Bank reconciliation",
+   "url": "https://www.accountingcoach.com/bank-reconciliation/explanation"
+  }
+ ]
+}

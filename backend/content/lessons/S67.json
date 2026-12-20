@@ -1,0 +1,147 @@
+{
+ "skill_id": "S67",
+ "skill": "Network security basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can explain what a firewall, port and private IP address are and read a simple rule with a guided example.",
+  "working": "Can review a small office network, spot risky open ports and suggest basic firewall rules alone, with some slips.",
+  "strong": "Can design segmented networks for new cases, justify each rule and fix weak setups such as exposed remote access."
+ },
+ "next": ["S69"],
+ "en": {
+  "what": "Network security is protecting the devices and traffic on a network from being reached, read or changed by the wrong people. It uses firewalls, careful control of open ports, segmentation, encryption and monitoring. The basic idea is to allow only the traffic that is needed and block the rest.",
+  "why": "Every office, hospital, school and shop with Wi-Fi and a billing system is a target. IT support staff, network administrators, SOC analysts and system administrators in Indian companies and service providers use these basics daily. CERT-In regularly warns about attacks that start through exposed services such as remote desktop.",
+  "concepts": [
+   {"name": "Firewall", "text": "A device or software that checks traffic against rules and allows or blocks it. A good default is to deny everything and then allow only what is needed."},
+   {"name": "Ports and services", "text": "A port number tells a computer which service a connection is for. Common ones: 80 for HTTP, 443 for HTTPS, 22 for SSH, 53 for DNS and 3389 for remote desktop (RDP)."},
+   {"name": "Private and public IP addresses", "text": "Private ranges 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are used inside networks and are not reachable directly from the internet. Public addresses are reachable from anywhere."},
+   {"name": "Attack surface", "text": "Every service reachable from the internet is a possible way in. Remote desktop or database ports open to the whole internet invite password guessing and exploits."},
+   {"name": "Segmentation", "text": "Split the network into zones, such as staff, guests, servers and cameras, so a problem in one zone cannot spread easily to the others."},
+   {"name": "VPN and encryption", "text": "A VPN creates an encrypted tunnel so remote staff can reach internal systems without exposing them to the internet. HTTPS and SSH encrypt individual connections."}
+  ],
+  "example": {
+   "title": "Worked example: securing a small clinic's network",
+   "steps": [
+    "Inventory: one router, five staff PCs, one billing server, CCTV cameras and guest Wi-Fi.",
+    "Scan finding: the billing server has RDP port 3389 open to the internet so the owner can work from home.",
+    "Risk: anyone on the internet can try passwords on that port, a common way ransomware gets in.",
+    "Fix 1: close 3389 on the router and give the owner VPN access with multi-factor authentication instead.",
+    "Fix 2: put guests on a separate Wi-Fi network that cannot reach staff PCs or the server; put cameras on their own segment.",
+    "Fix 3: on the firewall, allow outbound web (80, 443) and DNS (53) for staff, deny all inbound by default, and log blocked attempts."
+   ],
+   "code": "deny  any  -> any        (default)\nallow staff -> internet  tcp 80,443\nallow staff -> dns       udp 53\nallow vpn   -> server    tcp 3389"
+  },
+  "mistakes": [
+   "Opening RDP or database ports to the whole internet for convenience. Fix: use a VPN or allow only fixed trusted IPs.",
+   "Leaving the router's default admin password. Fix: change it on day one and turn off remote admin.",
+   "Putting guests, cameras and servers on one flat network. Fix: segment with separate networks or VLANs.",
+   "Writing 'allow any any' rules to fix a problem quickly. Fix: find the exact port and source and allow only that.",
+   "Not logging the firewall. Fix: keep logs of allowed and blocked traffic so incidents can be traced."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Classify addresses and ports for a small office.",
+   "steps": [
+    "Write these addresses: 192.168.1.10, 8.8.8.8, 10.20.5.4, 172.20.0.1, 49.36.10.2.",
+    "Mark each as private or public.",
+    "Write which service uses ports 22, 53, 80, 443 and 3389.",
+    "For each port, write whether it should be open to the internet for a small office with no public website."
+   ],
+   "check": "Private: 192.168.1.10, 10.20.5.4, 172.20.0.1. Public: 8.8.8.8, 49.36.10.2. Ports: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 3389 RDP. With no public website, none of these should be open inbound from the internet; remote access goes through a VPN."
+  },
+  "tested": "HireUp tests this skill with adaptive multiple choice questions, such as what a firewall does, the HTTPS port, why open RDP is risky and which IP is private. Questions adjust to your level as you answer. You can read and answer in English, Hindi or Kannada, and the scoring rubric is shown."
+ },
+ "hi": {
+  "what": "नेटवर्क सुरक्षा का अर्थ है नेटवर्क के डिवाइस और ट्रैफ़िक को गलत लोगों की पहुंच, पढ़ने या बदलने से बचाना। इसमें फ़ायरवॉल, खुले पोर्ट पर सख्त नियंत्रण, सेगमेंटेशन, एन्क्रिप्शन और निगरानी शामिल हैं। मूल विचार है: केवल ज़रूरी ट्रैफ़िक को अनुमति दें, बाकी सब रोकें।",
+  "why": "Wi-Fi और बिलिंग सिस्टम वाला हर दफ्तर, अस्पताल, स्कूल और दुकान निशाने पर है। भारतीय कंपनियों के IT सपोर्ट स्टाफ, नेटवर्क एडमिन, SOC विश्लेषक और सिस्टम एडमिन रोज़ इन बुनियादी बातों का उपयोग करते हैं। CERT-In बार-बार उन हमलों की चेतावनी देता है जो remote desktop जैसी खुली सेवाओं से शुरू होते हैं।",
+  "concepts": [
+   {"name": "फ़ायरवॉल", "text": "एक डिवाइस या सॉफ्टवेयर जो ट्रैफ़िक को नियमों से जांचकर अनुमति देता या रोकता है। अच्छा तरीका है: पहले सब कुछ रोकें, फिर केवल ज़रूरी चीज़ें खोलें।"},
+   {"name": "पोर्ट और सेवाएं", "text": "पोर्ट नंबर बताता है कि कनेक्शन किस सेवा के लिए है। आम पोर्ट: HTTP के लिए 80, HTTPS के लिए 443, SSH के लिए 22, DNS के लिए 53 और remote desktop (RDP) के लिए 3389।"},
+   {"name": "प्राइवेट और पब्लिक IP पता", "text": "10.0.0.0/8, 172.16.0.0/12 और 192.168.0.0/16 प्राइवेट रेंज हैं जो नेटवर्क के अंदर उपयोग होती हैं और इंटरनेट से सीधे नहीं पहुंची जा सकतीं। पब्लिक पते कहीं से भी पहुंचे जा सकते हैं।"},
+   {"name": "अटैक सरफेस", "text": "इंटरनेट से पहुंचने योग्य हर सेवा अंदर आने का एक रास्ता है। पूरे इंटरनेट के लिए खुले RDP या डेटाबेस पोर्ट पासवर्ड अनुमान और हमलों को बुलावा देते हैं।"},
+   {"name": "सेगमेंटेशन", "text": "नेटवर्क को स्टाफ, मेहमान, सर्वर और कैमरा जैसे ज़ोन में बांटें ताकि एक ज़ोन की समस्या आसानी से दूसरों तक न फैले।"},
+   {"name": "VPN और एन्क्रिप्शन", "text": "VPN एक एन्क्रिप्टेड सुरंग बनाता है ताकि बाहर से काम करने वाला स्टाफ अंदर के सिस्टम तक पहुंच सके, उन्हें इंटरनेट पर खोले बिना। HTTPS और SSH अलग-अलग कनेक्शन को एन्क्रिप्ट करते हैं।"}
+  ],
+  "example": {
+   "title": "उदाहरण: एक छोटे क्लिनिक का नेटवर्क सुरक्षित करना",
+   "steps": [
+    "सूची: एक राउटर, पांच स्टाफ PC, एक बिलिंग सर्वर, CCTV कैमरे और मेहमान Wi-Fi।",
+    "स्कैन में मिला: बिलिंग सर्वर का RDP पोर्ट 3389 इंटरनेट पर खुला है ताकि मालिक घर से काम कर सके।",
+    "जोखिम: इंटरनेट पर कोई भी उस पोर्ट पर पासवर्ड आज़मा सकता है, रैनसमवेयर के अंदर आने का यह आम रास्ता है।",
+    "सुधार 1: राउटर पर 3389 बंद करें और मालिक को मल्टी फ़ैक्टर ऑथेंटिकेशन के साथ VPN पहुंच दें।",
+    "सुधार 2: मेहमानों को अलग Wi-Fi पर रखें जो स्टाफ PC या सर्वर तक न पहुंचे; कैमरों का अलग सेगमेंट बनाएं।",
+    "सुधार 3: फ़ायरवॉल पर स्टाफ के लिए बाहर जाने वाला वेब (80, 443) और DNS (53) खोलें, अंदर आने वाला सब डिफ़ॉल्ट रूप से रोकें, और रोके गए प्रयासों का लॉग रखें।"
+   ],
+   "code": "deny  any  -> any        (default)\nallow staff -> internet  tcp 80,443\nallow staff -> dns       udp 53\nallow vpn   -> server    tcp 3389"
+  },
+  "mistakes": [
+   "सुविधा के लिए RDP या डेटाबेस पोर्ट पूरे इंटरनेट पर खोलना। सुधार: VPN का उपयोग करें या केवल तय भरोसेमंद IP को अनुमति दें।",
+   "राउटर का डिफ़ॉल्ट एडमिन पासवर्ड न बदलना। सुधार: पहले दिन बदलें और रिमोट एडमिन बंद करें।",
+   "मेहमान, कैमरे और सर्वर एक ही नेटवर्क पर रखना। सुधार: अलग नेटवर्क या VLAN से सेगमेंट करें।",
+   "जल्दी समस्या सुलझाने के लिए 'allow any any' नियम लिखना। सुधार: सटीक पोर्ट और स्रोत खोजें और केवल उसे अनुमति दें।",
+   "फ़ायरवॉल का लॉग न रखना। सुधार: अनुमति और रोके गए ट्रैफ़िक के लॉग रखें ताकि घटना का पता लगाया जा सके।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "छोटे दफ्तर के पते और पोर्ट वर्गीकृत करें।",
+   "steps": [
+    "ये पते लिखें: 192.168.1.10, 8.8.8.8, 10.20.5.4, 172.20.0.1, 49.36.10.2।",
+    "हर पते को प्राइवेट या पब्लिक चिह्नित करें।",
+    "लिखें कि पोर्ट 22, 53, 80, 443 और 3389 किस सेवा के हैं।",
+    "बिना पब्लिक वेबसाइट वाले छोटे दफ्तर के लिए हर पोर्ट इंटरनेट से खुला होना चाहिए या नहीं, लिखें।"
+   ],
+   "check": "प्राइवेट: 192.168.1.10, 10.20.5.4, 172.20.0.1। पब्लिक: 8.8.8.8, 49.36.10.2। पोर्ट: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 3389 RDP। पब्लिक वेबसाइट न हो तो इनमें से कोई भी इंटरनेट से अंदर की ओर खुला नहीं होना चाहिए; रिमोट पहुंच VPN से हो।"
+  },
+  "tested": "HireUp इस कौशल को अनुकूली बहुविकल्पीय प्रश्नों से परखता है, जैसे फ़ायरवॉल क्या करता है, HTTPS का पोर्ट, खुला RDP क्यों जोखिम भरा है और कौन सा IP प्राइवेट है। आपके उत्तरों के अनुसार प्रश्न आसान या कठिन होते हैं। आप अंग्रेज़ी, हिंदी या कन्नड़ में पढ़कर उत्तर दे सकते हैं, और अंक देने की रूब्रिक दिखाई जाती है।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ನೆಟ್‌ವರ್ಕ್ ಭದ್ರತೆ ಎಂದರೆ ನೆಟ್‌ವರ್ಕ್‌ನ ಸಾಧನಗಳು ಮತ್ತು ಟ್ರಾಫಿಕ್ ಅನ್ನು ತಪ್ಪು ಜನರು ತಲುಪುವುದು, ಓದುವುದು ಅಥವಾ ಬದಲಿಸುವುದರಿಂದ ರಕ್ಷಿಸುವುದು. ಇದಕ್ಕೆ ಫೈರ್‌ವಾಲ್, ತೆರೆದ ಪೋರ್ಟ್‌ಗಳ ಎಚ್ಚರಿಕೆಯ ನಿಯಂತ್ರಣ, ವಿಭಜನೆ, ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮತ್ತು ಮೇಲ್ವಿಚಾರಣೆ ಬಳಸಲಾಗುತ್ತದೆ. ಮೂಲ ಕಲ್ಪನೆ: ಅಗತ್ಯ ಟ್ರಾಫಿಕ್‌ಗೆ ಮಾತ್ರ ಅನುಮತಿ, ಉಳಿದದ್ದು ತಡೆ.",
+  "why": "Wi-Fi ಮತ್ತು ಬಿಲ್ಲಿಂಗ್ ವ್ಯವಸ್ಥೆ ಇರುವ ಪ್ರತಿ ಕಚೇರಿ, ಆಸ್ಪತ್ರೆ, ಶಾಲೆ ಮತ್ತು ಅಂಗಡಿ ಗುರಿಯಾಗಿದೆ. ಭಾರತೀಯ ಕಂಪನಿಗಳ IT ಸಪೋರ್ಟ್ ಸಿಬ್ಬಂದಿ, ನೆಟ್‌ವರ್ಕ್ ಅಡ್ಮಿನ್, SOC ವಿಶ್ಲೇಷಕರು ಮತ್ತು ಸಿಸ್ಟಮ್ ಅಡ್ಮಿನ್‌ಗಳು ಇವನ್ನು ದಿನವೂ ಬಳಸುತ್ತಾರೆ. remote desktop ತರಹದ ತೆರೆದ ಸೇವೆಗಳಿಂದ ಶುರುವಾಗುವ ದಾಳಿಗಳ ಬಗ್ಗೆ CERT-In ಆಗಾಗ ಎಚ್ಚರಿಸುತ್ತದೆ.",
+  "concepts": [
+   {"name": "ಫೈರ್‌ವಾಲ್", "text": "ಟ್ರಾಫಿಕ್ ಅನ್ನು ನಿಯಮಗಳ ಪ್ರಕಾರ ಪರಿಶೀಲಿಸಿ ಅನುಮತಿಸುವ ಅಥವಾ ತಡೆಯುವ ಸಾಧನ ಅಥವಾ ಸಾಫ್ಟ್‌ವೇರ್. ಉತ್ತಮ ವಿಧಾನ: ಮೊದಲು ಎಲ್ಲವನ್ನೂ ತಡೆಯಿರಿ, ನಂತರ ಅಗತ್ಯವಿರುವುದನ್ನು ಮಾತ್ರ ತೆರೆಯಿರಿ."},
+   {"name": "ಪೋರ್ಟ್‌ಗಳು ಮತ್ತು ಸೇವೆಗಳು", "text": "ಪೋರ್ಟ್ ಸಂಖ್ಯೆ ಸಂಪರ್ಕ ಯಾವ ಸೇವೆಗೆ ಎಂದು ತಿಳಿಸುತ್ತದೆ. ಸಾಮಾನ್ಯವಾದವು: HTTP ಗೆ 80, HTTPS ಗೆ 443, SSH ಗೆ 22, DNS ಗೆ 53, remote desktop (RDP) ಗೆ 3389."},
+   {"name": "ಖಾಸಗಿ ಮತ್ತು ಸಾರ್ವಜನಿಕ IP ವಿಳಾಸ", "text": "10.0.0.0/8, 172.16.0.0/12 ಮತ್ತು 192.168.0.0/16 ಖಾಸಗಿ ಶ್ರೇಣಿಗಳು; ನೆಟ್‌ವರ್ಕ್ ಒಳಗೆ ಬಳಕೆ, ಇಂಟರ್ನೆಟ್‌ನಿಂದ ನೇರವಾಗಿ ತಲುಪಲಾಗದು. ಸಾರ್ವಜನಿಕ ವಿಳಾಸಗಳನ್ನು ಎಲ್ಲಿಂದಲೂ ತಲುಪಬಹುದು."},
+   {"name": "ದಾಳಿ ಮೇಲ್ಮೈ", "text": "ಇಂಟರ್ನೆಟ್‌ನಿಂದ ತಲುಪಬಹುದಾದ ಪ್ರತಿ ಸೇವೆ ಒಳಗೆ ಬರುವ ದಾರಿ. ಇಡೀ ಇಂಟರ್ನೆಟ್‌ಗೆ ತೆರೆದ RDP ಅಥವಾ ಡೇಟಾಬೇಸ್ ಪೋರ್ಟ್‌ಗಳು ಪಾಸ್‌ವರ್ಡ್ ಊಹೆ ಮತ್ತು ದಾಳಿಗೆ ಆಹ್ವಾನ."},
+   {"name": "ವಿಭಜನೆ (Segmentation)", "text": "ನೆಟ್‌ವರ್ಕ್ ಅನ್ನು ಸಿಬ್ಬಂದಿ, ಅತಿಥಿ, ಸರ್ವರ್ ಮತ್ತು ಕ್ಯಾಮೆರಾ ವಲಯಗಳಾಗಿ ವಿಂಗಡಿಸಿ, ಒಂದು ವಲಯದ ಸಮಸ್ಯೆ ಇತರಕ್ಕೆ ಸುಲಭವಾಗಿ ಹರಡದಂತೆ."},
+   {"name": "VPN ಮತ್ತು ಎನ್‌ಕ್ರಿಪ್ಶನ್", "text": "VPN ಎನ್‌ಕ್ರಿಪ್ಟೆಡ್ ಸುರಂಗ ರಚಿಸುತ್ತದೆ; ದೂರದ ಸಿಬ್ಬಂದಿ ಒಳಗಿನ ವ್ಯವಸ್ಥೆಗಳನ್ನು ಇಂಟರ್ನೆಟ್‌ಗೆ ತೆರೆಯದೆ ತಲುಪಬಹುದು. HTTPS ಮತ್ತು SSH ಪ್ರತ್ಯೇಕ ಸಂಪರ್ಕಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡುತ್ತವೆ."}
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಸಣ್ಣ ಕ್ಲಿನಿಕ್ ನೆಟ್‌ವರ್ಕ್ ಸುರಕ್ಷಿತಗೊಳಿಸುವುದು",
+   "steps": [
+    "ಪಟ್ಟಿ: ಒಂದು ರೂಟರ್, ಐದು ಸಿಬ್ಬಂದಿ PC, ಒಂದು ಬಿಲ್ಲಿಂಗ್ ಸರ್ವರ್, CCTV ಕ್ಯಾಮೆರಾಗಳು ಮತ್ತು ಅತಿಥಿ Wi-Fi.",
+    "ಸ್ಕ್ಯಾನ್ ಫಲಿತಾಂಶ: ಮಾಲೀಕರು ಮನೆಯಿಂದ ಕೆಲಸ ಮಾಡಲು ಬಿಲ್ಲಿಂಗ್ ಸರ್ವರ್‌ನ RDP ಪೋರ್ಟ್ 3389 ಇಂಟರ್ನೆಟ್‌ಗೆ ತೆರೆದಿದೆ.",
+    "ಅಪಾಯ: ಇಂಟರ್ನೆಟ್‌ನಲ್ಲಿ ಯಾರಾದರೂ ಆ ಪೋರ್ಟ್‌ನಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್ ಪ್ರಯತ್ನಿಸಬಹುದು; ರ್ಯಾನ್ಸಮ್‌ವೇರ್ ಒಳಬರುವ ಸಾಮಾನ್ಯ ದಾರಿ.",
+    "ಸರಿಪಡಿಕೆ 1: ರೂಟರ್‌ನಲ್ಲಿ 3389 ಮುಚ್ಚಿ, ಮಾಲೀಕರಿಗೆ ಬಹು ಅಂಶ ದೃಢೀಕರಣದೊಂದಿಗೆ VPN ನೀಡಿ.",
+    "ಸರಿಪಡಿಕೆ 2: ಅತಿಥಿಗಳನ್ನು ಸಿಬ್ಬಂದಿ PC ಅಥವಾ ಸರ್ವರ್ ತಲುಪದ ಪ್ರತ್ಯೇಕ Wi-Fi ನಲ್ಲಿ ಇಡಿ; ಕ್ಯಾಮೆರಾಗಳಿಗೆ ಪ್ರತ್ಯೇಕ ವಿಭಾಗ.",
+    "ಸರಿಪಡಿಕೆ 3: ಫೈರ್‌ವಾಲ್‌ನಲ್ಲಿ ಸಿಬ್ಬಂದಿಗೆ ಹೊರಹೋಗುವ ವೆಬ್ (80, 443) ಮತ್ತು DNS (53) ಅನುಮತಿಸಿ, ಒಳಬರುವ ಎಲ್ಲವನ್ನೂ ಡೀಫಾಲ್ಟ್ ತಡೆಯಿರಿ, ತಡೆದ ಪ್ರಯತ್ನಗಳ ಲಾಗ್ ಇಡಿ."
+   ],
+   "code": "deny  any  -> any        (default)\nallow staff -> internet  tcp 80,443\nallow staff -> dns       udp 53\nallow vpn   -> server    tcp 3389"
+  },
+  "mistakes": [
+   "ಅನುಕೂಲಕ್ಕಾಗಿ RDP ಅಥವಾ ಡೇಟಾಬೇಸ್ ಪೋರ್ಟ್ ಇಡೀ ಇಂಟರ್ನೆಟ್‌ಗೆ ತೆರೆಯುವುದು. ಸರಿಪಡಿಸಿ: VPN ಬಳಸಿ ಅಥವಾ ನಿಗದಿತ ನಂಬಿಕೆಯ IP ಗಳಿಗೆ ಮಾತ್ರ ಅನುಮತಿ.",
+   "ರೂಟರ್‌ನ ಡೀಫಾಲ್ಟ್ ಅಡ್ಮಿನ್ ಪಾಸ್‌ವರ್ಡ್ ಬಿಡುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲ ದಿನವೇ ಬದಲಿಸಿ, ರಿಮೋಟ್ ಅಡ್ಮಿನ್ ಆಫ್ ಮಾಡಿ.",
+   "ಅತಿಥಿ, ಕ್ಯಾಮೆರಾ ಮತ್ತು ಸರ್ವರ್ ಒಂದೇ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ. ಸರಿಪಡಿಸಿ: ಪ್ರತ್ಯೇಕ ನೆಟ್‌ವರ್ಕ್ ಅಥವಾ VLAN ಬಳಸಿ.",
+   "ಸಮಸ್ಯೆ ಬೇಗ ಬಗೆಹರಿಸಲು 'allow any any' ನಿಯಮ. ಸರಿಪಡಿಸಿ: ನಿಖರ ಪೋರ್ಟ್ ಮತ್ತು ಮೂಲ ಕಂಡುಹಿಡಿದು ಅದಕ್ಕೆ ಮಾತ್ರ ಅನುಮತಿ.",
+   "ಫೈರ್‌ವಾಲ್ ಲಾಗ್ ಇಡದಿರುವುದು. ಸರಿಪಡಿಸಿ: ಅನುಮತಿಸಿದ ಮತ್ತು ತಡೆದ ಟ್ರಾಫಿಕ್ ಲಾಗ್ ಇಡಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಸಣ್ಣ ಕಚೇರಿಯ ವಿಳಾಸ ಮತ್ತು ಪೋರ್ಟ್‌ಗಳನ್ನು ವರ್ಗೀಕರಿಸಿ.",
+   "steps": [
+    "ಈ ವಿಳಾಸ ಬರೆಯಿರಿ: 192.168.1.10, 8.8.8.8, 10.20.5.4, 172.20.0.1, 49.36.10.2.",
+    "ಪ್ರತಿಯೊಂದನ್ನು ಖಾಸಗಿ ಅಥವಾ ಸಾರ್ವಜನಿಕ ಎಂದು ಗುರುತಿಸಿ.",
+    "ಪೋರ್ಟ್ 22, 53, 80, 443 ಮತ್ತು 3389 ಯಾವ ಸೇವೆಯದು ಎಂದು ಬರೆಯಿರಿ.",
+    "ಸಾರ್ವಜನಿಕ ವೆಬ್‌ಸೈಟ್ ಇಲ್ಲದ ಸಣ್ಣ ಕಚೇರಿಗೆ ಪ್ರತಿ ಪೋರ್ಟ್ ಇಂಟರ್ನೆಟ್‌ಗೆ ತೆರೆದಿರಬೇಕೇ ಎಂದು ಬರೆಯಿರಿ."
+   ],
+   "check": "ಖಾಸಗಿ: 192.168.1.10, 10.20.5.4, 172.20.0.1. ಸಾರ್ವಜನಿಕ: 8.8.8.8, 49.36.10.2. ಪೋರ್ಟ್: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 3389 RDP. ಸಾರ್ವಜನಿಕ ವೆಬ್‌ಸೈಟ್ ಇಲ್ಲದಿದ್ದರೆ ಯಾವುದೂ ಇಂಟರ್ನೆಟ್‌ನಿಂದ ಒಳಕ್ಕೆ ತೆರೆದಿರಬಾರದು; ರಿಮೋಟ್ ಪ್ರವೇಶ VPN ಮೂಲಕ."
+  },
+  "tested": "HireUp ಈ ಕೌಶಲ್ಯವನ್ನು ಹೊಂದಾಣಿಕೆಯ ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳಿಂದ ಪರೀಕ್ಷಿಸುತ್ತದೆ, ಉದಾ: ಫೈರ್‌ವಾಲ್ ಏನು ಮಾಡುತ್ತದೆ, HTTPS ಪೋರ್ಟ್, ತೆರೆದ RDP ಏಕೆ ಅಪಾಯ, ಯಾವ IP ಖಾಸಗಿ. ನಿಮ್ಮ ಉತ್ತರಗಳಿಗೆ ತಕ್ಕಂತೆ ಪ್ರಶ್ನೆಗಳು ಬದಲಾಗುತ್ತವೆ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಓದಿ ಉತ್ತರಿಸಬಹುದು; ಅಂಕದ ರೂಬ್ರಿಕ್ ತೋರಿಸಲಾಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {"title": "NCSC: small organisations guide to cyber security", "url": "https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security"},
+  {"title": "Cisco NetAcad: Network Defense", "url": "https://www.netacad.com/courses/network-defense"},
+  {"title": "CERT-In security guidelines", "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=GUIDLNVIEW01"}
+ ]
+}

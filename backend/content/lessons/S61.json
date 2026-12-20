@@ -1,0 +1,92 @@
+{
+ "skill_id": "S61",
+ "skill": "Banking operations and KYC",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Explains KYC, CASA and the main payment systems by following an example.",
+  "working": "Handles account opening, KYC checks, cheques and fund transfers by the rules, with occasional slips.",
+  "strong": "Handles unusual KYC and payment cases, explains the rule behind each step, and spots fraud risks."
+ },
+ "next": [
+  "S59"
+ ],
+ "en": {
+  "what": "Banking operations are the daily tasks of a bank branch or back office: opening and maintaining accounts, handling cash and cheques, and moving money through NEFT, RTGS, IMPS and UPI. KYC (Know Your Customer) is the process, set by RBI rules, of verifying who a customer is before and during the relationship. It protects the bank and the customer from fraud and money laundering.",
+  "why": "Banks, small finance banks, NBFCs, payment banks and fintechs hire customer service officers, branch staff, KYC and operations analysts and business correspondents who must follow these rules exactly. IBPS, SBI and RBI exams test this banking awareness.",
+  "concepts": [
+   {
+    "name": "KYC basics",
+    "text": "Banks verify identity and address with officially valid documents such as passport, driving licence, voter ID or Aadhaar (with consent), plus PAN or Form 60. Video KYC and Central KYC (CKYC) records make it faster."
+   },
+   {
+    "name": "Periodic KYC update",
+    "text": "KYC is refreshed over time based on risk: more often for high-risk customers. Customers should update details when address or phone changes."
+   },
+   {
+    "name": "CASA and deposits",
+    "text": "CASA means Current Account and Savings Account, the low-cost deposits a bank wants to grow. Fixed and recurring deposits are term deposits."
+   },
+   {
+    "name": "Payment systems",
+    "text": "NEFT settles in half-hourly batches, 24x7. RTGS is real-time for large amounts, minimum Rs 2 lakh, 24x7. IMPS and UPI give instant transfers 24x7, including holidays."
+   },
+   {
+    "name": "Cheques",
+    "text": "A cheque is valid for 3 months from its date. CTS clearing uses cheque images. Positive Pay asks the issuer to confirm key details of high-value cheques."
+   },
+   {
+    "name": "Fraud and grievance",
+    "text": "Never share OTP, PIN or CVV. Report unauthorised transactions quickly to limit liability. Unresolved complaints can go to the RBI Integrated Ombudsman."
+   }
+  ],
+  "example": {
+   "title": "Worked example: opening a savings account for a new customer",
+   "steps": [
+    "Ask for an officially valid document for identity and address, for example Aadhaar with consent or a voter ID, and PAN (or Form 60 if no PAN).",
+    "Verify the documents against originals or digitally, take a recent photo, and check the name against sanctions and internal negative lists.",
+    "Assign a risk category (low, medium, high) based on occupation, income source and expected transactions.",
+    "Upload the record to CKYC and note the KYC identifier, open the account, issue the passbook or welcome kit and register mobile and nominee.",
+    "Explain to the customer: how to use NEFT, IMPS and UPI, never to share OTPs, and to update KYC when details change."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Accepting photocopies without verifying originals. Fix: verify with the original or through a permitted digital method.",
+   "Mixing up payment systems. Fix: remember RTGS for Rs 2 lakh and above in real time, NEFT in batches, IMPS and UPI instant.",
+   "Accepting a cheque older than 3 months. Fix: check the date; it is stale after 3 months.",
+   "Skipping risk categorisation. Fix: assign and record a risk level at opening and review it on periodic updation.",
+   "Asking customers for OTPs on calls. Fix: staff must never ask for OTP, PIN or passwords."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Sort ten banking cases into the right rule from memory, then check.",
+   "steps": [
+    "A customer wants to send Rs 5 lakh to a supplier immediately. Which system?",
+    "A friend needs Rs 2,000 at 11 pm on a Sunday. Which systems work?",
+    "A cheque dated 10 January is presented on 20 April. Accept or not?",
+    "A customer has no PAN. What form is used?",
+    "Write what CASA, KYC, CKYC, IMPS and NEFT stand for."
+   ],
+   "check": "Answers: RTGS (or NEFT); IMPS or UPI (NEFT also runs 24x7 in batches); not valid, it is older than 3 months; Form 60; Current Account Savings Account, Know Your Customer, Central KYC, Immediate Payment Service, National Electronic Funds Transfer."
+  },
+  "tested": "HireUp tests this skill with 10 adaptive questions that change difficulty with your answers, for example what KYC stands for, which payment system gives instant 24x7 transfers, how long a cheque is valid and what CASA means. You can answer in English, Hindi or Kannada, and the scoring rubric is shown to you."
+ },
+ "sources": [
+  {
+   "title": "RBI: Master Direction on KYC",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566"
+  },
+  {
+   "title": "RBI: FAQs on KYC",
+   "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=173"
+  },
+  {
+   "title": "RBI: FAQs on NEFT",
+   "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=60"
+  },
+  {
+   "title": "RBI: FAQs on RTGS",
+   "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=65"
+  }
+ ]
+}

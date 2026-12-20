@@ -1,0 +1,216 @@
+{
+ "skill_id": "S23",
+ "skill": "Troubleshooting",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Follows a given checklist to fix a common problem like no internet or a stuck printer.",
+  "working": "Finds the cause of a normal fault alone by testing one thing at a time, with a few missed steps.",
+  "strong": "Handles new faults, explains each test, keeps the user informed and documents the fix."
+ },
+ "next": [
+  "S24",
+  "S25"
+ ],
+ "en": {
+  "what": "Troubleshooting is finding why something does not work and fixing it in a planned way. Instead of guessing, you collect facts, test one possible cause at a time, fix it, and confirm it works.",
+  "why": "IT support, desktop engineer, network technician, field service and lab roles are mostly troubleshooting. Indian IT service desks measure how fast and how correctly you fix issues, and a calm, logical troubleshooter saves the company time and keeps customers happy.",
+  "concepts": [
+   {
+    "name": "Find the problem",
+    "text": "Ask what exactly is wrong, when it started, what changed and who is affected. 'Internet down for one person' and 'for the whole office' point to different causes."
+   },
+   {
+    "name": "Simple causes first",
+    "text": "Check the easy things before the hard ones: power, cables, Wi-Fi switch, logged in user, recent updates."
+   },
+   {
+    "name": "One change at a time",
+    "text": "Change one thing, then test. If you change three things at once, you will not know which one fixed it or broke it."
+   },
+   {
+    "name": "Divide the path",
+    "text": "Split the system in half and test the middle. For a network, test the device, then the router, then the internet link."
+   },
+   {
+    "name": "Confirm the fix",
+    "text": "Ask the user to try the real task again, such as joining the meeting, and make sure nothing else broke."
+   },
+   {
+    "name": "Document",
+    "text": "Write what was wrong, what you tried and what fixed it. The next person, or you next month, will fix it faster."
+   }
+  ],
+  "example": {
+   "title": "Worked example: office internet down before an important meeting",
+   "steps": [
+    "Calm the user: 'I understand the meeting is soon. Let us fix this together, it should take a few minutes.'",
+    "Ask: is it only your laptop or everyone? Wi-Fi or cable? Any message on screen? The user says only their laptop, on Wi-Fi.",
+    "Quick workaround first: offer a phone hotspot or another room so they can still join the meeting.",
+    "Test: Wi-Fi on? Connected to the right network? Run ipconfig. Address starts with 169.254, so the laptop got no address.",
+    "Fix: forget and reconnect to the office Wi-Fi, or restart the adapter. Now it gets 192.168.1.40 and pages open.",
+    "Confirm the meeting link works, then log the ticket: cause, fix, time taken."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Jumping to reinstall or replace without testing. Fix: follow the steps: identify, test simple causes, then go deeper.",
+   "Changing many settings at once. Fix: one change, one test, and note each result.",
+   "Ignoring the user's deadline. Fix: give a quick workaround first, then find the real cause.",
+   "Closing the issue without checking with the user. Fix: confirm the actual task works before you close it.",
+   "Not writing anything down. Fix: record the cause and fix in the ticket or a notebook."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write a troubleshooting flow for 'my phone is connected to Wi-Fi but nothing loads'.",
+   "steps": [
+    "Write three questions you would ask the user first.",
+    "List five tests in order from simplest to hardest (for example: other apps, other device on same Wi-Fi, restart router, mobile data, DNS setting).",
+    "For each test, write what a yes and a no would tell you.",
+    "Add one quick workaround the user can use meanwhile.",
+    "Try your flow on your own phone by turning Wi-Fi off and on, and note what you learned."
+   ],
+   "check": "Each test in your list rules out one part (the phone, the router, the internet link or DNS), and simple checks come before resets."
+  },
+  "tested": "HireUp tests troubleshooting with adaptive questions and the open workplace task: 'A customer is angry: their office internet stopped working before an important meeting. Write what you would say and do, step by step.' Follow-up questions ask why you chose each step. You can speak or type in English, Hindi or Kannada, and you are scored with a shown rubric for a logical order of tests, calm communication and confirming the fix."
+ },
+ "hi": {
+  "what": "Troubleshooting का मतलब है यह पता लगाना कि कोई चीज़ क्यों काम नहीं कर रही और उसे योजना के साथ ठीक करना। अंदाज़ा लगाने के बजाय आप तथ्य इकट्ठा करते हैं, एक समय में एक संभावित कारण जाँचते हैं, ठीक करते हैं, और पक्का करते हैं कि अब काम हो रहा है।",
+  "why": "IT सपोर्ट, डेस्कटॉप इंजीनियर, नेटवर्क टेक्नीशियन, फ़ील्ड सर्विस और लैब की नौकरियाँ ज़्यादातर troubleshooting ही हैं। भारतीय IT सर्विस डेस्क मापते हैं कि आप कितनी जल्दी और कितना सही ठीक करते हैं। शांत और तर्क से काम करने वाला व्यक्ति कंपनी का समय बचाता है और ग्राहक खुश रखता है।",
+  "concepts": [
+   {
+    "name": "समस्या पहचानें",
+    "text": "पूछें कि ठीक क्या खराब है, कब से, क्या बदला, और किस पर असर है। 'एक व्यक्ति का इंटरनेट बंद' और 'पूरे ऑफ़िस का बंद' अलग कारण बताते हैं।"
+   },
+   {
+    "name": "पहले आसान कारण",
+    "text": "मुश्किल चीज़ों से पहले आसान चीज़ें जाँचें: बिजली, केबल, Wi-Fi स्विच, कौन लॉग इन है, हाल के अपडेट।"
+   },
+   {
+    "name": "एक बार में एक बदलाव",
+    "text": "एक चीज़ बदलें, फिर जाँचें। एक साथ तीन चीज़ें बदलीं तो पता नहीं चलेगा किसने ठीक किया या बिगाड़ा।"
+   },
+   {
+    "name": "रास्ते को बाँटें",
+    "text": "सिस्टम को आधे में बाँटकर बीच से जाँचें। नेटवर्क में पहले डिवाइस, फिर राउटर, फिर इंटरनेट लिंक।"
+   },
+   {
+    "name": "समाधान पक्का करें",
+    "text": "यूज़र से असली काम फिर से करवाएँ, जैसे मीटिंग जॉइन करना, और देखें कि कुछ और न बिगड़ा हो।"
+   },
+   {
+    "name": "लिखकर रखें",
+    "text": "लिखें कि क्या खराब था, क्या आज़माया और किससे ठीक हुआ। अगली बार आप या कोई और जल्दी ठीक कर पाएगा।"
+   }
+  ],
+  "example": {
+   "title": "हल किया हुआ उदाहरण: ज़रूरी मीटिंग से पहले ऑफ़िस का इंटरनेट बंद",
+   "steps": [
+    "यूज़र को शांत करें: 'मैं समझता हूँ मीटिंग जल्दी है। साथ मिलकर ठीक करते हैं, कुछ मिनट लगेंगे।'",
+    "पूछें: सिर्फ़ आपका लैपटॉप या सबका? Wi-Fi या केबल? स्क्रीन पर कोई मैसेज? जवाब: सिर्फ़ उनका लैपटॉप, Wi-Fi पर।",
+    "पहले जल्दी का रास्ता: फ़ोन हॉटस्पॉट या दूसरा कमरा, ताकि मीटिंग छूटे नहीं।",
+    "जाँच: Wi-Fi चालू है? सही नेटवर्क से जुड़ा है? ipconfig चलाएँ। पता 169.254 से शुरू होता है, यानी लैपटॉप को address नहीं मिला।",
+    "सुधार: ऑफ़िस Wi-Fi को forget करके फिर जोड़ें या adapter रीस्टार्ट करें। अब 192.168.1.40 मिला और पेज खुल रहे हैं।",
+    "मीटिंग लिंक चलता है यह पक्का करें, फिर टिकट में लिखें: कारण, सुधार, लगा समय।"
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "बिना जाँचे सीधे reinstall या बदलना। सुधार: क्रम से चलें: पहचानें, आसान कारण जाँचें, फिर गहराई में जाएँ।",
+   "एक साथ कई सेटिंग बदलना। सुधार: एक बदलाव, एक जाँच, और हर नतीजा नोट करें।",
+   "यूज़र की समय सीमा को अनदेखा करना। सुधार: पहले जल्दी का रास्ता दें, फिर असली कारण खोजें।",
+   "यूज़र से पूछे बिना मामला बंद करना। सुधार: असली काम चल रहा है यह पक्का करके ही बंद करें।",
+   "कुछ भी न लिखना। सुधार: टिकट या नोटबुक में कारण और सुधार दर्ज करें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "'फ़ोन Wi-Fi से जुड़ा है पर कुछ नहीं खुल रहा' के लिए troubleshooting का क्रम लिखें।",
+   "steps": [
+    "यूज़र से पहले पूछे जाने वाले तीन सवाल लिखें।",
+    "आसान से कठिन क्रम में पाँच जाँचें लिखें (जैसे: दूसरे ऐप, उसी Wi-Fi पर दूसरा डिवाइस, राउटर रीस्टार्ट, मोबाइल डेटा, DNS सेटिंग)।",
+    "हर जाँच के लिए लिखें कि हाँ और ना से क्या पता चलेगा।",
+    "एक जल्दी का रास्ता जोड़ें जो यूज़र तब तक इस्तेमाल कर सके।",
+    "अपने फ़ोन पर Wi-Fi बंद चालू करके यह क्रम आज़माएँ और जो सीखा वह लिखें।"
+   ],
+   "check": "आपकी सूची की हर जाँच एक हिस्से (फ़ोन, राउटर, इंटरनेट लिंक या DNS) को अलग करती है, और रीसेट से पहले आसान जाँचें आती हैं।"
+  },
+  "tested": "HireUp troubleshooting को adaptive सवालों और इस खुले काम से परखता है: 'एक ग्राहक नाराज़ है: ज़रूरी मीटिंग से पहले उसके ऑफ़िस का इंटरनेट बंद हो गया। आप क्या कहेंगे और क्या करेंगे, कदम दर कदम लिखें।' Follow-up सवाल पूछते हैं कि आपने हर कदम क्यों चुना। आप English, हिंदी या ಕನ್ನಡ में बोल या लिख सकते हैं, और स्कोर दिखाए गए rubric से मिलता है: जाँच का तर्कसंगत क्रम, शांत बातचीत और समाधान की पुष्टि।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "Troubleshooting ಎಂದರೆ ಯಾವುದೋ ಕೆಲಸ ಮಾಡದಿರಲು ಕಾರಣ ಕಂಡುಹಿಡಿದು ಯೋಜನೆಯಂತೆ ಸರಿಪಡಿಸುವುದು. ಊಹೆ ಮಾಡುವ ಬದಲು ಮಾಹಿತಿ ಸಂಗ್ರಹಿಸಿ, ಒಮ್ಮೆಗೆ ಒಂದು ಸಾಧ್ಯ ಕಾರಣ ಪರೀಕ್ಷಿಸಿ, ಸರಿಪಡಿಸಿ, ಮತ್ತು ಈಗ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ ಎಂದು ಖಚಿತಪಡಿಸುತ್ತೀರಿ.",
+  "why": "IT ಸಪೋರ್ಟ್, ಡೆಸ್ಕ್‌ಟಾಪ್ ಇಂಜಿನಿಯರ್, ನೆಟ್‌ವರ್ಕ್ ಟೆಕ್ನೀಷಿಯನ್, ಫೀಲ್ಡ್ ಸರ್ವಿಸ್ ಮತ್ತು ಲ್ಯಾಬ್ ಕೆಲಸಗಳು ಹೆಚ್ಚಾಗಿ troubleshooting ಆಗಿವೆ. ಭಾರತೀಯ IT ಸರ್ವಿಸ್ ಡೆಸ್ಕ್‌ಗಳು ನೀವು ಎಷ್ಟು ಬೇಗ ಮತ್ತು ಸರಿಯಾಗಿ ಸರಿಪಡಿಸುತ್ತೀರಿ ಎಂದು ಅಳೆಯುತ್ತವೆ. ಶಾಂತವಾಗಿ ತರ್ಕದಿಂದ ಕೆಲಸ ಮಾಡುವವರು ಕಂಪನಿಯ ಸಮಯ ಉಳಿಸುತ್ತಾರೆ, ಗ್ರಾಹಕರನ್ನು ಸಂತೋಷವಾಗಿಡುತ್ತಾರೆ.",
+  "concepts": [
+   {
+    "name": "ಸಮಸ್ಯೆ ಗುರುತಿಸಿ",
+    "text": "ನಿಖರವಾಗಿ ಏನು ತಪ್ಪಾಗಿದೆ, ಯಾವಾಗಿನಿಂದ, ಏನು ಬದಲಾಯಿತು, ಯಾರಿಗೆ ಪರಿಣಾಮ ಎಂದು ಕೇಳಿ. 'ಒಬ್ಬರಿಗೆ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ' ಮತ್ತು 'ಇಡೀ ಆಫೀಸಿಗೆ ಇಲ್ಲ' ಬೇರೆ ಬೇರೆ ಕಾರಣ ತೋರಿಸುತ್ತವೆ."
+   },
+   {
+    "name": "ಮೊದಲು ಸುಲಭ ಕಾರಣ",
+    "text": "ಕಷ್ಟದ್ದಕ್ಕಿಂತ ಮೊದಲು ಸುಲಭವಾದವು ಪರಿಶೀಲಿಸಿ: ವಿದ್ಯುತ್, ಕೇಬಲ್, Wi-Fi ಸ್ವಿಚ್, ಯಾರು ಲಾಗಿನ್ ಆಗಿದ್ದಾರೆ, ಇತ್ತೀಚಿನ ಅಪ್‌ಡೇಟ್."
+   },
+   {
+    "name": "ಒಮ್ಮೆಗೆ ಒಂದು ಬದಲಾವಣೆ",
+    "text": "ಒಂದನ್ನು ಬದಲಿಸಿ, ನಂತರ ಪರೀಕ್ಷಿಸಿ. ಒಟ್ಟಿಗೆ ಮೂರು ಬದಲಿಸಿದರೆ ಯಾವುದು ಸರಿಪಡಿಸಿತು ಅಥವಾ ಕೆಡಿಸಿತು ಎಂದು ತಿಳಿಯುವುದಿಲ್ಲ."
+   },
+   {
+    "name": "ದಾರಿಯನ್ನು ವಿಭಾಗಿಸಿ",
+    "text": "ವ್ಯವಸ್ಥೆಯನ್ನು ಅರ್ಧ ಮಾಡಿ ಮಧ್ಯದಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ. ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಮೊದಲು ಸಾಧನ, ನಂತರ ರೂಟರ್, ನಂತರ ಇಂಟರ್ನೆಟ್ ಲಿಂಕ್."
+   },
+   {
+    "name": "ಪರಿಹಾರ ಖಚಿತಪಡಿಸಿ",
+    "text": "ಬಳಕೆದಾರರಿಂದ ನಿಜವಾದ ಕೆಲಸ ಮತ್ತೆ ಮಾಡಿಸಿ, ಉದಾಹರಣೆಗೆ ಮೀಟಿಂಗ್ ಸೇರುವುದು, ಮತ್ತು ಬೇರೆ ಏನೂ ಕೆಟ್ಟಿಲ್ಲ ಎಂದು ನೋಡಿ."
+   },
+   {
+    "name": "ದಾಖಲಿಸಿ",
+    "text": "ಏನು ತಪ್ಪಾಗಿತ್ತು, ಏನು ಪ್ರಯತ್ನಿಸಿದಿರಿ, ಯಾವುದರಿಂದ ಸರಿಯಾಯಿತು ಎಂದು ಬರೆಯಿರಿ. ಮುಂದಿನ ಸಲ ನೀವು ಅಥವಾ ಬೇರೆಯವರು ಬೇಗ ಸರಿಪಡಿಸುತ್ತಾರೆ."
+   }
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಮುಖ್ಯ ಮೀಟಿಂಗ್ ಮುಂಚೆ ಆಫೀಸ್ ಇಂಟರ್ನೆಟ್ ನಿಂತಿದೆ",
+   "steps": [
+    "ಬಳಕೆದಾರರನ್ನು ಶಾಂತಗೊಳಿಸಿ: 'ಮೀಟಿಂಗ್ ಹತ್ತಿರ ಇದೆ ಎಂದು ಅರ್ಥವಾಗುತ್ತದೆ. ಜೊತೆಯಾಗಿ ಸರಿಪಡಿಸೋಣ, ಕೆಲವು ನಿಮಿಷ ಸಾಕು.'",
+    "ಕೇಳಿ: ನಿಮ್ಮ ಲ್ಯಾಪ್‌ಟಾಪ್ ಮಾತ್ರವೇ ಅಥವಾ ಎಲ್ಲರದ್ದೂ? Wi-Fi ಅಥವಾ ಕೇಬಲ್? ಪರದೆ ಮೇಲೆ ಏನಾದರೂ ಸಂದೇಶ? ಉತ್ತರ: ಅವರ ಲ್ಯಾಪ್‌ಟಾಪ್ ಮಾತ್ರ, Wi-Fi.",
+    "ಮೊದಲು ತಾತ್ಕಾಲಿಕ ದಾರಿ: ಫೋನ್ ಹಾಟ್‌ಸ್ಪಾಟ್ ಅಥವಾ ಬೇರೆ ಕೋಣೆ, ಮೀಟಿಂಗ್ ತಪ್ಪದಂತೆ.",
+    "ಪರೀಕ್ಷೆ: Wi-Fi ಆನ್ ಇದೆಯೇ? ಸರಿಯಾದ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಸೇರಿದೆಯೇ? ipconfig ಓಡಿಸಿ. ವಿಳಾಸ 169.254 ರಿಂದ ಶುರು, ಅಂದರೆ ಲ್ಯಾಪ್‌ಟಾಪ್‌ಗೆ address ಸಿಕ್ಕಿಲ್ಲ.",
+    "ಸರಿಪಡಿಸಿ: ಆಫೀಸ್ Wi-Fi ಅನ್ನು forget ಮಾಡಿ ಮತ್ತೆ ಸೇರಿಸಿ ಅಥವಾ adapter ರೀಸ್ಟಾರ್ಟ್ ಮಾಡಿ. ಈಗ 192.168.1.40 ಸಿಕ್ಕಿದೆ, ಪುಟಗಳು ತೆರೆಯುತ್ತವೆ.",
+    "ಮೀಟಿಂಗ್ ಲಿಂಕ್ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿ, ನಂತರ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಬರೆಯಿರಿ: ಕಾರಣ, ಪರಿಹಾರ, ತೆಗೆದುಕೊಂಡ ಸಮಯ."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "ಪರೀಕ್ಷಿಸದೆ ನೇರವಾಗಿ reinstall ಅಥವಾ ಬದಲಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಕ್ರಮವಾಗಿ ಹೋಗಿ: ಗುರುತಿಸಿ, ಸುಲಭ ಕಾರಣ ಪರೀಕ್ಷಿಸಿ, ನಂತರ ಆಳಕ್ಕೆ.",
+   "ಒಟ್ಟಿಗೆ ಹಲವು ಸೆಟ್ಟಿಂಗ್ ಬದಲಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಒಂದು ಬದಲಾವಣೆ, ಒಂದು ಪರೀಕ್ಷೆ, ಪ್ರತಿ ಫಲಿತಾಂಶ ಬರೆಯಿರಿ.",
+   "ಬಳಕೆದಾರರ ಗಡುವನ್ನು ನಿರ್ಲಕ್ಷಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲು ತಾತ್ಕಾಲಿಕ ದಾರಿ ಕೊಡಿ, ನಂತರ ನಿಜವಾದ ಕಾರಣ ಹುಡುಕಿ.",
+   "ಬಳಕೆದಾರರನ್ನು ಕೇಳದೆ ಮುಚ್ಚುವುದು. ಸರಿಪಡಿಸಿ: ನಿಜವಾದ ಕೆಲಸ ನಡೆಯುತ್ತಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿ ನಂತರ ಮುಚ್ಚಿ.",
+   "ಏನನ್ನೂ ಬರೆಯದಿರುವುದು. ಸರಿಪಡಿಸಿ: ಟಿಕೆಟ್ ಅಥವಾ ನೋಟ್‌ಬುಕ್‌ನಲ್ಲಿ ಕಾರಣ ಮತ್ತು ಪರಿಹಾರ ದಾಖಲಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "'ಫೋನ್ Wi-Fi ಗೆ ಸೇರಿದೆ ಆದರೆ ಏನೂ ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ' ಎಂಬುದಕ್ಕೆ troubleshooting ಕ್ರಮ ಬರೆಯಿರಿ.",
+   "steps": [
+    "ಬಳಕೆದಾರರಿಗೆ ಮೊದಲು ಕೇಳುವ ಮೂರು ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ.",
+    "ಸುಲಭದಿಂದ ಕಷ್ಟದ ಕ್ರಮದಲ್ಲಿ ಐದು ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ (ಉದಾ: ಬೇರೆ ಆ್ಯಪ್, ಅದೇ Wi-Fi ನಲ್ಲಿ ಬೇರೆ ಸಾಧನ, ರೂಟರ್ ರೀಸ್ಟಾರ್ಟ್, ಮೊಬೈಲ್ ಡೇಟಾ, DNS ಸೆಟ್ಟಿಂಗ್).",
+    "ಪ್ರತಿ ಪರೀಕ್ಷೆಗೆ ಹೌದು ಮತ್ತು ಇಲ್ಲ ಏನು ತಿಳಿಸುತ್ತದೆ ಎಂದು ಬರೆಯಿರಿ.",
+    "ಅಷ್ಟರಲ್ಲಿ ಬಳಕೆದಾರ ಬಳಸಬಹುದಾದ ಒಂದು ತಾತ್ಕಾಲಿಕ ದಾರಿ ಸೇರಿಸಿ.",
+    "ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ Wi-Fi ಆಫ್ ಆನ್ ಮಾಡಿ ಈ ಕ್ರಮ ಪ್ರಯತ್ನಿಸಿ, ಕಲಿತದ್ದನ್ನು ಬರೆಯಿರಿ."
+   ],
+   "check": "ನಿಮ್ಮ ಪಟ್ಟಿಯ ಪ್ರತಿ ಪರೀಕ್ಷೆ ಒಂದು ಭಾಗವನ್ನು (ಫೋನ್, ರೂಟರ್, ಇಂಟರ್ನೆಟ್ ಲಿಂಕ್ ಅಥವಾ DNS) ಬೇರ್ಪಡಿಸುತ್ತದೆ, ಮತ್ತು ರೀಸೆಟ್‌ಗಿಂತ ಮೊದಲು ಸುಲಭ ಪರೀಕ್ಷೆಗಳು ಬರುತ್ತವೆ."
+  },
+  "tested": "HireUp troubleshooting ಅನ್ನು adaptive ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಈ ಮುಕ್ತ ಕೆಲಸದಿಂದ ಪರೀಕ್ಷಿಸುತ್ತದೆ: 'ಒಬ್ಬ ಗ್ರಾಹಕ ಕೋಪದಲ್ಲಿದ್ದಾರೆ: ಮುಖ್ಯ ಮೀಟಿಂಗ್ ಮುಂಚೆ ಅವರ ಆಫೀಸ್ ಇಂಟರ್ನೆಟ್ ನಿಂತಿದೆ. ನೀವು ಏನು ಹೇಳುತ್ತೀರಿ, ಏನು ಮಾಡುತ್ತೀರಿ, ಹಂತ ಹಂತವಾಗಿ ಬರೆಯಿರಿ.' Follow-up ಪ್ರಶ್ನೆಗಳು ಪ್ರತಿ ಹೆಜ್ಜೆ ಏಕೆ ಎಂದು ಕೇಳುತ್ತವೆ. English, हिंदी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಬಹುದು, ಮತ್ತು ತೋರಿಸಲಾದ rubric ಪ್ರಕಾರ ಅಂಕ: ತಾರ್ಕಿಕ ಪರೀಕ್ಷಾ ಕ್ರಮ, ಶಾಂತ ಸಂವಹನ, ಪರಿಹಾರದ ಖಚಿತತೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "Professor Messer: A+ troubleshooting methodology",
+   "url": "https://www.professormesser.com/free-a-plus-training/220-1101/220-1101-video/220-1101-training-course/"
+  },
+  {
+   "title": "Microsoft Support: fix Wi-Fi connection issues",
+   "url": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows"
+  },
+  {
+   "title": "GCFGlobal: Computer basics",
+   "url": "https://edu.gcfglobal.org/en/computerbasics/"
+  }
+ ]
+}

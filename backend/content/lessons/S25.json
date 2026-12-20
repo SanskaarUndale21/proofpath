@@ -1,0 +1,88 @@
+{
+ "skill_id": "S25",
+ "skill": "Ticketing tools",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Opens a ticket with a clear title and description and updates its status.",
+  "working": "Prioritises, assigns and resolves tickets within SLA, writing useful notes.",
+  "strong": "Spots repeat issues, writes knowledge base articles and suggests workflow changes."
+ },
+ "next": [
+  "S71"
+ ],
+ "en": {
+  "what": "Ticketing tools such as Jira Service Management, Freshdesk, Zendesk and the open source Zammad record every customer or IT request as a ticket. Each ticket has an owner, a priority, a status and a history, so nothing gets lost.",
+  "why": "IT help desks, BPO support teams, SaaS companies and internal IT at Indian firms run their work through tickets. Support, service desk and operations jobs expect you to log, prioritise, update and close tickets correctly, because managers measure the team by ticket numbers and SLA times.",
+  "concepts": [
+   {
+    "name": "Ticket fields",
+    "text": "A good ticket has a short clear title, the requester, a description with steps and screenshots, a category, a priority and an assignee."
+   },
+   {
+    "name": "Status flow",
+    "text": "Tickets move through states such as New, Open, Pending (waiting for the customer), Resolved and Closed. Keep the status true so reports are correct."
+   },
+   {
+    "name": "Priority",
+    "text": "Priority comes from impact (how many people) and urgency (how soon it hurts). A whole branch offline is higher than one slow printer."
+   },
+   {
+    "name": "SLA",
+    "text": "A service level agreement sets time targets, for example first reply in 1 hour and fix in 8 hours for high priority. The tool shows a timer."
+   },
+   {
+    "name": "Incident vs request",
+    "text": "An incident is something broken (email down). A service request is asking for something normal (a new laptop, a password reset)."
+   },
+   {
+    "name": "Notes and knowledge base",
+    "text": "Internal notes explain what you tried. When an issue repeats, turn the fix into a knowledge base article so others solve it faster."
+   }
+  ],
+  "example": {
+   "title": "Worked example: logging a ticket for a branch printer fault",
+   "steps": [
+    "Title: 'Pune branch: billing printer not printing, 3 counters affected'.",
+    "Description: what happens (jobs stuck in queue), since when (10:15 am), what was tried (restart), error code on screen.",
+    "Category: Hardware > Printer. Type: Incident.",
+    "Priority: High, because billing at three counters is stopped. SLA timer starts.",
+    "Assign to the desktop support group, add an internal note, and set status Open.",
+    "After the fix (driver reinstalled), write the cause and fix, set Resolved, and close after the branch confirms."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Vague titles like 'Issue' or 'Help'. Fix: say where, what is broken and how many are affected.",
+   "Setting every ticket to High. Fix: judge impact and urgency honestly so real emergencies stand out.",
+   "Leaving tickets Open while waiting for the customer. Fix: set Pending so the SLA and reports are fair.",
+   "Closing without notes. Fix: always write the cause and the fix before resolving."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Turn three messy complaints into well formed tickets on paper.",
+   "steps": [
+    "Complaint 1: 'email not working!!' from one user. Complaint 2: 'whole Mysuru office no internet'. Complaint 3: 'need Excel installed'.",
+    "For each, write title, type (incident or request), category and priority.",
+    "Write one question you would ask the requester for each.",
+    "Order the three by which you would work on first.",
+    "Write a one line resolution note for complaint 3."
+   ],
+   "check": "The Mysuru office outage is first and High priority, the Excel install is a service request with low priority, and every title names who and what."
+  },
+  "tested": "HireUp tests ticketing tools with adaptive questions on ticket fields, priority, status, SLAs and incidents versus requests. The questions adjust to your level, can be answered in English, Hindi or Kannada, and the scoring rubric is shown with your result."
+ },
+ "sources": [
+  {
+   "title": "Atlassian: IT service management",
+   "url": "https://www.atlassian.com/itsm"
+  },
+  {
+   "title": "Zammad user docs: work with tickets",
+   "url": "https://user-docs.zammad.org/en/latest/basics/work-with-tickets.html"
+  },
+  {
+   "title": "Atlassian: SLA vs SLO vs SLI",
+   "url": "https://www.atlassian.com/incident-management/kpis/sla-vs-slo-vs-sli"
+  }
+ ]
+}

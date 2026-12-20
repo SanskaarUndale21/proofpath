@@ -1,0 +1,90 @@
+{
+ "skill_id": "S32",
+ "skill": "Problem solving",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Solves a familiar problem by following a worked example step by step.",
+  "working": "Breaks a normal problem into parts, tests ideas and reaches a working answer alone.",
+  "strong": "Tackles new problems, compares options, checks edge cases and explains the chosen approach."
+ },
+ "next": [
+  "S06",
+  "S07"
+ ],
+ "en": {
+  "what": "Problem solving is a step by step way to go from 'something is wrong or unknown' to a working answer. You understand the problem, break it into parts, try a plan, check the result and learn from it.",
+  "why": "Every employer wants people who can handle problems without being told each step: a developer fixing slow code, an analyst explaining a sales drop, a support engineer fixing an outage. Coding tests, case interviews and on the job reviews in India all measure it.",
+  "concepts": [
+   {
+    "name": "Understand first",
+    "text": "Restate the problem in your own words. Write what you know, what you need to find and any limits. Many wrong answers solve the wrong problem."
+   },
+   {
+    "name": "Break it down",
+    "text": "Split a big problem into smaller parts you can solve one at a time. Small parts are easier to test and to share with a team."
+   },
+   {
+    "name": "Work small examples",
+    "text": "Try the problem by hand on tiny cases. Patterns appear and you get test cases for later."
+   },
+   {
+    "name": "Form and test hypotheses",
+    "text": "Guess a likely cause, then check it with data. If the check fails, drop the guess and try the next."
+   },
+   {
+    "name": "Compare options",
+    "text": "There is often a quick fix and a proper fix. Weigh time, cost and risk, and say which you choose and why."
+   },
+   {
+    "name": "Check and reflect",
+    "text": "Test edge cases (empty, very large, wrong input). After solving, note what worked so you are faster next time."
+   }
+  ],
+  "example": {
+   "title": "Worked example: a small online shop's sales dropped 20% last month",
+   "steps": [
+    "Understand: sales = visitors x conversion rate x average order value. Which one fell?",
+    "Data: visitors fell 2%, average order value is the same, conversion fell from 3% to 2.4%. So people come but buy less.",
+    "Break down conversion: product page, cart, checkout, payment. Compare drop off at each step with the month before.",
+    "Finding: payment step failures jumped after a payment app update on the 5th.",
+    "Options: quick fix, add a second payment method today; proper fix, work with the gateway to fix the bug.",
+    "Do both, then check next week's conversion returns near 3%."
+   ],
+   "code": "sales = visitors x conversion x avg_order_value\nbefore: 10000 x 0.030 x 500 = Rs 1,50,000\nafter:   9800 x 0.024 x 500 = Rs 1,17,600 (about 22% lower)"
+  },
+  "mistakes": [
+   "Jumping to a solution before understanding the problem. Fix: restate it and list the facts first.",
+   "Trying random fixes. Fix: form a hypothesis and test it with data.",
+   "Solving only the big case. Fix: work small examples by hand first.",
+   "Ignoring edge cases. Fix: test empty, very large and wrong inputs.",
+   "Not explaining the choice. Fix: state the options you considered and why you picked one."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Solve a small puzzle the structured way: find the most frequent item in a list of shop sales.",
+   "steps": [
+    "Restate the task: given a list like [rice, dal, rice, oil, rice, dal], find the item sold most often.",
+    "Solve it by hand for that list.",
+    "Write the steps in plain words: count each item, then pick the largest count.",
+    "Think of edge cases: empty list, a tie between two items, one item only.",
+    "Write how your steps handle each edge case."
+   ],
+   "check": "Your steps give 'rice' for the sample list, and you have a clear rule for an empty list and for ties."
+  },
+  "tested": "HireUp tests problem solving with adaptive questions, such as what to do first when a program fails only for large inputs, and how to choose between a quick patch and a proper redesign. You may also get open tasks like 'A small online shop's sales dropped 20% last month. What would you check first, and why?' with follow-up questions. You can speak or type in English, Hindi or Kannada, and you are scored with a shown rubric for structure, use of evidence and clear reasoning."
+ },
+ "sources": [
+  {
+   "title": "CS50x",
+   "url": "https://cs50.harvard.edu/x/"
+  },
+  {
+   "title": "freeCodeCamp: How to think like a programmer",
+   "url": "https://www.freecodecamp.org/news/how-to-think-like-a-programmer-lessons-in-problem-solving-d1d8bf1de7d2/"
+  },
+  {
+   "title": "CSES Problem Set",
+   "url": "https://cses.fi/problemset/"
+  }
+ ]
+}

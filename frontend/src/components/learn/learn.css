@@ -1,0 +1,39 @@
+/* Read / Watch / Lesson teaching content. Colours only from marker.css variables. */
+.lr-list { display: grid; gap: 10px; margin: 10px 0 4px; }
+.lr-card { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r, 10px); background: var(--s1); }
+.lr-title { font-weight: 600; color: var(--tx); text-decoration: underline; text-decoration-color: var(--ac); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.lr-prov { color: var(--mut); font-size: 14px; }
+.lr-meta { display: flex; flex-wrap: wrap; gap: 4px; }
+.lr-meta .tag { margin: 0; font-size: 12px; }
+.lr-meta .tag.warn { color: var(--warn); border-color: var(--warn); }
+.lr-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+.lr-repwrap { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-left: auto; }
+.lr-rep { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 4px 0; color: var(--mut); font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.lr-rep:hover { color: var(--tx); }
+.lr-rep.done { text-decoration: none; color: var(--ok); }
+.lr-reasons { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.lr-reasons .chip { font-size: 12px; }
+
+.lr-lang { padding: 8px 12px; border-left: 3px solid var(--ac); background: var(--acbg); color: var(--tx); border-radius: 4px; font-size: 14px; margin: 8px 0; }
+.lr-concepts, .doc .lr-concepts { display: grid; gap: 8px; margin: 8px 0; padding: 0; list-style: none; }
+.lr-concepts li { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r, 10px); background: var(--s1); }
+.lr-concepts b { display: block; color: var(--tx); margin-bottom: 2px; }
+.lr-ex { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r, 10px); background: var(--s2); }
+.lr-ex ol { margin: 6px 0; padding-left: 20px; }
+.lr-ex pre { margin: 8px 0 0; padding: 10px; overflow-x: auto; background: var(--code-bg); color: var(--code-tx); border-radius: 6px; font-family: var(--mono); font-size: 13px; white-space: pre-wrap; }
+.lr-mist li { margin: 4px 0; }
+.lr-prac { padding: 12px 14px; border: 1px solid var(--ac); border-radius: var(--r, 10px); background: var(--acbg); }
+.lr-prac .cap { color: var(--ac2); }
+.lr-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 8px 0; }
+.lr-levels div { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r, 10px); font-size: 14px; color: var(--mut); }
+.lr-levels b { display: block; color: var(--tx); }
+.lr-next { display: flex; flex-wrap: wrap; gap: 8px; }
+.lr-src { font-size: 13px; color: var(--mut); }
+.lr-src a { color: var(--mut); overflow-wrap: anywhere; }
+.lr-facade { display: grid; place-items: center; height: 100%; padding: 16px; text-align: center; color: var(--tx); background: var(--s2); }
+.lr-facade p { margin: 6px 0 10px; color: var(--mut); font-size: 14px; }
+
+@media print {
+  .lr-rep, .lr-repwrap { display: none !important; }
+  .lr-card, .lr-concepts li, .lr-ex, .lr-prac, .lr-levels div { break-inside: avoid; }
+}

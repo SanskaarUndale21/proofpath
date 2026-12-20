@@ -1,0 +1,87 @@
+{
+ "skill_id": "S51",
+ "skill": "Calculus basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Finds derivatives of simple powers by following the rules in an example.",
+  "working": "Differentiates common functions, finds maxima and minima and simple areas alone, with occasional slips.",
+  "strong": "Sets up new optimisation and area problems, explains what each step means, and checks results."
+ },
+ "next": [
+  "S52"
+ ],
+ "en": {
+  "what": "Calculus studies how things change. Differentiation finds the rate of change or slope at a point, and integration adds up tiny pieces to find totals such as area or distance. The two are linked: integration undoes differentiation.",
+  "why": "Engineers, physicists, economists and ML engineers use it to find maximum profit, minimum cost, speed from position, and to train models with gradient descent. It is core for GATE, engineering degrees and data science roles.",
+  "concepts": [
+   {
+    "name": "Limits",
+    "text": "A limit is the value a function gets close to as the input gets close to some number. Derivatives are defined using limits."
+   },
+   {
+    "name": "Derivative",
+    "text": "The derivative f'(x) is the slope of the curve at x, the instant rate of change. For f(x) = x^2, f'(x) = 2x."
+   },
+   {
+    "name": "Power rule and friends",
+    "text": "d/dx of x^n is n x^(n-1). Constants vanish, and the derivative of a sum is the sum of derivatives."
+   },
+   {
+    "name": "Maxima and minima",
+    "text": "At the top or bottom of a smooth curve the slope is 0. Set f'(x) = 0 and solve to find best or worst values."
+   },
+   {
+    "name": "Definite integral",
+    "text": "The integral of f from a to b gives the area under the curve between a and b when f is positive, for example total distance from speed."
+   },
+   {
+    "name": "Fundamental theorem",
+    "text": "If F'(x) = f(x), then the integral of f from a to b is F(b) - F(a)."
+   }
+  ],
+  "example": {
+   "title": "Worked example: best price for a product",
+   "steps": [
+    "A seller finds that at price p rupees she sells 200 - 2p units, so revenue R(p) = p(200 - 2p) = 200p - 2p^2.",
+    "Differentiate: R'(p) = 200 - 4p.",
+    "Set R'(p) = 0: 200 - 4p = 0, so p = 50.",
+    "Check it is a maximum: R''(p) = -4, negative, so the curve bends down and p = 50 is the top.",
+    "Revenue at p = 50 is 50 x 100 = Rs 5,000. Try p = 40 (Rs 4,800) and p = 60 (Rs 4,800) to confirm."
+   ],
+   "code": "R(p) = 200p - 2p^2\nR'(p) = 200 - 4p = 0  ->  p = 50\nR(50) = 5000"
+  },
+  "mistakes": [
+   "Forgetting to reduce the power by 1. Fix: x^n becomes n x^(n-1), so x^3 gives 3x^2.",
+   "Stopping at f'(x) = 0 without checking if it is a maximum or minimum. Fix: check the second derivative or test points on both sides.",
+   "Dropping the constant term wrongly in integration. Fix: indefinite integrals need + C; definite integrals use F(b) - F(a).",
+   "Mixing up slope at a point with average change. Fix: average change uses two points, the derivative uses one point."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Find slopes and areas by hand and check with a graph if you can.",
+   "steps": [
+    "Differentiate f(x) = 3x^2 + 5x - 7.",
+    "Find the slope of y = x^3 at x = 2.",
+    "Find the x where y = x^2 - 6x + 10 is smallest.",
+    "Find the area under y = 2x from x = 0 to x = 3 (draw it: it is a triangle).",
+    "If speed is v(t) = 4t m/s, find the distance covered from t = 0 to t = 5."
+   ],
+   "check": "Answers: 6x + 5; 12; x = 3; 9 square units (half of 3 x 6); 50 metres. If you can, plot each function in a free graphing tool to see the slope and area."
+  },
+  "tested": "HireUp tests this skill with 8 adaptive questions that change difficulty with your answers, for example what a derivative at a point means or what a definite integral of a positive function gives. You can answer in English, Hindi or Kannada, and the scoring rubric is shown to you."
+ },
+ "sources": [
+  {
+   "title": "Khan Academy: Calculus 1",
+   "url": "https://www.khanacademy.org/math/calculus-1"
+  },
+  {
+   "title": "Paul's Online Notes: Calculus I",
+   "url": "https://tutorial.math.lamar.edu/classes/calci/calci.aspx"
+  },
+  {
+   "title": "OpenStax: Calculus Volume 1",
+   "url": "https://openstax.org/details/books/calculus-volume-1"
+  }
+ ]
+}

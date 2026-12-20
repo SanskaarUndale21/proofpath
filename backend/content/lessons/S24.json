@@ -1,0 +1,215 @@
+{
+ "skill_id": "S24",
+ "skill": "Customer handling",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Greets customers politely and follows a script for common requests.",
+  "working": "Calms upset customers, solves normal issues alone and sets clear expectations.",
+  "strong": "Handles hard cases and policy exceptions, turns complaints into loyalty and improves the process."
+ },
+ "next": [
+  "S25"
+ ],
+ "en": {
+  "what": "Customer handling is how you listen to, help and speak with customers, especially when they are upset. It mixes empathy, clear explanation, solving the problem and following up.",
+  "why": "Call centres, BPOs, banks, telecom, e-commerce and retail stores across India hire large numbers of people for customer facing roles. Good handling keeps customers from leaving and stops small complaints becoming public reviews or consumer complaints.",
+  "concepts": [
+   {
+    "name": "Listen first",
+    "text": "Let the customer finish without interrupting. Repeat the main point back so they know you heard it."
+   },
+   {
+    "name": "Empathy, not blame",
+    "text": "Say you understand the impact: 'I am sorry, that must be stressful before your meeting.' Do not argue about whose fault it is."
+   },
+   {
+    "name": "Own the next step",
+    "text": "Tell the customer exactly what you will do and by when. If you do not know an answer, say you will find out and give a time."
+   },
+   {
+    "name": "Set clear expectations",
+    "text": "Never promise what you cannot deliver. A realistic time that you meet beats a fast time that you miss."
+   },
+   {
+    "name": "Policy with care",
+    "text": "If a request is outside policy, explain why simply, offer the best option you can, and escalate if a manager can decide."
+   },
+   {
+    "name": "Close the loop",
+    "text": "Before closing a ticket, confirm the issue is solved for the customer and record what was done."
+   }
+  ],
+  "example": {
+   "title": "Worked example: angry customer, office internet down before a meeting",
+   "steps": [
+    "Customer: 'Your internet is useless! My client meeting starts in 20 minutes!'",
+    "Listen and acknowledge: 'I am sorry, I understand this meeting is important. I will help you right now.'",
+    "Get facts fast: account or phone number, which devices are affected, any lights blinking red on the router.",
+    "Quick option first: 'While we check, can you join from your phone's mobile data so you do not miss it?'",
+    "Fix or escalate: guide a router restart; if the line is down, raise a priority ticket and give the number and time for a technician.",
+    "Follow up: call back after the meeting time to confirm the service is back, then close the ticket with notes."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Interrupting or defending the company. Fix: let them speak, then acknowledge the problem before explaining.",
+   "Saying 'that is not my department'. Fix: take ownership and transfer with full details so they do not repeat themselves.",
+   "Guessing an answer. Fix: say 'Let me confirm that and call you back by 4 pm', then do it.",
+   "Closing the ticket without asking. Fix: confirm with the customer that the problem is really solved.",
+   "Refusing outside policy requests flatly. Fix: explain the reason, offer an alternative, escalate when it is fair."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write and role play your reply to a customer whose online order arrived damaged.",
+   "steps": [
+    "Write the first two sentences you would say to calm the customer.",
+    "Write three questions you need answered (order number, photos, what they want: refund or replacement).",
+    "Write what you will do and by when.",
+    "Write your closing line that confirms the next step.",
+    "Role play with a friend who acts angry, and ask them how they felt after your reply."
+   ],
+   "check": "Your reply has an apology and acknowledgement, no blame, a clear action with a time, and your friend says they felt heard."
+  },
+  "tested": "HireUp asks adaptive questions such as what to do first when an angry customer calls, how to answer when you do not know, what to do before closing a ticket and how to handle a refund outside policy. You may also get the open task of handling an angry customer whose office internet stopped before a meeting, with follow-up questions. You can answer by speaking or typing in English, Hindi or Kannada, and you are scored with a shown rubric for empathy, clear steps, honest expectations and follow up."
+ },
+ "hi": {
+  "what": "Customer handling का मतलब है ग्राहक की बात सुनना, मदद करना और उनसे बात करना, खासकर जब वे नाराज़ हों। इसमें सहानुभूति, साफ़ व्याख्या, समस्या का हल और बाद में फ़ॉलो अप, सब शामिल है।",
+  "why": "भारत भर में कॉल सेंटर, BPO, बैंक, टेलीकॉम, ई-कॉमर्स और रिटेल स्टोर ग्राहक से जुड़ी नौकरियों के लिए बहुत लोग रखते हैं। अच्छा व्यवहार ग्राहक को जाने से रोकता है और छोटी शिकायत को पब्लिक रिव्यू या उपभोक्ता शिकायत बनने से बचाता है।",
+  "concepts": [
+   {
+    "name": "पहले सुनें",
+    "text": "ग्राहक को बीच में टोके बिना पूरी बात कहने दें। मुख्य बात दोहराएँ ताकि उन्हें लगे कि आपने सुना।"
+   },
+   {
+    "name": "सहानुभूति, दोष नहीं",
+    "text": "असर को समझें और कहें: 'माफ़ कीजिए, मीटिंग से पहले यह सच में परेशानी वाली बात है।' गलती किसकी है इस पर बहस न करें।"
+   },
+   {
+    "name": "अगला कदम आप लें",
+    "text": "ग्राहक को साफ़ बताएँ कि आप क्या करेंगे और कब तक। जवाब न पता हो तो कहें कि पता करके बताएँगे और समय दें।"
+   },
+   {
+    "name": "सही उम्मीद बनाएँ",
+    "text": "जो पूरा न कर सकें उसका वादा न करें। जल्दी का समय देकर चूकने से अच्छा है सही समय देकर निभाना।"
+   },
+   {
+    "name": "नियम, पर ध्यान से",
+    "text": "अगर माँग नियम से बाहर है, तो कारण आसान शब्दों में बताएँ, सबसे अच्छा विकल्प दें, और ज़रूरत हो तो मैनेजर तक ले जाएँ।"
+   },
+   {
+    "name": "बात पूरी करें",
+    "text": "टिकट बंद करने से पहले पक्का करें कि ग्राहक की समस्या हल हुई, और जो किया वह दर्ज करें।"
+   }
+  ],
+  "example": {
+   "title": "हल किया हुआ उदाहरण: नाराज़ ग्राहक, मीटिंग से पहले ऑफ़िस इंटरनेट बंद",
+   "steps": [
+    "ग्राहक: 'आपका इंटरनेट बेकार है! 20 मिनट में मेरी क्लाइंट मीटिंग है!'",
+    "सुनें और मानें: 'माफ़ कीजिए, मैं समझता हूँ यह मीटिंग ज़रूरी है। मैं अभी आपकी मदद करता हूँ।'",
+    "जल्दी तथ्य लें: अकाउंट या फ़ोन नंबर, कौन से डिवाइस प्रभावित हैं, राउटर पर कोई लाल लाइट।",
+    "पहले जल्दी का रास्ता: 'जब तक हम जाँचें, क्या आप फ़ोन के मोबाइल डेटा से जुड़ सकते हैं ताकि मीटिंग न छूटे?'",
+    "ठीक करें या आगे भेजें: राउटर रीस्टार्ट करवाएँ; लाइन बंद हो तो priority टिकट बनाएँ और टेक्नीशियन का नंबर और समय बताएँ।",
+    "फ़ॉलो अप: मीटिंग के बाद कॉल करके पक्का करें कि सेवा चालू है, फिर नोट्स के साथ टिकट बंद करें।"
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "टोकना या कंपनी का बचाव करना। सुधार: पहले उन्हें बोलने दें, समस्या मानें, फिर समझाएँ।",
+   "'यह मेरा विभाग नहीं है' कहना। सुधार: ज़िम्मेदारी लें और पूरी जानकारी के साथ ट्रांसफ़र करें ताकि उन्हें दोहराना न पड़े।",
+   "अंदाज़े से जवाब देना। सुधार: कहें 'मैं पक्का करके 4 बजे तक कॉल करता हूँ', और वैसा ही करें।",
+   "पूछे बिना टिकट बंद करना। सुधार: ग्राहक से पक्का करें कि समस्या सच में हल हुई।",
+   "नियम से बाहर की माँग सीधे ठुकराना। सुधार: कारण बताएँ, विकल्प दें, और जहाँ उचित हो आगे भेजें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "उस ग्राहक के लिए जवाब लिखें और रोल प्ले करें जिसका ऑनलाइन ऑर्डर टूटा हुआ आया।",
+   "steps": [
+    "ग्राहक को शांत करने के लिए पहले दो वाक्य लिखें।",
+    "तीन सवाल लिखें जिनके जवाब चाहिए (ऑर्डर नंबर, फ़ोटो, क्या चाहिए: रिफ़ंड या बदलाव)।",
+    "लिखें कि आप क्या करेंगे और कब तक।",
+    "आख़िरी लाइन लिखें जो अगले कदम की पुष्टि करे।",
+    "किसी दोस्त के साथ रोल प्ले करें जो नाराज़ ग्राहक बने, और पूछें कि आपके जवाब के बाद उसे कैसा लगा।"
+   ],
+   "check": "आपके जवाब में माफ़ी और समस्या की स्वीकृति है, कोई दोष नहीं, समय के साथ साफ़ कदम है, और दोस्त कहता है कि उसकी बात सुनी गई।"
+  },
+  "tested": "HireUp adaptive सवाल पूछता है: नाराज़ ग्राहक का फ़ोन आए तो पहले क्या करें, जवाब न पता हो तो क्या कहें, टिकट बंद करने से पहले क्या करें, नियम से बाहर रिफ़ंड माँगे तो क्या करें। आपको खुला काम भी मिल सकता है: मीटिंग से पहले इंटरनेट बंद होने पर नाराज़ ग्राहक से निपटना, और फिर follow-up सवाल। आप English, हिंदी या ಕನ್ನಡ में बोलकर या लिखकर जवाब दे सकते हैं, और स्कोर दिखाए गए rubric से मिलता है: सहानुभूति, साफ़ कदम, ईमानदार उम्मीद और फ़ॉलो अप।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "Customer handling ಎಂದರೆ ಗ್ರಾಹಕರ ಮಾತು ಕೇಳುವುದು, ಸಹಾಯ ಮಾಡುವುದು ಮತ್ತು ಅವರೊಂದಿಗೆ ಮಾತನಾಡುವುದು, ಮುಖ್ಯವಾಗಿ ಅವರು ಬೇಸರದಲ್ಲಿದ್ದಾಗ. ಇದರಲ್ಲಿ ಸಹಾನುಭೂತಿ, ಸ್ಪಷ್ಟ ವಿವರಣೆ, ಸಮಸ್ಯೆಯ ಪರಿಹಾರ ಮತ್ತು ನಂತರದ ಫಾಲೋ ಅಪ್ ಎಲ್ಲವೂ ಸೇರಿದೆ.",
+  "why": "ಭಾರತದಾದ್ಯಂತ ಕಾಲ್ ಸೆಂಟರ್, BPO, ಬ್ಯಾಂಕ್, ಟೆಲಿಕಾಂ, ಇ-ಕಾಮರ್ಸ್ ಮತ್ತು ರಿಟೇಲ್ ಅಂಗಡಿಗಳು ಗ್ರಾಹಕ ಸೇವಾ ಕೆಲಸಗಳಿಗೆ ಬಹಳ ಜನರನ್ನು ನೇಮಿಸುತ್ತವೆ. ಉತ್ತಮ ನಿರ್ವಹಣೆ ಗ್ರಾಹಕರು ಬಿಟ್ಟು ಹೋಗದಂತೆ ಮಾಡುತ್ತದೆ, ಸಣ್ಣ ದೂರು ಸಾರ್ವಜನಿಕ ರಿವ್ಯೂ ಅಥವಾ ಗ್ರಾಹಕ ದೂರು ಆಗದಂತೆ ತಡೆಯುತ್ತದೆ.",
+  "concepts": [
+   {
+    "name": "ಮೊದಲು ಕೇಳಿ",
+    "text": "ಗ್ರಾಹಕರು ಮಾತು ಮುಗಿಸುವವರೆಗೆ ಅಡ್ಡಿ ಮಾಡಬೇಡಿ. ಮುಖ್ಯ ಅಂಶವನ್ನು ಮತ್ತೆ ಹೇಳಿ, ನೀವು ಕೇಳಿದಿರಿ ಎಂದು ಅವರಿಗೆ ತಿಳಿಯಲಿ."
+   },
+   {
+    "name": "ಸಹಾನುಭೂತಿ, ದೂಷಣೆ ಅಲ್ಲ",
+    "text": "ಪರಿಣಾಮವನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಿ: 'ಕ್ಷಮಿಸಿ, ಮೀಟಿಂಗ್ ಮುಂಚೆ ಇದು ನಿಜಕ್ಕೂ ತೊಂದರೆ.' ತಪ್ಪು ಯಾರದ್ದು ಎಂದು ವಾದಿಸಬೇಡಿ."
+   },
+   {
+    "name": "ಮುಂದಿನ ಹೆಜ್ಜೆ ನಿಮ್ಮದು",
+    "text": "ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ, ಯಾವಾಗ ಎಂದು ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳಿ. ಉತ್ತರ ಗೊತ್ತಿಲ್ಲದಿದ್ದರೆ ತಿಳಿದು ಹೇಳುತ್ತೇನೆ ಎಂದು ಸಮಯ ಕೊಡಿ."
+   },
+   {
+    "name": "ಸರಿಯಾದ ನಿರೀಕ್ಷೆ",
+    "text": "ಪೂರೈಸಲು ಆಗದ ಭರವಸೆ ಕೊಡಬೇಡಿ. ಬೇಗದ ಸಮಯ ಹೇಳಿ ತಪ್ಪುವುದಕ್ಕಿಂತ ನಿಜವಾದ ಸಮಯ ಹೇಳಿ ಪಾಲಿಸುವುದು ಉತ್ತಮ."
+   },
+   {
+    "name": "ನಿಯಮ, ಆದರೆ ಕಾಳಜಿಯಿಂದ",
+    "text": "ಬೇಡಿಕೆ ನಿಯಮದ ಹೊರಗಿದ್ದರೆ ಕಾರಣವನ್ನು ಸರಳವಾಗಿ ಹೇಳಿ, ಸಾಧ್ಯವಾದ ಉತ್ತಮ ಆಯ್ಕೆ ಕೊಡಿ, ಅಗತ್ಯವಿದ್ದರೆ ಮ್ಯಾನೇಜರ್‌ಗೆ ತಿಳಿಸಿ."
+   },
+   {
+    "name": "ಪೂರ್ಣಗೊಳಿಸಿ",
+    "text": "ಟಿಕೆಟ್ ಮುಚ್ಚುವ ಮೊದಲು ಗ್ರಾಹಕರ ಸಮಸ್ಯೆ ಬಗೆಹರಿದಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿ, ಮಾಡಿದ್ದನ್ನು ದಾಖಲಿಸಿ."
+   }
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಕೋಪಗೊಂಡ ಗ್ರಾಹಕ, ಮೀಟಿಂಗ್ ಮುಂಚೆ ಆಫೀಸ್ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ",
+   "steps": [
+    "ಗ್ರಾಹಕ: 'ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಪ್ರಯೋಜನವಿಲ್ಲ! 20 ನಿಮಿಷದಲ್ಲಿ ನನ್ನ ಕ್ಲೈಂಟ್ ಮೀಟಿಂಗ್ ಇದೆ!'",
+    "ಕೇಳಿ ಮತ್ತು ಒಪ್ಪಿಕೊಳ್ಳಿ: 'ಕ್ಷಮಿಸಿ, ಈ ಮೀಟಿಂಗ್ ಮುಖ್ಯ ಎಂದು ಅರ್ಥವಾಗುತ್ತದೆ. ಈಗಲೇ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ.'",
+    "ಬೇಗ ಮಾಹಿತಿ ಪಡೆಯಿರಿ: ಖಾತೆ ಅಥವಾ ಫೋನ್ ನಂಬರ್, ಯಾವ ಸಾಧನಗಳಿಗೆ ಪರಿಣಾಮ, ರೂಟರ್‌ನಲ್ಲಿ ಕೆಂಪು ದೀಪ ಇದೆಯೇ.",
+    "ಮೊದಲು ತಾತ್ಕಾಲಿಕ ದಾರಿ: 'ನಾವು ಪರಿಶೀಲಿಸುವಷ್ಟರಲ್ಲಿ ಫೋನ್ ಮೊಬೈಲ್ ಡೇಟಾದಿಂದ ಸೇರಬಹುದೇ, ಮೀಟಿಂಗ್ ತಪ್ಪದಂತೆ?'",
+    "ಸರಿಪಡಿಸಿ ಅಥವಾ ಮೇಲಕ್ಕೆ ಕಳುಹಿಸಿ: ರೂಟರ್ ರೀಸ್ಟಾರ್ಟ್ ಮಾಡಿಸಿ; ಲೈನ್ ಸ್ಥಗಿತವಾಗಿದ್ದರೆ priority ಟಿಕೆಟ್ ಮಾಡಿ, ಟೆಕ್ನೀಷಿಯನ್ ನಂಬರ್ ಮತ್ತು ಸಮಯ ಕೊಡಿ.",
+    "ಫಾಲೋ ಅಪ್: ಮೀಟಿಂಗ್ ನಂತರ ಕರೆ ಮಾಡಿ ಸೇವೆ ಮರಳಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿ, ನೋಟ್ಸ್ ಜೊತೆ ಟಿಕೆಟ್ ಮುಚ್ಚಿ."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "ಅಡ್ಡಿ ಮಾಡುವುದು ಅಥವಾ ಕಂಪನಿಯನ್ನು ಸಮರ್ಥಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲು ಮಾತನಾಡಲು ಬಿಡಿ, ಸಮಸ್ಯೆ ಒಪ್ಪಿಕೊಳ್ಳಿ, ನಂತರ ವಿವರಿಸಿ.",
+   "'ಇದು ನನ್ನ ವಿಭಾಗವಲ್ಲ' ಎನ್ನುವುದು. ಸರಿಪಡಿಸಿ: ಜವಾಬ್ದಾರಿ ತೆಗೆದುಕೊಳ್ಳಿ, ಪೂರ್ಣ ವಿವರದೊಂದಿಗೆ ವರ್ಗಾಯಿಸಿ, ಅವರು ಮತ್ತೆ ಹೇಳಬೇಕಾಗದಂತೆ.",
+   "ಊಹಿಸಿ ಉತ್ತರ ಕೊಡುವುದು. ಸರಿಪಡಿಸಿ: 'ಖಚಿತಪಡಿಸಿ 4 ಗಂಟೆಯೊಳಗೆ ಕರೆ ಮಾಡುತ್ತೇನೆ' ಎಂದು ಹೇಳಿ, ಹಾಗೆಯೇ ಮಾಡಿ.",
+   "ಕೇಳದೆ ಟಿಕೆಟ್ ಮುಚ್ಚುವುದು. ಸರಿಪಡಿಸಿ: ಸಮಸ್ಯೆ ನಿಜವಾಗಿ ಬಗೆಹರಿದಿದೆಯೇ ಎಂದು ಗ್ರಾಹಕರಿಂದ ಖಚಿತಪಡಿಸಿ.",
+   "ನಿಯಮದ ಹೊರಗಿನ ಬೇಡಿಕೆಯನ್ನು ನೇರವಾಗಿ ತಿರಸ್ಕರಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಕಾರಣ ಹೇಳಿ, ಪರ್ಯಾಯ ಕೊಡಿ, ನ್ಯಾಯವಿದ್ದಲ್ಲಿ ಮೇಲಕ್ಕೆ ಕಳುಹಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಆನ್‌ಲೈನ್ ಆರ್ಡರ್ ಹಾಳಾಗಿ ಬಂದ ಗ್ರಾಹಕರಿಗೆ ಉತ್ತರ ಬರೆದು ರೋಲ್ ಪ್ಲೇ ಮಾಡಿ.",
+   "steps": [
+    "ಗ್ರಾಹಕರನ್ನು ಶಾಂತಗೊಳಿಸಲು ಮೊದಲ ಎರಡು ವಾಕ್ಯ ಬರೆಯಿರಿ.",
+    "ಉತ್ತರ ಬೇಕಾದ ಮೂರು ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ (ಆರ್ಡರ್ ನಂಬರ್, ಫೋಟೋ, ಅವರಿಗೆ ಏನು ಬೇಕು: ರೀಫಂಡ್ ಅಥವಾ ಬದಲಿ).",
+    "ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ, ಯಾವಾಗ ಎಂದು ಬರೆಯಿರಿ.",
+    "ಮುಂದಿನ ಹೆಜ್ಜೆ ಖಚಿತಪಡಿಸುವ ಕೊನೆಯ ವಾಕ್ಯ ಬರೆಯಿರಿ.",
+    "ಕೋಪಗೊಂಡ ಗ್ರಾಹಕನಂತೆ ನಟಿಸುವ ಸ್ನೇಹಿತರೊಂದಿಗೆ ರೋಲ್ ಪ್ಲೇ ಮಾಡಿ, ನಿಮ್ಮ ಉತ್ತರದ ನಂತರ ಹೇಗನಿಸಿತು ಎಂದು ಕೇಳಿ."
+   ],
+   "check": "ನಿಮ್ಮ ಉತ್ತರದಲ್ಲಿ ಕ್ಷಮೆ ಮತ್ತು ಒಪ್ಪಿಗೆ ಇದೆ, ದೂಷಣೆ ಇಲ್ಲ, ಸಮಯದೊಂದಿಗೆ ಸ್ಪಷ್ಟ ಕ್ರಮವಿದೆ, ಮತ್ತು ಸ್ನೇಹಿತರು ತಮ್ಮ ಮಾತು ಕೇಳಲಾಯಿತು ಎನ್ನುತ್ತಾರೆ."
+  },
+  "tested": "HireUp adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ: ಕೋಪಗೊಂಡ ಗ್ರಾಹಕರ ಕರೆ ಬಂದಾಗ ಮೊದಲು ಏನು, ಉತ್ತರ ಗೊತ್ತಿಲ್ಲದಾಗ ಏನು ಹೇಳಬೇಕು, ಟಿಕೆಟ್ ಮುಚ್ಚುವ ಮೊದಲು ಏನು ಮಾಡಬೇಕು, ನಿಯಮದ ಹೊರಗಿನ ರೀಫಂಡ್ ಹೇಗೆ ನಿಭಾಯಿಸಬೇಕು. ಮೀಟಿಂಗ್ ಮುಂಚೆ ಇಂಟರ್ನೆಟ್ ನಿಂತ ಕೋಪಗೊಂಡ ಗ್ರಾಹಕರನ್ನು ನಿಭಾಯಿಸುವ ಮುಕ್ತ ಕೆಲಸವೂ ಬರಬಹುದು, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳು. English, हिंदी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ಮತ್ತು ತೋರಿಸಲಾದ rubric ಪ್ರಕಾರ ಅಂಕ: ಸಹಾನುಭೂತಿ, ಸ್ಪಷ್ಟ ಹೆಜ್ಜೆಗಳು, ಪ್ರಾಮಾಣಿಕ ನಿರೀಕ್ಷೆ ಮತ್ತು ಫಾಲೋ ಅಪ್.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "Zendesk: What is customer service",
+   "url": "https://www.zendesk.com/in/blog/customer-service/support/what-is-customer-service/"
+  },
+  {
+   "title": "Help Scout: customer service skills",
+   "url": "https://www.helpscout.com/blog/customer-service-skills/"
+  },
+  {
+   "title": "HubSpot Academy: Customer service course",
+   "url": "https://academy.hubspot.com/courses/customer-service"
+  }
+ ]
+}

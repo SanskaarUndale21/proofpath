@@ -1,0 +1,59 @@
+{
+ "skill_id": "S65",
+ "skill": "Criminal law and procedure basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can name the three new criminal laws and the steps from FIR to trial with a guided example.",
+  "working": "Can classify a simple offence, say which law and court apply, and explain the rights of an arrested person without help.",
+  "strong": "Can apply BNS, BNSS and BSA to new facts, map old IPC or CrPC sections to new ones and explain procedural choices."
+ },
+ "next": ["S63"],
+ "en": {
+  "what": "Criminal law defines offences and punishments, and criminal procedure sets out how police investigate and courts try them. Since 1 July 2024 India uses the Bharatiya Nyaya Sanhita 2023 (BNS) in place of the Indian Penal Code, the Bharatiya Nagarik Suraksha Sanhita 2023 (BNSS) in place of the Code of Criminal Procedure, and the Bharatiya Sakshya Adhiniyam 2023 (BSA) in place of the Indian Evidence Act.",
+  "why": "Law firms, legal aid clinics, police training cells, journalists, compliance teams and NGOs need people who understand FIRs, bail and trial steps. Paralegal volunteers under legal services authorities help accused persons and victims know their rights. Even corporate roles face fraud, cyber crime and workplace offences.",
+  "concepts": [
+   {"name": "The three new laws", "text": "BNS lists offences and punishments, BNSS covers arrest, investigation, bail and trial, and BSA covers what counts as evidence and how it is proved, including electronic records. Offences before 1 July 2024 are still dealt with under the old laws."},
+   {"name": "Cognizable and non-cognizable", "text": "For cognizable offences, such as theft or murder, police can register an FIR and arrest without a warrant. For non-cognizable offences police need a magistrate's order to investigate."},
+   {"name": "FIR, zero FIR and e-FIR", "text": "The first information report starts the police case. Under BNSS an FIR can be filed at any police station regardless of where the crime happened (zero FIR) and information can also be given electronically."},
+   {"name": "Bailable and non-bailable", "text": "For bailable offences bail is a right. For non-bailable offences bail is at the court's discretion, based on things like the seriousness of the charge and risk of flight."},
+   {"name": "Rights of an arrested person", "text": "To be told the grounds of arrest, to have a relative or friend informed, to meet a lawyer, and to be produced before a magistrate within 24 hours (Article 22). Free legal aid is available through legal services authorities."},
+   {"name": "Court ladder", "text": "Magistrate courts try less serious offences, Sessions Courts try serious ones, appeals go to the High Court and finally the Supreme Court, the highest court of appeal."}
+  ],
+  "example": {
+   "title": "Worked example: a phone snatched at a bus stand",
+   "steps": [
+    "Facts: on 10 August 2025 a man snatches a woman's phone at a Hubballi bus stand and runs.",
+    "Which law: the act happened after 1 July 2024, so BNS applies, not IPC.",
+    "Offence: taking movable property without consent is theft under BNS. Snatching is treated as a specific form of theft in BNS.",
+    "Police step: theft is cognizable, so police must register an FIR. The victim can file at the nearest station even if the bus stand is in another station's area (zero FIR).",
+    "Arrest: if arrested, the accused must be told the grounds, be allowed a lawyer and be produced before a magistrate within 24 hours.",
+    "Evidence: CCTV footage is an electronic record, admitted under BSA with the required certificate."
+   ],
+   "code": "IPC 1860 -> BNS 2023 | CrPC 1973 -> BNSS 2023 | Evidence Act 1872 -> BSA 2023 (in force 1 July 2024)"
+  },
+  "mistakes": [
+   "Applying BNS to an offence committed before 1 July 2024. Fix: check the date of the offence first.",
+   "Quoting old IPC section numbers for new cases. Fix: use an official comparison table to find the BNS section.",
+   "Thinking police can refuse an FIR because the crime happened elsewhere. Fix: remember zero FIR.",
+   "Saying bail is never possible in non-bailable offences. Fix: it is possible but at the court's discretion.",
+   "Mixing up civil and criminal remedies. Fix: criminal cases aim at punishment by the state; civil cases aim at compensation or orders between parties."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Sort five situations by law, offence type and first step.",
+   "steps": [
+    "List: a 2022 cheating case, a 2025 house break in, a loud neighbour, an online fraud in 2025, a road accident with injury in 2025.",
+    "For each, write: old law or new law, likely cognizable or not, and the first step for the victim.",
+    "Mark which ones need a lawyer or legal aid early.",
+    "Check your answers against a PRS summary or the NIOS lesson."
+   ],
+   "check": "The 2022 case goes under IPC and CrPC; the 2025 ones under BNS and BNSS. Break in, online fraud and injury from rash driving are cognizable, so the first step is an FIR (online fraud can also be reported on 1930 or cybercrime.gov.in). A noisy neighbour is usually a local or civil matter first."
+  },
+  "tested": "HireUp tests this skill with adaptive multiple choice questions, such as which laws replaced the IPC, CrPC and Evidence Act and which is the highest court of appeal. Questions get harder or easier based on your answers. You can read and answer in English, Hindi or Kannada, and the scoring rubric is shown."
+ },
+ "sources": [
+  {"title": "PRS: Bharatiya Nyaya Sanhita 2023", "url": "https://prsindia.org/billtrack/the-bharatiya-nyaya-sanhita-2023"},
+  {"title": "PRS: Bharatiya Nagarik Suraksha Sanhita 2023", "url": "https://prsindia.org/billtrack/the-bharatiya-nagarik-suraksha-sanhita-2023"},
+  {"title": "NIOS Introduction to Law lesson 10: Civil and Criminal Law", "url": "https://www.nios.ac.in/media/documents/SrSec338New/338_Introduction_To_Law_Eng/338_Introduction_To_Law_Eng_L10.pdf"}
+ ]
+}

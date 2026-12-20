@@ -1,0 +1,59 @@
+{
+ "skill_id": "S76",
+ "skill": "Medical records and coding",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can explain what ICD-10 codes are and look up a common diagnosis in the WHO browser with a guided example.",
+  "working": "Can code routine diagnoses from clinical notes alone, choose the most specific code and spot missing documentation, with some slips.",
+  "strong": "Can handle complex cases, apply coding rules and sequencing, find patterns behind claim rejections and train others."
+ },
+ "next": ["S73"],
+ "en": {
+  "what": "Medical records are the documented history of a patient's care: notes, test results, diagnoses, procedures and discharge summaries. Medical coding turns the diagnoses in those records into standard codes, mainly WHO's ICD-10 (and increasingly ICD-11), so they can be used for insurance claims, statistics and research. Coders must code only what the doctor has documented.",
+  "why": "India has a large medical coding and revenue cycle industry serving Indian hospitals and overseas clients, and schemes such as Ayushman Bharat PM-JAY and private insurers rely on accurate records for claims. Hospitals hire medical coders, medical records technicians, claims processors and audit staff. Wrong or vague codes lead to rejected claims and lost revenue.",
+  "concepts": [
+   {"name": "ICD structure", "text": "ICD-10 codes start with a letter and numbers, grouped into chapters by body system or type of disease, for example chapter IX for circulatory diseases (I00 to I99). A decimal point adds detail, such as J18.9 for pneumonia, unspecified."},
+   {"name": "Common examples", "text": "I10 is essential (primary) hypertension. E11 is type 2 diabetes mellitus, with further characters for complications. J45 is asthma."},
+   {"name": "Code from documentation", "text": "Assign codes only from what the treating doctor has written. If notes are unclear or conflicting, query the doctor rather than guess."},
+   {"name": "Specificity", "text": "Choose the most specific code the documentation supports. Unspecified codes are allowed when detail is truly missing, but overuse is a common reason for claim queries."},
+   {"name": "Principal diagnosis and sequencing", "text": "The main condition treated during the stay is coded first, followed by other conditions that affected care. Order matters for statistics and claims."},
+   {"name": "Privacy and record keeping", "text": "Records hold sensitive personal data. Access only what your role needs, keep records as per hospital policy and the law, and never share them outside approved channels."}
+  ],
+  "example": {
+   "title": "Worked example: why a clinic's claims keep getting rejected",
+   "steps": [
+    "Collect: pull the last 30 rejected claims with the insurer's rejection reasons.",
+    "Group: sort by reason, such as missing documents, diagnosis not matching procedure, unspecified codes, patient detail errors or no pre-authorisation.",
+    "Sample check: for 10 claims, compare the codes with the doctor's notes. Find, for example, that diabetes is often coded as E11.9 (no complications) when notes mention kidney disease.",
+    "Root cause: doctors write short notes, and coders pick quick unspecified codes to save time.",
+    "Fix: brief doctors on what detail is needed, add a coder query process, create a checklist for each claim, and check pre-authorisation before admission.",
+    "Track: measure the rejection rate every month and review new rejection reasons."
+   ],
+   "code": "I10 = essential (primary) hypertension | E11 = type 2 diabetes mellitus | J18.9 = pneumonia, unspecified"
+  },
+  "mistakes": [
+   "Coding from a diagnosis you assume rather than what is written. Fix: code only documented diagnoses and query when unclear.",
+   "Defaulting to unspecified codes. Fix: read the full note for detail such as type, site and complications.",
+   "Coding 'rule out' or 'suspected' conditions as confirmed in inpatient records without checking local rules. Fix: follow the coding guidelines your organisation uses.",
+   "Wrong order of diagnoses. Fix: code the principal condition first.",
+   "Copying codes from the last visit. Fix: code each encounter fresh from that encounter's notes."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Look up five diagnoses in the WHO ICD-10 browser.",
+   "steps": [
+    "Open the WHO ICD-10 browser (low data) and search: essential hypertension, type 2 diabetes, acute appendicitis, asthma, typhoid fever.",
+    "Write the code and the chapter for each.",
+    "For type 2 diabetes, list two of the more specific options under E11.",
+    "Write one line on what note detail would let you choose the specific option."
+   ],
+   "check": "You should have I10 (chapter IX), E11 (chapter IV), a K35 code (chapter XI), J45 (chapter X) and A01.0 (chapter I). Your note line should mention complications such as kidney or eye involvement that the doctor must document."
+  },
+  "tested": "HireUp asks adaptive questions on what ICD-10 codes describe, codes like I10 and E11, and where coders get their codes. You may get the open case task P23: a clinic's insurance claims keep getting rejected and you, as the new coder, explain how you would find out why and prevent it, with follow-up questions. You can type or speak in English, Hindi or Kannada, and your answer is scored with a rubric that is shown to you."
+ },
+ "sources": [
+  {"title": "WHO ICD-10 online browser", "url": "https://icd.who.int/browse10/2019/en"},
+  {"title": "WHO ICD-10 Volume 2 instruction manual", "url": "https://icd.who.int/browse10/Content/statichtml/ICD10Volume2_en_2019.pdf"},
+  {"title": "WHO: International Classification of Diseases", "url": "https://www.who.int/standards/classifications/classification-of-diseases"}
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "skill_id": "S54",
+ "skill": "Neural network basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Explains neurons, weights and layers and computes a forward pass by following an example.",
+  "working": "Trains a small network with a framework, reads loss curves and picks sensible settings, with occasional slips.",
+  "strong": "Diagnoses overfitting and training problems, explains backpropagation and design choices, and fixes own models."
+ },
+ "next": [
+  "S55"
+ ],
+ "en": {
+  "what": "A neural network is a model made of layers of simple units (neurons). Each neuron multiplies its inputs by weights, adds a bias and passes the result through an activation function. Training adjusts the weights so the network's outputs match the right answers.",
+  "why": "Neural networks power image recognition, speech to text, translation, recommendation and large language models. ML engineers, computer vision engineers and AI researchers at product companies, startups and research labs build and tune them.",
+  "concepts": [
+   {
+    "name": "Neuron, weights and bias",
+    "text": "A neuron computes w1x1 + w2x2 + ... + b. Weights say how much each input matters; the bias shifts the result."
+   },
+   {
+    "name": "Activation functions",
+    "text": "Functions like ReLU (max(0, x)) or sigmoid add non-linearity. Without them, many layers act like one straight-line model."
+   },
+   {
+    "name": "Layers",
+    "text": "Input layer takes the features, hidden layers learn patterns, the output layer gives the answer. Softmax at the output turns scores into probabilities that add to 1."
+   },
+   {
+    "name": "Loss and gradient descent",
+    "text": "The loss measures how wrong the predictions are. Gradient descent moves each weight a small step (the learning rate) in the direction that lowers the loss."
+   },
+   {
+    "name": "Backpropagation",
+    "text": "Backpropagation uses the chain rule to compute how much each weight contributed to the loss, so all weights can be updated efficiently."
+   },
+   {
+    "name": "Epochs and overfitting",
+    "text": "One epoch is one full pass over the training data. If training loss falls but validation loss rises, the model is overfitting; use more data, dropout or early stopping."
+   }
+  ],
+  "example": {
+   "title": "Worked example: one neuron by hand",
+   "steps": [
+    "Inputs: hours studied x1 = 2, practice tests x2 = 3. Weights w1 = 0.5, w2 = 1.0, bias b = -3.",
+    "Weighted sum z = 0.5 x 2 + 1.0 x 3 - 3 = 1.",
+    "ReLU activation: max(0, 1) = 1. Sigmoid would give 1 / (1 + e^-1), about 0.73, which can be read as a 73% chance of passing.",
+    "If the true answer was 'pass' (1), the error with sigmoid is 0.27. Gradient descent would slightly raise the weights that pushed z up.",
+    "A real network repeats this for thousands of neurons and examples, many epochs over."
+   ],
+   "code": "z = w1*x1 + w2*x2 + b = 0.5*2 + 1.0*3 - 3 = 1\nrelu(z) = 1\nsigmoid(z) = 1/(1+exp(-1)) = 0.73"
+  },
+  "mistakes": [
+   "Leaving out activation functions. Fix: add ReLU or similar between layers so the network can learn curves.",
+   "Judging the model on training accuracy only. Fix: watch validation loss to spot overfitting.",
+   "Using a learning rate that is too high or too low. Fix: if the loss jumps around, lower it; if it barely moves, raise it a little.",
+   "Not scaling input features. Fix: normalise inputs so large numbers do not dominate the weights.",
+   "Thinking one epoch means one example. Fix: one epoch is one pass over the whole training set."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Compute a tiny network by hand.",
+   "steps": [
+    "Inputs x1 = 1, x2 = 2. Hidden neuron A: weights (1, -1), bias 0. Hidden neuron B: weights (0.5, 0.5), bias -1.",
+    "Compute z for A and B and apply ReLU.",
+    "Output neuron: weights (2, 1) on A and B, bias 0. Compute the output.",
+    "Change x2 to 0 and recompute. Note which neuron switched on or off.",
+    "Write one line on why ReLU made a difference."
+   ],
+   "check": "First run: A = ReLU(-1) = 0, B = ReLU(0.5) = 0.5, output = 0.5. Second run: A = ReLU(1) = 1, B = ReLU(-0.5) = 0, output = 2. If you got these, you understand the forward pass."
+  },
+  "tested": "HireUp tests this skill with 9 adaptive questions that change difficulty with your answers, for example what one epoch means, why activation functions like ReLU are needed, what backpropagation does and what a softmax output gives. You can answer in English, Hindi or Kannada, and the scoring rubric is shown to you."
+ },
+ "sources": [
+  {
+   "title": "Google ML Crash Course: Neural networks",
+   "url": "https://developers.google.com/machine-learning/crash-course/neural-networks"
+  },
+  {
+   "title": "3Blue1Brown: Neural networks (playlist)",
+   "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi"
+  },
+  {
+   "title": "TensorFlow Playground",
+   "url": "https://playground.tensorflow.org/"
+  }
+ ]
+}

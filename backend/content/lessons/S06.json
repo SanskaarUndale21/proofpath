@@ -1,0 +1,86 @@
+{
+ "skill_id": "S06",
+ "skill": "Data structures",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Explains lists, stacks and queues with everyday examples and uses Python lists and dicts.",
+  "working": "Picks the right structure for a task and writes basic operations such as push, pop and binary search.",
+  "strong": "Compares structures by time and space cost, implements linked lists, trees and hash maps, and justifies choices."
+ },
+ "next": [
+  "S32"
+ ],
+ "en": {
+  "what": "A data structure is a way of organising data in memory so certain tasks are fast. Lists, stacks, queues, hash maps, trees and graphs each suit different jobs. Choosing well makes a program quick and simple.",
+  "why": "Product companies and service firms in India test data structures in almost every software interview and coding round. Backend developers, app developers and anyone writing code that handles many records use them to keep programs fast.",
+  "concepts": [
+   {
+    "name": "Array or list",
+    "text": "Items in order, reached by position. Reading item i is fast, but inserting in the middle means shifting the rest."
+   },
+   {
+    "name": "Stack (LIFO)",
+    "text": "Last in, first out, like a pile of plates. Used for undo, browser back and checking brackets."
+   },
+   {
+    "name": "Queue (FIFO)",
+    "text": "First in, first out, like a ticket counter line. Used for print jobs, customer support tickets and task scheduling."
+   },
+   {
+    "name": "Hash map or dictionary",
+    "text": "Stores key and value pairs. Looking up a key takes constant time on average, so it is the go to for fast search by name or id."
+   },
+   {
+    "name": "Trees and graphs",
+    "text": "Trees store data in a hierarchy, like folders. Graphs store connections, like roads between cities."
+   },
+   {
+    "name": "Big O",
+    "text": "Big O describes how work grows as data grows. O(1) stays flat, O(log n) grows slowly, O(n) grows in step and O(n squared) grows fast."
+   }
+  ],
+  "example": {
+   "title": "Worked example: check balanced brackets with a stack",
+   "steps": [
+    "Read the text one character at a time.",
+    "When you see an opening bracket, push it on the stack.",
+    "When you see a closing bracket, pop the top and check it is the matching opener.",
+    "If it does not match, or the stack is empty, the brackets are unbalanced.",
+    "At the end the stack must be empty."
+   ],
+   "code": "def balanced(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack\n\nprint(balanced('(a[b]{c})'))  # True\nprint(balanced('(a]'))        # False"
+  },
+  "mistakes": [
+   "Searching a long list with 'in' inside a loop, making code slow. Fix: put the items in a set or dict for constant time lookups.",
+   "Using binary search on an unsorted list. Fix: sort first, or use a different method.",
+   "Popping from an empty stack or queue. Fix: check that it is not empty first.",
+   "Using list.pop(0) for a queue, which is slow for big lists. Fix: use collections.deque and popleft().",
+   "Memorising code without knowing the cost. Fix: for each structure, write down the Big O of insert, delete and search."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Simulate a bank token queue and an undo stack with paper slips or Python lists.",
+   "steps": [
+    "Write tokens 1 to 5 on slips. Serve them in queue order and note the order served.",
+    "Write five edits on slips. Undo two of them in stack order and note which ones go.",
+    "Repeat in Python using collections.deque for the queue and a list for the stack."
+   ],
+   "check": "The queue serves 1, 2, 3, 4, 5 in that order, and undo removes the last two edits, newest first."
+  },
+  "tested": "HireUp asks adaptive questions such as which structure returns the last added item first, how fast a hash map lookup is on average, when a queue is the right choice and what binary search needs. Difficulty changes with your answers. You can answer in English, Hindi or Kannada, with the rubric shown."
+ },
+ "sources": [
+  {
+   "title": "NPTEL: Data Structures and Algorithms",
+   "url": "https://nptel.ac.in/courses/106102064"
+  },
+  {
+   "title": "VisuAlgo",
+   "url": "https://visualgo.net/en"
+  },
+  {
+   "title": "Open Data Structures (free book)",
+   "url": "https://opendatastructures.org/"
+  }
+ ]
+}

@@ -3,6 +3,7 @@ the extra career fields from backend/content (kit first, then content; kit ids n
 import csv
 import json
 import os
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -99,13 +100,31 @@ def _fake_url(u):
     return not u.startswith("https://") or any(x in u for x in ("example.com", "example.org", "localhost"))
 
 
+LEVEL_NAME = {1: "beginner", 2: "beginner", 3: "working", 4: "strong"}  # who the resource is for, by the level it teaches up to
+_CHECKED = re.compile(r"checked (\d{4}-\d{2}-\d{2})")
+
+
 def _norm_resource(r):
+    """One resource row. Extra derived keys: languages (a row may be bilingual, "Hindi;English"), level
+    (beginner / working / strong, from teaches_up_to_level), free (cost is free) and checked (the date the
+    link was last verified, from the note; '' if never)."""
     r = dict(r)
     r["url"] = (r.get("url") or "").strip()
     r["teaches_up_to_level"] = int(r["teaches_up_to_level"])
     r["minutes"] = int(r["minutes"])
-    for k in ("provider", "kind", "why"):
+    for k in ("provider", "kind", "why", "note"):
         r[k] = (r.get(k) or "").strip()
+    return _derive(r)
+
+
+def _derive(r):
+    langs = [x.strip() for x in (r.get("language") or "English").split(";") if x.strip()] or ["English"]
+    r["languages"] = langs
+    r["language"] = r["_lang_src"] = langs[0]
+    r["level"] = LEVEL_NAME.get(int(r.get("teaches_up_to_level") or 1), "beginner")
+    r["free"] = (r.get("cost") or "free").strip().lower() == "free"
+    m = _CHECKED.search(r.get("note") or "")
+    r["checked"] = m.group(1) if m else ""
     return r
 
 
@@ -167,3 +186,21 @@ def content_tasks():
 @lru_cache
 def content_mcq():
     return _content_json("mcq.json", [])
+
+
+# ---------- lesson notes (content/lessons/<skill_id>.json) ----------
+LESSON_LANGS = ("en", "hi", "kn")
+
+
+@lru_cache
+def lessons():
+    """{skill_id: lesson}: original HireUp notes per skill. Each has en (what, why, concepts, example, mistakes,
+    practice, tested), optional hi / kn (machine drafted, marked for native review), levels, next and sources."""
+    out = {}
+    d = CONTENT / "lessons"
+    if d.exists():
+        for p in sorted(d.glob("S*.json")):
+            with open(p, encoding="utf-8") as f:
+                les = json.load(f)
+            out[les["skill_id"]] = les
+    return out

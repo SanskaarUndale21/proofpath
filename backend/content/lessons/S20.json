@@ -1,0 +1,89 @@
+{
+ "skill_id": "S20",
+ "skill": "Networking basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Names the parts of a home or office network and checks if a device is connected.",
+  "working": "Explains IP addresses, DNS and DHCP, and uses ping and ipconfig to find simple faults.",
+  "strong": "Works out subnets, reads the OSI and TCP/IP layers to locate faults and explains choices."
+ },
+ "next": [
+  "S22",
+  "S67"
+ ],
+ "en": {
+  "what": "Networking basics is knowing how computers and phones talk to each other: how data is split into packets, given addresses and sent through switches and routers. It covers IP addresses, DNS, Wi-Fi, and the layers that make the internet work.",
+  "why": "Every office, bank branch and hospital runs on a network. IT support, network technician, system admin and cloud roles at Indian IT service firms and ISPs all expect you to find out why 'the internet is not working' and fix it quickly.",
+  "concepts": [
+   {
+    "name": "IP address",
+    "text": "Every device on a network has an IP address, like a house number. Private addresses such as 192.168.1.10 are used inside a home or office; the router shares one public address with the internet."
+   },
+   {
+    "name": "Router, switch, access point",
+    "text": "A switch connects devices inside one network. A router connects different networks, for example your office to the internet. An access point gives Wi-Fi."
+   },
+   {
+    "name": "DNS",
+    "text": "DNS turns names like www.example.com into IP addresses, like a phone contact list. If DNS fails, sites do not open even though the connection is up."
+   },
+   {
+    "name": "DHCP and gateway",
+    "text": "DHCP hands out IP addresses automatically. The default gateway is the router address your device sends internet traffic to."
+   },
+   {
+    "name": "Layers",
+    "text": "The TCP/IP model has layers: link (cables, Wi-Fi), internet (IP), transport (TCP and UDP) and application (HTTP, DNS). Checking layer by layer, from the cable up, finds faults fast."
+   },
+   {
+    "name": "Subnet mask",
+    "text": "A mask such as 255.255.255.0 (written /24) shows which part of the address is the network and which part is the device. Devices in the same subnet talk directly."
+   }
+  ],
+  "example": {
+   "title": "Worked example: a laptop cannot open websites",
+   "steps": [
+    "Run ipconfig (Windows) or ip addr (Linux). The laptop has 192.168.1.25, mask 255.255.255.0, gateway 192.168.1.1. So DHCP worked.",
+    "If the address started with 169.254, DHCP failed: check the cable or Wi-Fi and restart the router.",
+    "Ping the gateway: ping 192.168.1.1. Replies come back, so the local network is fine.",
+    "Ping a public IP: ping 8.8.8.8. Replies come back, so the internet link is up.",
+    "Ping a name: ping www.google.com fails with 'could not find host'. So the problem is DNS.",
+    "Fix: set a working DNS server or restart the router, then test again."
+   ],
+   "code": "ipconfig\nping 192.168.1.1\nping 8.8.8.8\nping www.google.com\nnslookup www.google.com"
+  },
+  "mistakes": [
+   "Restarting everything without testing. Fix: test layer by layer (address, gateway, public IP, name) so you know what was wrong.",
+   "Mixing up router and switch. Fix: remember a switch joins devices in one network, a router joins different networks.",
+   "Thinking no website means no internet. Fix: ping an IP address; if that works, check DNS.",
+   "Giving two devices the same static IP. Fix: use DHCP or keep a written list of static addresses."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Map your own home or hostel network using commands on a computer or phone settings.",
+   "steps": [
+    "On a laptop run ipconfig (or check Wi-Fi details on a phone). Write down IP address, mask, gateway and DNS.",
+    "Ping the gateway and note the time in ms.",
+    "Ping 8.8.8.8 and note the time.",
+    "Run nslookup on any website and write the IP it returns.",
+    "Draw a simple diagram: your device, Wi-Fi router, ISP, internet, with each address labelled."
+   ],
+   "check": "Your device and gateway share the first three numbers of the address (for a /24 mask), and you can say which command tests the local network, which tests the internet and which tests DNS."
+  },
+  "tested": "HireUp tests networking basics with adaptive questions on IP addressing, DNS, DHCP, routers and switches, and simple troubleshooting steps. The questions adjust to your level, can be answered in English, Hindi or Kannada, and the scoring rubric is shown with your result."
+ },
+ "sources": [
+  {
+   "title": "NPTEL: Computer Networks and Internet Protocol",
+   "url": "https://nptel.ac.in/courses/106105183"
+  },
+  {
+   "title": "Khan Academy: The Internet",
+   "url": "https://www.khanacademy.org/computing/computers-and-internet/xcae6f4a7ff015e7d:the-internet"
+  },
+  {
+   "title": "Professor Messer: Network+ course",
+   "url": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
+  }
+ ]
+}

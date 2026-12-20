@@ -1,0 +1,147 @@
+{
+ "skill_id": "S68",
+ "skill": "Threat and phishing analysis",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can spot common phishing signs in an email or SMS and name basic malware types with a guided example.",
+  "working": "Can analyse a suspicious message alone, check sender, links and attachments, and decide whether to block and report it.",
+  "strong": "Can investigate new phishing campaigns, read headers, judge impact and write clear guidance for staff."
+ },
+ "next": ["S71"],
+ "en": {
+  "what": "Threat and phishing analysis is checking suspicious emails, messages, links and files to decide if they are attacks, what they want and how to stop them. Phishing tricks people into giving passwords, OTPs or money, or into opening malware. Analysts look at the sender, the wording, the links and the technical headers.",
+  "why": "Most cyber attacks on Indian businesses and bank customers start with a phishing email, SMS or WhatsApp message. Banks, IT service firms, SOC teams and every company's IT desk need people who can triage reported messages fast. RBI and CERT-In both publish warnings about these frauds.",
+  "concepts": [
+   {"name": "Phishing types", "text": "Email phishing goes to many people; spear phishing targets one person with personal details; smishing uses SMS; vishing uses phone calls; business email compromise fakes a boss or supplier to get payments."},
+   {"name": "Social engineering triggers", "text": "Attackers use urgency ('account closes in 2 hours'), fear, authority (pretending to be a bank or police), greed (prizes, refunds) and curiosity. Pressure to act fast is itself a warning sign."},
+   {"name": "Look-alike domains", "text": "Fake addresses change one letter, add words or use a different ending, such as kaveribank-secure.co for kaveribank.in. Always read the domain right before the last dot carefully."},
+   {"name": "Links and attachments", "text": "Hover or long press to see the real link before clicking. Unexpected attachments, especially archives, macros or files asking to 'enable content', are high risk."},
+   {"name": "Malware types", "text": "Ransomware encrypts files and demands payment; spyware and keyloggers steal data; trojans pretend to be useful apps; remote access tools let attackers control a device."},
+   {"name": "Email headers", "text": "Headers show the real sending server and checks like SPF, DKIM and DMARC. A failed check or a mismatch between the 'From' name and the actual sending domain is a strong sign of spoofing."}
+  ],
+  "example": {
+   "title": "Worked example: triaging a fake bank email",
+   "steps": [
+    "Message: 'Dear customer, your KYC is pending. Update within 2 hours or your account will be blocked.' Sender shows 'Kaveri Bank' but the address is alerts@kaveri-bank-kyc.com.",
+    "Sender check: the bank's real domain is kaveribank.in; this is a look-alike domain.",
+    "Wording check: urgency and threat of blocking; banks do not ask for KYC through email links.",
+    "Link check: hovering shows a link to a different site with a login page copy. Do not open it on a work machine.",
+    "Header check: SPF and DMARC fail for the claimed bank domain.",
+    "Decision: phishing. Block the sender domain, remove the email from all inboxes, warn staff, and report it. If anyone entered details, start the incident steps right away."
+   ],
+   "code": "Red flags score: urgency + look-alike domain + login link + failed SPF/DMARC = treat as phishing"
+  },
+  "mistakes": [
+   "Trusting the display name. Fix: always read the full sender address and domain.",
+   "Clicking a link to 'check if it is real'. Fix: inspect links without opening them, or use a safe sandbox.",
+   "Deleting a reported phish without telling others. Fix: search and remove it from all mailboxes and alert staff.",
+   "Blaming the user who clicked. Fix: thank them for reporting fast so others report too.",
+   "Ignoring SMS and WhatsApp. Fix: include them in training and reporting, since many Indian frauds use them."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Rate five messages as safe, suspicious or phishing.",
+   "steps": [
+    "Write five short messages: a courier asking for Rs 25 redelivery fee by link, your manager on a new Gmail asking for gift cards, a bank SMS with no link telling you a transaction happened, an HR email with a payslip zip file, a known vendor sending a usual monthly invoice.",
+    "For each, list the red flags you see.",
+    "Label each safe, suspicious or phishing.",
+    "Write the action for each: ignore, verify by phone, report, or block."
+   ],
+   "check": "Courier fee link and manager gift card request are phishing; the zip payslip is suspicious until verified with HR by phone; a bank SMS with no link is usually informational, verify through the bank app; the usual vendor invoice is likely safe but check bank details have not changed."
+  },
+  "tested": "HireUp asks adaptive questions on phishing signs, pressure tactics, look-alike domains and ransomware. You may get the open case task P22: an accounts employee typed their password into a fake bank page at 4 pm, and you walk through the next hour, followed by follow-up questions. You can type or speak in English, Hindi or Kannada, and your answer is scored with a rubric that is shown to you."
+ },
+ "hi": {
+  "what": "खतरा और फ़िशिंग विश्लेषण का अर्थ है संदिग्ध ईमेल, संदेश, लिंक और फ़ाइलों की जांच करना ताकि तय हो सके कि वे हमले हैं या नहीं, वे क्या चाहते हैं और उन्हें कैसे रोकें। फ़िशिंग लोगों को पासवर्ड, OTP या पैसा देने, या मैलवेयर खोलने के लिए धोखा देती है। विश्लेषक भेजने वाले, शब्दों, लिंक और तकनीकी हेडर को देखते हैं।",
+  "why": "भारतीय व्यवसायों और बैंक ग्राहकों पर अधिकतर साइबर हमले फ़िशिंग ईमेल, SMS या WhatsApp संदेश से शुरू होते हैं। बैंक, IT सेवा कंपनियां, SOC टीम और हर कंपनी के IT डेस्क को ऐसे लोग चाहिए जो रिपोर्ट किए गए संदेशों को जल्दी जांच सकें। RBI और CERT-In दोनों इन धोखाधड़ियों की चेतावनी जारी करते हैं।",
+  "concepts": [
+   {"name": "फ़िशिंग के प्रकार", "text": "ईमेल फ़िशिंग कई लोगों को जाती है; स्पीयर फ़िशिंग निजी जानकारी के साथ एक व्यक्ति को निशाना बनाती है; स्मिशिंग SMS से, विशिंग फ़ोन कॉल से होती है; बिज़नेस ईमेल कॉम्प्रोमाइज़ में बॉस या सप्लायर बनकर भुगतान मांगा जाता है।"},
+   {"name": "सोशल इंजीनियरिंग के दबाव", "text": "हमलावर जल्दबाज़ी ('खाता 2 घंटे में बंद'), डर, अधिकार (बैंक या पुलिस बनकर), लालच (इनाम, रिफ़ंड) और जिज्ञासा का उपयोग करते हैं। जल्दी करने का दबाव खुद एक चेतावनी है।"},
+   {"name": "मिलते-जुलते डोमेन", "text": "नकली पते एक अक्षर बदलते हैं, शब्द जोड़ते हैं या अलग अंत लगाते हैं, जैसे kaveribank.in की जगह kaveribank-secure.co। आखिरी डॉट से ठीक पहले वाला डोमेन ध्यान से पढ़ें।"},
+   {"name": "लिंक और अटैचमेंट", "text": "क्लिक करने से पहले होवर या लंबा दबाकर असली लिंक देखें। अनपेक्षित अटैचमेंट, खासकर zip, मैक्रो या 'enable content' मांगने वाली फ़ाइलें, बहुत जोखिम भरी हैं।"},
+   {"name": "मैलवेयर के प्रकार", "text": "रैनसमवेयर फ़ाइलें एन्क्रिप्ट करके फिरौती मांगता है; स्पाइवेयर और कीलॉगर डेटा चुराते हैं; ट्रोजन उपयोगी ऐप होने का दिखावा करते हैं; रिमोट एक्सेस टूल हमलावर को डिवाइस नियंत्रित करने देते हैं।"},
+   {"name": "ईमेल हेडर", "text": "हेडर असली भेजने वाला सर्वर और SPF, DKIM, DMARC जैसी जांच दिखाते हैं। जांच विफल होना या 'From' नाम और असली डोमेन में अंतर स्पूफ़िंग का मज़बूत संकेत है।"}
+  ],
+  "example": {
+   "title": "उदाहरण: नकली बैंक ईमेल की जांच",
+   "steps": [
+    "संदेश: 'प्रिय ग्राहक, आपका KYC लंबित है। 2 घंटे में अपडेट करें वरना खाता बंद होगा।' भेजने वाला 'Kaveri Bank' दिखता है पर पता alerts@kaveri-bank-kyc.com है।",
+    "भेजने वाले की जांच: बैंक का असली डोमेन kaveribank.in है; यह मिलता-जुलता नकली डोमेन है।",
+    "शब्दों की जांच: जल्दबाज़ी और खाता बंद करने की धमकी; बैंक ईमेल लिंक से KYC नहीं मांगते।",
+    "लिंक की जांच: होवर करने पर किसी और साइट का लिंक दिखता है जिसमें लॉगिन पेज की नकल है। इसे काम के कंप्यूटर पर न खोलें।",
+    "हेडर की जांच: बताए गए बैंक डोमेन के लिए SPF और DMARC विफल हैं।",
+    "निर्णय: फ़िशिंग। भेजने वाला डोमेन ब्लॉक करें, सभी इनबॉक्स से ईमेल हटाएं, स्टाफ को चेताएं और रिपोर्ट करें। अगर किसी ने जानकारी डाली है तो तुरंत घटना प्रक्रिया शुरू करें।"
+   ],
+   "code": "Red flags score: urgency + look-alike domain + login link + failed SPF/DMARC = treat as phishing"
+  },
+  "mistakes": [
+   "दिखने वाले नाम पर भरोसा करना। सुधार: हमेशा पूरा पता और डोमेन पढ़ें।",
+   "'असली है या नहीं' देखने के लिए लिंक क्लिक करना। सुधार: बिना खोले लिंक जांचें या सुरक्षित सैंडबॉक्स उपयोग करें।",
+   "रिपोर्ट हुई फ़िशिंग को बिना बताए हटाना। सुधार: सभी मेलबॉक्स से खोजकर हटाएं और स्टाफ को सूचित करें।",
+   "क्लिक करने वाले कर्मचारी को दोष देना। सुधार: जल्दी रिपोर्ट करने के लिए धन्यवाद दें ताकि दूसरे भी रिपोर्ट करें।",
+   "SMS और WhatsApp को अनदेखा करना। सुधार: इन्हें प्रशिक्षण और रिपोर्टिंग में शामिल करें, क्योंकि भारत में कई धोखे इन्हीं से होते हैं।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "पांच संदेशों को सुरक्षित, संदिग्ध या फ़िशिंग में बांटें।",
+   "steps": [
+    "पांच छोटे संदेश लिखें: कूरियर लिंक से Rs 25 री-डिलीवरी शुल्क मांगता है, आपका मैनेजर नए Gmail से गिफ़्ट कार्ड मांगता है, बिना लिंक वाला बैंक SMS जो लेनदेन बताता है, HR ईमेल जिसमें payslip की zip फ़ाइल है, जाना-पहचाना वेंडर हर महीने वाला इनवॉइस भेजता है।",
+    "हर एक के खतरे के संकेत लिखें।",
+    "हर एक को सुरक्षित, संदिग्ध या फ़िशिंग लिखें।",
+    "हर एक के लिए कार्रवाई लिखें: अनदेखा करें, फ़ोन से पुष्टि करें, रिपोर्ट करें या ब्लॉक करें।"
+   ],
+   "check": "कूरियर शुल्क लिंक और मैनेजर का गिफ़्ट कार्ड अनुरोध फ़िशिंग हैं; zip payslip तब तक संदिग्ध है जब तक HR से फ़ोन पर पुष्टि न हो; बिना लिंक वाला बैंक SMS आम तौर पर सूचना है, बैंक ऐप से पुष्टि करें; नियमित वेंडर इनवॉइस शायद सुरक्षित है पर देखें कि बैंक विवरण बदले तो नहीं।"
+  },
+  "tested": "HireUp फ़िशिंग के संकेत, दबाव की चालें, मिलते-जुलते डोमेन और रैनसमवेयर पर अनुकूली प्रश्न पूछता है। आपको खुला केस कार्य P22 भी मिल सकता है: अकाउंट्स के कर्मचारी ने शाम 4 बजे नकली बैंक पेज पर पासवर्ड डाला, और आप अगले एक घंटे के कदम बताते हैं, फिर अनुवर्ती प्रश्न। आप अंग्रेज़ी, हिंदी या कन्नड़ में लिखकर या बोलकर उत्तर दे सकते हैं, और दिखाई गई रूब्रिक से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಬೆದರಿಕೆ ಮತ್ತು ಫಿಶಿಂಗ್ ವಿಶ್ಲೇಷಣೆ ಎಂದರೆ ಅನುಮಾನಾಸ್ಪದ ಇಮೇಲ್, ಸಂದೇಶ, ಲಿಂಕ್ ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಅವು ದಾಳಿಯೇ, ಏನು ಬಯಸುತ್ತವೆ ಮತ್ತು ಹೇಗೆ ತಡೆಯುವುದು ಎಂದು ನಿರ್ಧರಿಸುವುದು. ಫಿಶಿಂಗ್ ಜನರನ್ನು ಮೋಸಗೊಳಿಸಿ ಪಾಸ್‌ವರ್ಡ್, OTP ಅಥವಾ ಹಣ ಪಡೆಯುತ್ತದೆ ಅಥವಾ ಮಾಲ್‌ವೇರ್ ತೆರೆಸುತ್ತದೆ. ವಿಶ್ಲೇಷಕರು ಕಳುಹಿಸಿದವರು, ಪದಗಳು, ಲಿಂಕ್‌ಗಳು ಮತ್ತು ತಾಂತ್ರಿಕ ಹೆಡರ್‌ಗಳನ್ನು ನೋಡುತ್ತಾರೆ.",
+  "why": "ಭಾರತೀಯ ವ್ಯವಹಾರಗಳು ಮತ್ತು ಬ್ಯಾಂಕ್ ಗ್ರಾಹಕರ ಮೇಲಿನ ಹೆಚ್ಚಿನ ಸೈಬರ್ ದಾಳಿಗಳು ಫಿಶಿಂಗ್ ಇಮೇಲ್, SMS ಅಥವಾ WhatsApp ಸಂದೇಶದಿಂದ ಶುರುವಾಗುತ್ತವೆ. ಬ್ಯಾಂಕುಗಳು, IT ಸೇವಾ ಕಂಪನಿಗಳು, SOC ತಂಡಗಳು ಮತ್ತು ಪ್ರತಿ ಕಂಪನಿಯ IT ಡೆಸ್ಕ್‌ಗೆ ವರದಿಯಾದ ಸಂದೇಶಗಳನ್ನು ಬೇಗ ಪರಿಶೀಲಿಸುವವರು ಬೇಕು. RBI ಮತ್ತು CERT-In ಇಬ್ಬರೂ ಈ ವಂಚನೆಗಳ ಬಗ್ಗೆ ಎಚ್ಚರಿಕೆ ನೀಡುತ್ತಾರೆ.",
+  "concepts": [
+   {"name": "ಫಿಶಿಂಗ್ ಪ್ರಕಾರಗಳು", "text": "ಇಮೇಲ್ ಫಿಶಿಂಗ್ ಹಲವರಿಗೆ; ಸ್ಪಿಯರ್ ಫಿಶಿಂಗ್ ವೈಯಕ್ತಿಕ ವಿವರಗಳೊಂದಿಗೆ ಒಬ್ಬರಿಗೆ; ಸ್ಮಿಶಿಂಗ್ SMS ಮೂಲಕ; ವಿಶಿಂಗ್ ಫೋನ್ ಕರೆ ಮೂಲಕ; ಬಿಸಿನೆಸ್ ಇಮೇಲ್ ಕಾಂಪ್ರೊಮೈಸ್‌ನಲ್ಲಿ ಬಾಸ್ ಅಥವಾ ಸರಬರಾಜುದಾರರಂತೆ ನಟಿಸಿ ಹಣ ಕೇಳುತ್ತಾರೆ."},
+   {"name": "ಸಾಮಾಜಿಕ ಎಂಜಿನಿಯರಿಂಗ್ ಒತ್ತಡಗಳು", "text": "ದಾಳಿಕೋರರು ತುರ್ತು ('ಖಾತೆ 2 ಗಂಟೆಯಲ್ಲಿ ಮುಚ್ಚುತ್ತದೆ'), ಭಯ, ಅಧಿಕಾರ (ಬ್ಯಾಂಕ್ ಅಥವಾ ಪೊಲೀಸ್ ಎಂದು ನಟನೆ), ಆಸೆ (ಬಹುಮಾನ, ರೀಫಂಡ್) ಮತ್ತು ಕುತೂಹಲ ಬಳಸುತ್ತಾರೆ. ಬೇಗ ಮಾಡಲು ಒತ್ತಡವೇ ಎಚ್ಚರಿಕೆ ಚಿಹ್ನೆ."},
+   {"name": "ಹೋಲುವ ಡೊಮೇನ್‌ಗಳು", "text": "ನಕಲಿ ವಿಳಾಸಗಳು ಒಂದು ಅಕ್ಷರ ಬದಲಿಸುತ್ತವೆ, ಪದ ಸೇರಿಸುತ್ತವೆ ಅಥವಾ ಬೇರೆ ಅಂತ್ಯ ಬಳಸುತ್ತವೆ, ಉದಾ: kaveribank.in ಬದಲು kaveribank-secure.co. ಕೊನೆಯ ಡಾಟ್‌ಗೆ ಮೊದಲಿನ ಡೊಮೇನ್ ಎಚ್ಚರಿಕೆಯಿಂದ ಓದಿ."},
+   {"name": "ಲಿಂಕ್ ಮತ್ತು ಅಟ್ಯಾಚ್‌ಮೆಂಟ್", "text": "ಕ್ಲಿಕ್ ಮಾಡುವ ಮೊದಲು ಹೋವರ್ ಅಥವಾ ದೀರ್ಘ ಒತ್ತಿ ನಿಜವಾದ ಲಿಂಕ್ ನೋಡಿ. ಅನಿರೀಕ್ಷಿತ ಅಟ್ಯಾಚ್‌ಮೆಂಟ್, ವಿಶೇಷವಾಗಿ zip, ಮ್ಯಾಕ್ರೋ ಅಥವಾ 'enable content' ಕೇಳುವ ಫೈಲ್‌ಗಳು ಹೆಚ್ಚು ಅಪಾಯಕಾರಿ."},
+   {"name": "ಮಾಲ್‌ವೇರ್ ಪ್ರಕಾರಗಳು", "text": "ರ್ಯಾನ್ಸಮ್‌ವೇರ್ ಫೈಲ್‌ಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಹಣ ಕೇಳುತ್ತದೆ; ಸ್ಪೈವೇರ್ ಮತ್ತು ಕೀಲಾಗರ್ ಡೇಟಾ ಕದಿಯುತ್ತವೆ; ಟ್ರೋಜನ್ ಉಪಯುಕ್ತ ಆ್ಯಪ್‌ನಂತೆ ನಟಿಸುತ್ತದೆ; ರಿಮೋಟ್ ಆಕ್ಸೆಸ್ ಟೂಲ್ ದಾಳಿಕೋರನಿಗೆ ಸಾಧನ ನಿಯಂತ್ರಣ ಕೊಡುತ್ತದೆ."},
+   {"name": "ಇಮೇಲ್ ಹೆಡರ್", "text": "ಹೆಡರ್‌ಗಳು ನಿಜವಾದ ಕಳುಹಿಸುವ ಸರ್ವರ್ ಮತ್ತು SPF, DKIM, DMARC ಪರಿಶೀಲನೆ ತೋರಿಸುತ್ತವೆ. ಪರಿಶೀಲನೆ ವಿಫಲವಾದರೆ ಅಥವಾ 'From' ಹೆಸರು ಮತ್ತು ನಿಜ ಡೊಮೇನ್ ಹೊಂದದಿದ್ದರೆ ಅದು ಸ್ಪೂಫಿಂಗ್‌ನ ಬಲವಾದ ಸೂಚನೆ."}
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ನಕಲಿ ಬ್ಯಾಂಕ್ ಇಮೇಲ್ ಪರಿಶೀಲನೆ",
+   "steps": [
+    "ಸಂದೇಶ: 'ಪ್ರಿಯ ಗ್ರಾಹಕರೇ, ನಿಮ್ಮ KYC ಬಾಕಿ ಇದೆ. 2 ಗಂಟೆಯಲ್ಲಿ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ ಇಲ್ಲದಿದ್ದರೆ ಖಾತೆ ಬ್ಲಾಕ್.' ಕಳುಹಿಸಿದವರು 'Kaveri Bank' ಎಂದು ಕಾಣುತ್ತದೆ ಆದರೆ ವಿಳಾಸ alerts@kaveri-bank-kyc.com.",
+    "ಕಳುಹಿಸಿದವರ ಪರಿಶೀಲನೆ: ಬ್ಯಾಂಕಿನ ನಿಜ ಡೊಮೇನ್ kaveribank.in; ಇದು ಹೋಲುವ ನಕಲಿ ಡೊಮೇನ್.",
+    "ಪದಗಳ ಪರಿಶೀಲನೆ: ತುರ್ತು ಮತ್ತು ಬ್ಲಾಕ್ ಬೆದರಿಕೆ; ಬ್ಯಾಂಕುಗಳು ಇಮೇಲ್ ಲಿಂಕ್ ಮೂಲಕ KYC ಕೇಳುವುದಿಲ್ಲ.",
+    "ಲಿಂಕ್ ಪರಿಶೀಲನೆ: ಹೋವರ್ ಮಾಡಿದಾಗ ಲಾಗಿನ್ ಪುಟದ ನಕಲಿರುವ ಬೇರೆ ಸೈಟ್ ಕಾಣುತ್ತದೆ. ಕೆಲಸದ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ತೆರೆಯಬೇಡಿ.",
+    "ಹೆಡರ್ ಪರಿಶೀಲನೆ: ಹೇಳಿಕೊಂಡ ಬ್ಯಾಂಕ್ ಡೊಮೇನ್‌ಗೆ SPF ಮತ್ತು DMARC ವಿಫಲ.",
+    "ನಿರ್ಧಾರ: ಫಿಶಿಂಗ್. ಡೊಮೇನ್ ಬ್ಲಾಕ್ ಮಾಡಿ, ಎಲ್ಲ ಇನ್‌ಬಾಕ್ಸ್‌ನಿಂದ ಇಮೇಲ್ ತೆಗೆಯಿರಿ, ಸಿಬ್ಬಂದಿಗೆ ಎಚ್ಚರಿಸಿ, ವರದಿ ಮಾಡಿ. ಯಾರಾದರೂ ವಿವರ ಕೊಟ್ಟಿದ್ದರೆ ತಕ್ಷಣ ಘಟನೆ ಪ್ರಕ್ರಿಯೆ ಶುರು ಮಾಡಿ."
+   ],
+   "code": "Red flags score: urgency + look-alike domain + login link + failed SPF/DMARC = treat as phishing"
+  },
+  "mistakes": [
+   "ಕಾಣುವ ಹೆಸರನ್ನು ನಂಬುವುದು. ಸರಿಪಡಿಸಿ: ಯಾವಾಗಲೂ ಪೂರ್ಣ ವಿಳಾಸ ಮತ್ತು ಡೊಮೇನ್ ಓದಿ.",
+   "'ನಿಜವೇ' ಎಂದು ನೋಡಲು ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ತೆರೆಯದೆ ಲಿಂಕ್ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಸುರಕ್ಷಿತ ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಬಳಸಿ.",
+   "ವರದಿಯಾದ ಫಿಶಿಂಗ್ ಅನ್ನು ಇತರರಿಗೆ ಹೇಳದೆ ಅಳಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಎಲ್ಲ ಮೇಲ್‌ಬಾಕ್ಸ್‌ನಿಂದ ಹುಡುಕಿ ತೆಗೆಯಿರಿ, ಸಿಬ್ಬಂದಿಗೆ ತಿಳಿಸಿ.",
+   "ಕ್ಲಿಕ್ ಮಾಡಿದ ಉದ್ಯೋಗಿಯನ್ನು ದೂಷಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಬೇಗ ವರದಿ ಮಾಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ ಹೇಳಿ, ಇತರರೂ ವರದಿ ಮಾಡುತ್ತಾರೆ.",
+   "SMS ಮತ್ತು WhatsApp ನಿರ್ಲಕ್ಷಿಸುವುದು. ಸರಿಪಡಿಸಿ: ತರಬೇತಿ ಮತ್ತು ವರದಿಯಲ್ಲಿ ಸೇರಿಸಿ; ಭಾರತದಲ್ಲಿ ಹಲವು ವಂಚನೆಗಳು ಇವುಗಳ ಮೂಲಕ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಐದು ಸಂದೇಶಗಳನ್ನು ಸುರಕ್ಷಿತ, ಅನುಮಾನಾಸ್ಪದ ಅಥವಾ ಫಿಶಿಂಗ್ ಎಂದು ವಿಂಗಡಿಸಿ.",
+   "steps": [
+    "ಐದು ಸಂದೇಶ ಬರೆಯಿರಿ: ಕೊರಿಯರ್ ಲಿಂಕ್ ಮೂಲಕ Rs 25 ಮರುಡೆಲಿವರಿ ಶುಲ್ಕ ಕೇಳುವುದು, ನಿಮ್ಮ ಮ್ಯಾನೇಜರ್ ಹೊಸ Gmail ನಿಂದ ಗಿಫ್ಟ್ ಕಾರ್ಡ್ ಕೇಳುವುದು, ಲಿಂಕ್ ಇಲ್ಲದ ವಹಿವಾಟು ತಿಳಿಸುವ ಬ್ಯಾಂಕ್ SMS, payslip zip ಫೈಲ್ ಇರುವ HR ಇಮೇಲ್, ಪರಿಚಿತ ವೆಂಡರ್‌ನ ಮಾಮೂಲಿ ಮಾಸಿಕ ಇನ್‌ವಾಯ್ಸ್.",
+    "ಪ್ರತಿಯೊಂದರ ಎಚ್ಚರಿಕೆ ಚಿಹ್ನೆಗಳನ್ನು ಬರೆಯಿರಿ.",
+    "ಪ್ರತಿಯೊಂದನ್ನು ಸುರಕ್ಷಿತ, ಅನುಮಾನಾಸ್ಪದ ಅಥವಾ ಫಿಶಿಂಗ್ ಎಂದು ಗುರುತಿಸಿ.",
+    "ಕ್ರಮ ಬರೆಯಿರಿ: ನಿರ್ಲಕ್ಷಿಸಿ, ಫೋನ್ ಮೂಲಕ ದೃಢಪಡಿಸಿ, ವರದಿ ಮಾಡಿ ಅಥವಾ ಬ್ಲಾಕ್ ಮಾಡಿ."
+   ],
+   "check": "ಕೊರಿಯರ್ ಶುಲ್ಕ ಲಿಂಕ್ ಮತ್ತು ಮ್ಯಾನೇಜರ್ ಗಿಫ್ಟ್ ಕಾರ್ಡ್ ವಿನಂತಿ ಫಿಶಿಂಗ್; zip payslip HR ಜೊತೆ ಫೋನ್‌ನಲ್ಲಿ ದೃಢಪಡಿಸುವವರೆಗೆ ಅನುಮಾನಾಸ್ಪದ; ಲಿಂಕ್ ಇಲ್ಲದ ಬ್ಯಾಂಕ್ SMS ಸಾಮಾನ್ಯವಾಗಿ ಮಾಹಿತಿ, ಬ್ಯಾಂಕ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ; ಮಾಮೂಲಿ ವೆಂಡರ್ ಇನ್‌ವಾಯ್ಸ್ ಸುರಕ್ಷಿತವಿರಬಹುದು ಆದರೆ ಬ್ಯಾಂಕ್ ವಿವರ ಬದಲಾಗಿಲ್ಲ ಎಂದು ನೋಡಿ."
+  },
+  "tested": "HireUp ಫಿಶಿಂಗ್ ಚಿಹ್ನೆಗಳು, ಒತ್ತಡದ ತಂತ್ರಗಳು, ಹೋಲುವ ಡೊಮೇನ್‌ಗಳು ಮತ್ತು ರ್ಯಾನ್ಸಮ್‌ವೇರ್ ಮೇಲೆ ಹೊಂದಾಣಿಕೆಯ ಪ್ರಶ್ನೆ ಕೇಳುತ್ತದೆ. ತೆರೆದ ಕೇಸ್ ಕಾರ್ಯ P22 ಬರಬಹುದು: ಅಕೌಂಟ್ಸ್ ಉದ್ಯೋಗಿ ಸಂಜೆ 4 ಕ್ಕೆ ನಕಲಿ ಬ್ಯಾಂಕ್ ಪುಟದಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್ ಹಾಕಿದರು, ಮುಂದಿನ ಒಂದು ಗಂಟೆಯ ಹೆಜ್ಜೆಗಳನ್ನು ವಿವರಿಸಿ, ನಂತರ ಅನುಸರಣಾ ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಬರೆದು ಅಥವಾ ಮಾತನಾಡಿ ಉತ್ತರಿಸಬಹುದು; ತೋರಿಸಿದ ರೂಬ್ರಿಕ್ ಪ್ರಕಾರ ಅಂಕ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {"title": "Google phishing quiz", "url": "https://phishingquiz.withgoogle.com/"},
+  {"title": "NCSC: phishing attacks guidance", "url": "https://www.ncsc.gov.uk/collection/phishing-scams"},
+  {"title": "RBI BE(A)WARE booklet on financial fraud methods", "url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/BEAWARE07032022.pdf"}
+ ]
+}

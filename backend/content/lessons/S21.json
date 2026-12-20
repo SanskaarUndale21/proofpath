@@ -1,0 +1,89 @@
+{
+ "skill_id": "S21",
+ "skill": "Linux basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Moves around folders and lists, creates and copies files using a guided example.",
+  "working": "Uses common commands, permissions and pipes to do normal admin tasks alone.",
+  "strong": "Reads logs, writes small shell scripts, fixes permission and process problems and explains why."
+ },
+ "next": [
+  "S22",
+  "S69"
+ ],
+ "en": {
+  "what": "Linux is a free operating system that runs most web servers, cloud machines and Android phones. Linux basics means using the command line (terminal) to move around files, run programs, manage permissions and read logs.",
+  "why": "Most servers at Indian IT firms, startups and cloud providers run Linux. Support engineers, DevOps, cloud, cybersecurity and backend developer jobs expect you to log in to a server and work in the terminal without a mouse.",
+  "concepts": [
+   {
+    "name": "Files and folders",
+    "text": "Everything starts at / (root). pwd shows where you are, ls lists files, cd changes folder, and ~ means your home folder."
+   },
+   {
+    "name": "Working with files",
+    "text": "mkdir makes a folder, cp copies, mv moves or renames, rm deletes with no recycle bin. cat and less show file contents."
+   },
+   {
+    "name": "Permissions",
+    "text": "Each file has read, write and execute rights for the owner, the group and others, shown like rwxr-xr--. chmod changes them; sudo runs a command as admin."
+   },
+   {
+    "name": "Pipes and search",
+    "text": "The | symbol sends one command's output into another. grep finds lines with a word, so cat app.log | grep ERROR shows only error lines."
+   },
+   {
+    "name": "Processes",
+    "text": "ps and top show running programs. kill stops one by its process ID. systemctl starts, stops and checks services on most servers."
+   },
+   {
+    "name": "Getting help",
+    "text": "man command or command --help explains options. Read the error message carefully; it usually says what is wrong."
+   }
+  ],
+  "example": {
+   "title": "Worked example: find errors in a web server log",
+   "steps": [
+    "Log in and go to the log folder: cd /var/log/nginx",
+    "List files with sizes and dates: ls -lh",
+    "See the last 20 lines of the error log: tail -n 20 error.log",
+    "Count how many lines contain 'timeout': grep -c timeout error.log",
+    "Save only today's errors to your home folder: grep '2026/12/20' error.log > ~/today_errors.txt",
+    "Check the web server service: systemctl status nginx"
+   ],
+   "code": "cd /var/log/nginx\nls -lh\ntail -n 20 error.log\ngrep -c timeout error.log\ngrep '2026/12/20' error.log > ~/today_errors.txt\nsystemctl status nginx"
+  },
+  "mistakes": [
+   "Running rm -rf without checking the path. Fix: run ls on the same path first and never use rm -rf on / or a variable you have not checked.",
+   "Using chmod 777 to fix every permission error. Fix: give only the right that is missing, for example chmod u+x script.sh.",
+   "Forgetting that Linux names are case sensitive. Fix: Report.txt and report.txt are different files; use Tab to auto complete names.",
+   "Using sudo for everything. Fix: use sudo only for admin tasks so you do not create files owned by root by mistake."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Build and clean up a small project folder using only the terminal.",
+   "steps": [
+    "Open a Linux terminal (a free online Linux terminal, WSL on Windows, or Termux on Android).",
+    "Create folders: mkdir -p shop/bills shop/stock",
+    "Create a file: echo 'rice 50kg' > shop/stock/items.txt and add a line with echo 'dal 20kg' >> shop/stock/items.txt",
+    "Copy it: cp shop/stock/items.txt shop/bills/ and list both folders with ls -R shop",
+    "Find dal: grep dal -r shop, then remove the bills folder with rm -r shop/bills"
+   ],
+   "check": "ls -R shop shows only the stock folder with items.txt holding two lines, and grep found dal in it."
+  },
+  "tested": "HireUp tests Linux basics with adaptive questions on commands, file paths, permissions, pipes and processes. The questions adjust to your level, can be answered in English, Hindi or Kannada, and the scoring rubric is shown with your result."
+ },
+ "sources": [
+  {
+   "title": "Ubuntu: command line for beginners",
+   "url": "https://ubuntu.com/tutorials/command-line-for-beginners"
+  },
+  {
+   "title": "The Linux Command Line (free book)",
+   "url": "https://linuxcommand.org/tlcl.php"
+  },
+  {
+   "title": "OverTheWire Bandit",
+   "url": "https://overthewire.org/wargames/bandit/"
+  }
+ ]
+}

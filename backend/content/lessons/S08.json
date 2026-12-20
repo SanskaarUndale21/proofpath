@@ -1,0 +1,87 @@
+{
+ "skill_id": "S08",
+ "skill": "APIs and JSON",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Reads a JSON response and explains what an API request and response are, following an example.",
+  "working": "Calls a REST API with fetch or requests, handles status codes and pulls out the needed fields alone.",
+  "strong": "Designs clean endpoints, handles errors, timeouts and auth, and explains choices between methods and status codes."
+ },
+ "next": [
+  "S28"
+ ],
+ "en": {
+  "what": "An API is a door that lets one program ask another program for data or actions. Most web APIs use HTTP: you send a request to a URL and get back a response, usually in JSON. JSON is a simple text format of keys and values.",
+  "why": "Apps like UPI payments, food delivery and maps all talk to each other through APIs. Backend developers, frontend developers, testers and integration engineers work with APIs and JSON every day.",
+  "concepts": [
+   {
+    "name": "Request and response",
+    "text": "The client sends a request with a method, a URL, headers and sometimes a body. The server answers with a status code, headers and a body."
+   },
+   {
+    "name": "HTTP methods",
+    "text": "GET reads data, POST creates, PUT or PATCH updates and DELETE removes. GET should never change data."
+   },
+   {
+    "name": "Status codes",
+    "text": "2xx means success, 4xx means the client made a mistake such as 404 not found or 401 not logged in, and 5xx means the server failed."
+   },
+   {
+    "name": "JSON",
+    "text": "JSON holds objects in curly braces and lists in square brackets. Keys are always in double quotes, and values can be text, numbers, true, false, null, lists or objects."
+   },
+   {
+    "name": "Parsing",
+    "text": "Turn JSON text into real data with JSON.parse or response.json() in JavaScript, or json.loads in Python, before you use it."
+   },
+   {
+    "name": "Auth and limits",
+    "text": "Many APIs need a key or token in a header. Keep keys secret and respect rate limits."
+   }
+  ],
+  "example": {
+   "title": "Worked example: fetch a list of to do items",
+   "steps": [
+    "Pick the free test API at jsonplaceholder.typicode.com.",
+    "Send a GET request to /todos?userId=1.",
+    "Check the status is OK before reading the body.",
+    "Parse the JSON and count how many items are completed.",
+    "Handle a network error with a friendly message."
+   ],
+   "code": "async function done() {\n  try {\n    const res = await fetch('https://jsonplaceholder.typicode.com/todos?userId=1');\n    if (!res.ok) throw new Error('HTTP ' + res.status);\n    const todos = await res.json();\n    console.log(todos.filter(t => t.completed).length, 'done');\n  } catch (e) {\n    console.log('Could not load:', e.message);\n  }\n}\ndone();"
+  },
+  "mistakes": [
+   "Using single quotes or trailing commas in JSON. Fix: JSON needs double quotes and no comma after the last item.",
+   "Reading the body without checking the status. Fix: check res.ok or the status code first.",
+   "Putting API keys in frontend code or Git. Fix: keep them on the server or in environment variables.",
+   "Using GET to change data. Fix: use POST, PUT, PATCH or DELETE for changes.",
+   "No timeout or error handling on slow networks. Fix: catch errors and show a retry option."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write the JSON for a small train ticket by hand and check it.",
+   "steps": [
+    "Write a JSON object with passenger name, age, from, to, date and a list of two seat numbers.",
+    "Add a nested object for payment with amount in rupees and a paid field set to true.",
+    "Paste it into the browser console with JSON.parse('...') or a JSON validator.",
+    "Read back the second seat number using dot and index notation."
+   ],
+   "check": "JSON.parse gives no error and you can print the second seat, for example ticket.seats[1]."
+  },
+  "tested": "HireUp tests this skill with adaptive questions on requests, methods, status codes and reading JSON. The difficulty follows your answers. You can answer in English, Hindi or Kannada and the scoring rubric is shown."
+ },
+ "sources": [
+  {
+   "title": "MDN: Working with JSON",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON"
+  },
+  {
+   "title": "MDN: An overview of HTTP",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+  },
+  {
+   "title": "MDN: Using the Fetch API",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+  }
+ ]
+}

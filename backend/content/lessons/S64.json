@@ -1,0 +1,60 @@
+{
+ "skill_id": "S64",
+ "skill": "Legal drafting",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can fill a standard legal notice or affidavit template with the right parties, facts and demand using a guided example.",
+  "working": "Can draft a clear legal notice, reply or simple agreement alone, with correct structure and only small slips in wording.",
+  "strong": "Can adapt drafts to new facts, choose precise wording that closes loopholes, and explain why each clause is there."
+ },
+ "next": ["S63"],
+ "en": {
+  "what": "Legal drafting is writing documents that create, record or enforce legal rights: notices, replies, agreements, affidavits and pleadings. A good draft says exactly what is meant, so a judge or the other side cannot read it another way. It follows set structures that courts and lawyers in India expect.",
+  "why": "Law firms, in-house legal teams, banks, real estate firms and startups all need notices, contracts and replies every week. Junior associates, paralegals, company secretaries and contract managers are judged on how clean and safe their drafts are. A weak draft can lose money or a case even when the facts are strong.",
+  "concepts": [
+   {"name": "Structure of a legal notice", "text": "Sender and receiver details, date, mode of sending, facts in numbered paragraphs, the legal basis, a clear demand with amount and deadline, and the consequence if ignored."},
+   {"name": "Agreement anatomy", "text": "Title, parties, recitals (WHEREAS clauses giving background), definitions, operative clauses, payment, term and termination, dispute resolution, governing law and signatures with witnesses."},
+   {"name": "Words of obligation", "text": "Use 'shall' for a duty and 'may' for a choice. Mixing 'will', 'should' and 'must' at random creates doubt about what is binding."},
+   {"name": "Affidavit", "text": "A written statement of facts sworn or affirmed before an authorised officer such as a notary or oath commissioner. Each paragraph states one fact, and the verification says which facts are from personal knowledge."},
+   {"name": "Precision and consistency", "text": "Define a term once and use it the same way every time. Write amounts in figures and words, and give exact dates rather than 'soon'."},
+   {"name": "Statutory notices", "text": "Some laws require a notice before suing, such as Section 80 of the Code of Civil Procedure for suits against the government. Missing the required notice can get a suit thrown out."}
+  ],
+  "example": {
+   "title": "Worked example: reply to a buyer's notice refusing payment",
+   "steps": [
+    "Heading: 'Reply to your notice dated ...' with the reference number, sent by registered post and email.",
+    "Para 1: state that you act for the supplier and deny all allegations not expressly admitted.",
+    "Para 2: set out the facts: purchase order number and date, delivery dates, invoice numbers, total Rs 3,00,000, signed delivery receipts.",
+    "Para 3: answer the defect claim: no complaint within the inspection period, goods used or resold, no test report shared. Ask for proof.",
+    "Para 4: legal basis: a valid contract, performance by your client, the buyer's breach by non-payment, interest due under the contract and the MSMED Act 2006 if the supplier is registered.",
+    "Para 5: demand: pay Rs 3,00,000 with interest within 15 days, failing which your client will start recovery proceedings at the buyer's cost.",
+    "Close with 'without prejudice to all other rights', place, date and signature."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Writing a story instead of numbered facts. Fix: one fact per paragraph, in date order.",
+   "Vague demands like 'pay soon'. Fix: state the exact amount, deadline and how to pay.",
+   "Admitting facts by accident in a reply. Fix: start with a general denial and admit only what is true and helpful.",
+   "Using 'will', 'shall' and 'must' loosely. Fix: use 'shall' for duties throughout and check every obligation clause.",
+   "Copying a template without changing names and dates. Fix: read the full draft once only for names, dates and amounts."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Draft the skeleton of a rent default notice.",
+   "steps": [
+    "Facts: a tenant in Mysuru has not paid Rs 18,000 monthly rent for three months under a written rent agreement.",
+    "Write the heading, sender, receiver and mode of sending.",
+    "Write three numbered fact paragraphs with dates and amounts.",
+    "Write one demand paragraph with a deadline and the consequence."
+   ],
+   "check": "Your skeleton should name both parties, cite the rent agreement date, state Rs 54,000 due in figures and words, give a clear deadline, and mention the next step such as eviction or recovery proceedings."
+  },
+  "tested": "HireUp asks adaptive questions on affidavits, notices, recitals and words like 'shall'. You may get the open drafting task P20: list the key points of a reply for a supplier owed Rs 3,00,000 whose buyer claims defects, with follow-up questions. You can type or speak in English, Hindi or Kannada, and your answer is scored with a rubric that is shown to you."
+ },
+ "sources": [
+  {"title": "Indian Kanoon: Code of Civil Procedure 1908", "url": "https://indiankanoon.org/doc/161831507/"},
+  {"title": "Indian Kanoon: Section 80 CPC", "url": "https://indiankanoon.org/doc/55198661/"},
+  {"title": "UK Office of the Parliamentary Counsel: drafting guidance", "url": "https://www.gov.uk/government/publications/drafting-bills-for-parliament/2024-03-19-drafting-guidance"}
+ ]
+}

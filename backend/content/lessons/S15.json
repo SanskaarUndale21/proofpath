@@ -1,0 +1,210 @@
+{
+ "skill_id": "S15",
+ "skill": "Machine learning basics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Explains supervised learning, features and labels and trains a simple model by following a notebook.",
+  "working": "Splits data, trains and compares models, and picks a fitting metric on their own.",
+  "strong": "Diagnoses overfitting and class imbalance, chooses metrics for the business goal and explains model limits."
+ },
+ "next": [
+  "S53",
+  "S54"
+ ],
+ "en": {
+  "what": "Machine learning is a way of letting a computer learn patterns from past examples instead of writing every rule by hand. You give it data with known answers, it builds a model, and the model makes predictions on new data.",
+  "why": "Banks use it for fraud checks, e-commerce for recommendations, agritech for crop advice and hospitals for triage support. Data scientists, ML engineers and analysts need the basics, and many software roles now work alongside models.",
+  "concepts": [
+   {
+    "name": "Supervised learning",
+    "text": "Learning from rows that already have the answer, called the label. Predicting a number, like a house price, is regression. Predicting a category, like spam or not spam, is classification."
+   },
+   {
+    "name": "Features and labels",
+    "text": "Features are the inputs, such as area and location. The label is what you want to predict, such as price."
+   },
+   {
+    "name": "Train and test split",
+    "text": "Keep a test set the model never sees during training. It gives an honest check of how the model will do on new data."
+   },
+   {
+    "name": "Overfitting",
+    "text": "A model that memorises the training data scores high in training but low on test data, for example 99 percent versus 70 percent. Simpler models or more data help."
+   },
+   {
+    "name": "Metrics",
+    "text": "Accuracy is the share of correct predictions. When one class is rare, such as fraud, also use precision and recall, because accuracy can look great while missing the cases that matter."
+   },
+   {
+    "name": "Bias and limits",
+    "text": "A model learns whatever is in the data, including unfair patterns. Check who could be harmed by wrong predictions."
+   }
+  ],
+  "example": {
+   "title": "Worked example: why 99 percent accuracy can be useless",
+   "steps": [
+    "A bank has 10,000 transactions, and only 100 are fraud.",
+    "A model that always says 'not fraud' is right 9,900 times: 99 percent accuracy.",
+    "But it catches 0 of the 100 frauds, so recall for fraud is 0.",
+    "Better: measure recall and precision for the fraud class, rebalance the training data or adjust the decision threshold.",
+    "Report the trade off: catching more fraud means more false alarms to review."
+   ],
+   "code": "Accuracy = 9900 / 10000 = 99 percent\nFraud recall = frauds caught / all frauds = 0 / 100 = 0 percent"
+  },
+  "mistakes": [
+   "Testing on the training data. Fix: always hold out a test set, or use cross validation.",
+   "Trusting accuracy on imbalanced data. Fix: look at precision, recall and the confusion matrix.",
+   "Leaking future or answer information into features. Fix: use only what is known at prediction time.",
+   "Jumping to complex models first. Fix: start with a simple baseline and beat it.",
+   "Not checking for bias. Fix: compare errors across groups such as region or gender."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Label five problems as regression or classification and name a fitting metric.",
+   "steps": [
+    "Problems: house price, spam email, crop yield in quintals, loan default yes or no, delivery time in minutes.",
+    "Write regression or classification for each.",
+    "For each classification, say whether accuracy is enough or if you need recall.",
+    "Write one sentence on what the test set is for."
+   ],
+   "check": "Price, yield and delivery time are regression; spam and loan default are classification; loan default needs recall because defaults are rare."
+  },
+  "tested": "HireUp asks adaptive questions such as whether predicting house prices is regression, why we keep a separate test set and what 99 percent training but 70 percent test accuracy means. It may also give open case task P16: a fraud model shows 99 percent accuracy but misses most real fraud, so explain what is going on and what you would do. Follow-up questions test your reasoning, in English, Hindi or Kannada, scored with a shown rubric."
+ },
+ "hi": {
+  "what": "Machine learning में computer हर नियम हाथ से लिखने की जगह पुराने उदाहरणों से patterns सीखता है। आप उसे जाने-पहचाने जवाबों वाला data देते हैं, वह एक model बनाता है, और model नए data पर अनुमान लगाता है।",
+  "why": "बैंक fraud जाँच के लिए, e-commerce सुझावों के लिए, agritech फसल सलाह के लिए और अस्पताल triage में मदद के लिए इसका इस्तेमाल करते हैं। Data scientist, ML engineer और analyst को इसकी बुनियाद चाहिए, और कई software roles अब models के साथ काम करते हैं।",
+  "concepts": [
+   {
+    "name": "Supervised learning",
+    "text": "ऐसी rows से सीखना जिनमें जवाब पहले से है, जिसे label कहते हैं। घर के दाम जैसी संख्या का अनुमान regression है। Spam या not spam जैसी category का अनुमान classification है।"
+   },
+   {
+    "name": "Features और labels",
+    "text": "Features inputs हैं, जैसे क्षेत्रफल और जगह। Label वह है जिसका अनुमान लगाना है, जैसे दाम।"
+   },
+   {
+    "name": "Train और test split",
+    "text": "एक test set अलग रखें जिसे model training में कभी न देखे। इससे ईमानदार जाँच होती है कि model नए data पर कैसा करेगा।"
+   },
+   {
+    "name": "Overfitting",
+    "text": "जो model training data रट लेता है, वह training में ऊँचा पर test में कम score करता है, जैसे 99 प्रतिशत बनाम 70 प्रतिशत। सरल model या ज़्यादा data मदद करते हैं।"
+   },
+   {
+    "name": "Metrics",
+    "text": "Accuracy सही अनुमानों का हिस्सा है। जब कोई class दुर्लभ हो, जैसे fraud, तो precision और recall भी देखें, क्योंकि accuracy अच्छी दिखते हुए भी ज़रूरी cases छूट सकते हैं।"
+   },
+   {
+    "name": "Bias और सीमाएँ",
+    "text": "Model data में जो है वही सीखता है, अनुचित patterns भी। देखें कि गलत अनुमान से किसे नुकसान हो सकता है।"
+   }
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: 99 प्रतिशत accuracy बेकार क्यों हो सकती है",
+   "steps": [
+    "एक बैंक के पास 10,000 transactions हैं, जिनमें सिर्फ़ 100 fraud हैं।",
+    "जो model हमेशा 'fraud नहीं' कहे, वह 9,900 बार सही है: 99 प्रतिशत accuracy।",
+    "पर वह 100 में से 0 fraud पकड़ता है, यानी fraud का recall 0 है।",
+    "बेहतर: fraud class का recall और precision मापें, training data को संतुलित करें या decision threshold बदलें।",
+    "Trade off बताएँ: ज़्यादा fraud पकड़ने का मतलब जाँच के लिए ज़्यादा false alarms।"
+   ],
+   "code": "Accuracy = 9900 / 10000 = 99 percent\nFraud recall = frauds caught / all frauds = 0 / 100 = 0 percent"
+  },
+  "mistakes": [
+   "Training data पर ही test करना। सुधार: हमेशा एक test set अलग रखें, या cross validation इस्तेमाल करें।",
+   "असंतुलित data पर accuracy पर भरोसा करना। सुधार: precision, recall और confusion matrix देखें।",
+   "Features में भविष्य की या जवाब की जानकारी आ जाना। सुधार: सिर्फ़ वही इस्तेमाल करें जो अनुमान के समय पता हो।",
+   "सीधे जटिल models पर कूदना। सुधार: पहले एक सरल baseline बनाएँ और उसे हराएँ।",
+   "Bias न जाँचना। सुधार: क्षेत्र या लिंग जैसे समूहों में errors की तुलना करें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "पाँच समस्याओं को regression या classification में बाँटें और सही metric बताएँ।",
+   "steps": [
+    "समस्याएँ: घर का दाम, spam email, क्विंटल में फसल उपज, loan default हाँ या ना, मिनटों में delivery समय।",
+    "हर एक के आगे regression या classification लिखें।",
+    "हर classification के लिए बताएँ कि accuracy काफ़ी है या recall चाहिए।",
+    "एक वाक्य में लिखें कि test set किस लिए है।"
+   ],
+   "check": "दाम, उपज और delivery समय regression हैं; spam और loan default classification हैं; loan default के लिए recall चाहिए क्योंकि default कम होते हैं।"
+  },
+  "tested": "HireUp adaptive सवाल पूछता है, जैसे क्या घर के दाम का अनुमान regression है, अलग test set क्यों रखते हैं और training में 99 प्रतिशत पर test में 70 प्रतिशत का क्या मतलब है। यह open case task P16 भी दे सकता है: एक fraud model 99 प्रतिशत accuracy दिखाता है पर ज़्यादातर असली fraud छोड़ देता है, बताइए क्या हो रहा है और आप क्या करेंगे। Follow-up सवाल आपकी सोच जाँचते हैं, English, हिंदी या ಕನ್ನಡ में, दिखाए गए rubric से score होता है।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "Machine learning ನಲ್ಲಿ computer ಪ್ರತಿ ನಿಯಮವನ್ನು ಕೈಯಿಂದ ಬರೆಯುವ ಬದಲು ಹಳೆಯ ಉದಾಹರಣೆಗಳಿಂದ patterns ಕಲಿಯುತ್ತದೆ. ಗೊತ್ತಿರುವ ಉತ್ತರಗಳಿರುವ data ಕೊಡುತ್ತೀರಿ, ಅದು ಒಂದು model ಕಟ್ಟುತ್ತದೆ, model ಹೊಸ data ಮೇಲೆ ಊಹೆ ಮಾಡುತ್ತದೆ.",
+  "why": "ಬ್ಯಾಂಕುಗಳು fraud ಪರಿಶೀಲನೆಗೆ, e-commerce ಶಿಫಾರಸುಗಳಿಗೆ, agritech ಬೆಳೆ ಸಲಹೆಗೆ ಮತ್ತು ಆಸ್ಪತ್ರೆಗಳು triage ಸಹಾಯಕ್ಕೆ ಇದನ್ನು ಬಳಸುತ್ತವೆ. Data scientist, ML engineer ಮತ್ತು analyst ಗೆ ಇದರ ಮೂಲಗಳು ಬೇಕು, ಹಲವು software ಕೆಲಸಗಳು ಈಗ models ಜೊತೆ ನಡೆಯುತ್ತವೆ.",
+  "concepts": [
+   {
+    "name": "Supervised learning",
+    "text": "ಈಗಾಗಲೇ ಉತ್ತರ (label) ಇರುವ rows ನಿಂದ ಕಲಿಯುವುದು. ಮನೆ ಬೆಲೆಯಂತಹ ಸಂಖ್ಯೆಯ ಊಹೆ regression. Spam ಅಥವಾ not spam ನಂತಹ ವರ್ಗದ ಊಹೆ classification."
+   },
+   {
+    "name": "Features ಮತ್ತು labels",
+    "text": "Features inputs, ಉದಾ ವಿಸ್ತೀರ್ಣ ಮತ್ತು ಸ್ಥಳ. Label ನೀವು ಊಹಿಸಬೇಕಾದದ್ದು, ಉದಾ ಬೆಲೆ."
+   },
+   {
+    "name": "Train ಮತ್ತು test split",
+    "text": "Training ನಲ್ಲಿ model ಎಂದೂ ನೋಡದ test set ಅನ್ನು ಬೇರೆ ಇಡಿ. ಹೊಸ data ಮೇಲೆ model ಹೇಗೆ ಮಾಡುತ್ತದೆ ಎಂಬ ಪ್ರಾಮಾಣಿಕ ಪರೀಕ್ಷೆ ಅದು."
+   },
+   {
+    "name": "Overfitting",
+    "text": "Training data ಬಾಯಿಪಾಠ ಮಾಡಿದ model training ನಲ್ಲಿ ಹೆಚ್ಚು, test ನಲ್ಲಿ ಕಡಿಮೆ score ಮಾಡುತ್ತದೆ, ಉದಾ 99 ಶೇಕಡಾ ವಿರುದ್ಧ 70 ಶೇಕಡಾ. ಸರಳ model ಅಥವಾ ಹೆಚ್ಚು data ಸಹಾಯ ಮಾಡುತ್ತವೆ."
+   },
+   {
+    "name": "Metrics",
+    "text": "Accuracy ಸರಿಯಾದ ಊಹೆಗಳ ಪಾಲು. Fraud ನಂತಹ ಅಪರೂಪದ class ಇದ್ದಾಗ precision ಮತ್ತು recall ಕೂಡ ನೋಡಿ, ಏಕೆಂದರೆ accuracy ಚೆನ್ನಾಗಿ ಕಂಡರೂ ಮುಖ್ಯ cases ತಪ್ಪಬಹುದು."
+   },
+   {
+    "name": "Bias ಮತ್ತು ಮಿತಿಗಳು",
+    "text": "Model data ನಲ್ಲಿ ಇರುವುದನ್ನೇ ಕಲಿಯುತ್ತದೆ, ಅನ್ಯಾಯದ patterns ಸೇರಿ. ತಪ್ಪು ಊಹೆಯಿಂದ ಯಾರಿಗೆ ಹಾನಿಯಾಗಬಹುದು ಎಂದು ಪರಿಶೀಲಿಸಿ."
+   }
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: 99 ಶೇಕಡಾ accuracy ಏಕೆ ನಿಷ್ಪ್ರಯೋಜಕವಾಗಬಹುದು",
+   "steps": [
+    "ಒಂದು ಬ್ಯಾಂಕಿನಲ್ಲಿ 10,000 transactions ಇವೆ, ಅವುಗಳಲ್ಲಿ 100 ಮಾತ್ರ fraud.",
+    "ಯಾವಾಗಲೂ 'fraud ಅಲ್ಲ' ಎನ್ನುವ model 9,900 ಬಾರಿ ಸರಿ: 99 ಶೇಕಡಾ accuracy.",
+    "ಆದರೆ ಅದು 100 ರಲ್ಲಿ 0 fraud ಹಿಡಿಯುತ್ತದೆ, ಅಂದರೆ fraud recall 0.",
+    "ಉತ್ತಮ: fraud class ನ recall ಮತ್ತು precision ಅಳೆಯಿರಿ, training data ಸಮತೋಲನ ಮಾಡಿ ಅಥವಾ decision threshold ಬದಲಿಸಿ.",
+    "Trade off ತಿಳಿಸಿ: ಹೆಚ್ಚು fraud ಹಿಡಿದರೆ ಪರಿಶೀಲಿಸಬೇಕಾದ ಹೆಚ್ಚು false alarms."
+   ],
+   "code": "Accuracy = 9900 / 10000 = 99 percent\nFraud recall = frauds caught / all frauds = 0 / 100 = 0 percent"
+  },
+  "mistakes": [
+   "Training data ಮೇಲೆಯೇ test ಮಾಡುವುದು. ಪರಿಹಾರ: ಯಾವಾಗಲೂ test set ಬೇರೆ ಇಡಿ, ಅಥವಾ cross validation ಬಳಸಿ.",
+   "ಅಸಮತೋಲನ data ಮೇಲೆ accuracy ನಂಬುವುದು. ಪರಿಹಾರ: precision, recall ಮತ್ತು confusion matrix ನೋಡಿ.",
+   "Features ನಲ್ಲಿ ಭವಿಷ್ಯದ ಅಥವಾ ಉತ್ತರದ ಮಾಹಿತಿ ಸೋರುವುದು. ಪರಿಹಾರ: ಊಹೆಯ ಸಮಯದಲ್ಲಿ ಗೊತ್ತಿರುವುದನ್ನು ಮಾತ್ರ ಬಳಸಿ.",
+   "ನೇರವಾಗಿ ಸಂಕೀರ್ಣ models ಗೆ ಹಾರುವುದು. ಪರಿಹಾರ: ಮೊದಲು ಸರಳ baseline ಮಾಡಿ ಅದನ್ನು ಮೀರಿಸಿ.",
+   "Bias ಪರಿಶೀಲಿಸದಿರುವುದು. ಪರಿಹಾರ: ಪ್ರದೇಶ ಅಥವಾ ಲಿಂಗದಂತಹ ಗುಂಪುಗಳಲ್ಲಿ errors ಹೋಲಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಐದು ಸಮಸ್ಯೆಗಳನ್ನು regression ಅಥವಾ classification ಎಂದು ಗುರುತಿಸಿ, ಸೂಕ್ತ metric ಹೇಳಿ.",
+   "steps": [
+    "ಸಮಸ್ಯೆಗಳು: ಮನೆ ಬೆಲೆ, spam email, ಕ್ವಿಂಟಾಲ್‌ನಲ್ಲಿ ಬೆಳೆ ಇಳುವರಿ, loan default ಹೌದು ಅಥವಾ ಇಲ್ಲ, ನಿಮಿಷಗಳಲ್ಲಿ delivery ಸಮಯ.",
+    "ಪ್ರತಿಯೊಂದಕ್ಕೂ regression ಅಥವಾ classification ಬರೆಯಿರಿ.",
+    "ಪ್ರತಿ classification ಗೆ accuracy ಸಾಕೇ ಅಥವಾ recall ಬೇಕೇ ಎಂದು ಹೇಳಿ.",
+    "Test set ಏಕೆ ಎಂದು ಒಂದು ವಾಕ್ಯ ಬರೆಯಿರಿ."
+   ],
+   "check": "ಬೆಲೆ, ಇಳುವರಿ ಮತ್ತು delivery ಸಮಯ regression; spam ಮತ್ತು loan default classification; default ಅಪರೂಪವಾದ್ದರಿಂದ loan default ಗೆ recall ಬೇಕು."
+  },
+  "tested": "HireUp adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಉದಾ ಮನೆ ಬೆಲೆ ಊಹೆ regression ಆಗಿದೆಯೇ, ಬೇರೆ test set ಏಕೆ ಇಡುತ್ತೇವೆ, training ನಲ್ಲಿ 99 ಶೇಕಡಾ ಆದರೆ test ನಲ್ಲಿ 70 ಶೇಕಡಾ ಎಂದರೆ ಏನು. Open case task P16 ಕೂಡ ಕೊಡಬಹುದು: ಒಂದು fraud model 99 ಶೇಕಡಾ accuracy ತೋರಿಸುತ್ತದೆ ಆದರೆ ಹೆಚ್ಚಿನ ನಿಜವಾದ fraud ತಪ್ಪಿಸುತ್ತದೆ, ಏನಾಗುತ್ತಿದೆ ಮತ್ತು ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ ಎಂದು ವಿವರಿಸಿ. Follow-up ಪ್ರಶ್ನೆಗಳು ನಿಮ್ಮ ತರ್ಕ ಪರಿಶೀಲಿಸುತ್ತವೆ, English, हिंदी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ, ತೋರಿಸಿದ rubric ನಿಂದ score ಆಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "Google Machine Learning Crash Course",
+   "url": "https://developers.google.com/machine-learning/crash-course"
+  },
+  {
+   "title": "scikit-learn: Getting started",
+   "url": "https://scikit-learn.org/stable/getting_started.html"
+  },
+  {
+   "title": "NPTEL: Introduction to Machine Learning",
+   "url": "https://nptel.ac.in/courses/106106139"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "skill_id": "S36",
+ "skill": "Signals and communication",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Names the parts of a communication system and tells AM from FM by following an example.",
+  "working": "Works out bandwidth, sampling rate and simple modulation numbers, and reads a spectrum, with some slips.",
+  "strong": "Chooses modulation, sampling and filtering for a new link, uses Shannon capacity to judge limits and explains trade offs."
+ },
+ "next": ["S35"],
+ "en": {
+  "what": "Signals are quantities that change with time, like a voice, a sensor voltage or a radio wave. Communication engineering is about sending these signals from one place to another reliably, using modulation, filtering, sampling and coding to beat noise and fit into a limited bandwidth.",
+  "why": "Telecom operators (Jio, Airtel, BSNL), equipment makers (Nokia, Ericsson, Samsung R&D), ISRO, DRDO and defence electronics firms need engineers who understand signals, spectra and modulation. It is also core to IoT radios, satellite TV and mobile phone design.",
+  "concepts": [
+   {"name": "Time and frequency", "text": "Any signal can be seen as a sum of sine waves. The spectrum shows how strong each frequency is, and bandwidth is the range of frequencies the signal uses."},
+   {"name": "Sampling", "text": "To turn an analog signal into digital form you must sample at more than twice its highest frequency (Nyquist rate), or aliasing will distort it."},
+   {"name": "Modulation", "text": "Modulation places the message on a high frequency carrier. AM changes the carrier amplitude, FM changes its frequency, and PM changes its phase."},
+   {"name": "Noise and SNR", "text": "Noise adds random disturbance. Signal to noise ratio (SNR), often in dB, tells how much stronger the signal is than the noise."},
+   {"name": "Channel capacity", "text": "Shannon's formula C = B log2(1 + S/N) gives the maximum error free data rate for bandwidth B and signal to noise ratio S/N."},
+   {"name": "Filters", "text": "Low pass, high pass and band pass filters keep wanted frequencies and remove the rest, for example removing 50 Hz mains hum."}
+  ],
+  "example": {
+   "title": "Worked example: capacity of a channel",
+   "steps": [
+    "A telephone style channel has bandwidth B = 3000 Hz and SNR = 30 dB.",
+    "Convert dB to a ratio: 30 dB = 10 to the power 3 = 1000.",
+    "Compute log2(1 + 1000) = log2(1001), which is about 9.97.",
+    "Capacity C = 3000 x 9.97, about 29,900 bits per second.",
+    "So no modem can send more than about 30 kbps error free over this channel."
+   ],
+   "code": "S/N = 10^(30/10) = 1000\nC = B * log2(1 + S/N) = 3000 * log2(1001) = 3000 * 9.97 = 29,900 bit/s"
+  },
+  "mistakes": [
+   "Putting SNR in dB straight into Shannon's formula. Fix: convert dB to a plain ratio first.",
+   "Sampling at exactly twice the highest frequency. Fix: sample comfortably above the Nyquist rate and use an anti aliasing filter.",
+   "Saying FM changes amplitude. Fix: FM keeps amplitude constant and changes frequency, which is why it rejects amplitude noise better.",
+   "Mixing up bandwidth and carrier frequency. Fix: carrier is where the signal sits; bandwidth is how wide it spreads around that point."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Work out sampling and capacity numbers for a voice link.",
+   "steps": [
+    "Voice is limited to 4 kHz. Write the Nyquist sampling rate.",
+    "With 8 bits per sample, find the bit rate.",
+    "For a channel with 4 kHz bandwidth and 20 dB SNR, compute Shannon capacity.",
+    "Compare the bit rate with the capacity and say if it fits."
+   ],
+   "check": "Nyquist rate 8 kHz, bit rate 64 kbps. Capacity = 4000 x log2(101), about 26.6 kbps. So 64 kbps does not fit; you would need compression or a better channel."
+  },
+  "tested": "HireUp asks about 9 adaptive questions on modulation, noise and capacity, such as what FM changes and what Shannon's formula depends on. It may also give the open case task P9 about noisy ADC readings from a temperature sensor, where you explain causes like noise and sampling and how to fix them, followed by follow-up questions. Answer in English, Hindi or Kannada by voice or typing; a visible rubric is used to score."
+ },
+ "sources": [
+  {"title": "NPTEL: Principles of Communication Systems I (IIT Kanpur)", "url": "https://nptel.ac.in/courses/108104091"},
+  {"title": "PySDR: a guide to SDR and DSP using Python", "url": "https://pysdr.org/"},
+  {"title": "MIT OCW 6.003: Signals and Systems", "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"}
+ ]
+}

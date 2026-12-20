@@ -1,0 +1,87 @@
+{
+ "skill_id": "S09",
+ "skill": "Software testing",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Writes simple test cases with steps and expected results and reports a bug by following a template.",
+  "working": "Plans tests for a feature including edge cases, writes clear bug reports and runs basic automated tests.",
+  "strong": "Designs a test strategy across unit, integration and end to end levels and writes maintainable automated tests."
+ },
+ "next": [
+  "S30"
+ ],
+ "en": {
+  "what": "Software testing checks that software does what it should and finds where it does not. Testers design cases, run them by hand or with code and report problems clearly so developers can fix them.",
+  "why": "Indian IT service companies and product firms hire many manual and automation testers. QA engineer, test analyst and SDET roles need it, and developers are also expected to write unit tests for their own code.",
+  "concepts": [
+   {
+    "name": "Test case",
+    "text": "A test case has a precondition, steps, input data and an expected result. If the actual result differs, you have found a defect."
+   },
+   {
+    "name": "Edge cases",
+    "text": "Test the boundaries: empty input, zero, the maximum allowed value, special characters and a slow network. Bugs hide at the edges."
+   },
+   {
+    "name": "Test levels",
+    "text": "Unit tests check one function, integration tests check parts working together and end to end tests check a full user journey. Have many fast unit tests and fewer slow end to end ones."
+   },
+   {
+    "name": "Bug report",
+    "text": "A good report has a clear title, steps to reproduce, expected and actual result, device and app version, and a screenshot or log."
+   },
+   {
+    "name": "Regression testing",
+    "text": "After a fix or a new feature, re-run older tests to make sure nothing that worked before broke."
+   },
+   {
+    "name": "Automation",
+    "text": "Tools like pytest run checks automatically on every change. Automate stable, repeated checks and keep exploratory testing for humans."
+   }
+  ],
+  "example": {
+   "title": "Worked example: bug report for a Pay button",
+   "steps": [
+    "Reproduce the problem on a real device and note the model, OS and app version.",
+    "Write a short, specific title.",
+    "List numbered steps from opening the app to tapping Pay.",
+    "State expected versus actual result.",
+    "Attach a screenshot or screen recording and note how often it happens."
+   ],
+   "code": "Title: Pay button does nothing on Android 10 (Redmi 8), app v3.2.1\nSteps: 1. Log in 2. Add any item to cart 3. Open cart 4. Tap Pay\nExpected: UPI payment screen opens\nActual: Nothing happens, no error shown\nFrequency: 5 out of 5 tries; works on Android 13\nAttachments: screen recording, logcat"
+  },
+  "mistakes": [
+   "Vague titles like 'App not working'. Fix: name the feature, the symptom and the device.",
+   "Testing only the happy path. Fix: add empty, wrong, very large and slow network cases.",
+   "Not saying expected versus actual. Fix: always write both so the developer knows what correct looks like.",
+   "Flaky automated tests that depend on timing. Fix: wait for conditions, not fixed sleeps.",
+   "Skipping regression after a fix. Fix: re-run related tests every time."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Write test cases for a mobile number field on a sign up form.",
+   "steps": [
+    "Write one valid case with a 10 digit Indian number.",
+    "Write cases for 9 digits, 11 digits, letters, spaces and a +91 prefix.",
+    "For each, write the expected result.",
+    "Mark which cases you would automate."
+   ],
+   "check": "You have at least six cases, each with a clear expected result, and both valid and invalid inputs are covered."
+  },
+  "tested": "HireUp asks adaptive testing questions and may give you open task P4: a shopping app's Pay button does nothing on some phones, and you write the bug report for the developer. Follow-up questions check your reasoning about devices and reproduction steps. You can speak or type in English, Hindi or Kannada, and the rubric is shown."
+ },
+ "sources": [
+  {
+   "title": "The Practical Test Pyramid",
+   "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+  },
+  {
+   "title": "pytest: Get started",
+   "url": "https://docs.pytest.org/en/stable/getting-started.html"
+  },
+  {
+   "title": "NPTEL: Software Testing",
+   "url": "https://nptel.ac.in/courses/106101163"
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "skill_id": "S31",
+ "skill": "Attention to detail",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Checks own work against a given checklist and catches obvious errors.",
+  "working": "Finds mismatches between records and reports alone, with occasional misses.",
+  "strong": "Builds checks into the process, finds root causes of repeated errors and explains them."
+ },
+ "next": [
+  "S30"
+ ],
+ "en": {
+  "what": "Attention to detail means noticing small things that are wrong, missing or different, and checking work carefully before it goes out. It is a habit backed by methods like checklists, cross-checking and comparing records.",
+  "why": "A wrong digit can mean a failed payment, a rejected insurance claim or an unsafe lab report. Accountants, lab assistants, medical coders, QA testers, data entry staff and developers are all judged on accuracy, and employers often test it directly.",
+  "concepts": [
+   {
+    "name": "Use a checklist",
+    "text": "Memory fails under pressure. A short checklist for each task (names, dates, amounts, units) catches the common slips."
+   },
+   {
+    "name": "Compare two sources",
+    "text": "Match one record against another: cash book vs bank statement, order vs invoice, result vs normal range. Differences point to errors."
+   },
+   {
+    "name": "Check units and format",
+    "text": "mL vs L, mg vs mcg, Rs in lakhs vs thousands, date order DD/MM vs MM/DD. Many errors are unit or format slips."
+   },
+   {
+    "name": "Question odd results",
+    "text": "If a number looks surprising, check before reporting. Repeat the measurement or look for a cause such as a bad sample."
+   },
+   {
+    "name": "Slow down at the end",
+    "text": "Review your work once more after a short break, reading slowly or aloud. Fresh eyes catch more."
+   },
+   {
+    "name": "Fix the cause",
+    "text": "When the same mistake repeats, change the process (a form, a template, an extra check) so it cannot happen again."
+   }
+  ],
+  "example": {
+   "title": "Worked example: cash book shows Rs 5,000 more than the bank statement",
+   "steps": [
+    "Write both balances: cash book Rs 1,25,000, bank statement Rs 1,20,000. Difference Rs 5,000.",
+    "Tick every entry that appears in both, one by one, by date and amount.",
+    "Unticked in the cash book: a cheque of Rs 7,000 deposited on the 31st, not yet cleared by the bank (deposit in transit).",
+    "Unticked in the bank: bank charges Rs 500 and a customer payment of Rs 2,500 received by UPI but not recorded in the cash book.",
+    "Also check for slips: a cheque of Rs 4,500 entered as Rs 5,400 would add Rs 900; none found here.",
+    "Reconcile: 1,20,000 + 7,000 = 1,27,000 adjusted bank. 1,25,000 minus 500 plus 2,500 = 1,27,000 adjusted cash book. They match."
+   ],
+   "code": "Adjusted bank = 120000 + 7000 (deposit in transit) = 127000\nAdjusted cash book = 125000 - 500 (bank charges) + 2500 (UPI receipt) = 127000"
+  },
+  "mistakes": [
+   "Checking only totals. Fix: tick item by item so offsetting errors do not hide each other.",
+   "Ignoring units. Fix: write the unit next to every number and convert before comparing.",
+   "Reporting a strange result straight away. Fix: recheck the sample, method and calculation first.",
+   "Proofreading on the same screen right after writing. Fix: take a short break, read aloud or print it.",
+   "Fixing the same error again and again. Fix: change the template or add a check so it stops."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Find all the errors in an invoice you write yourself with planted mistakes.",
+   "steps": [
+    "Ask a friend to write a 6 line shop invoice (item, quantity, rate, amount, total, GST) with 4 hidden mistakes, or write one yourself and wait an hour.",
+    "Make a checklist: names, dates, quantity x rate, total, GST rate, units.",
+    "Check each line against the checklist, ticking as you go.",
+    "Recalculate every amount and the total with a calculator.",
+    "Write each error and its correct value."
+   ],
+   "check": "You found all 4 planted mistakes, including at least one calculation error, without changing any correct entry."
+  },
+  "tested": "HireUp tests attention to detail with adaptive questions and open case tasks, such as writing a bug report for a Pay button that fails on some phones, explaining what to check when two titrations give 18.2 mL and 19.6 mL, or finding why a cash book is Rs 5,000 above the bank statement. Follow-up questions check your reasoning. You can speak or type in English, Hindi or Kannada, and you are scored with a shown rubric for careful checking and clear reporting. Health related cases are for training only; always follow the prescriber and local protocol."
+ },
+ "hi": {
+  "what": "बारीकी पर ध्यान (attention to detail) का मतलब है छोटी गलत, छूटी या अलग चीज़ों को पकड़ना, और काम भेजने से पहले ध्यान से जाँचना। यह एक आदत है जिसे चेकलिस्ट, दोबारा मिलान और रिकॉर्ड की तुलना जैसे तरीकों से मज़बूत किया जाता है।",
+  "why": "एक गलत अंक से पेमेंट फ़ेल हो सकता है, इंश्योरेंस क्लेम रिजेक्ट हो सकता है, या लैब रिपोर्ट गलत जा सकती है। अकाउंटेंट, लैब असिस्टेंट, मेडिकल कोडर, QA टेस्टर, डेटा एंट्री स्टाफ़ और डेवलपर सबको सटीकता पर परखा जाता है, और कंपनियाँ अक्सर इसका सीधा टेस्ट लेती हैं।",
+  "concepts": [
+   {
+    "name": "चेकलिस्ट इस्तेमाल करें",
+    "text": "दबाव में याददाश्त धोखा देती है। हर काम की छोटी चेकलिस्ट (नाम, तारीख, रकम, इकाई) आम गलतियाँ पकड़ लेती है।"
+   },
+   {
+    "name": "दो स्रोतों की तुलना",
+    "text": "एक रिकॉर्ड को दूसरे से मिलाएँ: कैश बुक बनाम बैंक स्टेटमेंट, ऑर्डर बनाम इनवॉइस, रिज़ल्ट बनाम सामान्य सीमा। अंतर गलती की ओर इशारा करते हैं।"
+   },
+   {
+    "name": "इकाई और फ़ॉर्मेट जाँचें",
+    "text": "mL बनाम L, mg बनाम mcg, लाख बनाम हज़ार, तारीख DD/MM बनाम MM/DD। कई गलतियाँ इकाई या फ़ॉर्मेट की होती हैं।"
+   },
+   {
+    "name": "अजीब नतीजे पर सवाल",
+    "text": "कोई संख्या चौंकाने वाली लगे तो रिपोर्ट से पहले जाँचें। माप दोहराएँ या कारण खोजें, जैसे खराब सैंपल।"
+   },
+   {
+    "name": "आख़िर में धीमे चलें",
+    "text": "थोड़े ब्रेक के बाद काम एक बार फिर धीरे या ज़ोर से पढ़कर देखें। ताज़ा नज़र ज़्यादा पकड़ती है।"
+   },
+   {
+    "name": "कारण ठीक करें",
+    "text": "जब एक ही गलती बार बार हो, तो प्रक्रिया बदलें (फ़ॉर्म, टेम्पलेट, एक और जाँच) ताकि वह दोबारा न हो।"
+   }
+  ],
+  "example": {
+   "title": "हल किया हुआ उदाहरण: कैश बुक में बैंक स्टेटमेंट से Rs 5,000 ज़्यादा",
+   "steps": [
+    "दोनों बैलेंस लिखें: कैश बुक Rs 1,25,000, बैंक स्टेटमेंट Rs 1,20,000। अंतर Rs 5,000।",
+    "जो एंट्री दोनों में है उस पर तारीख और रकम मिलाकर एक एक करके टिक लगाएँ।",
+    "कैश बुक में बिना टिक: 31 तारीख को जमा Rs 7,000 का चेक, जो बैंक में अभी क्लियर नहीं हुआ (deposit in transit)।",
+    "बैंक में बिना टिक: Rs 500 बैंक चार्ज, और UPI से आया Rs 2,500 का ग्राहक भुगतान जो कैश बुक में दर्ज नहीं।",
+    "लिखने की गलती भी देखें: Rs 4,500 का चेक Rs 5,400 लिखा होता तो Rs 900 बढ़ता; यहाँ ऐसा कुछ नहीं मिला।",
+    "मिलान: 1,20,000 + 7,000 = 1,27,000 समायोजित बैंक। 1,25,000 में से 500 घटाकर 2,500 जोड़ें = 1,27,000 समायोजित कैश बुक। दोनों बराबर।"
+   ],
+   "code": "Adjusted bank = 120000 + 7000 (deposit in transit) = 127000\nAdjusted cash book = 125000 - 500 (bank charges) + 2500 (UPI receipt) = 127000"
+  },
+  "mistakes": [
+   "सिर्फ़ कुल जोड़ जाँचना। सुधार: हर आइटम पर टिक लगाएँ ताकि एक दूसरे को काटने वाली गलतियाँ छिपें नहीं।",
+   "इकाई पर ध्यान न देना। सुधार: हर संख्या के साथ इकाई लिखें और तुलना से पहले बदलें।",
+   "अजीब नतीजा सीधे रिपोर्ट करना। सुधार: पहले सैंपल, तरीका और हिसाब दोबारा जाँचें।",
+   "लिखने के तुरंत बाद उसी स्क्रीन पर प्रूफ़रीड करना। सुधार: थोड़ा ब्रेक लें, ज़ोर से पढ़ें या प्रिंट करें।",
+   "एक ही गलती बार बार ठीक करना। सुधार: टेम्पलेट बदलें या एक जाँच जोड़ें ताकि गलती रुके।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "छिपी गलतियों वाले एक इनवॉइस में सारी गलतियाँ खोजें।",
+   "steps": [
+    "किसी दोस्त से 6 लाइन का दुकान इनवॉइस (आइटम, मात्रा, रेट, रकम, कुल, GST) लिखवाएँ जिसमें 4 छिपी गलतियाँ हों, या खुद लिखकर एक घंटा रुकें।",
+    "चेकलिस्ट बनाएँ: नाम, तारीख, मात्रा x रेट, कुल, GST दर, इकाई।",
+    "हर लाइन को चेकलिस्ट से मिलाएँ और टिक लगाते जाएँ।",
+    "कैलकुलेटर से हर रकम और कुल दोबारा निकालें।",
+    "हर गलती और उसकी सही वैल्यू लिखें।"
+   ],
+   "check": "आपने चारों छिपी गलतियाँ पकड़ीं, जिनमें कम से कम एक हिसाब की गलती है, और किसी सही एंट्री को नहीं बदला।"
+  },
+  "tested": "HireUp इसे adaptive सवालों और खुले केस से परखता है, जैसे कुछ फ़ोन पर Pay बटन न चलने की bug report लिखना, दो titration में 18.2 mL और 19.6 mL आने पर क्या जाँचें, या कैश बुक बैंक स्टेटमेंट से Rs 5,000 ज़्यादा क्यों है। Follow-up सवाल आपका तर्क जाँचते हैं। आप English, हिंदी या ಕನ್ನಡ में बोल या लिख सकते हैं, और स्कोर दिखाए गए rubric से मिलता है। स्वास्थ्य से जुड़े केस सिर्फ़ प्रशिक्षण के लिए हैं; हमेशा prescriber और स्थानीय protocol का पालन करें।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ವಿವರಗಳ ಮೇಲೆ ಗಮನ (attention to detail) ಎಂದರೆ ತಪ್ಪಾದ, ಬಿಟ್ಟುಹೋದ ಅಥವಾ ಬೇರೆಯಾದ ಸಣ್ಣ ವಿಷಯಗಳನ್ನು ಗಮನಿಸುವುದು, ಮತ್ತು ಕೆಲಸ ಕಳುಹಿಸುವ ಮೊದಲು ಜಾಗರೂಕವಾಗಿ ಪರಿಶೀಲಿಸುವುದು. ಇದು ಚೆಕ್‌ಲಿಸ್ಟ್, ಮರು ಹೋಲಿಕೆ ಮತ್ತು ದಾಖಲೆಗಳ ತುಲನೆಯಂತಹ ವಿಧಾನಗಳಿಂದ ಬಲಗೊಳ್ಳುವ ಅಭ್ಯಾಸ.",
+  "why": "ಒಂದು ತಪ್ಪು ಅಂಕಿ ಪಾವತಿ ವಿಫಲಗೊಳಿಸಬಹುದು, ಇನ್ಶೂರೆನ್ಸ್ ಕ್ಲೇಮ್ ತಿರಸ್ಕರಿಸಬಹುದು, ಅಥವಾ ಲ್ಯಾಬ್ ವರದಿ ತಪ್ಪಾಗಬಹುದು. ಅಕೌಂಟೆಂಟ್, ಲ್ಯಾಬ್ ಸಹಾಯಕ, ಮೆಡಿಕಲ್ ಕೋಡರ್, QA ಟೆಸ್ಟರ್, ಡೇಟಾ ಎಂಟ್ರಿ ಸಿಬ್ಬಂದಿ ಮತ್ತು ಡೆವಲಪರ್ ಎಲ್ಲರನ್ನೂ ನಿಖರತೆಯ ಮೇಲೆ ಅಳೆಯಲಾಗುತ್ತದೆ, ಕಂಪನಿಗಳು ಇದನ್ನು ನೇರವಾಗಿ ಪರೀಕ್ಷಿಸುತ್ತವೆ.",
+  "concepts": [
+   {
+    "name": "ಚೆಕ್‌ಲಿಸ್ಟ್ ಬಳಸಿ",
+    "text": "ಒತ್ತಡದಲ್ಲಿ ನೆನಪು ಕೈಕೊಡುತ್ತದೆ. ಪ್ರತಿ ಕೆಲಸಕ್ಕೆ ಚಿಕ್ಕ ಚೆಕ್‌ಲಿಸ್ಟ್ (ಹೆಸರು, ದಿನಾಂಕ, ಮೊತ್ತ, ಘಟಕ) ಸಾಮಾನ್ಯ ತಪ್ಪುಗಳನ್ನು ಹಿಡಿಯುತ್ತದೆ."
+   },
+   {
+    "name": "ಎರಡು ಮೂಲಗಳ ಹೋಲಿಕೆ",
+    "text": "ಒಂದು ದಾಖಲೆಯನ್ನು ಇನ್ನೊಂದಕ್ಕೆ ಹೋಲಿಸಿ: ಕ್ಯಾಶ್ ಬುಕ್ ಮತ್ತು ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್, ಆರ್ಡರ್ ಮತ್ತು ಇನ್‌ವಾಯ್ಸ್, ಫಲಿತಾಂಶ ಮತ್ತು ಸಾಮಾನ್ಯ ಮಿತಿ. ವ್ಯತ್ಯಾಸಗಳು ತಪ್ಪಿನತ್ತ ತೋರಿಸುತ್ತವೆ."
+   },
+   {
+    "name": "ಘಟಕ ಮತ್ತು ಸ್ವರೂಪ ಪರಿಶೀಲಿಸಿ",
+    "text": "mL ಮತ್ತು L, mg ಮತ್ತು mcg, ಲಕ್ಷ ಮತ್ತು ಸಾವಿರ, ದಿನಾಂಕ DD/MM ಮತ್ತು MM/DD. ಹಲವು ತಪ್ಪುಗಳು ಘಟಕ ಅಥವಾ ಸ್ವರೂಪದ್ದು."
+   },
+   {
+    "name": "ವಿಚಿತ್ರ ಫಲಿತಾಂಶ ಪ್ರಶ್ನಿಸಿ",
+    "text": "ಸಂಖ್ಯೆ ಅಚ್ಚರಿ ತಂದರೆ ವರದಿ ಮಾಡುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ. ಅಳತೆ ಮತ್ತೆ ಮಾಡಿ ಅಥವಾ ಕೆಟ್ಟ ಮಾದರಿಯಂತಹ ಕಾರಣ ಹುಡುಕಿ."
+   },
+   {
+    "name": "ಕೊನೆಯಲ್ಲಿ ನಿಧಾನಿಸಿ",
+    "text": "ಸ್ವಲ್ಪ ವಿರಾಮದ ನಂತರ ಕೆಲಸವನ್ನು ಮತ್ತೊಮ್ಮೆ ನಿಧಾನವಾಗಿ ಅಥವಾ ಜೋರಾಗಿ ಓದಿ. ಹೊಸ ಕಣ್ಣು ಹೆಚ್ಚು ಹಿಡಿಯುತ್ತದೆ."
+   },
+   {
+    "name": "ಕಾರಣ ಸರಿಪಡಿಸಿ",
+    "text": "ಒಂದೇ ತಪ್ಪು ಮತ್ತೆ ಮತ್ತೆ ಆದರೆ ಪ್ರಕ್ರಿಯೆ ಬದಲಿಸಿ (ಫಾರ್ಮ್, ಟೆಂಪ್ಲೇಟ್, ಹೆಚ್ಚುವರಿ ಪರಿಶೀಲನೆ), ಮತ್ತೆ ಆಗದಂತೆ."
+   }
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಕ್ಯಾಶ್ ಬುಕ್ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಿಂತ Rs 5,000 ಹೆಚ್ಚು",
+   "steps": [
+    "ಎರಡೂ ಬ್ಯಾಲೆನ್ಸ್ ಬರೆಯಿರಿ: ಕ್ಯಾಶ್ ಬುಕ್ Rs 1,25,000, ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ Rs 1,20,000. ವ್ಯತ್ಯಾಸ Rs 5,000.",
+    "ಎರಡರಲ್ಲೂ ಇರುವ ಪ್ರತಿ ಎಂಟ್ರಿಗೆ ದಿನಾಂಕ ಮತ್ತು ಮೊತ್ತ ಹೋಲಿಸಿ ಒಂದೊಂದಾಗಿ ಟಿಕ್ ಹಾಕಿ.",
+    "ಕ್ಯಾಶ್ ಬುಕ್‌ನಲ್ಲಿ ಟಿಕ್ ಇಲ್ಲದ್ದು: 31 ರಂದು ಜಮಾ ಮಾಡಿದ Rs 7,000 ಚೆಕ್, ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಇನ್ನೂ ಕ್ಲಿಯರ್ ಆಗಿಲ್ಲ (deposit in transit).",
+    "ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಟಿಕ್ ಇಲ್ಲದ್ದು: Rs 500 ಬ್ಯಾಂಕ್ ಶುಲ್ಕ, ಮತ್ತು UPI ಮೂಲಕ ಬಂದ Rs 2,500 ಗ್ರಾಹಕ ಪಾವತಿ, ಕ್ಯಾಶ್ ಬುಕ್‌ನಲ್ಲಿ ದಾಖಲಾಗಿಲ್ಲ.",
+    "ಬರವಣಿಗೆ ತಪ್ಪುಗಳನ್ನೂ ನೋಡಿ: Rs 4,500 ಚೆಕ್ Rs 5,400 ಎಂದು ಬರೆದಿದ್ದರೆ Rs 900 ಹೆಚ್ಚುತ್ತಿತ್ತು; ಇಲ್ಲಿ ಅಂತಹದ್ದು ಸಿಗಲಿಲ್ಲ.",
+    "ಹೊಂದಾಣಿಕೆ: 1,20,000 + 7,000 = 1,27,000 ಹೊಂದಿಸಿದ ಬ್ಯಾಂಕ್. 1,25,000 ರಿಂದ 500 ಕಳೆದು 2,500 ಸೇರಿಸಿ = 1,27,000 ಹೊಂದಿಸಿದ ಕ್ಯಾಶ್ ಬುಕ್. ಎರಡೂ ಸಮ."
+   ],
+   "code": "Adjusted bank = 120000 + 7000 (deposit in transit) = 127000\nAdjusted cash book = 125000 - 500 (bank charges) + 2500 (UPI receipt) = 127000"
+  },
+  "mistakes": [
+   "ಒಟ್ಟು ಮೊತ್ತ ಮಾತ್ರ ಪರಿಶೀಲಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಐಟಂಗೆ ಟಿಕ್ ಹಾಕಿ, ಪರಸ್ಪರ ರದ್ದಾಗುವ ತಪ್ಪುಗಳು ಮುಚ್ಚಿಹೋಗದಂತೆ.",
+   "ಘಟಕ ಕಡೆಗಣಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿ ಸಂಖ್ಯೆಯ ಜೊತೆ ಘಟಕ ಬರೆಯಿರಿ, ಹೋಲಿಸುವ ಮೊದಲು ಪರಿವರ್ತಿಸಿ.",
+   "ವಿಚಿತ್ರ ಫಲಿತಾಂಶವನ್ನು ನೇರವಾಗಿ ವರದಿ ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಮೊದಲು ಮಾದರಿ, ವಿಧಾನ ಮತ್ತು ಲೆಕ್ಕ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ.",
+   "ಬರೆದ ತಕ್ಷಣ ಅದೇ ಪರದೆಯಲ್ಲಿ ಪ್ರೂಫ್‌ರೀಡ್ ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಸ್ವಲ್ಪ ವಿರಾಮ ತೆಗೆದುಕೊಳ್ಳಿ, ಜೋರಾಗಿ ಓದಿ ಅಥವಾ ಮುದ್ರಿಸಿ.",
+   "ಒಂದೇ ತಪ್ಪನ್ನು ಮತ್ತೆ ಮತ್ತೆ ಸರಿಪಡಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಟೆಂಪ್ಲೇಟ್ ಬದಲಿಸಿ ಅಥವಾ ಪರಿಶೀಲನೆ ಸೇರಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಮರೆಮಾಡಿದ ತಪ್ಪುಗಳಿರುವ ಇನ್‌ವಾಯ್ಸ್‌ನಲ್ಲಿ ಎಲ್ಲಾ ತಪ್ಪುಗಳನ್ನು ಹುಡುಕಿ.",
+   "steps": [
+    "ಸ್ನೇಹಿತರಿಂದ 4 ಮರೆಮಾಡಿದ ತಪ್ಪುಗಳಿರುವ 6 ಸಾಲಿನ ಅಂಗಡಿ ಇನ್‌ವಾಯ್ಸ್ (ಐಟಂ, ಪ್ರಮಾಣ, ದರ, ಮೊತ್ತ, ಒಟ್ಟು, GST) ಬರೆಸಿ, ಅಥವಾ ನೀವೇ ಬರೆದು ಒಂದು ಗಂಟೆ ಕಾಯಿರಿ.",
+    "ಚೆಕ್‌ಲಿಸ್ಟ್ ಮಾಡಿ: ಹೆಸರು, ದಿನಾಂಕ, ಪ್ರಮಾಣ x ದರ, ಒಟ್ಟು, GST ದರ, ಘಟಕ.",
+    "ಪ್ರತಿ ಸಾಲನ್ನು ಚೆಕ್‌ಲಿಸ್ಟ್‌ಗೆ ಹೋಲಿಸಿ ಟಿಕ್ ಹಾಕುತ್ತಾ ಹೋಗಿ.",
+    "ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ನಿಂದ ಪ್ರತಿ ಮೊತ್ತ ಮತ್ತು ಒಟ್ಟು ಮತ್ತೆ ಲೆಕ್ಕ ಹಾಕಿ.",
+    "ಪ್ರತಿ ತಪ್ಪು ಮತ್ತು ಅದರ ಸರಿಯಾದ ಮೌಲ್ಯ ಬರೆಯಿರಿ."
+   ],
+   "check": "ನೀವು ನಾಲ್ಕೂ ಮರೆಮಾಡಿದ ತಪ್ಪುಗಳನ್ನು ಹಿಡಿದಿರಿ, ಕನಿಷ್ಠ ಒಂದು ಲೆಕ್ಕದ ತಪ್ಪು ಸೇರಿ, ಮತ್ತು ಯಾವುದೇ ಸರಿಯಾದ ಎಂಟ್ರಿ ಬದಲಿಸಲಿಲ್ಲ."
+  },
+  "tested": "HireUp ಇದನ್ನು adaptive ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಮುಕ್ತ ಕೇಸ್‌ಗಳಿಂದ ಪರೀಕ್ಷಿಸುತ್ತದೆ: ಕೆಲವು ಫೋನ್‌ಗಳಲ್ಲಿ Pay ಬಟನ್ ಕೆಲಸ ಮಾಡದಿದ್ದಾಗ bug report ಬರೆಯುವುದು, ಎರಡು titration ಗಳಲ್ಲಿ 18.2 mL ಮತ್ತು 19.6 mL ಬಂದಾಗ ಏನು ಪರಿಶೀಲಿಸಬೇಕು, ಅಥವಾ ಕ್ಯಾಶ್ ಬುಕ್ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್‌ಗಿಂತ Rs 5,000 ಏಕೆ ಹೆಚ್ಚು. Follow-up ಪ್ರಶ್ನೆಗಳು ನಿಮ್ಮ ತರ್ಕ ಪರೀಕ್ಷಿಸುತ್ತವೆ. English, हिंदी ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಬಹುದು, ತೋರಿಸಲಾದ rubric ಪ್ರಕಾರ ಅಂಕ ಸಿಗುತ್ತದೆ. ಆರೋಗ್ಯ ಸಂಬಂಧಿ ಕೇಸ್‌ಗಳು ತರಬೇತಿಗಾಗಿ ಮಾತ್ರ; ಯಾವಾಗಲೂ prescriber ಮತ್ತು ಸ್ಥಳೀಯ protocol ಪಾಲಿಸಿ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "Purdue OWL: Proofreading",
+   "url": "https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html"
+  },
+  {
+   "title": "AccountingCoach: Bank reconciliation",
+   "url": "https://www.accountingcoach.com/bank-reconciliation/explanation"
+  },
+  {
+   "title": "WHO: Laboratory quality management system handbook",
+   "url": "https://www.who.int/publications/i/item/9789241548274"
+  }
+ ]
+}

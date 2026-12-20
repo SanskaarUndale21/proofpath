@@ -1,0 +1,88 @@
+{
+ "skill_id": "S12",
+ "skill": "Data cleaning",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Spots blanks, duplicates and obvious typos in a small sheet and fixes them by following steps.",
+  "working": "Cleans a real data set alone: standardises formats, handles missing values and removes duplicates.",
+  "strong": "Writes repeatable cleaning steps in code, documents every change and explains the effect on results."
+ },
+ "next": [
+  "S14",
+  "S13"
+ ],
+ "en": {
+  "what": "Data cleaning means fixing raw data so it can be trusted: removing duplicates, filling or flagging missing values, fixing typos and making formats consistent. It usually takes more time than the analysis itself.",
+  "why": "Data from forms, sensors and old systems is messy, with names spelt three ways and dates in mixed formats. Data analysts, MIS executives and data scientists in Indian firms spend much of their day cleaning data, and clean data prevents wrong decisions.",
+  "concepts": [
+   {
+    "name": "Missing values",
+    "text": "Blanks can mean unknown, not applicable or zero. Decide per column whether to drop the row, fill a value such as the median, or keep it flagged."
+   },
+   {
+    "name": "Duplicates",
+    "text": "The same record entered twice inflates counts and totals. Decide which columns define a true duplicate, such as phone number plus date."
+   },
+   {
+    "name": "Consistent formats",
+    "text": "Dates, phone numbers, units and spellings must follow one rule. 'Bengaluru', 'Bangalore' and 'blr' should become one value."
+   },
+   {
+    "name": "Data types",
+    "text": "Numbers stored as text, or dates stored as text, break sums and sorting. Convert each column to its right type."
+   },
+   {
+    "name": "Outliers",
+    "text": "A salary of 5 crore in a fresher list may be a typo or real. Check the source before deleting it."
+   },
+   {
+    "name": "Keep a log",
+    "text": "Never overwrite the raw file. Keep the original, and write down every cleaning step so someone else can repeat it."
+   }
+  ],
+  "example": {
+   "title": "Worked example: clean a customer list in pandas",
+   "steps": [
+    "Load the CSV and look at the first rows and the count of blanks per column.",
+    "Trim spaces and fix city spellings to one standard form.",
+    "Convert the joined date column to real dates.",
+    "Drop exact duplicate rows.",
+    "Fill missing age with the median and save to a new file."
+   ],
+   "code": "import pandas as pd\ndf = pd.read_csv('customers.csv')\nprint(df.isna().sum())\ndf['city'] = df['city'].str.strip().str.title().replace({'Bangalore': 'Bengaluru', 'Blr': 'Bengaluru'})\ndf['joined'] = pd.to_datetime(df['joined'], dayfirst=True, errors='coerce')\ndf = df.drop_duplicates()\ndf['age'] = df['age'].fillna(df['age'].median())\ndf.to_csv('customers_clean.csv', index=False)"
+  },
+  "mistakes": [
+   "Cleaning the original file directly. Fix: always work on a copy and keep the raw data.",
+   "Filling every blank with 0. Fix: choose per column, since a missing age is not zero years.",
+   "Deleting outliers without checking. Fix: confirm with the source or flag them.",
+   "Reading Indian dates like 03/04/2024 as 4 March. Fix: tell the tool day comes first, for example dayfirst=True.",
+   "Not recording the steps. Fix: write a short log or keep the steps in a script."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Clean a 10 row sheet of student records by hand or in a spreadsheet.",
+   "steps": [
+    "Make 10 rows with name, city, phone and marks, and plant mistakes: two duplicates, mixed city spellings, a blank mark and a phone with spaces.",
+    "Remove the duplicates.",
+    "Standardise city names and remove spaces from phone numbers.",
+    "Decide what to do with the blank mark and write why."
+   ],
+   "check": "You end with 8 unique rows, one spelling per city, 10 digit phones with no spaces and a written reason for the blank mark."
+  },
+  "tested": "HireUp tests data cleaning with adaptive questions about missing values, duplicates, formats and safe cleaning practice. Questions adjust to your level. You can answer in English, Hindi or Kannada, with the rubric shown."
+ },
+ "sources": [
+  {
+   "title": "Kaggle Learn: Data Cleaning",
+   "url": "https://www.kaggle.com/learn/data-cleaning"
+  },
+  {
+   "title": "pandas: Working with missing data",
+   "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+  },
+  {
+   "title": "Data Carpentry: OpenRefine for Social Science Data",
+   "url": "https://datacarpentry.github.io/openrefine-socialsci/"
+  }
+ ]
+}

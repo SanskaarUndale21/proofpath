@@ -1,0 +1,58 @@
+{
+ "skill_id": "S40",
+ "skill": "Motors and transformers",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Explains how a transformer changes voltage and reads a motor nameplate by following an example.",
+  "working": "Calculates turns ratio, transformer currents, motor speed and slip, and picks the right starter, with some slips.",
+  "strong": "Diagnoses new motor and transformer faults such as overheating, single phasing and overload trips, and explains the fix and safety steps."
+ },
+ "next": ["S42"],
+ "en": {
+  "what": "Transformers move AC power between two coils on an iron core, stepping voltage up or down without moving parts. Electric motors turn electrical power into rotation; the three phase induction motor is the workhorse that drives pumps, fans, compressors and conveyors in Indian industry.",
+  "why": "Maintenance electricians, substation operators, plant engineers and motor rewinding shops work on these machines daily. Employers include DISCOMs and ESCOMs, cement, steel, textile and pharma plants, water supply boards, and makers like Crompton, Kirloskar, ABB and Siemens.",
+  "concepts": [
+   {"name": "Transformer principle", "text": "A changing current in the primary coil makes a changing magnetic flux that induces voltage in the secondary. Steady DC makes no changing flux, so a transformer does not work on DC."},
+   {"name": "Turns ratio", "text": "V2 / V1 = N2 / N1. Power stays almost the same, so when voltage goes down the current goes up by the same ratio."},
+   {"name": "Induction motor", "text": "Three phase currents make a rotating magnetic field. It induces current in the rotor, and the rotor is dragged round slightly slower than the field. This difference is called slip."},
+   {"name": "Synchronous speed", "text": "Field speed Ns = 120 x f / P, where P is the number of poles. On 50 Hz, a 4 pole motor has Ns = 1500 rpm and runs at about 1440 rpm."},
+   {"name": "Starting methods", "text": "Big motors draw 5 to 7 times full load current at start. Star delta starters, soft starters and VFDs reduce this starting current."},
+   {"name": "Reversing and protection", "text": "Swap any two of the three supply lines to reverse a three phase motor. Overload relays, fuses or MCCBs and single phasing protection guard the motor."}
+  ],
+  "example": {
+   "title": "Worked example: distribution transformer and motor speed",
+   "steps": [
+    "An 11 kV to 433 V distribution transformer is rated 100 kVA.",
+    "Turns ratio is about 11,000 / 433, roughly 25 to 1.",
+    "Full load secondary line current = 100,000 / (1.732 x 433), about 133 A.",
+    "A 4 pole motor on this 50 Hz supply has Ns = 120 x 50 / 4 = 1500 rpm.",
+    "If it runs at 1450 rpm, slip = (1500 minus 1450) / 1500, about 3.3 percent, which is normal at load."
+   ],
+   "code": "I2 = 100000 / (1.732 x 433) = 133 A\nNs = 120 x f / P = 120 x 50 / 4 = 1500 rpm\nslip = (1500 - 1450) / 1500 = 0.033 (3.3 %)"
+  },
+  "mistakes": [
+   "Thinking a transformer can step up power. Fix: it steps voltage up or down; power out is slightly less than power in.",
+   "Resetting an overload relay again and again without finding the cause. Fix: measure current in all three phases, check voltage, load and ventilation first.",
+   "Running a three phase motor on two phases after a blown fuse. Fix: use single phasing protection and check all three fuses.",
+   "Swapping all three lines to reverse a motor. Fix: swapping all three gives the same direction; swap only two."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Read a motor nameplate and check its numbers.",
+   "steps": [
+    "Take this nameplate: 7.5 kW, 415 V, 50 Hz, 14.5 A, 1440 rpm, pf 0.84, efficiency 88 percent, delta connected.",
+    "Find the number of poles from the speed.",
+    "Find the slip.",
+    "Calculate the input power and check it against 1.732 x V x I x pf.",
+    "Say what starter you would choose for this motor and why."
+   ],
+   "check": "Poles = 4 (Ns 1500 rpm), slip = 4 percent. Input = 7.5 / 0.88, about 8.5 kW, and 1.732 x 415 x 14.5 x 0.84 is about 8.8 kW, close enough. A 7.5 kW motor is usually started with a star delta starter or soft starter to limit starting current."
+  },
+  "tested": "HireUp asks about 9 adaptive questions, such as why a transformer will not work on DC, which motor is most common in Indian industry, how to reverse a three phase motor and why star delta starters are used. You may also get case task P10 about a pump motor that trips its overload relay every afternoon, with follow-up questions. Answer in English, Hindi or Kannada, typed or spoken, scored with a rubric you can see."
+ },
+ "sources": [
+  {"title": "NPTEL: Electrical Machines I (IIT Madras)", "url": "https://nptel.ac.in/courses/108106071"},
+  {"title": "Lessons in Electric Circuits Vol II: AC motors", "url": "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_II_-_Alternating_Current_(Kuphaldt)/13%3A_AC_Motors"},
+  {"title": "The Engineering Mindset: Star delta starter explained", "url": "https://www.youtube.com/watch?v=h89TTwlNnpY"}
+ ]
+}

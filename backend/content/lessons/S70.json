@@ -1,0 +1,59 @@
+{
+ "skill_id": "S70",
+ "skill": "Identity and access management",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can explain MFA, least privilege and strong passwords and follow a joiner or leaver checklist with a guided example.",
+  "working": "Can set up roles, review who has access to a system and handle joiners, movers and leavers alone, with some slips.",
+  "strong": "Can design access models for new systems, handle privileged accounts and explain risk trade offs to managers."
+ },
+ "next": ["S71"],
+ "en": {
+  "what": "Identity and access management (IAM) is deciding who someone is, checking it, and controlling what they can do. It covers user accounts, passwords and MFA, roles and permissions, and the life of an account from joining to leaving. Good IAM means the right people have the right access at the right time, and no more.",
+  "why": "Stolen or misused accounts are behind a large share of breaches. Indian IT service firms, banks, hospitals and government offices hire IAM analysts, IT admins and SOC staff to manage access in Active Directory, cloud consoles and business apps. RBI and CERT-In guidance both stress MFA and access reviews.",
+  "concepts": [
+   {"name": "Authentication and authorisation", "text": "Authentication proves who you are, for example with a password and an OTP. Authorisation decides what you may do after that, for example read only or edit."},
+   {"name": "Multi-factor authentication (MFA)", "text": "Using two or more different kinds of proof: something you know (password), something you have (phone or token) and something you are (fingerprint). App based prompts and hardware keys are stronger than SMS codes."},
+   {"name": "Least privilege", "text": "Give each person only the access needed for their job, for only as long as needed. Admin rights should be separate accounts used only for admin work."},
+   {"name": "Role based access control", "text": "Group permissions into roles such as 'accounts clerk' or 'HR manager' and assign roles, not one-off permissions. This makes reviews and changes simpler."},
+   {"name": "Joiner, mover, leaver", "text": "Create access on day one, change it when someone moves team, and disable all accounts on the last day. Leftover access after a move or exit is a common gap."},
+   {"name": "Passwords", "text": "Long passphrases beat short complex ones. Block common and breached passwords, never share or reuse them, and use a password manager."}
+  ],
+  "example": {
+   "title": "Worked example: handling an employee exit",
+   "steps": [
+    "Trigger: HR informs IT that a sales executive leaves today at 6 pm.",
+    "List access: email, CRM, shared drive, VPN, laptop, office ID card, and the company WhatsApp Business account.",
+    "At exit time: disable the directory account (which removes email, VPN and single sign on apps), revoke CRM licence, and remove from shared groups.",
+    "Shared secrets: change any shared passwords the person knew, such as the social media login.",
+    "Assets and data: collect the laptop, move their files and mailbox to the manager, and keep the mailbox as per policy.",
+    "Record: tick each item on the leaver checklist with time and initials."
+   ],
+   "code": ""
+  },
+  "mistakes": [
+   "Giving everyone admin rights to save time. Fix: use roles and separate admin accounts.",
+   "Relying on passwords alone for email and VPN. Fix: turn on MFA, starting with admins and remote access.",
+   "Forgetting to remove access when someone changes team. Fix: treat a move like a leave plus a join.",
+   "Shared team logins. Fix: give each person their own account so actions can be traced.",
+   "Never reviewing access. Fix: managers confirm their team's access every quarter."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Design roles for a small clinic.",
+   "steps": [
+    "List staff: receptionist, nurse, doctor, accountant, IT admin.",
+    "List systems: appointment app, patient records, billing, server admin console.",
+    "Make a table of which role needs no access, read, or edit for each system.",
+    "Circle any cell where giving edit access would be risky."
+   ],
+   "check": "Receptionist edits appointments only; nurse reads and updates parts of records; doctor edits records; accountant edits billing but not clinical notes; IT admin manages the server but should not read patient records day to day. Each role should have the least access that still lets the work happen."
+  },
+  "tested": "HireUp asks adaptive questions on MFA, least privilege, leavers' accounts and password strength. You may get the open case task P22: an accounts employee typed their password into a fake bank page, and you explain the next hour, including what to do with their account, with follow-up questions. You can type or speak in English, Hindi or Kannada, and your answer is scored with a rubric that is shown to you."
+ },
+ "sources": [
+  {"title": "NCSC 10 Steps: identity and access management", "url": "https://www.ncsc.gov.uk/collection/10-steps/identity-and-access-management"},
+  {"title": "OWASP Authentication Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"},
+  {"title": "NIST SP 800-63B", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"}
+ ]
+}

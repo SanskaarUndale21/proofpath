@@ -1,0 +1,212 @@
+{
+ "skill_id": "S58",
+ "skill": "Financial statements",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Names the three main statements and reads basic items from them by following an example.",
+  "working": "Prepares a P&L and balance sheet from a trial balance and computes common ratios alone, with occasional slips.",
+  "strong": "Builds cash flow statements, interprets ratios against peers and history, and explains and fixes mismatches."
+ },
+ "next": [
+  "S59"
+ ],
+ "en": {
+  "what": "Financial statements are the summary reports of a business. The profit and loss statement shows income and expenses over a period, the balance sheet shows assets, liabilities and owner's equity on one date, and the cash flow statement shows where cash came from and went. Ratios built from them show health and performance.",
+  "why": "Owners, banks, investors, auditors and tax officers all read these statements. Accountants, financial analysts, credit officers in banks and NBFCs, audit staff and equity research teams prepare or analyse them every day.",
+  "concepts": [
+   {
+    "name": "Profit and loss statement",
+    "text": "Revenue minus cost of goods sold gives gross profit; minus operating expenses, interest, depreciation and tax gives net profit for the period."
+   },
+   {
+    "name": "Balance sheet",
+    "text": "On a given date: Assets = Liabilities + Equity. Assets are what the business owns, liabilities what it owes, equity the owner's share."
+   },
+   {
+    "name": "Cash flow statement",
+    "text": "Splits cash into operating, investing and financing activities. In the indirect method you start from net profit and add back non-cash expenses like depreciation."
+   },
+   {
+    "name": "Accrual vs cash",
+    "text": "Income and expenses are recorded when earned or incurred, not when cash moves. So profit and cash can be very different."
+   },
+   {
+    "name": "Key ratios",
+    "text": "Current ratio = current assets / current liabilities (liquidity). Net profit margin = net profit / revenue. Debt to equity = total debt / equity."
+   },
+   {
+    "name": "Notes and comparison",
+    "text": "Read the notes to accounts and compare with last year and with peers. One year's number alone says little."
+   }
+  ],
+  "example": {
+   "title": "Worked example: from trial balance figures to statements",
+   "steps": [
+    "A shop's year: sales Rs 10,00,000, cost of goods sold Rs 6,00,000, salaries Rs 1,50,000, rent Rs 60,000, depreciation Rs 40,000.",
+    "Gross profit = 10,00,000 - 6,00,000 = Rs 4,00,000. Net profit = 4,00,000 - 1,50,000 - 60,000 - 40,000 = Rs 1,50,000. Net margin = 15%.",
+    "Balance sheet at year end: fixed assets Rs 3,60,000, stock Rs 1,20,000, debtors Rs 80,000, cash Rs 1,00,000 (total Rs 6,60,000). Creditors Rs 1,00,000, bank loan Rs 1,60,000, capital and profit Rs 4,00,000 (total Rs 6,60,000). Both sides match.",
+    "Current ratio = (1,20,000 + 80,000 + 1,00,000) / 1,00,000 = 3.0, comfortable liquidity.",
+    "Cash from operations starts at Rs 1,50,000 profit, adds back Rs 40,000 depreciation (no cash left the business), then adjusts for changes in stock, debtors and creditors."
+   ],
+   "code": "Gross profit = 1000000 - 600000 = 400000\nNet profit = 400000 - 150000 - 60000 - 40000 = 150000\nCurrent ratio = 300000 / 100000 = 3.0"
+  },
+  "mistakes": [
+   "Confusing profit with cash. Fix: check the cash flow statement; a profitable firm can still run out of cash.",
+   "Putting a loan repayment in the P&L as an expense. Fix: only interest is an expense; the principal reduces the loan on the balance sheet.",
+   "Subtracting depreciation in the indirect cash flow. Fix: depreciation is a non-cash expense, so add it back to net profit.",
+   "Balance sheet that does not balance. Fix: check that closing profit moved into equity and every trial balance item appears once.",
+   "Judging a ratio without context. Fix: compare with past years and similar businesses."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Prepare a mini P&L and balance sheet and compute two ratios.",
+   "steps": [
+    "Use: sales Rs 5,00,000; purchases (all sold) Rs 3,00,000; wages Rs 80,000; electricity Rs 20,000.",
+    "Compute gross profit and net profit.",
+    "Year-end items: furniture Rs 1,00,000, cash Rs 1,50,000, debtors Rs 50,000, creditors Rs 60,000, opening capital Rs 1,40,000.",
+    "Write the balance sheet with closing capital = opening capital + net profit.",
+    "Compute the current ratio and net profit margin."
+   ],
+   "check": "Gross profit Rs 2,00,000, net profit Rs 1,00,000. Assets Rs 3,00,000 = creditors Rs 60,000 + capital Rs 2,40,000. Current ratio = 2,00,000 / 60,000, about 3.3. Net margin 20%. If both sides of your balance sheet are equal, you got it."
+  },
+  "tested": "You answer 9 adaptive questions, for example which statement shows assets, liabilities and equity on a date, or how depreciation is treated in an indirect cash flow statement. You may instead take open case P19 on reconciling a Rs 5,000 gap between the cash book and the bank statement, then answer follow-up questions. You can speak or type in English, Hindi or Kannada, scored with a rubric shown to you first."
+ },
+ "hi": {
+  "what": "वित्तीय विवरण (Financial statements) व्यापार की सारांश रिपोर्ट हैं। लाभ-हानि विवरण (P&L) एक अवधि की आय और खर्च दिखाता है, तुलन पत्र (balance sheet) एक तारीख पर संपत्ति, देनदारी और मालिक की पूँजी दिखाता है, और cash flow statement दिखाता है कि नकद कहाँ से आया और कहाँ गया। इनसे बने ratios व्यापार की सेहत बताते हैं।",
+  "why": "मालिक, बैंक, निवेशक, auditor और tax अधिकारी सब ये विवरण पढ़ते हैं। Accountant, financial analyst, बैंक और NBFC के credit officer, audit staff और equity research टीमें इन्हें रोज़ बनाती या जाँचती हैं।",
+  "concepts": [
+   {
+    "name": "लाभ-हानि विवरण",
+    "text": "आय में से बेचे माल की लागत घटाएँ तो सकल लाभ; फिर संचालन खर्च, ब्याज, मूल्यह्रास और tax घटाएँ तो अवधि का शुद्ध लाभ।"
+   },
+   {
+    "name": "तुलन पत्र",
+    "text": "एक तारीख पर: संपत्ति = देनदारी + पूँजी। संपत्ति वह जो व्यापार के पास है, देनदारी जो उसे देना है, पूँजी मालिक का हिस्सा।"
+   },
+   {
+    "name": "Cash flow statement",
+    "text": "नकद को operating, investing और financing गतिविधियों में बाँटता है। Indirect method में शुद्ध लाभ से शुरू करके मूल्यह्रास जैसे गैर-नकद खर्च वापस जोड़ते हैं।"
+   },
+   {
+    "name": "उपार्जन बनाम नकद",
+    "text": "आय और खर्च तब दर्ज होते हैं जब कमाए या किए जाएँ, नकद आने-जाने पर नहीं। इसलिए लाभ और नकद में बड़ा अंतर हो सकता है।"
+   },
+   {
+    "name": "मुख्य ratios",
+    "text": "Current ratio = चालू संपत्ति / चालू देनदारी (तरलता)। Net profit margin = शुद्ध लाभ / आय। Debt to equity = कुल कर्ज़ / पूँजी।"
+   },
+   {
+    "name": "Notes और तुलना",
+    "text": "Notes to accounts पढ़ें और पिछले साल तथा समान कंपनियों से तुलना करें। एक साल की संख्या अकेले कम बताती है।"
+   }
+  ],
+  "example": {
+   "title": "हल किया उदाहरण: trial balance के आँकड़ों से विवरण",
+   "steps": [
+    "एक दुकान का साल: बिक्री Rs 10,00,000, बेचे माल की लागत Rs 6,00,000, वेतन Rs 1,50,000, किराया Rs 60,000, मूल्यह्रास Rs 40,000।",
+    "सकल लाभ = 10,00,000 - 6,00,000 = Rs 4,00,000। शुद्ध लाभ = 4,00,000 - 1,50,000 - 60,000 - 40,000 = Rs 1,50,000। Net margin = 15%।",
+    "साल के अंत का तुलन पत्र: स्थायी संपत्ति Rs 3,60,000, स्टॉक Rs 1,20,000, देनदार Rs 80,000, नकद Rs 1,00,000 (कुल Rs 6,60,000)। लेनदार Rs 1,00,000, बैंक loan Rs 1,60,000, पूँजी और लाभ Rs 4,00,000 (कुल Rs 6,60,000)। दोनों पक्ष बराबर।",
+    "Current ratio = (1,20,000 + 80,000 + 1,00,000) / 1,00,000 = 3.0, अच्छी तरलता।",
+    "Operations से नकद Rs 1,50,000 लाभ से शुरू होता है, Rs 40,000 मूल्यह्रास वापस जोड़ते हैं (नकद बाहर नहीं गया), फिर स्टॉक, देनदार और लेनदार के बदलाव समायोजित करते हैं।"
+   ],
+   "code": "Gross profit = 1000000 - 600000 = 400000\nNet profit = 400000 - 150000 - 60000 - 40000 = 150000\nCurrent ratio = 300000 / 100000 = 3.0"
+  },
+  "mistakes": [
+   "लाभ और नकद को एक समझना। सुधार: cash flow statement देखें; लाभ वाला व्यापार भी नकद की कमी में पड़ सकता है।",
+   "Loan की किस्त को P&L में खर्च दिखाना। सुधार: सिर्फ ब्याज खर्च है; मूलधन तुलन पत्र में loan घटाता है।",
+   "Indirect cash flow में मूल्यह्रास घटाना। सुधार: मूल्यह्रास गैर-नकद खर्च है, इसे शुद्ध लाभ में वापस जोड़ें।",
+   "तुलन पत्र का न मिलना। सुधार: देखें कि लाभ पूँजी में गया या नहीं और trial balance की हर मद एक बार आई है।",
+   "बिना संदर्भ ratio पर फैसला। सुधार: पिछले सालों और समान व्यापारों से तुलना करें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "छोटा P&L और तुलन पत्र बनाएँ और दो ratios निकालें।",
+   "steps": [
+    "आँकड़े: बिक्री Rs 5,00,000; खरीद (सब बिक गया) Rs 3,00,000; मज़दूरी Rs 80,000; बिजली Rs 20,000।",
+    "सकल लाभ और शुद्ध लाभ निकालें।",
+    "साल के अंत की मदें: फर्नीचर Rs 1,00,000, नकद Rs 1,50,000, देनदार Rs 50,000, लेनदार Rs 60,000, शुरुआती पूँजी Rs 1,40,000।",
+    "तुलन पत्र लिखें, अंतिम पूँजी = शुरुआती पूँजी + शुद्ध लाभ।",
+    "Current ratio और net profit margin निकालें।"
+   ],
+   "check": "सकल लाभ Rs 2,00,000, शुद्ध लाभ Rs 1,00,000। संपत्ति Rs 3,00,000 = लेनदार Rs 60,000 + पूँजी Rs 2,40,000। Current ratio = 2,00,000 / 60,000, लगभग 3.3। Net margin 20%। तुलन पत्र के दोनों पक्ष बराबर हों तो आपने सही किया।"
+  },
+  "tested": "आप 9 adaptive प्रश्नों के उत्तर देते हैं, जैसे कौन सा विवरण एक तारीख पर संपत्ति, देनदारी और पूँजी दिखाता है, या indirect cash flow में मूल्यह्रास कैसे लिया जाता है। चाहें तो open case P19 लें, cash book और bank statement के Rs 5,000 अंतर के मिलान पर, फिर follow-up प्रश्नों के उत्तर दें। आप अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दे सकते हैं, पहले दिखाए गए rubric से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಹಣಕಾಸು ಹೇಳಿಕೆಗಳು (Financial statements) ವ್ಯಾಪಾರದ ಸಾರಾಂಶ ವರದಿಗಳು. ಲಾಭ ನಷ್ಟ ಹೇಳಿಕೆ (P&L) ಒಂದು ಅವಧಿಯ ಆದಾಯ ಮತ್ತು ಖರ್ಚು ತೋರಿಸುತ್ತದೆ, ಆಸ್ತಿ ಜವಾಬ್ದಾರಿ ಪಟ್ಟಿ (balance sheet) ಒಂದು ದಿನಾಂಕದಲ್ಲಿ ಆಸ್ತಿ, ಹೊಣೆಗಾರಿಕೆ ಮತ್ತು ಮಾಲೀಕರ ಬಂಡವಾಳ ತೋರಿಸುತ್ತದೆ, cash flow statement ನಗದು ಎಲ್ಲಿಂದ ಬಂತು ಎಲ್ಲಿಗೆ ಹೋಯಿತು ಎಂದು ತೋರಿಸುತ್ತದೆ. ಇವುಗಳಿಂದ ಮಾಡಿದ ratios ವ್ಯಾಪಾರದ ಆರೋಗ್ಯ ಹೇಳುತ್ತವೆ.",
+  "why": "ಮಾಲೀಕರು, ಬ್ಯಾಂಕ್, ಹೂಡಿಕೆದಾರರು, auditor ಮತ್ತು tax ಅಧಿಕಾರಿಗಳು ಎಲ್ಲರೂ ಈ ಹೇಳಿಕೆಗಳನ್ನು ಓದುತ್ತಾರೆ. Accountant, financial analyst, ಬ್ಯಾಂಕ್ ಮತ್ತು NBFC ಗಳ credit officer, audit ಸಿಬ್ಬಂದಿ ಮತ್ತು equity research ತಂಡಗಳು ಇವನ್ನು ಪ್ರತಿದಿನ ತಯಾರಿಸುತ್ತಾರೆ ಅಥವಾ ವಿಶ್ಲೇಷಿಸುತ್ತಾರೆ.",
+  "concepts": [
+   {
+    "name": "ಲಾಭ ನಷ್ಟ ಹೇಳಿಕೆ",
+    "text": "ಆದಾಯದಿಂದ ಮಾರಿದ ಸರಕಿನ ವೆಚ್ಚ ಕಳೆದರೆ ಒಟ್ಟು ಲಾಭ; ನಂತರ ಕಾರ್ಯಾಚರಣೆ ಖರ್ಚು, ಬಡ್ಡಿ, ಸವಕಳಿ ಮತ್ತು tax ಕಳೆದರೆ ಅವಧಿಯ ನಿವ್ವಳ ಲಾಭ."
+   },
+   {
+    "name": "ಆಸ್ತಿ ಜವಾಬ್ದಾರಿ ಪಟ್ಟಿ",
+    "text": "ಒಂದು ದಿನಾಂಕದಲ್ಲಿ: ಆಸ್ತಿ = ಹೊಣೆಗಾರಿಕೆ + ಬಂಡವಾಳ. ಆಸ್ತಿ ವ್ಯಾಪಾರ ಹೊಂದಿರುವುದು, ಹೊಣೆಗಾರಿಕೆ ಕೊಡಬೇಕಾದುದು, ಬಂಡವಾಳ ಮಾಲೀಕರ ಪಾಲು."
+   },
+   {
+    "name": "Cash flow statement",
+    "text": "ನಗದನ್ನು operating, investing ಮತ್ತು financing ಚಟುವಟಿಕೆಗಳಾಗಿ ವಿಭಜಿಸುತ್ತದೆ. Indirect method ನಲ್ಲಿ ನಿವ್ವಳ ಲಾಭದಿಂದ ಆರಂಭಿಸಿ ಸವಕಳಿಯಂತಹ ನಗದು ಅಲ್ಲದ ಖರ್ಚನ್ನು ಮತ್ತೆ ಕೂಡುತ್ತೇವೆ."
+   },
+   {
+    "name": "ಉಪಾರ್ಜನೆ ಮತ್ತು ನಗದು",
+    "text": "ಆದಾಯ ಮತ್ತು ಖರ್ಚು ಗಳಿಸಿದಾಗ ಅಥವಾ ಆದಾಗ ದಾಖಲಾಗುತ್ತವೆ, ನಗದು ಚಲಿಸಿದಾಗ ಅಲ್ಲ. ಹಾಗಾಗಿ ಲಾಭ ಮತ್ತು ನಗದು ತುಂಬಾ ಭಿನ್ನವಾಗಿರಬಹುದು."
+   },
+   {
+    "name": "ಮುಖ್ಯ ratios",
+    "text": "Current ratio = ಚಾಲ್ತಿ ಆಸ್ತಿ / ಚಾಲ್ತಿ ಹೊಣೆಗಾರಿಕೆ (ದ್ರವ್ಯತೆ). Net profit margin = ನಿವ್ವಳ ಲಾಭ / ಆದಾಯ. Debt to equity = ಒಟ್ಟು ಸಾಲ / ಬಂಡವಾಳ."
+   },
+   {
+    "name": "Notes ಮತ್ತು ಹೋಲಿಕೆ",
+    "text": "Notes to accounts ಓದಿ, ಹಿಂದಿನ ವರ್ಷ ಮತ್ತು ಸಮಾನ ಕಂಪನಿಗಳ ಜೊತೆ ಹೋಲಿಸಿ. ಒಂದು ವರ್ಷದ ಸಂಖ್ಯೆ ಮಾತ್ರ ಕಡಿಮೆ ಹೇಳುತ್ತದೆ."
+   }
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: trial balance ಅಂಕಿಗಳಿಂದ ಹೇಳಿಕೆಗಳು",
+   "steps": [
+    "ಒಂದು ಅಂಗಡಿಯ ವರ್ಷ: ಮಾರಾಟ Rs 10,00,000, ಮಾರಿದ ಸರಕಿನ ವೆಚ್ಚ Rs 6,00,000, ಸಂಬಳ Rs 1,50,000, ಬಾಡಿಗೆ Rs 60,000, ಸವಕಳಿ Rs 40,000.",
+    "ಒಟ್ಟು ಲಾಭ = 10,00,000 - 6,00,000 = Rs 4,00,000. ನಿವ್ವಳ ಲಾಭ = 4,00,000 - 1,50,000 - 60,000 - 40,000 = Rs 1,50,000. Net margin = 15%.",
+    "ವರ್ಷಾಂತ್ಯದ ಪಟ್ಟಿ: ಸ್ಥಿರ ಆಸ್ತಿ Rs 3,60,000, ದಾಸ್ತಾನು Rs 1,20,000, ಸಾಲಗಾರರು Rs 80,000, ನಗದು Rs 1,00,000 (ಒಟ್ಟು Rs 6,60,000). ಋಣದಾತರು Rs 1,00,000, ಬ್ಯಾಂಕ್ loan Rs 1,60,000, ಬಂಡವಾಳ ಮತ್ತು ಲಾಭ Rs 4,00,000 (ಒಟ್ಟು Rs 6,60,000). ಎರಡೂ ಬದಿ ಸಮ.",
+    "Current ratio = (1,20,000 + 80,000 + 1,00,000) / 1,00,000 = 3.0, ಒಳ್ಳೆಯ ದ್ರವ್ಯತೆ.",
+    "ಕಾರ್ಯಾಚರಣೆಯ ನಗದು Rs 1,50,000 ಲಾಭದಿಂದ ಆರಂಭ, Rs 40,000 ಸವಕಳಿ ಮತ್ತೆ ಕೂಡಿ (ನಗದು ಹೊರಗೆ ಹೋಗಿಲ್ಲ), ನಂತರ ದಾಸ್ತಾನು, ಸಾಲಗಾರರು, ಋಣದಾತರ ಬದಲಾವಣೆ ಹೊಂದಿಸಿ."
+   ],
+   "code": "Gross profit = 1000000 - 600000 = 400000\nNet profit = 400000 - 150000 - 60000 - 40000 = 150000\nCurrent ratio = 300000 / 100000 = 3.0"
+  },
+  "mistakes": [
+   "ಲಾಭ ಮತ್ತು ನಗದು ಒಂದೇ ಎಂದು ತಿಳಿಯುವುದು. ಸರಿಪಡಿಸಿ: cash flow statement ನೋಡಿ; ಲಾಭದ ವ್ಯಾಪಾರಕ್ಕೂ ನಗದು ಕೊರತೆ ಆಗಬಹುದು.",
+   "Loan ಕಂತನ್ನು P&L ನಲ್ಲಿ ಖರ್ಚಾಗಿ ತೋರಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಬಡ್ಡಿ ಮಾತ್ರ ಖರ್ಚು; ಅಸಲು balance sheet ನಲ್ಲಿ loan ಕಡಿಮೆ ಮಾಡುತ್ತದೆ.",
+   "Indirect cash flow ನಲ್ಲಿ ಸವಕಳಿ ಕಳೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಸವಕಳಿ ನಗದು ಅಲ್ಲದ ಖರ್ಚು, ನಿವ್ವಳ ಲಾಭಕ್ಕೆ ಮತ್ತೆ ಕೂಡಿ.",
+   "ಪಟ್ಟಿ ಹೊಂದದಿರುವುದು. ಸರಿಪಡಿಸಿ: ಲಾಭ ಬಂಡವಾಳಕ್ಕೆ ಹೋಗಿದೆಯೇ, trial balance ನ ಪ್ರತಿ ಅಂಶ ಒಮ್ಮೆ ಬಂದಿದೆಯೇ ನೋಡಿ.",
+   "ಸಂದರ್ಭವಿಲ್ಲದೆ ratio ತೀರ್ಮಾನ. ಸರಿಪಡಿಸಿ: ಹಿಂದಿನ ವರ್ಷಗಳು ಮತ್ತು ಸಮಾನ ವ್ಯಾಪಾರಗಳ ಜೊತೆ ಹೋಲಿಸಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಸಣ್ಣ P&L ಮತ್ತು balance sheet ಮಾಡಿ ಎರಡು ratios ಲೆಕ್ಕ ಮಾಡಿ.",
+   "steps": [
+    "ಅಂಕಿಗಳು: ಮಾರಾಟ Rs 5,00,000; ಖರೀದಿ (ಎಲ್ಲಾ ಮಾರಾಟವಾಯಿತು) Rs 3,00,000; ಕೂಲಿ Rs 80,000; ವಿದ್ಯುತ್ Rs 20,000.",
+    "ಒಟ್ಟು ಲಾಭ ಮತ್ತು ನಿವ್ವಳ ಲಾಭ ಲೆಕ್ಕ ಮಾಡಿ.",
+    "ವರ್ಷಾಂತ್ಯದ ಅಂಶಗಳು: ಪೀಠೋಪಕರಣ Rs 1,00,000, ನಗದು Rs 1,50,000, ಸಾಲಗಾರರು Rs 50,000, ಋಣದಾತರು Rs 60,000, ಆರಂಭಿಕ ಬಂಡವಾಳ Rs 1,40,000.",
+    "ಅಂತಿಮ ಬಂಡವಾಳ = ಆರಂಭಿಕ ಬಂಡವಾಳ + ನಿವ್ವಳ ಲಾಭ ಎಂದು balance sheet ಬರೆಯಿರಿ.",
+    "Current ratio ಮತ್ತು net profit margin ಲೆಕ್ಕ ಮಾಡಿ."
+   ],
+   "check": "ಒಟ್ಟು ಲಾಭ Rs 2,00,000, ನಿವ್ವಳ ಲಾಭ Rs 1,00,000. ಆಸ್ತಿ Rs 3,00,000 = ಋಣದಾತರು Rs 60,000 + ಬಂಡವಾಳ Rs 2,40,000. Current ratio = 2,00,000 / 60,000, ಸುಮಾರು 3.3. Net margin 20%. ಪಟ್ಟಿಯ ಎರಡೂ ಬದಿ ಸಮವಾದರೆ ನೀವು ಸರಿ ಮಾಡಿದ್ದೀರಿ."
+  },
+  "tested": "ನೀವು 9 adaptive ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತೀರಿ, ಉದಾ: ಒಂದು ದಿನಾಂಕದಲ್ಲಿ ಆಸ್ತಿ, ಹೊಣೆಗಾರಿಕೆ ಮತ್ತು ಬಂಡವಾಳ ತೋರಿಸುವ ಹೇಳಿಕೆ ಯಾವುದು, ಅಥವಾ indirect cash flow ನಲ್ಲಿ ಸವಕಳಿಯನ್ನು ಹೇಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ. ಬೇಕಾದರೆ cash book ಮತ್ತು bank statement ನಡುವಿನ Rs 5,000 ವ್ಯತ್ಯಾಸದ ಹೊಂದಾಣಿಕೆ ಕುರಿತ open case P19 ತೆಗೆದುಕೊಳ್ಳಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ಮೊದಲೇ ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ ಸಿಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "ICAI BoS Foundation Paper 1: Accounting, Chapter 7 Final Accounts of Sole Proprietors",
+   "url": "https://boslive.icai.org/sm_unit_details.php?c_id=1374"
+  },
+  {
+   "title": "Zerodha Varsity: Fundamental Analysis",
+   "url": "https://zerodha.com/varsity/module/fundamental-analysis/"
+  },
+  {
+   "title": "AccountingCoach: Balance sheet",
+   "url": "https://www.accountingcoach.com/balance-sheet/explanation"
+  }
+ ]
+}

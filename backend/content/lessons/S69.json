@@ -1,0 +1,59 @@
+{
+ "skill_id": "S69",
+ "skill": "Log analysis and monitoring",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can read a single log line, find the time, source, user and result, and spot a simple pattern with a guided example.",
+  "working": "Can search logs from a few systems alone, build a short timeline and flag likely attacks such as password guessing.",
+  "strong": "Can write detection rules for new patterns, cut false alarms, correlate events across systems and explain the evidence."
+ },
+ "next": ["S71"],
+ "en": {
+  "what": "Logs are time-stamped records that systems write about what happened: logins, errors, network connections and changes. Log analysis is reading and searching them to find problems and attacks. Monitoring means collecting logs in one place, often a SIEM tool, and raising alerts when something looks wrong.",
+  "why": "Security operations centres (SOCs) at Indian IT firms, banks and managed service providers hire L1 and L2 analysts whose main job is reviewing alerts and logs. CERT-In directions require organisations to keep logs for 180 days and sync clocks, so log skills are also a compliance need. System and network admins use logs daily to fix faults.",
+  "concepts": [
+   {"name": "Anatomy of a log line", "text": "Most lines carry a timestamp, a host, a source program, an event type, a user or IP address, and a result such as success or failure. Learn to pull these fields out quickly."},
+   {"name": "Common log sources", "text": "Windows Security events, Linux auth logs, firewall logs, web server access logs, VPN logs and cloud audit logs. Each answers a different question about who did what."},
+   {"name": "SIEM", "text": "A Security Information and Event Management tool collects logs from many systems, makes them searchable, correlates related events and raises alerts based on rules."},
+   {"name": "Time sync (NTP)", "text": "All servers must use the same correct time so events from different systems can be placed in the right order. Without it a timeline can be wrong by minutes or hours."},
+   {"name": "Baselines and anomalies", "text": "Know what normal looks like, such as usual login hours and countries. Alerts are worth more when they show a clear change from that baseline."},
+   {"name": "Brute force and credential stuffing", "text": "Many failed logins for one account from one IP suggests password guessing. Many failures followed by one success is more serious, because the attacker may now be in."}
+  ],
+  "example": {
+   "title": "Worked example: reading SSH login failures",
+   "steps": [
+    "Collect: open the Linux auth log for the web server for the last hour.",
+    "Filter: search for 'Failed password' and count by source IP.",
+    "Find: IP 203.0.113.45 has 380 failures in 6 minutes against users root, admin and deploy.",
+    "Check success: search for 'Accepted' from the same IP. One success for user deploy at 10:14:02.",
+    "Judge: many failures then a success means the account is likely compromised. Escalate as an incident.",
+    "Next steps: disable the deploy account, block the IP at the firewall, review what the session did after 10:14, and record the timeline."
+   ],
+   "code": "grep 'Failed password' /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | head"
+  },
+  "mistakes": [
+   "Looking at one log only. Fix: confirm with a second source, such as firewall or VPN logs.",
+   "Ignoring time zones. Fix: convert all times to one zone (for example IST) before building a timeline.",
+   "Treating every failed login as an attack. Fix: compare with the baseline; a user mistyping twice is normal.",
+   "Closing alerts without notes. Fix: write why you closed it so the next analyst learns from it.",
+   "Deleting or editing logs while investigating. Fix: work on copies and keep originals safe as evidence."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Build a mini timeline from ten log lines.",
+   "steps": [
+    "Write ten lines by hand: eight 'login failed user=ravi ip=198.51.100.7' at one minute gaps, then one 'login success user=ravi ip=198.51.100.7', then one 'file download payroll.xlsx user=ravi'.",
+    "Put them in time order and count failures before the success.",
+    "Write one sentence on what most likely happened.",
+    "List three actions you would take next."
+   ],
+   "check": "You should conclude password guessing that succeeded, followed by possible data theft. Actions should include disabling or resetting the account, blocking the IP and checking what else the session accessed."
+  },
+  "tested": "HireUp tests this skill with adaptive multiple choice questions, for example what many failed logins from one IP mean, what a SIEM does and why NTP matters. Questions adjust to your level. You can read and answer in English, Hindi or Kannada, and the scoring rubric is shown."
+ },
+ "sources": [
+  {"title": "NIST SP 800-92: Guide to Computer Security Log Management", "url": "https://csrc.nist.gov/pubs/sp/800/92/final"},
+  {"title": "OWASP Logging Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"},
+  {"title": "CERT-In Directions 28 April 2022", "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"}
+ ]
+}

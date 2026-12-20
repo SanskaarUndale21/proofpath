@@ -1,0 +1,59 @@
+{
+ "skill_id": "S74",
+ "skill": "Dosage calculation",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can convert between g, mg and mcg and use the basic dose formula on a guided example.",
+  "working": "Can work out tablet, liquid, weight based and IV drip calculations alone and double check them, with some slips.",
+  "strong": "Can handle new or multi step problems, catch unsafe results, explain each step and use a second check every time."
+ },
+ "next": ["S75"],
+ "en": {
+  "what": "Dosage calculation is the maths used to turn a prescribed dose into the amount to give: how many tablets, how many mL of syrup or injection, or how fast an IV drip should run. It relies on unit conversion, a simple formula and careful checking. This lesson is for training only: always follow the prescriber and local protocol.",
+  "why": "Nurses, pharmacy assistants, paramedics and home care staff in India prepare and check medicines every day, and dose errors are a leading cause of preventable harm. Nursing and pharmacy entrance tests and hospital competency checks include these calculations. Employers expect staff to calculate correctly and to stop and ask when a result looks wrong.",
+  "concepts": [
+   {"name": "Unit conversion", "text": "1 g = 1000 mg; 1 mg = 1000 mcg; 1 L = 1000 mL. Convert everything into the same unit before you calculate."},
+   {"name": "Basic formula", "text": "Amount to give = (Dose ordered / Dose on hand) x Quantity on hand. For example, the quantity may be 1 tablet or 5 mL."},
+   {"name": "Weight based doses", "text": "Some doses are written per kg of body weight, such as mg/kg. Multiply by the patient's current weight in kg, then check it does not exceed the stated maximum."},
+   {"name": "IV rates", "text": "mL per hour = total volume / hours. Drops per minute = (volume in mL x drop factor) / time in minutes. The drop factor is printed on the IV set, often 20 drops/mL for adults or 60 for micro drip sets."},
+   {"name": "Sense check", "text": "Before giving, ask whether the answer is sensible: a dose needing 10 tablets or 0.01 mL is almost certainly wrong. Round only as local policy allows."},
+   {"name": "Independent double check", "text": "High risk medicines, children's doses and IV infusions should be checked by a second trained person who calculates separately, not just looks at your answer."}
+  ],
+  "example": {
+   "title": "Worked example: liquid dose and an IV drip rate (training only)",
+   "steps": [
+    "Order: paracetamol 15 mg/kg for a child weighing 20 kg. Stock: syrup 120 mg per 5 mL.",
+    "Dose: 15 x 20 = 300 mg.",
+    "Volume: (300 / 120) x 5 mL = 12.5 mL.",
+    "Sense check: 12.5 mL is a reasonable volume for a child of 20 kg; confirm the prescriber's maximum and the time since the last dose.",
+    "IV order: 1000 mL normal saline over 8 hours with a 20 drops/mL set. Rate: 1000 / 8 = 125 mL/hour.",
+    "Drops per minute: (1000 x 20) / 480 = 41.7, so about 42 drops per minute. Get a second person to check both answers; always follow the prescriber and local protocol."
+   ],
+   "code": "Amount = (Ordered / On hand) x Quantity\nmL/hr = Volume / Hours\ndrops/min = (Volume mL x drop factor) / minutes\n(300/120) x 5 = 12.5 mL | (1000 x 20)/480 = 41.7 -> 42 drops/min"
+  },
+  "mistakes": [
+   "Mixing mg and mcg. Fix: convert to one unit before using the formula, and write units at every step.",
+   "Using an old body weight. Fix: weigh or use today's recorded weight for mg/kg doses.",
+   "Putting ordered and on hand the wrong way round. Fix: ordered always goes on top.",
+   "Using the wrong drop factor. Fix: read it from the IV set packet each time.",
+   "Skipping the second check when busy. Fix: never give high risk or child doses without an independent check."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Solve four practice problems and check them (training only).",
+   "steps": [
+    "Convert 0.25 g to mg, and 500 mcg to mg.",
+    "Order 750 mg; tablets are 250 mg each. How many tablets?",
+    "Order 10 mg/kg for a 12 kg child; syrup is 100 mg per 5 mL. How many mL?",
+    "500 mL over 4 hours with a 20 drops/mL set: mL per hour and drops per minute?"
+   ],
+   "check": "Answers: 250 mg and 0.5 mg; 3 tablets; 120 mg = 6 mL; 125 mL/hour and about 42 drops per minute. If all four match and you wrote units at each step, you are on track. Always follow the prescriber and local protocol."
+  },
+  "tested": "HireUp tests this skill with adaptive multiple choice questions, for example unit conversions like 1 g in mg, and safe practice such as a second check before giving a dose. Questions adjust to your level. You can read and answer in English, Hindi or Kannada, and the scoring rubric is shown."
+ },
+ "sources": [
+  {"title": "OpenStax Pharmacology for Nurses 2.4: dosage calculations", "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"},
+  {"title": "WisTech Open: Nursing Dosage Calculations", "url": "https://wtcs.pressbooks.pub/nursingdosagecalculations/"},
+  {"title": "Open RN Nursing Skills chapter 5: math calculations", "url": "https://www.ncbi.nlm.nih.gov/books/NBK593207/"}
+ ]
+}

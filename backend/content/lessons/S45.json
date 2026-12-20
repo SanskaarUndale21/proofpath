@@ -1,0 +1,58 @@
+{
+ "skill_id": "S45",
+ "skill": "Unit operations",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Names common unit operations such as filtration, distillation and heat exchange and says what each does, by following an example.",
+  "working": "Does heat duty, LMTD and simple separation calculations and reads equipment data sheets, with some slips.",
+  "strong": "Chooses and troubleshoots unit operations for a new process, explains trade offs such as reflux ratio versus energy, and diagnoses fouling or flooding."
+ },
+ "next": ["S46"],
+ "en": {
+  "what": "Unit operations are the standard physical steps that every chemical plant is built from: moving fluids, heating and cooling, mixing, and separating by filtration, evaporation, distillation, absorption, extraction, drying and crystallisation. The same few operations appear in refineries, pharma, food, sugar and fertiliser plants.",
+  "why": "Process engineers, production officers and plant operators run, tune and troubleshoot this equipment daily. Refineries (IOCL, BPCL, Reliance), pharma API makers, sugar and distillery plants and EPC firms like L&T and Thermax expect graduates to understand heat exchangers and distillation columns.",
+  "concepts": [
+   {"name": "Heat duty", "text": "Heat gained or lost by a stream is Q = m x Cp x change in temperature. A heat exchanger moves this heat from a hot stream to a cold one."},
+   {"name": "Heat exchanger design", "text": "Q = U x A x LMTD, where U is the overall heat transfer coefficient, A the area and LMTD the log mean temperature difference. Counter current flow gives a higher LMTD than co current."},
+   {"name": "Distillation", "text": "Distillation separates liquids by differences in volatility (boiling point). Vapour rises through trays or packing and gets richer in the lighter component."},
+   {"name": "Reflux ratio", "text": "Returning more condensed liquid to the column (higher reflux ratio) gives purer product but needs more reboiler heat and condenser cooling."},
+   {"name": "Filtration and other separations", "text": "Filtration separates solids from liquid through a porous medium. Absorption, extraction, drying and crystallisation each exploit a different physical property."},
+   {"name": "Fouling and flooding", "text": "Fouling is deposit build up that lowers U in exchangers. Flooding is when liquid backs up a column because vapour flow is too high, which ruins separation."}
+  ],
+  "example": {
+   "title": "Worked example: heat duty and LMTD of a cooler",
+   "steps": [
+    "Hot oil at 2 kg/s (Cp 2.0 kJ/kg K) is cooled from 120 C to 60 C by water that warms from 30 C to 50 C, in counter current flow.",
+    "Heat duty Q = 2 x 2.0 x (120 minus 60) = 240 kW.",
+    "Temperature differences at the two ends: 120 minus 50 = 70 C and 60 minus 30 = 30 C.",
+    "LMTD = (70 minus 30) / ln(70 / 30) = 40 / 0.847, about 47.2 C.",
+    "With U = 500 W/m2 K, area A = 240,000 / (500 x 47.2), about 10.2 m2."
+   ],
+   "code": "Q = m Cp dT = 2 x 2.0 x 60 = 240 kW\nLMTD = (70 - 30) / ln(70/30) = 47.2 C\nA = Q / (U x LMTD) = 240000 / (500 x 47.2) = 10.2 m2"
+  },
+  "mistakes": [
+   "Using the simple average temperature difference. Fix: use LMTD, especially when the end differences are very unequal.",
+   "Taking end temperature differences on the wrong ends for counter current flow. Fix: pair hot inlet with cold outlet and hot outlet with cold inlet.",
+   "Raising reflux without checking energy use. Fix: higher reflux improves purity only up to a point and costs steam and cooling water.",
+   "Blaming the exchanger area when duty falls. Fix: check for fouling, flow changes and air or vapour locking first."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Size a simple water heater exchanger.",
+   "steps": [
+    "Water at 1.5 kg/s (Cp 4.18 kJ/kg K) is heated from 25 C to 65 C using condensing steam at 120 C.",
+    "Find the heat duty.",
+    "Find the end temperature differences and the LMTD (steam stays at 120 C).",
+    "Using U = 1500 W/m2 K, find the area.",
+    "Say how the area would change if fouling halved U."
+   ],
+   "check": "Q = 1.5 x 4.18 x 40, about 251 kW. End differences 95 C and 55 C, LMTD about 73 C. Area about 251,000 / (1500 x 73), about 2.3 m2. If U halves, the needed area doubles to about 4.6 m2."
+  },
+  "tested": "HireUp asks about 10 adaptive questions, such as which operation separates solids from liquid, what distillation relies on, why counter current flow is preferred and what a higher reflux ratio does. You may also get case task P12 about a reactor temperature climbing above setpoint, where cooling and heat exchange checks matter, followed by follow-up questions. Answer by voice or typing in English, Hindi or Kannada; the rubric is shown to you."
+ },
+ "sources": [
+  {"title": "LearnChemE: Heat transfer screencasts and simulations", "url": "https://learncheme.com/course-overview/heat-transfer-resources/"},
+  {"title": "LearnChemE: Separations and mass transfer screencasts", "url": "https://learncheme.com/screencasts/separations-mass-transfer/"},
+  {"title": "NPTEL: Heat Transfer (IIT Guwahati)", "url": "https://nptel.ac.in/courses/103103032"}
+ ]
+}

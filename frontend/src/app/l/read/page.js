@@ -1,24 +1,29 @@
 'use client'
-// Read: short notes for one skill, assembled from HireUp's own question bank (key ideas, practice with
-// answers, real interview questions, on-the-job tasks) plus free resources. Progress bar on top; save as PDF.
+// Read: the original HireUp notes for one skill in the learner's language (what, why, key concepts, worked example,
+// mistakes, 10 minute practice, how it is tested), then practice questions with answers, real interview questions,
+// on-the-job tasks and verified free resources with a report-broken-link button. Progress bar on top; save as PDF
+// for offline reading.
 import { Suspense, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { api } from '@/lib/api'
-import { useT } from '@/lib/i18n'
+import { learn } from '@/lib/api_learn'
+import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { Icon, Skel, useUI } from '@/components/ui'
 import { XpBurst, modeHref } from '@/components/Tracks'
+import LessonBody from '@/components/learn/LessonBody'
+import ResourceCard from '@/components/learn/ResourceCard'
 
 export default function Page() { return <Suspense fallback={<Skel h={200} />}><Read /></Suspense> }
 
 function Read() {
-  const t = useT(), q = useSearchParams(), sid = q.get('skill'), track = q.get('track')
+  const t = useT(), { lang } = useLang(), q = useSearchParams(), sid = q.get('skill'), track = q.get('track')
   const { user } = useAuth()
   const { toast } = useUI()
   const [n, setN] = useState(null), [err, setErr] = useState(''), [pct, setPct] = useState(0), [done, setDone] = useState(null)
   const t0 = useRef(Date.now())
-  useEffect(() => { if (sid) api.notes(sid).then(setN).catch(e => setErr(e.message)) }, [sid])
+  useEffect(() => { if (sid) learn.notes(sid, lang).then(setN).catch(e => setErr(e.message)) }, [sid, lang])
   useEffect(() => {
     const f = () => {
       const el = document.documentElement
@@ -57,12 +62,14 @@ function Read() {
         <article className="doc">
           <div className="kicker">{t.p(n.category)}</div>
           <h1>{t.p(n.skill)}</h1>
-          {t.lang !== 'en' && <p className="note">{t('read.enNote')}</p>}
+          {t.lang !== 'en' && !n.lesson && <p className="note">{t('read.enNote')}</p>}
           {n.aliases?.length > 0 && <p className="muted" style={{ marginTop: 0 }}>{t('read.also', { x: n.aliases.join(', ') })}</p>}
           {n.health && <div className="warnbox">{t('read.health')}</div>}
           {n.prereqs.length > 0 && <p className="note">{t('read.builds', { x: n.prereqs.map(p => t.p(p.skill)).join(', ') })}</p>}
 
-          {n.ideas.length > 0 && <><h3>{t('read.ideas')}</h3><ol>{n.ideas.map((x, i) => <li key={i}>{x}</li>)}</ol></>}
+          {n.lesson && <LessonBody l={n.lesson} track={track} />}
+
+          {n.ideas.length > 0 && <><h3>{n.lesson ? t('lrn.quick') : t('read.ideas')}</h3><ol>{n.ideas.map((x, i) => <li key={i}>{x}</li>)}</ol></>}
 
           {n.on_job.length > 0 && <><h3>{t('read.onJob')}</h3>
             <ul>{n.on_job.map((x, i) => <li key={i}><b>{x.title}.</b> {x.head}</li>)}</ul>
@@ -79,10 +86,10 @@ function Read() {
             <p className="note">{t('read.aloud')}</p></>}
 
           {n.resources.length > 0 && <><h3>{t('read.deeper')}</h3>
-            <ul>{n.resources.map((r, i) => <li key={i}>{r.url ? <a href={r.url} target="_blank" rel="noreferrer">{r.title}</a> : r.title}
-              <span className="note"> {t('read.resMeta', { type: t.p(r.type), n: r.minutes, lang: t.p(r.language), data: t.p(r.data_use) })}</span></li>)}</ul></>}
+            <p className="note">{t('lrn.resNote')}</p>
+            <div className="lr-list">{n.resources.map(r => <ResourceCard key={r.resource_id} r={r} />)}</div></>}
 
-          <p className="note" style={{ marginTop: 22 }}>{t('read.source')}</p>
+          <p className="note" style={{ marginTop: 22 }}>{n.lesson ? t('lrn.source') : t('read.source')}</p>
         </article>
       )}
       {n && <div className="donebar noprint">

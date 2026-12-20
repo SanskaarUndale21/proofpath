@@ -1,0 +1,147 @@
+{
+ "skill_id": "S44",
+ "skill": "Reactions and pH",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Tells acids from bases with pH and indicators and names the products of neutralisation by following an example.",
+  "working": "Calculates pH of simple solutions and concentration from titration data, and classifies reactions as exothermic or endothermic, with some slips.",
+  "strong": "Plans and troubleshoots titrations and pH control in a process, explains buffers, catalysts and rate effects, and checks results for consistency."
+ },
+ "next": ["S47"],
+ "en": {
+  "what": "This skill covers how chemical reactions behave and how acidity is measured and controlled. pH is a 0 to 14 scale of how acidic or basic a water solution is; reactions like neutralisation, precipitation and redox are used every day in plants, labs and water treatment.",
+  "why": "QC chemists, process operators, water and effluent treatment plant staff and pharma production teams adjust and check pH and reactions all day. Employers include pharma and API companies, fertiliser, dye and textile units, food and dairy plants, and municipal water boards, and lab assistant tests often start with titration and pH questions.",
+  "concepts": [
+   {"name": "Acids, bases and salts", "text": "Acids give H+ ions in water and bases give OH- ions. Acid + base gives salt + water, for example HCl + NaOH gives NaCl + H2O."},
+   {"name": "The pH scale", "text": "pH = minus log of the H+ concentration in mol/L. pH 7 is neutral at 25 C, below 7 is acidic, above 7 is basic. Each step of 1 is a tenfold change."},
+   {"name": "Indicators and pH meters", "text": "Phenolphthalein is colourless in acid and pink in base; methyl orange is red in acid and yellow in base. A pH meter is calibrated with buffer solutions before use."},
+   {"name": "Titration", "text": "A titration adds a solution of known concentration from a burette until the reaction is just complete (end point). For a 1 to 1 reaction, M1 x V1 = M2 x V2."},
+   {"name": "Energy in reactions", "text": "Exothermic reactions give out heat (neutralisation, combustion). Endothermic reactions take in heat. Heat release must be controlled in reactors."},
+   {"name": "Rate and catalysts", "text": "Higher temperature, concentration and surface area speed up a reaction. A catalyst speeds it up by giving a path with lower activation energy and is not used up."}
+  ],
+  "example": {
+   "title": "Worked example: concentration of acid by titration",
+   "steps": [
+    "25.0 mL of HCl is titrated with 0.100 M NaOH using phenolphthalein.",
+    "Three readings are 20.4, 20.0 and 20.1 mL. The first is a rough run; the two concordant readings (within 0.1 mL) average 20.05 mL.",
+    "HCl and NaOH react 1 to 1, so M(HCl) x 25.0 = 0.100 x 20.05.",
+    "M(HCl) = 2.005 / 25.0 = 0.0802 M.",
+    "pH of this acid is about minus log(0.0802), which is about 1.1."
+   ],
+   "code": "M1 x V1 = M2 x V2\nM(HCl) = 0.100 x 20.05 / 25.0 = 0.0802 M\npH = -log10(0.0802) = 1.10"
+  },
+  "mistakes": [
+   "Thinking pH 4 is twice as acidic as pH 8. Fix: pH is a log scale; pH 4 has 10,000 times more H+ than pH 8.",
+   "Using M1V1 = M2V2 when the mole ratio is not 1 to 1, as with H2SO4 and NaOH. Fix: use the balanced equation ratio.",
+   "Averaging all titration readings including the rough one. Fix: repeat until readings agree within about 0.1 mL and average only those.",
+   "Using a pH meter without calibration. Fix: calibrate with at least two buffers (for example pH 4 and 7) each day.",
+   "Adding water to concentrated acid. Fix: always add acid slowly to water, never water to acid."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Decide what to do with two titration results that do not agree.",
+   "steps": [
+    "Two titrations of the same sample gave 18.2 mL and 19.6 mL.",
+    "Write how far apart they are and whether they are concordant.",
+    "List four things to check: burette reading at eye level, air bubble in the burette tip, end point colour, and pipette or sample volume.",
+    "Write what you would do next before reporting.",
+    "Write the rule you will use to decide which values to average."
+   ],
+   "check": "The readings differ by 1.4 mL, far more than the usual 0.1 mL limit, so neither can be reported. Check technique and equipment, run more titrations until at least two agree within 0.1 mL, then average only those and record the reason for any rejected value."
+  },
+  "tested": "HireUp asks about 10 adaptive questions, such as what acid + base gives, what an exothermic reaction is, the colour of phenolphthalein in base, and how a catalyst speeds up a reaction. You may also get case task P13: two titrations of the same sample gave 18.2 mL and 19.6 mL, and you explain what you check before reporting, with follow-up questions. Answer in English, Hindi or Kannada by voice or typing; the scoring rubric is shown."
+ },
+ "hi": {
+  "machine_drafted": true,
+  "what": "यह skill बताती है कि रासायनिक अभिक्रियाएं कैसे होती हैं और अम्लता कैसे मापी व नियंत्रित की जाती है। pH 0 से 14 का पैमाना है जो बताता है कि पानी का घोल कितना अम्लीय या क्षारीय है; neutralisation, precipitation और redox जैसी अभिक्रियाएं प्लांट, लैब और जल शोधन में रोज़ होती हैं।",
+  "why": "QC केमिस्ट, प्रोसेस ऑपरेटर, जल और ETP प्लांट कर्मचारी और फार्मा प्रोडक्शन टीमें दिनभर pH और अभिक्रियाएं जांचती और नियंत्रित करती हैं। फार्मा और API कंपनियां, उर्वरक, डाई और कपड़ा यूनिट, खाद्य और डेयरी प्लांट और नगर जल बोर्ड इन्हें नौकरी देते हैं, और लैब असिस्टेंट की परीक्षा अक्सर titration और pH से शुरू होती है।",
+  "concepts": [
+   {"name": "अम्ल, क्षार और लवण", "text": "अम्ल पानी में H+ आयन देते हैं और क्षार OH- आयन। अम्ल + क्षार से लवण + पानी बनता है, जैसे HCl + NaOH से NaCl + H2O।"},
+   {"name": "pH पैमाना", "text": "pH = H+ सांद्रता (mol/L) का ऋण log। 25 C पर pH 7 उदासीन, 7 से कम अम्लीय, 7 से अधिक क्षारीय। 1 का हर अंतर दस गुना बदलाव है।"},
+   {"name": "Indicator और pH मीटर", "text": "Phenolphthalein अम्ल में रंगहीन और क्षार में गुलाबी होता है; methyl orange अम्ल में लाल और क्षार में पीला। pH मीटर को उपयोग से पहले buffer घोल से calibrate करें।"},
+   {"name": "Titration", "text": "Titration में ज्ञात सांद्रता का घोल burette से तब तक डाला जाता है जब तक अभिक्रिया ठीक पूरी न हो (end point)। 1:1 अभिक्रिया के लिए M1 x V1 = M2 x V2।"},
+   {"name": "अभिक्रिया में ऊर्जा", "text": "Exothermic अभिक्रियाएं गर्मी देती हैं (neutralisation, दहन)। Endothermic गर्मी लेती हैं। रिएक्टर में निकलने वाली गर्मी नियंत्रित करनी होती है।"},
+   {"name": "दर और catalyst", "text": "अधिक तापमान, सांद्रता और सतह क्षेत्र से अभिक्रिया तेज़ होती है। Catalyst कम activation energy वाला रास्ता देकर उसे तेज़ करता है और खुद खर्च नहीं होता।"}
+  ],
+  "example": {
+   "title": "हल किया गया उदाहरण: titration से अम्ल की सांद्रता",
+   "steps": [
+    "25.0 mL HCl को phenolphthalein के साथ 0.100 M NaOH से titrate किया गया।",
+    "तीन रीडिंग 20.4, 20.0 और 20.1 mL हैं। पहली rough run है; दो concordant रीडिंग (0.1 mL के अंदर) का औसत 20.05 mL है।",
+    "HCl और NaOH 1:1 में अभिक्रिया करते हैं, तो M(HCl) x 25.0 = 0.100 x 20.05।",
+    "M(HCl) = 2.005 / 25.0 = 0.0802 M।",
+    "इस अम्ल का pH लगभग ऋण log(0.0802), यानी लगभग 1.1।"
+   ],
+   "code": "M1 x V1 = M2 x V2\nM(HCl) = 0.100 x 20.05 / 25.0 = 0.0802 M\npH = -log10(0.0802) = 1.10"
+  },
+  "mistakes": [
+   "यह सोचना कि pH 4, pH 8 से दोगुना अम्लीय है। सुधार: pH log पैमाना है; pH 4 में pH 8 से 10,000 गुना अधिक H+ है।",
+   "जब अनुपात 1:1 न हो, जैसे H2SO4 और NaOH, तब भी M1V1 = M2V2 लगाना। सुधार: संतुलित समीकरण का अनुपात लें।",
+   "Rough रीडिंग समेत सभी रीडिंग का औसत लेना। सुधार: तब तक दोहराएं जब तक रीडिंग 0.1 mL के अंदर मिलें, और केवल उनका औसत लें।",
+   "बिना calibration के pH मीटर चलाना। सुधार: रोज़ कम से कम दो buffer (जैसे pH 4 और 7) से calibrate करें।",
+   "सांद्र अम्ल में पानी डालना। सुधार: हमेशा अम्ल को धीरे धीरे पानी में डालें, पानी को अम्ल में कभी नहीं।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "दो न मिलने वाले titration परिणामों पर क्या करें, तय करें।",
+   "steps": [
+    "एक ही नमूने के दो titration में 18.2 mL और 19.6 mL आया।",
+    "लिखें दोनों में कितना अंतर है और क्या वे concordant हैं।",
+    "चार चीज़ें लिखें जो जांचेंगे: आंख के स्तर पर burette रीडिंग, burette की नोक में हवा का बुलबुला, end point का रंग, और pipette या नमूने का आयतन।",
+    "रिपोर्ट करने से पहले आगे क्या करेंगे, लिखें।",
+    "कौन से मान औसत में लेंगे, इसका नियम लिखें।"
+   ],
+   "check": "रीडिंग में 1.4 mL का अंतर है, जो सामान्य 0.1 mL सीमा से बहुत अधिक है, इसलिए कोई भी रिपोर्ट नहीं हो सकती। तरीका और उपकरण जांचें, तब तक और titration करें जब तक कम से कम दो 0.1 mL के अंदर न मिलें, फिर केवल उनका औसत लें और हटाए गए मान का कारण दर्ज करें।"
+  },
+  "tested": "HireUp लगभग 10 adaptive प्रश्न पूछता है, जैसे अम्ल + क्षार से क्या बनता है, exothermic अभिक्रिया क्या है, क्षार में phenolphthalein का रंग, और catalyst अभिक्रिया को कैसे तेज़ करता है। आपको केस P13 भी मिल सकता है: एक ही नमूने के दो titration में 18.2 mL और 19.6 mL आया, रिपोर्ट से पहले आप क्या जांचेंगे, फिर follow-up प्रश्न। अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दें; scoring rubric दिखाई जाती है।"
+ },
+ "kn": {
+  "machine_drafted": true,
+  "what": "ಈ skill ರಾಸಾಯನಿಕ ಕ್ರಿಯೆಗಳು ಹೇಗೆ ನಡೆಯುತ್ತವೆ ಮತ್ತು ಆಮ್ಲೀಯತೆಯನ್ನು ಹೇಗೆ ಅಳೆದು ನಿಯಂತ್ರಿಸುವುದು ಎಂದು ತಿಳಿಸುತ್ತದೆ. pH 0 ರಿಂದ 14 ರ ಮಾಪಕ, ನೀರಿನ ದ್ರಾವಣ ಎಷ್ಟು ಆಮ್ಲೀಯ ಅಥವಾ ಪ್ರತ್ಯಾಮ್ಲೀಯ ಎಂದು ಹೇಳುತ್ತದೆ; neutralisation, precipitation ಮತ್ತು redox ಕ್ರಿಯೆಗಳು ಕಾರ್ಖಾನೆ, ಲ್ಯಾಬ್ ಮತ್ತು ನೀರು ಶುದ್ಧೀಕರಣದಲ್ಲಿ ಪ್ರತಿದಿನ ಬಳಕೆಯಾಗುತ್ತವೆ.",
+  "why": "QC ರಸಾಯನಶಾಸ್ತ್ರಜ್ಞರು, ಪ್ರೋಸೆಸ್ ಆಪರೇಟರ್‌ಗಳು, ನೀರು ಮತ್ತು ETP ಘಟಕ ಸಿಬ್ಬಂದಿ, ಫಾರ್ಮಾ ಉತ್ಪಾದನಾ ತಂಡಗಳು ದಿನವಿಡೀ pH ಮತ್ತು ಕ್ರಿಯೆಗಳನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ. ಫಾರ್ಮಾ ಮತ್ತು API ಕಂಪನಿಗಳು, ರಸಗೊಬ್ಬರ, ಬಣ್ಣ ಮತ್ತು ಜವಳಿ ಘಟಕಗಳು, ಆಹಾರ ಮತ್ತು ಡೈರಿ ಘಟಕಗಳು, ನಗರ ನೀರು ಮಂಡಳಿಗಳು ನೇಮಿಸುತ್ತವೆ; ಲ್ಯಾಬ್ ಸಹಾಯಕ ಪರೀಕ್ಷೆಗಳು ಹೆಚ್ಚಾಗಿ titration ಮತ್ತು pH ನಿಂದ ಶುರು.",
+  "concepts": [
+   {"name": "ಆಮ್ಲ, ಪ್ರತ್ಯಾಮ್ಲ ಮತ್ತು ಲವಣ", "text": "ಆಮ್ಲಗಳು ನೀರಿನಲ್ಲಿ H+ ಅಯಾನ್, ಪ್ರತ್ಯಾಮ್ಲಗಳು OH- ಅಯಾನ್ ಕೊಡುತ್ತವೆ. ಆಮ್ಲ + ಪ್ರತ್ಯಾಮ್ಲ = ಲವಣ + ನೀರು, ಉದಾ. HCl + NaOH ನಿಂದ NaCl + H2O."},
+   {"name": "pH ಮಾಪಕ", "text": "pH = H+ ಸಾಂದ್ರತೆಯ (mol/L) ಋಣ log. 25 C ನಲ್ಲಿ pH 7 ತಟಸ್ಥ, 7 ಕ್ಕಿಂತ ಕಡಿಮೆ ಆಮ್ಲೀಯ, ಹೆಚ್ಚು ಪ್ರತ್ಯಾಮ್ಲೀಯ. ಪ್ರತಿ 1 ಹೆಜ್ಜೆ ಹತ್ತು ಪಟ್ಟು ಬದಲಾವಣೆ."},
+   {"name": "Indicator ಮತ್ತು pH ಮೀಟರ್", "text": "Phenolphthalein ಆಮ್ಲದಲ್ಲಿ ಬಣ್ಣರಹಿತ, ಪ್ರತ್ಯಾಮ್ಲದಲ್ಲಿ ಗುಲಾಬಿ; methyl orange ಆಮ್ಲದಲ್ಲಿ ಕೆಂಪು, ಪ್ರತ್ಯಾಮ್ಲದಲ್ಲಿ ಹಳದಿ. pH ಮೀಟರ್ ಅನ್ನು ಬಳಸುವ ಮೊದಲು buffer ದ್ರಾವಣದಿಂದ calibrate ಮಾಡಿ."},
+   {"name": "Titration", "text": "Titration ನಲ್ಲಿ ಗೊತ್ತಿರುವ ಸಾಂದ್ರತೆಯ ದ್ರಾವಣವನ್ನು burette ನಿಂದ ಕ್ರಿಯೆ ಸರಿಯಾಗಿ ಮುಗಿಯುವವರೆಗೆ (end point) ಸೇರಿಸುತ್ತಾರೆ. 1:1 ಕ್ರಿಯೆಗೆ M1 x V1 = M2 x V2."},
+   {"name": "ಕ್ರಿಯೆಯಲ್ಲಿ ಶಕ್ತಿ", "text": "Exothermic ಕ್ರಿಯೆಗಳು ಶಾಖ ಬಿಡುತ್ತವೆ (neutralisation, ದಹನ). Endothermic ಶಾಖ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ. ರಿಯಾಕ್ಟರ್‌ನಲ್ಲಿ ಬಿಡುಗಡೆಯಾಗುವ ಶಾಖ ನಿಯಂತ್ರಿಸಬೇಕು."},
+   {"name": "ವೇಗ ಮತ್ತು catalyst", "text": "ಹೆಚ್ಚು ತಾಪಮಾನ, ಸಾಂದ್ರತೆ ಮತ್ತು ಮೇಲ್ಮೈ ವಿಸ್ತೀರ್ಣ ಕ್ರಿಯೆಯನ್ನು ವೇಗಗೊಳಿಸುತ್ತವೆ. Catalyst ಕಡಿಮೆ activation energy ದಾರಿ ಕೊಟ್ಟು ವೇಗಗೊಳಿಸುತ್ತದೆ, ತಾನು ಖರ್ಚಾಗುವುದಿಲ್ಲ."}
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: titration ಮೂಲಕ ಆಮ್ಲದ ಸಾಂದ್ರತೆ",
+   "steps": [
+    "25.0 mL HCl ಅನ್ನು phenolphthalein ಜೊತೆ 0.100 M NaOH ನಿಂದ titrate ಮಾಡಲಾಗಿದೆ.",
+    "ಮೂರು ರೀಡಿಂಗ್ 20.4, 20.0 ಮತ್ತು 20.1 mL. ಮೊದಲನೆಯದು rough run; ಎರಡು concordant ರೀಡಿಂಗ್ (0.1 mL ಒಳಗೆ) ಸರಾಸರಿ 20.05 mL.",
+    "HCl ಮತ್ತು NaOH 1:1 ಕ್ರಿಯೆ, ಆದ್ದರಿಂದ M(HCl) x 25.0 = 0.100 x 20.05.",
+    "M(HCl) = 2.005 / 25.0 = 0.0802 M.",
+    "ಈ ಆಮ್ಲದ pH ಸುಮಾರು ಋಣ log(0.0802), ಅಂದರೆ ಸುಮಾರು 1.1."
+   ],
+   "code": "M1 x V1 = M2 x V2\nM(HCl) = 0.100 x 20.05 / 25.0 = 0.0802 M\npH = -log10(0.0802) = 1.10"
+  },
+  "mistakes": [
+   "pH 4 ಎಂದರೆ pH 8 ಗಿಂತ ಎರಡು ಪಟ್ಟು ಆಮ್ಲೀಯ ಎಂದು ಭಾವಿಸುವುದು. ಸರಿಪಡಿಸಿ: pH log ಮಾಪಕ; pH 4 ನಲ್ಲಿ pH 8 ಗಿಂತ 10,000 ಪಟ್ಟು ಹೆಚ್ಚು H+.",
+   "H2SO4 ಮತ್ತು NaOH ನಂತೆ ಅನುಪಾತ 1:1 ಅಲ್ಲದಾಗಲೂ M1V1 = M2V2 ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ಸಮತೋಲಿತ ಸಮೀಕರಣದ ಅನುಪಾತ ಬಳಸಿ.",
+   "Rough ರೀಡಿಂಗ್ ಸೇರಿ ಎಲ್ಲದರ ಸರಾಸರಿ ತೆಗೆಯುವುದು. ಸರಿಪಡಿಸಿ: 0.1 mL ಒಳಗೆ ಹೊಂದುವವರೆಗೆ ಪುನರಾವರ್ತಿಸಿ, ಅವುಗಳ ಸರಾಸರಿ ಮಾತ್ರ ತೆಗೆಯಿರಿ.",
+   "Calibration ಇಲ್ಲದೆ pH ಮೀಟರ್ ಬಳಸುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತಿದಿನ ಕನಿಷ್ಠ ಎರಡು buffer (ಉದಾ. pH 4 ಮತ್ತು 7) ನಿಂದ calibrate ಮಾಡಿ.",
+   "ಸಾಂದ್ರ ಆಮ್ಲಕ್ಕೆ ನೀರು ಸೇರಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಯಾವಾಗಲೂ ಆಮ್ಲವನ್ನು ನಿಧಾನವಾಗಿ ನೀರಿಗೆ ಸೇರಿಸಿ, ನೀರನ್ನು ಆಮ್ಲಕ್ಕೆ ಎಂದಿಗೂ ಬೇಡ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಹೊಂದದ ಎರಡು titration ಫಲಿತಾಂಶಗಳಿಗೆ ಏನು ಮಾಡಬೇಕು ನಿರ್ಧರಿಸಿ.",
+   "steps": [
+    "ಒಂದೇ ಮಾದರಿಯ ಎರಡು titration ನಲ್ಲಿ 18.2 mL ಮತ್ತು 19.6 mL ಬಂದಿದೆ.",
+    "ಎಷ್ಟು ಅಂತರ ಇದೆ, concordant ಆಗಿವೆಯೇ ಬರೆಯಿರಿ.",
+    "ಪರಿಶೀಲಿಸಬೇಕಾದ ನಾಲ್ಕು ವಿಷಯ ಬರೆಯಿರಿ: ಕಣ್ಣಿನ ಮಟ್ಟದಲ್ಲಿ burette ರೀಡಿಂಗ್, burette ತುದಿಯಲ್ಲಿ ಗಾಳಿ ಗುಳ್ಳೆ, end point ಬಣ್ಣ, pipette ಅಥವಾ ಮಾದರಿ ಪರಿಮಾಣ.",
+    "ವರದಿ ಮಾಡುವ ಮೊದಲು ಮುಂದೆ ಏನು ಮಾಡುತ್ತೀರಿ ಬರೆಯಿರಿ.",
+    "ಯಾವ ಮೌಲ್ಯಗಳ ಸರಾಸರಿ ತೆಗೆಯುತ್ತೀರಿ ಎಂಬ ನಿಯಮ ಬರೆಯಿರಿ."
+   ],
+   "check": "ರೀಡಿಂಗ್‌ಗಳಲ್ಲಿ 1.4 mL ಅಂತರ, ಸಾಮಾನ್ಯ 0.1 mL ಮಿತಿಗಿಂತ ತುಂಬ ಹೆಚ್ಚು, ಆದ್ದರಿಂದ ಯಾವುದನ್ನೂ ವರದಿ ಮಾಡಲಾಗದು. ವಿಧಾನ ಮತ್ತು ಉಪಕರಣ ಪರಿಶೀಲಿಸಿ, ಕನಿಷ್ಠ ಎರಡು 0.1 mL ಒಳಗೆ ಹೊಂದುವವರೆಗೆ ಮತ್ತೆ titration ಮಾಡಿ, ಅವುಗಳ ಸರಾಸರಿ ತೆಗೆದು ತಿರಸ್ಕರಿಸಿದ ಮೌಲ್ಯದ ಕಾರಣ ದಾಖಲಿಸಿ."
+  },
+  "tested": "HireUp ಸುಮಾರು 10 adaptive ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಉದಾ. ಆಮ್ಲ + ಪ್ರತ್ಯಾಮ್ಲ ಏನು ಕೊಡುತ್ತದೆ, exothermic ಕ್ರಿಯೆ ಎಂದರೇನು, ಪ್ರತ್ಯಾಮ್ಲದಲ್ಲಿ phenolphthalein ಬಣ್ಣ, catalyst ಕ್ರಿಯೆಯನ್ನು ಹೇಗೆ ವೇಗಗೊಳಿಸುತ್ತದೆ. ಕೇಸ್ P13 ಕೂಡ ಬರಬಹುದು: ಒಂದೇ ಮಾದರಿಯ ಎರಡು titration ನಲ್ಲಿ 18.2 mL ಮತ್ತು 19.6 mL, ವರದಿಗೆ ಮೊದಲು ಏನು ಪರಿಶೀಲಿಸುತ್ತೀರಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ; scoring rubric ತೋರಿಸಲಾಗುತ್ತದೆ."
+ },
+ "sources": [
+  {"title": "Khan Academy: Acids and bases", "url": "https://www.khanacademy.org/science/chemistry/acids-and-bases-topic"},
+  {"title": "OpenStax Chemistry 2e: Acid base equilibria", "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_2e_(OpenStax)/14%3A_Acid-Base_Equilibria"},
+  {"title": "ChemCollective virtual lab: standardise NaOH against KHP", "url": "https://chemcollective.org/vlab/101"}
+ ]
+}

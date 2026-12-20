@@ -1,0 +1,147 @@
+{
+ "skill_id": "S62",
+ "skill": "Indian contract law",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Can name the essentials of a valid contract under the Indian Contract Act 1872 with a guided example.",
+  "working": "Can check a simple agreement or dispute for offer, acceptance, consideration, consent and breach without help, with some slips.",
+  "strong": "Can apply the right sections to new fact patterns, pick remedies, explain the reasoning and spot gaps in an argument."
+ },
+ "next": ["S64"],
+ "en": {
+  "what": "Contract law decides which promises the law will enforce. In India the main statute is the Indian Contract Act 1872, which says a contract is an agreement enforceable by law (Section 2(h)). It covers how contracts are formed, when they are void or voidable, how they are performed, and what happens on breach.",
+  "why": "Every sale, job offer, rent deed, vendor order and software licence is a contract. Law firms, company legal teams, banks, e-commerce firms and government procurement desks hire people who can read a contract, find the risk and answer a dispute. Paralegals, legal associates, contract managers and compliance staff use it daily.",
+  "concepts": [
+   {"name": "Offer and acceptance", "text": "One side makes a clear proposal and the other accepts it fully and without changing the terms. A changed reply is a counter offer, not an acceptance."},
+   {"name": "Consideration", "text": "Something of value given in return for the promise, such as money, goods or a service. Without consideration an agreement is usually void, with a few exceptions in Section 25."},
+   {"name": "Capacity", "text": "Parties must be of the age of majority (18), of sound mind and not disqualified by law. An agreement with a minor is void from the start."},
+   {"name": "Free consent", "text": "Consent must not come from coercion, undue influence, fraud, misrepresentation or mistake (Sections 14 to 22). Consent caused by coercion, undue influence, fraud or misrepresentation makes the contract voidable at the option of the affected party."},
+   {"name": "Void and voidable", "text": "A void agreement has no legal effect at all. A voidable contract is valid until the affected party chooses to cancel it."},
+   {"name": "Breach and damages", "text": "When a party fails to perform, the other can claim compensation for loss that naturally arises from the breach or that both parties knew was likely (Section 73). Remote or indirect loss is not covered."}
+  ],
+  "example": {
+   "title": "Worked example: checking a supplier's claim for unpaid goods",
+   "steps": [
+    "Facts: a small supplier delivered goods worth Rs 3,00,000 against a written purchase order. The buyer accepted delivery, did not complain for 40 days, then refused to pay saying the goods were defective.",
+    "Formation: the purchase order is the offer, the supplier's delivery and invoice show acceptance, and the price is consideration. Both are businesses with capacity. A valid contract exists.",
+    "Performance: the supplier performed by delivering. Check the delivery challan, signed receipt and any inspection clause in the order.",
+    "Defence check: if the buyer had a fixed inspection period and raised no complaint in time, acceptance of goods weakens the defect claim. Ask for test reports or photos from the buyer.",
+    "Remedy: the buyer's refusal is a breach. The supplier can claim the price plus interest. If the supplier is a registered micro or small enterprise, the MSMED Act 2006 adds interest for late payment beyond the agreed period, capped at 45 days.",
+    "Output: list these points in order for the reply to the buyer's notice."
+   ],
+   "code": "Valid contract = offer + acceptance + consideration + capacity + free consent + lawful object (Section 10)"
+  },
+  "mistakes": [
+   "Treating every agreement as a contract. Fix: test each Section 10 element before saying it is enforceable.",
+   "Calling a reply with new terms an acceptance. Fix: if any term changes, call it a counter offer.",
+   "Confusing void with voidable. Fix: void means no effect from the start; voidable means valid until the affected party cancels.",
+   "Claiming every possible loss as damages. Fix: claim only loss that flows naturally from the breach or was known to both sides.",
+   "Quoting sections from memory. Fix: check the bare Act text before citing a section number."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Test three everyday deals against Section 10.",
+   "steps": [
+    "Write three short deals: a 16 year old buying a phone on EMI, a shopkeeper promising a free gift with no return, a person agreeing to sell land under threat.",
+    "For each, write the six elements: offer, acceptance, consideration, capacity, free consent, lawful object.",
+    "Mark which element fails, if any.",
+    "Label each deal valid, void or voidable and give one reason."
+   ],
+   "check": "Phone deal: void (minor). Free gift: usually void for no consideration. Land deal under threat: voidable for coercion. If your labels match with the same reasons, you have it."
+  },
+  "tested": "HireUp asks adaptive multiple choice questions on the Act, such as the age for a valid contract and what coercion means. You may also get the open drafting task P20: list the key points of a reply for a supplier owed Rs 3,00,000 whose buyer claims defects, followed by follow-up questions. You can answer by typing or speaking in English, Hindi or Kannada, and the answer is scored against a rubric that is shown to you."
+ },
+ "hi": {
+  "what": "अनुबंध कानून बताता है कि कानून किन वादों को लागू करेगा। भारत में मुख्य कानून भारतीय संविदा अधिनियम 1872 है, जिसके अनुसार अनुबंध वह करार है जो कानून द्वारा लागू किया जा सकता है (धारा 2(h))। इसमें अनुबंध बनना, शून्य या शून्यकरणीय होना, पालन और उल्लंघन के परिणाम शामिल हैं।",
+  "why": "हर बिक्री, नौकरी का प्रस्ताव, किराया नामा, वेंडर ऑर्डर और सॉफ्टवेयर लाइसेंस एक अनुबंध है। लॉ फर्म, कंपनी की कानूनी टीम, बैंक, ई-कॉमर्स कंपनियां और सरकारी खरीद विभाग ऐसे लोगों को रखते हैं जो अनुबंध पढ़कर जोखिम पहचान सकें और विवाद का जवाब दे सकें। पैरालीगल, लीगल एसोसिएट और कॉन्ट्रैक्ट मैनेजर इसका रोज़ उपयोग करते हैं।",
+  "concepts": [
+   {"name": "प्रस्ताव और स्वीकृति", "text": "एक पक्ष स्पष्ट प्रस्ताव देता है और दूसरा उसे बिना शर्त बदले पूरा स्वीकार करता है। शर्त बदलकर दिया गया जवाब प्रति प्रस्ताव है, स्वीकृति नहीं।"},
+   {"name": "प्रतिफल (Consideration)", "text": "वादे के बदले दी गई मूल्यवान चीज़, जैसे पैसा, माल या सेवा। प्रतिफल के बिना करार आम तौर पर शून्य होता है, धारा 25 के कुछ अपवादों को छोड़कर।"},
+   {"name": "क्षमता", "text": "पक्ष वयस्क (18 वर्ष), स्वस्थ मस्तिष्क वाले और कानून से अयोग्य न हों। नाबालिग के साथ करार शुरू से ही शून्य है।"},
+   {"name": "स्वतंत्र सहमति", "text": "सहमति दबाव, अनुचित प्रभाव, धोखा, गलत बयानी या भूल से न आई हो (धारा 14 से 22)। दबाव, अनुचित प्रभाव, धोखे या गलत बयानी से मिली सहमति वाला अनुबंध प्रभावित पक्ष की इच्छा पर शून्यकरणीय होता है।"},
+   {"name": "शून्य और शून्यकरणीय", "text": "शून्य करार का कोई कानूनी असर नहीं होता। शून्यकरणीय अनुबंध तब तक वैध है जब तक प्रभावित पक्ष उसे रद्द न करे।"},
+   {"name": "उल्लंघन और क्षतिपूर्ति", "text": "जब एक पक्ष पालन नहीं करता, तो दूसरा उस हानि का मुआवज़ा मांग सकता है जो उल्लंघन से स्वाभाविक रूप से हुई या जिसकी दोनों को जानकारी थी (धारा 73)। दूर की या अप्रत्यक्ष हानि शामिल नहीं है।"}
+  ],
+  "example": {
+   "title": "उदाहरण: बकाया माल के भुगतान का दावा जांचना",
+   "steps": [
+    "तथ्य: एक छोटे सप्लायर ने लिखित परचेज़ ऑर्डर पर Rs 3,00,000 का माल दिया। खरीदार ने डिलीवरी ली, 40 दिन तक कोई शिकायत नहीं की, फिर माल खराब बताकर भुगतान से मना कर दिया।",
+    "अनुबंध बनना: परचेज़ ऑर्डर प्रस्ताव है, डिलीवरी और इनवॉइस स्वीकृति दिखाते हैं, और कीमत प्रतिफल है। दोनों व्यवसायों में क्षमता है। वैध अनुबंध मौजूद है।",
+    "पालन: सप्लायर ने माल देकर पालन किया। डिलीवरी चालान, हस्ताक्षरित रसीद और ऑर्डर में निरीक्षण की शर्त जांचें।",
+    "बचाव की जांच: अगर निरीक्षण की तय अवधि थी और समय पर शिकायत नहीं हुई, तो माल की स्वीकृति खराबी के दावे को कमज़ोर करती है। खरीदार से टेस्ट रिपोर्ट या फोटो मांगें।",
+    "उपाय: भुगतान से इनकार उल्लंघन है। सप्लायर कीमत और ब्याज मांग सकता है। अगर सप्लायर पंजीकृत सूक्ष्म या लघु उद्यम है, तो MSMED Act 2006 तय अवधि (अधिकतम 45 दिन) के बाद देरी पर ब्याज जोड़ता है।",
+    "नतीजा: इन बिंदुओं को क्रम से खरीदार के नोटिस के जवाब में लिखें।"
+   ],
+   "code": "Valid contract = offer + acceptance + consideration + capacity + free consent + lawful object (Section 10)"
+  },
+  "mistakes": [
+   "हर करार को अनुबंध मान लेना। सुधार: लागू करने योग्य कहने से पहले धारा 10 के हर तत्व को जांचें।",
+   "नई शर्तों वाले जवाब को स्वीकृति कहना। सुधार: कोई भी शर्त बदली हो तो उसे प्रति प्रस्ताव कहें।",
+   "शून्य और शून्यकरणीय में भ्रम। सुधार: शून्य का अर्थ शुरू से कोई असर नहीं; शून्यकरणीय का अर्थ रद्द होने तक वैध।",
+   "हर संभव हानि को क्षतिपूर्ति में मांगना। सुधार: केवल वही हानि मांगें जो उल्लंघन से स्वाभाविक रूप से हुई या दोनों को पता थी।",
+   "याद से धारा बताना। सुधार: धारा संख्या लिखने से पहले मूल अधिनियम (bare Act) देखें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "तीन रोज़मर्रा के सौदों को धारा 10 पर परखें।",
+   "steps": [
+    "तीन छोटे सौदे लिखें: 16 साल का लड़का EMI पर फोन खरीदता है, दुकानदार बिना बदले कुछ लिए मुफ्त उपहार का वादा करता है, कोई व्यक्ति धमकी के डर से ज़मीन बेचने को राज़ी होता है।",
+    "हर सौदे के लिए छह तत्व लिखें: प्रस्ताव, स्वीकृति, प्रतिफल, क्षमता, स्वतंत्र सहमति, वैध उद्देश्य।",
+    "जो तत्व विफल है उसे चिह्नित करें।",
+    "हर सौदे को वैध, शून्य या शून्यकरणीय लिखें और एक कारण दें।"
+   ],
+   "check": "फोन सौदा: शून्य (नाबालिग)। मुफ्त उपहार: प्रतिफल न होने से आम तौर पर शून्य। धमकी वाला ज़मीन सौदा: दबाव के कारण शून्यकरणीय। आपके उत्तर इन्हीं कारणों से मिलते हैं तो आप सही हैं।"
+  },
+  "tested": "HireUp अधिनियम पर अनुकूली बहुविकल्पीय प्रश्न पूछता है, जैसे वैध अनुबंध की आयु और दबाव का अर्थ। आपको खुला ड्राफ्टिंग कार्य P20 भी मिल सकता है: Rs 3,00,000 बकाया वाले सप्लायर के लिए जवाब के मुख्य बिंदु लिखना, जिसके बाद अनुवर्ती प्रश्न आते हैं। आप अंग्रेज़ी, हिंदी या कन्नड़ में लिखकर या बोलकर उत्तर दे सकते हैं, और उत्तर को दिखाई गई रूब्रिक पर अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "ಯಾವ ಭರವಸೆಗಳನ್ನು ಕಾನೂನು ಜಾರಿಗೊಳಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಒಪ್ಪಂದ ಕಾನೂನು ನಿರ್ಧರಿಸುತ್ತದೆ. ಭಾರತದಲ್ಲಿ ಮುಖ್ಯ ಕಾಯ್ದೆ ಭಾರತೀಯ ಒಪ್ಪಂದ ಕಾಯ್ದೆ 1872; ಇದರ ಪ್ರಕಾರ ಕಾನೂನಿನಿಂದ ಜಾರಿಗೊಳಿಸಬಹುದಾದ ಕರಾರು ಒಪ್ಪಂದ (ಸೆಕ್ಷನ್ 2(h)). ಒಪ್ಪಂದ ರಚನೆ, ಶೂನ್ಯ ಅಥವಾ ರದ್ದುಗೊಳಿಸಬಹುದಾದ ಒಪ್ಪಂದ, ಪಾಲನೆ ಮತ್ತು ಉಲ್ಲಂಘನೆಯ ಪರಿಣಾಮಗಳನ್ನು ಇದು ಒಳಗೊಂಡಿದೆ.",
+  "why": "ಪ್ರತಿ ಮಾರಾಟ, ಉದ್ಯೋಗ ಆಫರ್, ಬಾಡಿಗೆ ಪತ್ರ, ವೆಂಡರ್ ಆರ್ಡರ್ ಮತ್ತು ಸಾಫ್ಟ್‌ವೇರ್ ಲೈಸೆನ್ಸ್ ಒಂದು ಒಪ್ಪಂದ. ಕಾನೂನು ಸಂಸ್ಥೆಗಳು, ಕಂಪನಿಯ ಕಾನೂನು ತಂಡಗಳು, ಬ್ಯಾಂಕುಗಳು, ಇ-ಕಾಮರ್ಸ್ ಕಂಪನಿಗಳು ಮತ್ತು ಸರ್ಕಾರಿ ಖರೀದಿ ವಿಭಾಗಗಳು ಒಪ್ಪಂದ ಓದಿ ಅಪಾಯ ಗುರುತಿಸುವ ಜನರನ್ನು ನೇಮಿಸುತ್ತವೆ. ಪ್ಯಾರಾಲೀಗಲ್, ಲೀಗಲ್ ಅಸೋಸಿಯೇಟ್ ಮತ್ತು ಕಾಂಟ್ರ್ಯಾಕ್ಟ್ ಮ್ಯಾನೇಜರ್ ಇದನ್ನು ದಿನವೂ ಬಳಸುತ್ತಾರೆ.",
+  "concepts": [
+   {"name": "ಪ್ರಸ್ತಾವ ಮತ್ತು ಸ್ವೀಕಾರ", "text": "ಒಂದು ಪಕ್ಷ ಸ್ಪಷ್ಟ ಪ್ರಸ್ತಾವ ನೀಡುತ್ತದೆ, ಇನ್ನೊಂದು ಷರತ್ತು ಬದಲಿಸದೆ ಪೂರ್ಣವಾಗಿ ಸ್ವೀಕರಿಸುತ್ತದೆ. ಷರತ್ತು ಬದಲಿಸಿದ ಉತ್ತರ ಪ್ರತಿ ಪ್ರಸ್ತಾವ, ಸ್ವೀಕಾರವಲ್ಲ."},
+   {"name": "ಪ್ರತಿಫಲ (Consideration)", "text": "ಭರವಸೆಗೆ ಬದಲಾಗಿ ನೀಡುವ ಮೌಲ್ಯದ ವಸ್ತು, ಉದಾ: ಹಣ, ಸರಕು ಅಥವಾ ಸೇವೆ. ಪ್ರತಿಫಲವಿಲ್ಲದ ಕರಾರು ಸಾಮಾನ್ಯವಾಗಿ ಶೂನ್ಯ, ಸೆಕ್ಷನ್ 25 ರ ಕೆಲವು ವಿನಾಯಿತಿ ಹೊರತುಪಡಿಸಿ."},
+   {"name": "ಸಾಮರ್ಥ್ಯ", "text": "ಪಕ್ಷಗಳು ಪ್ರಾಪ್ತ ವಯಸ್ಸಿನವರು (18), ಸ್ವಸ್ಥ ಮನಸ್ಸಿನವರು ಮತ್ತು ಕಾನೂನಿನಿಂದ ಅನರ್ಹರಲ್ಲದವರು ಆಗಿರಬೇಕು. ಅಪ್ರಾಪ್ತರೊಂದಿಗಿನ ಕರಾರು ಆರಂಭದಿಂದಲೇ ಶೂನ್ಯ."},
+   {"name": "ಸ್ವತಂತ್ರ ಸಮ್ಮತಿ", "text": "ಸಮ್ಮತಿ ಬಲಾತ್ಕಾರ, ಅನುಚಿತ ಪ್ರಭಾವ, ವಂಚನೆ, ತಪ್ಪು ನಿರೂಪಣೆ ಅಥವಾ ತಪ್ಪುಗ್ರಹಿಕೆಯಿಂದ ಬಂದಿರಬಾರದು (ಸೆಕ್ಷನ್ 14 ರಿಂದ 22). ಬಲಾತ್ಕಾರ, ಅನುಚಿತ ಪ್ರಭಾವ, ವಂಚನೆ ಅಥವಾ ತಪ್ಪು ನಿರೂಪಣೆಯಿಂದ ಪಡೆದ ಸಮ್ಮತಿಯ ಒಪ್ಪಂದ ಬಾಧಿತ ಪಕ್ಷದ ಇಚ್ಛೆಯಂತೆ ರದ್ದುಗೊಳಿಸಬಹುದಾದದ್ದು."},
+   {"name": "ಶೂನ್ಯ ಮತ್ತು ರದ್ದುಗೊಳಿಸಬಹುದಾದ", "text": "ಶೂನ್ಯ ಕರಾರಿಗೆ ಯಾವುದೇ ಕಾನೂನು ಪರಿಣಾಮವಿಲ್ಲ. ರದ್ದುಗೊಳಿಸಬಹುದಾದ ಒಪ್ಪಂದ ಬಾಧಿತ ಪಕ್ಷ ರದ್ದುಗೊಳಿಸುವವರೆಗೆ ಮಾನ್ಯ."},
+   {"name": "ಉಲ್ಲಂಘನೆ ಮತ್ತು ನಷ್ಟಪರಿಹಾರ", "text": "ಒಂದು ಪಕ್ಷ ಪಾಲಿಸದಿದ್ದರೆ, ಉಲ್ಲಂಘನೆಯಿಂದ ಸಹಜವಾಗಿ ಉಂಟಾದ ಅಥವಾ ಎರಡೂ ಪಕ್ಷಗಳಿಗೆ ತಿಳಿದಿದ್ದ ನಷ್ಟಕ್ಕೆ ಇನ್ನೊಂದು ಪಕ್ಷ ಪರಿಹಾರ ಕೇಳಬಹುದು (ಸೆಕ್ಷನ್ 73). ದೂರದ ಅಥವಾ ಪರೋಕ್ಷ ನಷ್ಟ ಸೇರುವುದಿಲ್ಲ."}
+  ],
+  "example": {
+   "title": "ಉದಾಹರಣೆ: ಬಾಕಿ ಸರಕು ಹಣದ ಹಕ್ಕು ಪರಿಶೀಲನೆ",
+   "steps": [
+    "ಸಂಗತಿ: ಒಬ್ಬ ಸಣ್ಣ ಸರಬರಾಜುದಾರ ಲಿಖಿತ ಪರ್ಚೇಸ್ ಆರ್ಡರ್ ಮೇಲೆ Rs 3,00,000 ಮೌಲ್ಯದ ಸರಕು ಕೊಟ್ಟರು. ಖರೀದಿದಾರ ಡೆಲಿವರಿ ಪಡೆದು 40 ದಿನ ದೂರು ನೀಡಲಿಲ್ಲ, ನಂತರ ಸರಕು ದೋಷಪೂರಿತ ಎಂದು ಹಣ ನೀಡಲು ನಿರಾಕರಿಸಿದರು.",
+    "ರಚನೆ: ಪರ್ಚೇಸ್ ಆರ್ಡರ್ ಪ್ರಸ್ತಾವ, ಡೆಲಿವರಿ ಮತ್ತು ಇನ್‌ವಾಯ್ಸ್ ಸ್ವೀಕಾರ ತೋರಿಸುತ್ತವೆ, ಬೆಲೆ ಪ್ರತಿಫಲ. ಎರಡೂ ವ್ಯವಹಾರಗಳಿಗೆ ಸಾಮರ್ಥ್ಯವಿದೆ. ಮಾನ್ಯ ಒಪ್ಪಂದ ಇದೆ.",
+    "ಪಾಲನೆ: ಸರಬರಾಜುದಾರ ಸರಕು ನೀಡಿ ಪಾಲಿಸಿದ್ದಾರೆ. ಡೆಲಿವರಿ ಚಲನ್, ಸಹಿ ಮಾಡಿದ ರಸೀದಿ ಮತ್ತು ಆರ್ಡರ್‌ನ ತಪಾಸಣೆ ಷರತ್ತು ನೋಡಿ.",
+    "ರಕ್ಷಣೆ ಪರಿಶೀಲನೆ: ತಪಾಸಣೆಗೆ ನಿಗದಿತ ಅವಧಿ ಇದ್ದು ಸಮಯಕ್ಕೆ ದೂರು ಬರದಿದ್ದರೆ, ಸರಕು ಸ್ವೀಕಾರ ದೋಷದ ಹಕ್ಕನ್ನು ದುರ್ಬಲಗೊಳಿಸುತ್ತದೆ. ಖರೀದಿದಾರರಿಂದ ಪರೀಕ್ಷಾ ವರದಿ ಅಥವಾ ಫೋಟೋ ಕೇಳಿ.",
+    "ಪರಿಹಾರ: ಹಣ ನೀಡಲು ನಿರಾಕರಣೆ ಉಲ್ಲಂಘನೆ. ಸರಬರಾಜುದಾರ ಬೆಲೆ ಮತ್ತು ಬಡ್ಡಿ ಕೇಳಬಹುದು. ನೋಂದಾಯಿತ ಸೂಕ್ಷ್ಮ ಅಥವಾ ಸಣ್ಣ ಉದ್ಯಮವಾದರೆ MSMED Act 2006 ಒಪ್ಪಿದ ಅವಧಿ (ಗರಿಷ್ಠ 45 ದಿನ) ಮೀರಿದ ತಡಕ್ಕೆ ಬಡ್ಡಿ ಸೇರಿಸುತ್ತದೆ.",
+    "ಫಲಿತಾಂಶ: ಈ ಅಂಶಗಳನ್ನು ಕ್ರಮವಾಗಿ ಖರೀದಿದಾರರ ನೋಟಿಸ್‌ಗೆ ಉತ್ತರದಲ್ಲಿ ಬರೆಯಿರಿ."
+   ],
+   "code": "Valid contract = offer + acceptance + consideration + capacity + free consent + lawful object (Section 10)"
+  },
+  "mistakes": [
+   "ಪ್ರತಿ ಕರಾರನ್ನೂ ಒಪ್ಪಂದ ಎಂದು ಭಾವಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಜಾರಿಗೊಳಿಸಬಹುದು ಎನ್ನುವ ಮೊದಲು ಸೆಕ್ಷನ್ 10 ರ ಪ್ರತಿ ಅಂಶ ಪರೀಕ್ಷಿಸಿ.",
+   "ಹೊಸ ಷರತ್ತುಗಳಿರುವ ಉತ್ತರವನ್ನು ಸ್ವೀಕಾರ ಎನ್ನುವುದು. ಸರಿಪಡಿಸಿ: ಯಾವುದೇ ಷರತ್ತು ಬದಲಾದರೆ ಅದು ಪ್ರತಿ ಪ್ರಸ್ತಾವ.",
+   "ಶೂನ್ಯ ಮತ್ತು ರದ್ದುಗೊಳಿಸಬಹುದಾದದ ನಡುವೆ ಗೊಂದಲ. ಸರಿಪಡಿಸಿ: ಶೂನ್ಯ ಎಂದರೆ ಆರಂಭದಿಂದ ಪರಿಣಾಮವಿಲ್ಲ; ರದ್ದುಗೊಳಿಸಬಹುದಾದದ್ದು ರದ್ದಾಗುವವರೆಗೆ ಮಾನ್ಯ.",
+   "ಎಲ್ಲ ಸಾಧ್ಯ ನಷ್ಟವನ್ನೂ ಕೇಳುವುದು. ಸರಿಪಡಿಸಿ: ಉಲ್ಲಂಘನೆಯಿಂದ ಸಹಜವಾಗಿ ಬಂದ ಅಥವಾ ಇಬ್ಬರಿಗೂ ತಿಳಿದಿದ್ದ ನಷ್ಟ ಮಾತ್ರ ಕೇಳಿ.",
+   "ನೆನಪಿನಿಂದ ಸೆಕ್ಷನ್ ಹೇಳುವುದು. ಸರಿಪಡಿಸಿ: ಸೆಕ್ಷನ್ ಸಂಖ್ಯೆ ಬರೆಯುವ ಮೊದಲು ಮೂಲ ಕಾಯ್ದೆ (bare Act) ನೋಡಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಮೂರು ದಿನನಿತ್ಯದ ವ್ಯವಹಾರಗಳನ್ನು ಸೆಕ್ಷನ್ 10 ರ ಮೇಲೆ ಪರೀಕ್ಷಿಸಿ.",
+   "steps": [
+    "ಮೂರು ಸಣ್ಣ ವ್ಯವಹಾರ ಬರೆಯಿರಿ: 16 ವರ್ಷದ ಹುಡುಗ EMI ಮೇಲೆ ಫೋನ್ ಖರೀದಿ, ಅಂಗಡಿಯವನು ಏನೂ ಪಡೆಯದೆ ಉಚಿತ ಉಡುಗೊರೆಯ ಭರವಸೆ, ಬೆದರಿಕೆಯ ಭಯದಿಂದ ಜಮೀನು ಮಾರಲು ಒಪ್ಪಿದ ವ್ಯಕ್ತಿ.",
+    "ಪ್ರತಿಯೊಂದಕ್ಕೂ ಆರು ಅಂಶ ಬರೆಯಿರಿ: ಪ್ರಸ್ತಾವ, ಸ್ವೀಕಾರ, ಪ್ರತಿಫಲ, ಸಾಮರ್ಥ್ಯ, ಸ್ವತಂತ್ರ ಸಮ್ಮತಿ, ಕಾನೂನುಬದ್ಧ ಉದ್ದೇಶ.",
+    "ವಿಫಲವಾದ ಅಂಶವನ್ನು ಗುರುತಿಸಿ.",
+    "ಪ್ರತಿಯೊಂದನ್ನು ಮಾನ್ಯ, ಶೂನ್ಯ ಅಥವಾ ರದ್ದುಗೊಳಿಸಬಹುದಾದ ಎಂದು ಒಂದು ಕಾರಣದೊಂದಿಗೆ ಬರೆಯಿರಿ."
+   ],
+   "check": "ಫೋನ್ ವ್ಯವಹಾರ: ಶೂನ್ಯ (ಅಪ್ರಾಪ್ತ). ಉಚಿತ ಉಡುಗೊರೆ: ಪ್ರತಿಫಲವಿಲ್ಲದ ಕಾರಣ ಸಾಮಾನ್ಯವಾಗಿ ಶೂನ್ಯ. ಬೆದರಿಕೆಯ ಜಮೀನು ವ್ಯವಹಾರ: ಬಲಾತ್ಕಾರದಿಂದ ರದ್ದುಗೊಳಿಸಬಹುದಾದದ್ದು. ನಿಮ್ಮ ಉತ್ತರ ಇದೇ ಕಾರಣಗಳೊಂದಿಗೆ ಹೊಂದಿದರೆ ಸರಿ."
+  },
+  "tested": "HireUp ಕಾಯ್ದೆಯ ಮೇಲೆ ಹೊಂದಾಣಿಕೆಯ ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಉದಾ: ಮಾನ್ಯ ಒಪ್ಪಂದದ ವಯಸ್ಸು, ಬಲಾತ್ಕಾರದ ಅರ್ಥ. ತೆರೆದ ಡ್ರಾಫ್ಟಿಂಗ್ ಕಾರ್ಯ P20 ಕೂಡ ಬರಬಹುದು: Rs 3,00,000 ಬಾಕಿ ಇರುವ ಸರಬರಾಜುದಾರನ ಉತ್ತರದ ಮುಖ್ಯ ಅಂಶಗಳನ್ನು ಬರೆಯುವುದು, ನಂತರ ಅನುಸರಣಾ ಪ್ರಶ್ನೆಗಳು. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಬರೆದು ಅಥವಾ ಮಾತನಾಡಿ ಉತ್ತರಿಸಬಹುದು; ತೋರಿಸಿದ ರೂಬ್ರಿಕ್ ಪ್ರಕಾರ ಅಂಕ ನೀಡಲಾಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {"title": "Indian Kanoon: Indian Contract Act 1872", "url": "https://indiankanoon.org/doc/171398/"},
+  {"title": "ICAI Business Laws (Hindi medium): Indian Contract Act unit 1", "url": "https://resource.cdn.icai.org/84242bos67910-cp2u1.pdf"},
+  {"title": "NPTEL: Advanced Contracts, Tendering and Public Procurement", "url": "https://nptel.ac.in/courses/129106006"}
+ ]
+}

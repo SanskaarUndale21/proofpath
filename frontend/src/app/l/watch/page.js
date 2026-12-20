@@ -1,14 +1,18 @@
 'use client'
-// Watch: curated videos for one skill (embedded with youtube-nocookie when they are on YouTube),
-// plus a YouTube search in the learner's language. Then a 3 minute recap check, so watching turns into proof.
+// Watch: verified free videos for one skill, the learner's language first (YouTube videos and playlists embed with
+// youtube-nocookie behind a tap-to-load cover, so no data is spent until the learner asks), each with provider, level,
+// language, time, a Free badge and a report-broken-link button; plus a YouTube search in the learner's language.
+// Then a 3 minute recap check, so watching turns into proof.
 import { Suspense, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { api } from '@/lib/api'
+import { learn } from '@/lib/api_learn'
 import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { Icon, Skel, useUI } from '@/components/ui'
 import { XpBurst, modeHref } from '@/components/Tracks'
+import { Meta, ReportLink } from '@/components/learn/ResourceCard'
 
 export default function Page() { return <Suspense fallback={<Skel h={260} />}><Watch /></Suspense> }
 
@@ -16,9 +20,10 @@ function Watch() {
   const t = useT(), { lang } = useLang(), q = useSearchParams(), sid = q.get('skill'), track = q.get('track')
   const { user } = useAuth()
   const { toast } = useUI()
-  const [v, setV] = useState(null), [i, setI] = useState(0), [err, setErr] = useState(''), [done, setDone] = useState(null)
+  const [v, setV] = useState(null), [i, setI] = useState(0), [err, setErr] = useState(''), [done, setDone] = useState(null), [play, setPlay] = useState(false)
   const t0 = useRef(Date.now())
-  useEffect(() => { if (sid) api.videos(sid, lang).then(setV).catch(e => setErr(e.message)) }, [sid, lang])
+  useEffect(() => { if (sid) learn.videos(sid, lang).then(setV).catch(e => setErr(e.message)) }, [sid, lang])
+  useEffect(() => { setPlay(false) }, [i])
   const back = track ? `/l/track?id=${track}` : '/l/path'
   const cur = v?.videos[i]
 
@@ -41,16 +46,23 @@ function Watch() {
       {!v ? <Skel h={260} style={{ marginTop: 14 }} /> : <>
         {cur ? <>
           <div className="vframe" style={{ marginTop: 14 }}>
-            {cur.embed ? <iframe src={`https://www.youtube-nocookie.com/embed/${cur.embed}`} title={cur.title} loading="lazy"
-              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
-              : <div style={{ display: 'grid', placeItems: 'center', height: '100%', color: '#F1EEE4', padding: 20, textAlign: 'center' }}>
+            {(cur.embed || cur.playlist) && play ? <iframe src={cur.embed ? `https://www.youtube-nocookie.com/embed/${cur.embed}` : `https://www.youtube-nocookie.com/embed/videoseries?list=${cur.playlist}`}
+              title={cur.title} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+              : (cur.embed || cur.playlist) ? <div className="lr-facade"><div><Icon n="play" size={40} /><p>{t('lrn.tapLoad')}</p>
+                <button className="btn" onClick={() => setPlay(true)}><Icon n="play" size={18} /> {t('lrn.loadPlayer')}</button></div></div>
+              : <div className="lr-facade">
                 <div><Icon n="video" size={40} /><p>{t('watch.ownSite')}</p>
                   <a className="btn" href={cur.url} target="_blank" rel="noreferrer">{t('watch.open')}</a></div></div>}
           </div>
           <h2 style={{ marginTop: 12 }}>{cur.title}</h2>
-          <p className="note">{t('watch.meta', { n: cur.minutes, lang: t.p(cur.language), data: t.p(cur.data_use) })}</p>
-          {v.videos.length > 1 && <div className="row">{v.videos.map((x, k) =>
-            <button key={k} className={'chip' + (k === i ? ' on' : '')} onClick={() => setI(k)}>{t('watch.video', { n: k + 1 })}</button>)}</div>}
+          {cur.provider && <p className="note" style={{ margin: '2px 0 6px' }}>{cur.provider}{cur.why ? `. ${cur.why}` : ''}</p>}
+          <Meta r={cur} />
+          <div className="lr-foot" style={{ marginTop: 6 }}>
+            <a className="note" href={cur.url} target="_blank" rel="noreferrer">{t('watch.open')}</a>
+            <ReportLink key={cur.resource_id} rid={cur.resource_id} />
+          </div>
+          {v.videos.length > 1 && <div className="row" style={{ marginTop: 10 }}>{v.videos.map((x, k) =>
+            <button key={k} className={'chip' + (k === i ? ' on' : '')} onClick={() => setI(k)} title={x.title}>{t('watch.video', { n: k + 1 })}{x.language && x.language !== 'English' ? ` (${t.p(x.language)})` : ''}</button>)}</div>}
         </> : (
           <div className="card" style={{ marginTop: 14 }}>
             <b>{t('watch.none', { s: t.p(v.skill) })}</b>

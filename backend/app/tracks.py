@@ -289,7 +289,46 @@ def reconcile_focus(lid):
 
 
 # ---------------------------------------------------------------- notes (the "PDF") and videos
-def notes(sid):
+LEVEL_ORDER = {"beginner": 0, "working": 1, "strong": 2}
+
+
+def resource_card(r):
+    """What the Read / Watch / Lesson pages show for one free resource."""
+    return {"resource_id": r["resource_id"], "title": r["title"], "url": r["url"], "provider": r.get("provider") or "",
+            "kind": r.get("kind") or r.get("type") or "", "type": r.get("type") or "", "minutes": r["minutes"],
+            "language": r["language"], "languages": r.get("languages") or [r["language"]], "data_use": r["data_use"],
+            "level": r.get("level") or data.LEVEL_NAME.get(r["teaches_up_to_level"], "beginner"),
+            "up_to": r["teaches_up_to_level"], "free": r.get("free", True), "checked": r.get("checked") or "",
+            "why": r.get("why") or "", "embed": _yt_id(r["url"])}
+
+
+def skill_resources(sid, lang="en"):
+    """Free resources with a real link for sid: beginner first, then the learner's language, then low data, then shorter."""
+    pref = LANG_NAME.get(lang, "English")
+    from . import learn
+    bad = learn.hidden()  # reported broken by 3 or more learners: hidden until fixed
+    rows = [r for r in data.resources() if r["skill_id"] == sid and r["url"] and r.get("free", True)
+            and r["resource_id"] not in bad]
+    rows.sort(key=lambda r: (LEVEL_ORDER.get(r.get("level"), 0), pref not in (r.get("languages") or [r["language"]]),
+                             r["data_use"] != "low", r["minutes"], r["resource_id"]))
+    return [resource_card(r) for r in rows]
+
+
+def lesson(sid, lang="en"):
+    """The original notes for sid in lang (falls back to English; translated = False then). None if none written."""
+    les = data.lessons().get(sid)
+    if not les:
+        return None
+    body = les.get(lang) if lang in data.LESSON_LANGS else None
+    used = lang if body else "en"
+    body = body or les["en"]
+    nxt = [{"skill_id": n, "skill": data.skills()[n]["name"]} for n in les.get("next", []) if n in data.skills()]
+    return {**body, "lang": used, "translated": used != "en", "machine_drafted": bool(body.get("machine_drafted")),
+            "available": [k for k in data.LESSON_LANGS if k in les], "levels": les.get("levels", {}), "next": nxt,
+            "sources": les.get("sources", []), "updated": les.get("updated", "")}
+
+
+def notes(sid, lang="en"):
     if sid not in data.skills():
         raise KeyError("unknown skill")
     sk = data.skills()[sid]
@@ -309,13 +348,13 @@ def notes(sid):
                 interview.append(tw)
     on_job = [{"title": simitems.title(it), "head": simitems.SPOT.get(it["id"], simitems.PARSONS.get(it["id"], (0, 0, 0, "")))[3]}
               for it in items.all_items().values() if it["skill_id"] == sid and simitems.is_own(it["id"])]
-    res = [{"title": r["title"], "url": r["url"], "type": r["type"], "minutes": r["minutes"], "language": r["language"],
-            "data_use": r["data_use"]} for r in data.resources() if r["skill_id"] == sid][:6]
     prereqs = [{"skill_id": p, "skill": data.skills()[p]["name"]} for p in sk["prereqs"]]
+    les = lesson(sid, lang)
     return {"skill_id": sid, "skill": sk["name"], "category": sk["category"], "aliases": sk["aliases"],
-            "prereqs": prereqs, "ideas": ideas[:8], "practice": practice, "interview": interview[:4],
-            "on_job": on_job, "resources": res, "health": sk["category"] == "Healthcare",
-            "source": "Written by HireUp from its own question bank and the curated free resources. Mock data."}
+            "prereqs": prereqs, "lesson": les, "ideas": ideas[:8], "practice": practice, "interview": interview[:4],
+            "on_job": on_job, "resources": skill_resources(sid, lang)[:8], "health": sk["category"] == "Healthcare",
+            "source": "Notes written by HireUp in its own words, checked against the linked sources. "
+                      "Practice questions come from the HireUp question bank."}
 
 
 def _yt_id(url):
@@ -327,17 +366,21 @@ def _yt_id(url):
     return None
 
 
+def _yt_list(url):
+    u = url or ""
+    return u.split("list=", 1)[1].split("&", 1)[0] if "youtube.com/" in u and "list=" in u else None
+
+
 def videos(sid, lang="en"):
     if sid not in data.skills():
         raise KeyError("unknown skill")
     name = data.skills()[sid]["name"]
     out = []
-    for r in data.resources():
-        if r["skill_id"] != sid or not r["url"]:
-            continue
-        if "video" in r["type"].lower() or _yt_id(r["url"]):
-            out.append({"title": r["title"], "url": r["url"], "embed": _yt_id(r["url"]), "minutes": r["minutes"],
-                        "language": r["language"], "data_use": r["data_use"]})
+    for c in skill_resources(sid, lang):
+        if c["kind"] == "video" or "video" in c["type"].lower() or c["embed"] or _yt_list(c["url"]):
+            out.append({**c, "playlist": _yt_list(c["url"])})
+    pref = LANG_NAME.get(lang, "English")
+    out.sort(key=lambda c: (pref not in c["languages"], c["data_use"] != "low"))  # a video only helps in a language you follow
     q = name + " explained for beginners"
     searches = [{"label": "English", "url": "https://www.youtube.com/results?search_query=" + quote_plus(q)}]
     if lang in ("hi", "kn"):

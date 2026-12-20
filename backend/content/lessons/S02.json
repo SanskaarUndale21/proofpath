@@ -1,0 +1,84 @@
+{
+ "skill_id": "S02",
+ "skill": "JavaScript",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Writes simple variables, functions and if statements in the browser console by following an example.",
+  "working": "Uses arrays, objects, map and filter and changes a web page with the DOM on their own.",
+  "strong": "Handles async code with promises and fetch, explains == versus === and fixes their own bugs."
+ },
+ "next": [
+  "S08",
+  "S29"
+ ],
+ "en": {
+  "what": "JavaScript is the language that runs inside every web browser. It makes pages interactive: buttons respond, forms check input and data loads without a refresh. With Node.js it also runs on servers.",
+  "why": "Almost every Indian product company, agency and startup needs JavaScript for websites and web apps. Frontend developer, full stack developer and web QA roles all list it. You can practise with only a browser, no install needed.",
+  "concepts": [
+   {
+    "name": "let, const and var",
+    "text": "const makes a variable that cannot be reassigned, let makes one that can. Avoid var in new code because its scope rules are confusing."
+   },
+   {
+    "name": "Types and coercion",
+    "text": "JavaScript quietly converts types. '5' + 3 gives the text '53' because + joins strings, while '5' * 3 gives 15."
+   },
+   {
+    "name": "== versus ===",
+    "text": "=== checks value and type without converting, so 5 === '5' is false. == converts first, which causes surprises. Prefer ===."
+   },
+   {
+    "name": "Arrays and array methods",
+    "text": "map makes a new array by changing every item, filter keeps items that pass a test, and reduce combines items into one value. [1,2,3].map(x => x * 2) gives [2,4,6]."
+   },
+   {
+    "name": "Objects",
+    "text": "An object groups related data with named keys, like {name: 'Asha', city: 'Mysuru'}. You read values with dot notation: user.city."
+   },
+   {
+    "name": "Async and fetch",
+    "text": "Network calls take time, so fetch returns a promise. Use async and await to wait for the result without freezing the page."
+   }
+  ],
+  "example": {
+   "title": "Worked example: apply a discount to a cart",
+   "steps": [
+    "Store the cart as an array of objects with name and price.",
+    "Use filter to keep only items above Rs 500.",
+    "Use map to apply a 10 percent discount to those items.",
+    "Use reduce to add up the discounted prices.",
+    "Print the result in the console."
+   ],
+   "code": "const cart = [{name: 'shoes', price: 1200}, {name: 'socks', price: 150}, {name: 'bag', price: 800}];\nconst total = cart\n  .filter(i => i.price > 500)\n  .map(i => i.price * 0.9)\n  .reduce((sum, p) => sum + p, 0);\nconsole.log(total); // 1800"
+  },
+  "mistakes": [
+   "Using == and getting odd results like 0 == '' being true. Fix: use === by default.",
+   "Adding numbers read from a form and getting '1020' instead of 30. Fix: convert with Number() first.",
+   "Reassigning a const and getting an error. Fix: use let if the value must change.",
+   "Using data from fetch before it arrives. Fix: await the promise or put the code inside .then().",
+   "Forgetting that map returns a new array and does not change the old one. Fix: store the result in a variable."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "In the browser console, turn a list of marks into grades.",
+   "steps": [
+    "Open any browser, press F12 and go to the Console tab.",
+    "Type const marks = [35, 72, 90, 48];",
+    "Use map to turn each mark into 'Pass' if it is 40 or more, else 'Fail'.",
+    "Use filter to count how many passed."
+   ],
+   "check": "You should get ['Fail', 'Pass', 'Pass', 'Pass'] and a pass count of 3."
+  },
+  "tested": "HireUp asks adaptive multiple choice questions, for example which keyword declares a variable that cannot be reassigned, what '5' + 3 gives, what [1, 2, 3].map(x => x * 2) returns and how === differs from ==. Questions adjust to your level as you answer. You can read and answer in English, Hindi or Kannada, and the scoring rubric is shown to you."
+ },
+ "sources": [
+  {
+   "title": "MDN: JavaScript Guide",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+  },
+  {
+   "title": "The Modern JavaScript Tutorial",
+   "url": "https://javascript.info/"
+  }
+ ]
+}

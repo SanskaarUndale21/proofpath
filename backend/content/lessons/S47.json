@@ -1,0 +1,59 @@
+{
+ "skill_id": "S47",
+ "skill": "Lab measurement and analysis",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Uses a balance, pipette and burette correctly and records readings by following a written method.",
+  "working": "Prepares standards, runs blanks and replicates, calculates mean and standard deviation, and spots out of range results, with some slips.",
+  "strong": "Validates a method, explains accuracy versus precision, investigates out of specification results and writes defensible reports under GLP."
+ },
+ "next": ["S46"],
+ "en": {
+  "what": "Lab measurement and analysis is how a QC or analytical lab turns a sample into a trustworthy number. It covers using glassware and instruments correctly, preparing standards, running blanks and repeats, calculating results with statistics, and recording everything so another analyst could repeat it.",
+  "why": "Pharma QC labs, food and water testing labs (including NABL accredited labs), cement, steel and fertiliser plant labs, and contract research organisations hire lab chemists and analysts. Regulators such as CDSCO and FSSAI expect data to be accurate, traceable and recorded under good laboratory practice.",
+  "concepts": [
+   {"name": "Accuracy and precision", "text": "Accuracy is closeness to the true value. Precision is closeness of repeated readings to each other. Readings can be precise but inaccurate, which points to a systematic error."},
+   {"name": "Volumetric glassware", "text": "A volumetric flask makes an exact volume such as 100.0 mL, a pipette delivers an exact volume, and a burette delivers a measured variable volume. Read clear liquids at the bottom of the meniscus at eye level."},
+   {"name": "Blanks and standards", "text": "A blank contains everything except the analyte, so it shows the signal from reagents and the background. Standards of known concentration calibrate the method."},
+   {"name": "Replicates and statistics", "text": "Run at least duplicates. Report the mean, and use standard deviation or relative standard deviation to show spread. Outlier tests help decide if one value can be rejected."},
+   {"name": "Calibration and traceability", "text": "Balances, pipettes and pH meters must be calibrated against traceable references, with dates recorded, so results can be trusted."},
+   {"name": "Good laboratory practice", "text": "Record raw data immediately in ink or a validated system, never overwrite, sign and date entries, and investigate any out of specification result before retesting."}
+  ],
+  "example": {
+   "title": "Worked example: mean, standard deviation and an odd value",
+   "steps": [
+    "Five titres for the same sample are 20.10, 20.05, 20.12, 20.08 and 20.60 mL.",
+    "20.60 looks far from the rest; check the notebook for a recorded problem such as an air bubble.",
+    "If a real cause is found, exclude it with a note; otherwise use an outlier test like Dixon's Q before rejecting.",
+    "Mean of the four close values = (20.10 + 20.05 + 20.12 + 20.08) / 4 = 20.09 mL.",
+    "Standard deviation is about 0.03 mL, so RSD is about 0.15 percent, which is good precision."
+   ],
+   "code": "mean = 80.35 / 4 = 20.09 mL\nSD = sqrt(sum((x - mean)^2) / (n - 1)) = 0.030 mL\nRSD = 0.030 / 20.09 x 100 = 0.15 %"
+  },
+  "mistakes": [
+   "Reading the burette from above or below eye level. Fix: keep your eye level with the meniscus and read the bottom of the curve.",
+   "Skipping the blank. Fix: run a reagent blank with each batch and subtract its value.",
+   "Deleting a bad reading without a reason. Fix: record every value, and document why any value is excluded.",
+   "Using a measuring cylinder to make a standard solution. Fix: use a calibrated volumetric flask.",
+   "Reporting more decimal places than the method supports. Fix: match significant figures to the precision of the measurement."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Check three sets of lab results for accuracy and precision.",
+   "steps": [
+    "A reference sample has a true value of 50.0 mg/L.",
+    "Analyst A got 49.8, 50.1, 50.0. Analyst B got 52.3, 52.4, 52.2. Analyst C got 47.0, 53.5, 50.1.",
+    "Find the mean of each set.",
+    "Say which set is accurate and precise, which is precise but not accurate, and which is neither.",
+    "Suggest one likely cause for B and for C."
+   ],
+   "check": "A: mean 50.0, accurate and precise. B: mean 52.3, precise but biased, likely a calibration or standard error. C: mean 50.2 but wide spread, poor precision, likely technique or random errors."
+  },
+  "tested": "HireUp asks about 11 adaptive questions, such as what precise but inaccurate readings mean, why a blank is run, how to read a burette and which glassware makes exactly 100.0 mL. You may also get case task P13: two titrations of the same sample gave 18.2 mL and 19.6 mL, and you explain what you check before reporting, with follow-up questions. Answer in English, Hindi or Kannada, spoken or typed; scoring uses a rubric shown to you."
+ },
+ "sources": [
+  {"title": "Harvey, Analytical Chemistry 2.1: Evaluating analytical data", "url": "https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_2.1_(Harvey)/04%3A_Evaluating_Analytical_Data"},
+  {"title": "Chemistry LibreTexts: Analytical chemistry bookshelf", "url": "https://chem.libretexts.org/Bookshelves/Analytical_Chemistry"},
+  {"title": "Virtual Labs: Acid base titration", "url": "https://inoc-amrt.vlabs.ac.in/exp/acid-base-titration/procedure.html"}
+ ]
+}

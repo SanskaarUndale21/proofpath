@@ -1,0 +1,212 @@
+{
+ "skill_id": "S53",
+ "skill": "Model evaluation metrics",
+ "updated": "2026-12-20",
+ "levels": {
+  "beginner": "Reads a confusion matrix and computes accuracy, precision and recall by following an example.",
+  "working": "Chooses a sensible metric for a given problem and evaluates a model on a proper test set, with occasional slips.",
+  "strong": "Handles imbalanced data, tunes thresholds to business costs, explains trade-offs and catches leakage or misuse."
+ },
+ "next": [
+  "S54"
+ ],
+ "en": {
+  "what": "Model evaluation metrics are numbers that tell you how good a machine learning model really is on data it has not seen. For classification the main ones come from the confusion matrix: accuracy, precision, recall, F1 score and ROC AUC. For regression you use errors such as MAE and RMSE.",
+  "why": "A model that looks good on the wrong metric can lose a bank money or miss sick patients. Data scientists, ML engineers and analysts at banks, fintechs, insurers, e-commerce and health tech firms must pick the metric that matches the business cost of each mistake.",
+  "concepts": [
+   {
+    "name": "Confusion matrix",
+    "text": "A 2x2 table of true positives (TP), false positives (FP), false negatives (FN) and true negatives (TN). Every classification metric is built from it."
+   },
+   {
+    "name": "Accuracy and imbalance",
+    "text": "Accuracy = (TP + TN) / all. With 1% fraud, a model that always says 'not fraud' gets 99% accuracy and catches nothing."
+   },
+   {
+    "name": "Precision",
+    "text": "Precision = TP / (TP + FP): of the cases the model flagged, how many were real. High precision means few false alarms."
+   },
+   {
+    "name": "Recall",
+    "text": "Recall = TP / (TP + FN): of the real cases, how many the model caught. Use it when missing a case is costly, like fraud or disease."
+   },
+   {
+    "name": "F1 and threshold",
+    "text": "F1 is the harmonic mean of precision and recall. Moving the decision threshold trades precision against recall."
+   },
+   {
+    "name": "ROC AUC and test data",
+    "text": "ROC AUC measures how well the model ranks positives above negatives across all thresholds. Always measure on a held-out test set, never on training data."
+   }
+  ],
+  "example": {
+   "title": "Worked example: 99% accurate fraud model that misses fraud (task P16)",
+   "steps": [
+    "Test set: 10,000 transactions, 100 are fraud (1%). The model flags 30, and 20 of those are real fraud.",
+    "Confusion matrix: TP = 20, FP = 10, FN = 80, TN = 9,890.",
+    "Accuracy = (20 + 9,890) / 10,000 = 99.1%. Looks great.",
+    "Recall = 20 / 100 = 20%. The model misses 80% of fraud, which is what the bank sees.",
+    "Precision = 20 / 30 = 67%. Next steps: report recall and precision, lower the threshold or use class weights or resampling, compare with a precision-recall curve, and agree a target recall with the bank."
+   ],
+   "code": "TP=20 FP=10 FN=80 TN=9890\naccuracy = 9910/10000 = 0.991\nrecall = 20/100 = 0.20\nprecision = 20/30 = 0.67"
+  },
+  "mistakes": [
+   "Reporting only accuracy on imbalanced data. Fix: always show the confusion matrix with precision and recall.",
+   "Evaluating on training data. Fix: keep a separate test set, or use cross-validation.",
+   "Picking a metric without asking the business cost. Fix: ask which mistake costs more, a false alarm or a miss.",
+   "Mixing up precision and recall. Fix: precision divides by what the model flagged, recall divides by what is truly positive.",
+   "Keeping the default 0.5 threshold. Fix: tune the threshold on validation data for the recall or precision you need."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "Build a confusion matrix by hand and compute every metric.",
+   "steps": [
+    "A disease test is run on 1,000 people; 50 are sick.",
+    "The test says 'sick' for 60 people, and 40 of them are really sick.",
+    "Fill in TP, FP, FN and TN.",
+    "Compute accuracy, precision, recall and F1.",
+    "Write two lines: is this test good for screening, and what would you change?"
+   ],
+   "check": "TP = 40, FP = 20, FN = 10, TN = 930. Accuracy 97%, precision 0.67, recall 0.80, F1 about 0.73. A good answer says recall matters most for screening and suggests lowering the threshold if missing 10 sick people is too costly."
+  },
+  "tested": "You answer 8 adaptive questions, for example the accuracy of a model that says 'not fraud' for everything when 1% is fraud, or which metric matters when a miss is costly. You may instead take open case P16 on a 99% accurate fraud model that misses fraud, then answer follow-up questions. You can speak or type in English, Hindi or Kannada, scored with a rubric shown to you first."
+ },
+ "hi": {
+  "what": "Model evaluation metrics वे संख्याएँ हैं जो बताती हैं कि machine learning model नए, अनदेखे डेटा पर कितना अच्छा है। Classification के लिए मुख्य metrics confusion matrix से बनते हैं: accuracy, precision, recall, F1 score और ROC AUC। Regression में MAE और RMSE जैसी त्रुटियाँ देखी जाती हैं।",
+  "why": "गलत metric पर अच्छा दिखने वाला model बैंक का पैसा डुबा सकता है या बीमार मरीज़ों को छोड़ सकता है। बैंक, fintech, बीमा, e-commerce और health tech कंपनियों में data scientist, ML engineer और analyst को वह metric चुनना होता है जो हर गलती की business लागत से मेल खाए।",
+  "concepts": [
+   {
+    "name": "Confusion matrix",
+    "text": "2x2 तालिका जिसमें true positive (TP), false positive (FP), false negative (FN) और true negative (TN) होते हैं। हर classification metric इसी से बनता है।"
+   },
+   {
+    "name": "Accuracy और असंतुलन",
+    "text": "Accuracy = (TP + TN) / कुल। अगर 1% fraud है तो हमेशा 'fraud नहीं' कहने वाला model 99% accuracy पाता है और कुछ नहीं पकड़ता।"
+   },
+   {
+    "name": "Precision",
+    "text": "Precision = TP / (TP + FP): model ने जिन्हें पकड़ा उनमें कितने असली थे। ऊँची precision मतलब कम झूठे alarm।"
+   },
+   {
+    "name": "Recall",
+    "text": "Recall = TP / (TP + FN): असली मामलों में से model ने कितने पकड़े। जब मामला छूटना महँगा हो, जैसे fraud या बीमारी, तब इसे देखें।"
+   },
+   {
+    "name": "F1 और threshold",
+    "text": "F1, precision और recall का harmonic mean है। Decision threshold बदलने से precision और recall के बीच संतुलन बदलता है।"
+   },
+   {
+    "name": "ROC AUC और test data",
+    "text": "ROC AUC बताता है कि model सभी threshold पर positive को negative से कितना ऊपर रखता है। हमेशा अलग रखे test set पर मापें, training data पर कभी नहीं।"
+   }
+  ],
+  "example": {
+   "title": "हल किया उदाहरण: 99% accurate fraud model जो fraud छोड़ देता है (task P16)",
+   "steps": [
+    "Test set: 10,000 लेनदेन, 100 fraud (1%)। Model 30 को flag करता है, उनमें 20 असली fraud हैं।",
+    "Confusion matrix: TP = 20, FP = 10, FN = 80, TN = 9,890।",
+    "Accuracy = (20 + 9,890) / 10,000 = 99.1%। देखने में बहुत अच्छा।",
+    "Recall = 20 / 100 = 20%। Model 80% fraud छोड़ देता है, यही बैंक देख रहा है।",
+    "Precision = 20 / 30 = 67%। अगले कदम: recall और precision रिपोर्ट करें, threshold घटाएँ या class weights या resampling लगाएँ, precision-recall curve से तुलना करें, और बैंक के साथ target recall तय करें।"
+   ],
+   "code": "TP=20 FP=10 FN=80 TN=9890\naccuracy = 9910/10000 = 0.991\nrecall = 20/100 = 0.20\nprecision = 20/30 = 0.67"
+  },
+  "mistakes": [
+   "असंतुलित डेटा पर सिर्फ accuracy बताना। सुधार: हमेशा confusion matrix के साथ precision और recall दिखाएँ।",
+   "Training data पर मापना। सुधार: अलग test set रखें या cross-validation करें।",
+   "Business लागत पूछे बिना metric चुनना। सुधार: पूछें कि कौन सी गलती महँगी है, झूठा alarm या छूटा मामला।",
+   "Precision और recall में उलझना। सुधार: precision में model के flag से भाग देते हैं, recall में असली positive से।",
+   "Default 0.5 threshold रखना। सुधार: validation data पर threshold को ज़रूरी recall या precision के लिए tune करें।"
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "हाथ से confusion matrix बनाकर हर metric निकालें।",
+   "steps": [
+    "एक बीमारी का test 1,000 लोगों पर हुआ; 50 बीमार हैं।",
+    "Test ने 60 लोगों को 'बीमार' कहा, उनमें 40 सच में बीमार हैं।",
+    "TP, FP, FN और TN भरें।",
+    "Accuracy, precision, recall और F1 निकालें।",
+    "दो लाइन लिखें: क्या यह test screening के लिए अच्छा है, और आप क्या बदलेंगे?"
+   ],
+   "check": "TP = 40, FP = 20, FN = 10, TN = 930। Accuracy 97%, precision 0.67, recall 0.80, F1 लगभग 0.73। अच्छा उत्तर कहता है कि screening में recall सबसे ज़रूरी है और 10 बीमार छूटना महँगा हो तो threshold घटाने का सुझाव देता है।"
+  },
+  "tested": "आप 8 adaptive प्रश्नों के उत्तर देते हैं, जैसे 1% fraud होने पर हमेशा 'fraud नहीं' कहने वाले model की accuracy, या मामला छूटना महँगा हो तो कौन सा metric ज़रूरी है। चाहें तो open case P16 लें, 99% accurate पर fraud छोड़ने वाले model पर, फिर follow-up प्रश्नों के उत्तर दें। आप अंग्रेज़ी, हिंदी या कन्नड़ में बोलकर या लिखकर उत्तर दे सकते हैं, पहले दिखाए गए rubric से अंक मिलते हैं।",
+  "machine_drafted": true
+ },
+ "kn": {
+  "what": "Model evaluation metrics ಗಳು machine learning model ಹೊಸ, ನೋಡದ ಡೇಟಾದ ಮೇಲೆ ಎಷ್ಟು ಚೆನ್ನಾಗಿದೆ ಎಂದು ಹೇಳುವ ಸಂಖ್ಯೆಗಳು. Classification ಗೆ ಮುಖ್ಯ metrics confusion matrix ನಿಂದ ಬರುತ್ತವೆ: accuracy, precision, recall, F1 score ಮತ್ತು ROC AUC. Regression ಗೆ MAE ಮತ್ತು RMSE ಮುಂತಾದ ದೋಷಗಳನ್ನು ಬಳಸುತ್ತಾರೆ.",
+  "why": "ತಪ್ಪು metric ನಲ್ಲಿ ಚೆನ್ನಾಗಿ ಕಾಣುವ model ಬ್ಯಾಂಕ್‌ಗೆ ಹಣ ನಷ್ಟ ಮಾಡಬಹುದು ಅಥವಾ ರೋಗಿಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಬಹುದು. ಬ್ಯಾಂಕ್, fintech, ವಿಮೆ, e-commerce ಮತ್ತು health tech ಕಂಪನಿಗಳ data scientist, ML engineer ಮತ್ತು analyst ಗಳು ಪ್ರತಿ ತಪ್ಪಿನ business ವೆಚ್ಚಕ್ಕೆ ಹೊಂದುವ metric ಆರಿಸಬೇಕು.",
+  "concepts": [
+   {
+    "name": "Confusion matrix",
+    "text": "true positive (TP), false positive (FP), false negative (FN), true negative (TN) ಇರುವ 2x2 ಕೋಷ್ಟಕ. ಎಲ್ಲ classification metrics ಇದರಿಂದಲೇ ಬರುತ್ತವೆ."
+   },
+   {
+    "name": "Accuracy ಮತ್ತು ಅಸಮತೋಲನ",
+    "text": "Accuracy = (TP + TN) / ಒಟ್ಟು. 1% fraud ಇದ್ದಾಗ ಯಾವಾಗಲೂ 'fraud ಅಲ್ಲ' ಎನ್ನುವ model 99% accuracy ಪಡೆಯುತ್ತದೆ, ಆದರೆ ಏನೂ ಹಿಡಿಯುವುದಿಲ್ಲ."
+   },
+   {
+    "name": "Precision",
+    "text": "Precision = TP / (TP + FP): model flag ಮಾಡಿದವುಗಳಲ್ಲಿ ಎಷ್ಟು ನಿಜ. ಹೆಚ್ಚು precision ಎಂದರೆ ಕಡಿಮೆ ಸುಳ್ಳು alarm."
+   },
+   {
+    "name": "Recall",
+    "text": "Recall = TP / (TP + FN): ನಿಜವಾದ ಪ್ರಕರಣಗಳಲ್ಲಿ model ಎಷ್ಟು ಹಿಡಿಯಿತು. fraud ಅಥವಾ ರೋಗದಂತೆ ಪ್ರಕರಣ ತಪ್ಪಿದರೆ ದುಬಾರಿ ಆದಾಗ ಇದನ್ನು ನೋಡಿ."
+   },
+   {
+    "name": "F1 ಮತ್ತು threshold",
+    "text": "F1 ಎಂಬುದು precision ಮತ್ತು recall ನ harmonic mean. Decision threshold ಬದಲಿಸಿದರೆ precision ಮತ್ತು recall ನಡುವಿನ ಸಮತೋಲನ ಬದಲಾಗುತ್ತದೆ."
+   },
+   {
+    "name": "ROC AUC ಮತ್ತು test data",
+    "text": "ROC AUC ಎಲ್ಲ threshold ಗಳಲ್ಲಿ model positive ಗಳನ್ನು negative ಗಿಂತ ಎಷ್ಟು ಮೇಲೆ ಇಡುತ್ತದೆ ಎಂದು ಅಳೆಯುತ್ತದೆ. ಯಾವಾಗಲೂ ಪ್ರತ್ಯೇಕ test set ಮೇಲೆ ಅಳೆಯಿರಿ, training data ಮೇಲೆ ಎಂದಿಗೂ ಅಲ್ಲ."
+   }
+  ],
+  "example": {
+   "title": "ಬಿಡಿಸಿದ ಉದಾಹರಣೆ: fraud ಬಿಟ್ಟುಬಿಡುವ 99% accurate model (task P16)",
+   "steps": [
+    "Test set: 10,000 ವಹಿವಾಟು, 100 fraud (1%). Model 30 ನ್ನು flag ಮಾಡುತ್ತದೆ, ಅವುಗಳಲ್ಲಿ 20 ನಿಜವಾದ fraud.",
+    "Confusion matrix: TP = 20, FP = 10, FN = 80, TN = 9,890.",
+    "Accuracy = (20 + 9,890) / 10,000 = 99.1%. ನೋಡಲು ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ.",
+    "Recall = 20 / 100 = 20%. Model 80% fraud ಬಿಡುತ್ತದೆ, ಬ್ಯಾಂಕ್ ನೋಡುತ್ತಿರುವುದು ಇದೇ.",
+    "Precision = 20 / 30 = 67%. ಮುಂದಿನ ಹಂತ: recall ಮತ್ತು precision ವರದಿ ಮಾಡಿ, threshold ಇಳಿಸಿ ಅಥವಾ class weights ಅಥವಾ resampling ಬಳಸಿ, precision-recall curve ಹೋಲಿಸಿ, ಬ್ಯಾಂಕ್ ಜೊತೆ target recall ಒಪ್ಪಿಕೊಳ್ಳಿ."
+   ],
+   "code": "TP=20 FP=10 FN=80 TN=9890\naccuracy = 9910/10000 = 0.991\nrecall = 20/100 = 0.20\nprecision = 20/30 = 0.67"
+  },
+  "mistakes": [
+   "ಅಸಮತೋಲಿತ ಡೇಟಾದಲ್ಲಿ ಕೇವಲ accuracy ವರದಿ ಮಾಡುವುದು. ಸರಿಪಡಿಸಿ: ಯಾವಾಗಲೂ confusion matrix ಜೊತೆ precision ಮತ್ತು recall ತೋರಿಸಿ.",
+   "Training data ಮೇಲೆ ಅಳೆಯುವುದು. ಸರಿಪಡಿಸಿ: ಪ್ರತ್ಯೇಕ test set ಇಡಿ ಅಥವಾ cross-validation ಮಾಡಿ.",
+   "Business ವೆಚ್ಚ ಕೇಳದೆ metric ಆರಿಸುವುದು. ಸರಿಪಡಿಸಿ: ಸುಳ್ಳು alarm ಅಥವಾ ತಪ್ಪಿದ ಪ್ರಕರಣ, ಯಾವುದು ದುಬಾರಿ ಎಂದು ಕೇಳಿ.",
+   "Precision ಮತ್ತು recall ಗೊಂದಲ. ಸರಿಪಡಿಸಿ: precision ನಲ್ಲಿ model flag ಮಾಡಿದ್ದರಿಂದ ಭಾಗಿಸುತ್ತೇವೆ, recall ನಲ್ಲಿ ನಿಜವಾದ positive ಗಳಿಂದ.",
+   "Default 0.5 threshold ಇಟ್ಟುಕೊಳ್ಳುವುದು. ಸರಿಪಡಿಸಿ: ಬೇಕಾದ recall ಅಥವಾ precision ಗಾಗಿ validation data ಮೇಲೆ threshold tune ಮಾಡಿ."
+  ],
+  "practice": {
+   "minutes": 10,
+   "task": "ಕೈಯಿಂದ confusion matrix ಮಾಡಿ ಎಲ್ಲ metric ಲೆಕ್ಕ ಮಾಡಿ.",
+   "steps": [
+    "ಒಂದು ರೋಗ test ಅನ್ನು 1,000 ಜನರ ಮೇಲೆ ಮಾಡಲಾಯಿತು; 50 ಜನರಿಗೆ ರೋಗ ಇದೆ.",
+    "Test 60 ಜನರನ್ನು 'ರೋಗಿ' ಎಂದಿತು, ಅವರಲ್ಲಿ 40 ಜನ ನಿಜವಾಗಿ ರೋಗಿಗಳು.",
+    "TP, FP, FN ಮತ್ತು TN ತುಂಬಿ.",
+    "Accuracy, precision, recall ಮತ್ತು F1 ಲೆಕ್ಕ ಮಾಡಿ.",
+    "ಎರಡು ಸಾಲು ಬರೆಯಿರಿ: screening ಗೆ ಈ test ಒಳ್ಳೆಯದೇ, ನೀವು ಏನು ಬದಲಿಸುತ್ತೀರಿ?"
+   ],
+   "check": "TP = 40, FP = 20, FN = 10, TN = 930. Accuracy 97%, precision 0.67, recall 0.80, F1 ಸುಮಾರು 0.73. ಒಳ್ಳೆಯ ಉತ್ತರ screening ಗೆ recall ಮುಖ್ಯ ಎನ್ನುತ್ತದೆ ಮತ್ತು 10 ರೋಗಿಗಳು ತಪ್ಪುವುದು ದುಬಾರಿ ಆದರೆ threshold ಇಳಿಸಲು ಸೂಚಿಸುತ್ತದೆ."
+  },
+  "tested": "ನೀವು 8 adaptive ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತೀರಿ, ಉದಾ: 1% fraud ಇದ್ದಾಗ ಯಾವಾಗಲೂ 'fraud ಅಲ್ಲ' ಎನ್ನುವ model ನ accuracy, ಅಥವಾ ಪ್ರಕರಣ ತಪ್ಪಿದರೆ ದುಬಾರಿ ಆದಾಗ ಯಾವ metric ಮುಖ್ಯ. ಬೇಕಾದರೆ 99% accurate ಆದರೂ fraud ಬಿಡುವ model ಕುರಿತ open case P16 ತೆಗೆದುಕೊಳ್ಳಿ, ನಂತರ follow-up ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಬಹುದು, ಮೊದಲೇ ತೋರಿಸಿದ rubric ಪ್ರಕಾರ ಅಂಕ ಸಿಗುತ್ತದೆ.",
+  "machine_drafted": true
+ },
+ "sources": [
+  {
+   "title": "scikit-learn: Metrics and scoring",
+   "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+  },
+  {
+   "title": "Google ML Crash Course: Accuracy, precision, recall",
+   "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+  },
+  {
+   "title": "Google ML Crash Course: ROC and AUC",
+   "url": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"
+  }
+ ]
+}
