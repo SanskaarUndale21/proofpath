@@ -49,7 +49,9 @@ function TabBar({ tabs }) {
   const t = useT()
   const path = usePathname()
   // the most specific tab wins (so /r/campus/drives lights Drives, not Students)
-  const best = tabs.map(x => x[0]).filter(h => h === path || (h !== '/l' && h !== '/r' && path.startsWith(h + '/'))).sort((a, b) => b.length - a.length)[0]
+  // a job's workspace and its applicants belong to the Jobs tab
+  const p = /^\/r\/(job|applicant)(\/|$)/.test(path) ? '/r/jobs/x' : path
+  const best = tabs.map(x => x[0]).filter(h => h === p || (h !== '/l' && h !== '/r' && p.startsWith(h + '/'))).sort((a, b) => b.length - a.length)[0]
   const active = href => href === best
   return (
     <nav className="tabbar" aria-label={t('shell.main')}>
