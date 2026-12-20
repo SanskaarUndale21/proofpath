@@ -12,13 +12,24 @@ import { TitrationDemo } from '@/components/landing/Sections'
 import JourneyStack from '@/components/landing/JourneyStack'
 import LeakStrip from '@/components/landing/LeakStrip'
 import LandingFX, { MarkText } from '@/components/landing/LandingFX'
-import { Flow, Marquee, Results } from '@/components/landing/Bold'
+import { Marquee, Results } from '@/components/landing/Bold'
+import ClaimSplit from '@/components/landing/ClaimSplit'
 
 const VerifyLive = dynamic(() => import('@/components/landing/VerifyLive'), { ssr: false, loading: () => <div className="lp-sec vf-ph" id="verify" /> })
 const ReRank = dynamic(() => import('@/components/landing/ReRank'), { ssr: false, loading: () => <div className="lp-sec rr-ph" id="recruiters" /> })
 const LangProof = dynamic(() => import('@/components/landing/LangProof'), { ssr: false, loading: () => <div className="lp-sec lg-ph" id="learners" /> })
 const IntegrityLine = dynamic(() => import('@/components/landing/IntegrityLine'), { ssr: false, loading: () => <div className="lp-sec il-ph" id="fair" /> })
+const Personas = dynamic(() => import('@/components/landing/Personas'), { ssr: false, loading: () => <div className="lp-sec pe-ph" /> })
+const Faq = dynamic(() => import('@/components/landing/Faq'), { ssr: false, loading: () => <div className="lp-sec fq-ph" /> })
+const JobChips = dynamic(() => import('@/components/landing/Faq').then(m => m.JobChips), { ssr: false })
 const FieldOrbit = dynamic(() => import('@/components/landing/FieldOrbit'), { ssr: false, loading: () => <div className="orbit-ph" /> })
+
+// the closing seal as a single outline: a 16 lobe rosette
+const SEAL = (() => {
+  const p = []
+  for (let i = 0; i < 32; i++) { const a = Math.PI * i / 16 - Math.PI / 2, r = i % 2 ? 128 : 150; p.push(`${(210 + r * Math.cos(a)).toFixed(1)},${(210 + r * Math.sin(a)).toFixed(1)}`) }
+  return 'M' + p.join('L') + 'Z'
+})()
 
 export default function Landing() {
   const t = useT()
@@ -59,7 +70,7 @@ export default function Landing() {
 
       <LeakStrip />
 
-      <Flow />
+      <ClaimSplit />
 
       <JourneyStack />
 
@@ -105,18 +116,27 @@ export default function Landing() {
 
       <IntegrityLine />
 
+      <Personas />
+
       <section className="lp-sec lp-jobs lp-box">
         <div>
           <p className="lp-eb">{t('land.eb.jobs')}</p>
           <h2 className="lp-h2"><MarkText text={t('land.jobsHm')} mark={t('land.jobsHmk')} /></h2>
           <p className="lp-boxp">{t('land.jobsP')}</p>
         </div>
-        <Link className="btn lp-go" href="/feed">{t('land.seeJobs')} <Icon n="arrow" size={16} /></Link>
+        <div className="lp-jobs-r">
+          <JobChips />
+          <Link className="btn lp-go" href="/feed">{t('land.seeJobs')} <Icon n="arrow" size={16} /></Link>
+        </div>
       </section>
+
+      <Faq />
 
       <section className="lp-end">
         <p className="lp-chip"><i aria-hidden="true" />{t('land.chip')}</p>
+        <svg className="lp-end-seal" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="206" /><circle cx="210" cy="210" r="190" /><path d={SEAL} /><path d="M160 214 l34 34 l70 -76" /></svg>
         <h2 className="lp-h lp-h-end"><MarkText text={t('land.endHm')} mark={t('land.endHmk')} /></h2>
+        <p className="lp-end-line">{t('lp2.end.line')}</p>
         <div className="lp-cta">
           <Link className="btn lp-go" href={hireHref}>{t('imRecruiter')} <Icon n="arrow" size={16} /></Link>
           <Link className="btn lp-white" href={learnHref}>{t('imLearner')}</Link>
@@ -125,8 +145,8 @@ export default function Landing() {
       </section>
 
       <footer className="lp-foot">
-        <span>{t('land.foot')}</span>
-        <span className="lp-foot-links"><Link href="/how">{t('land.howLink')}</Link><Link href="/fairness">{t('fairness')}</Link><Link href="/verify">{t('verifyCred')}</Link></span>
+        <span>{t('land.foot')}<br /><small>{t('lp2.foot.team')}</small></span>
+        <span className="lp-foot-links"><Link href="/how">{t('land.howLink')}</Link><Link href="/fairness">{t('fairness')}</Link><Link href="/verify">{t('verifyCred')}</Link><a href="https://github.com/SanskaarUndale21/proofpath/blob/main/docs/RESULTS.md" target="_blank" rel="noopener noreferrer">{t('lp2.foot.res')}</a></span>
       </footer>
     </div>
   )

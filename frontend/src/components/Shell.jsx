@@ -35,16 +35,35 @@ function PublicNav() {
   const t = useT()
   const { user } = useAuth()
   const path = usePathname()
+  const land = path === '/'
+  const [up, setUp] = useState(false)
+  const [cur, setCur] = useState('')
+  // landing: floating pill that gains a surface after 24 px of scroll, and a dot under the section in view
+  useEffect(() => {
+    if (!land) return
+    const on = () => setUp(scrollY > 24)
+    on(); addEventListener('scroll', on, { passive: true })
+    const ids = ['problem', 'journey', 'results', 'fair']
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setCur(e.target.id) }), { rootMargin: '-45% 0px -50% 0px' })
+    const watch = () => ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el) })
+    watch(); const late = setTimeout(watch, 2500)
+    return () => { removeEventListener('scroll', on); io.disconnect(); clearTimeout(late) }
+  }, [land])
   const L = (href, label) => <Link href={href} className={path === href ? 'on' : ''}>{label}</Link>
+  const A = (id, label) => <a href={'#' + id} className={'lp-nav-a' + (cur === id ? ' cur' : '')}>{label}</a>
   return (
-    <nav className="nav">
-      <Link href="/" aria-label={t('shell.home')}><Logo /></Link>
-      <div className="links" style={{ flexWrap: 'nowrap', gap: 4 }}>
-        <span className="hide-sm">{L('/verify', t('verifyCred'))}</span><span className="hide-sm">{L('/fairness', t('fairness'))}</span>
-        {user ? <Link className="btn sm" href={homeFor(user.role)}>{t('dashboard')}</Link> : L('/login', t('login'))}
-        <LangPick /><ThemeToggle />
-      </div>
-    </nav>
+    <>
+      {land && <a className="skip-link" href="#problem">{t('lp2.nav.skip')}</a>}
+      <nav className={'nav' + (land ? ' lp-nav' + (up ? ' up' : '') : '')}>
+        <Link href="/" aria-label={t('shell.home')}><Logo /></Link>
+        {land && <div className="lp-nav-mid hide-sm">{A('problem', t('lp2.nav.problem'))}{A('journey', t('lp2.nav.how'))}{A('results', t('lp2.nav.results'))}{A('fair', t('lp2.nav.fair'))}</div>}
+        <div className="links" style={{ flexWrap: 'nowrap', gap: 4 }}>
+          <span className="hide-sm">{L('/verify', t('verifyCred'))}</span>{!land && <span className="hide-sm">{L('/fairness', t('fairness'))}</span>}
+          {user ? <Link className="btn sm" href={homeFor(user.role)}>{t('dashboard')}</Link> : L('/login', t('login'))}
+          <LangPick /><ThemeToggle />
+        </div>
+      </nav>
+    </>
   )
 }
 

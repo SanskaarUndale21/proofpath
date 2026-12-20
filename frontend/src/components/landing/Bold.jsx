@@ -29,26 +29,37 @@ export function Marquee() {
 
 const STEPS = [['claim', FileText], ['evidence', FlaskConical], ['credential', ShieldCheck], ['job', BriefcaseBusiness]]
 
-export function Flow() {
+// bare: no section or headline (sits under the claims split, S4), with the loop back for people not selected
+export function Flow({ bare }) {
   const t = useT()
   const [ref, seen] = useInView(0.3)
+  const row = (
+    <ol className="bx-flow-row">
+      {STEPS.map(([k, I], i) => (
+        <li key={k} className="bx-node" style={{ '--i': i }}>
+          {i > 0 && <svg className="bx-link" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 12 C 30 2, 70 22, 92 12" pathLength="1" /><path d="M86 6 L 94 12 L 86 18" pathLength="1" className="hd" /></svg>}
+          <span className="bx-node-ic"><I size={22} aria-hidden="true" /></span>
+          <b>{t('vz.l.' + k)}</b>
+          <small>{t('vz.l.' + k + 'S')}</small>
+        </li>
+      ))}
+    </ol>
+  )
+  if (bare) return (
+    <div className="bx-flow-bare">
+      {row}
+      <div className="bx-loop" aria-hidden="true"><svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M296 2 C 296 30, 280 34, 260 34 L 120 34 C 100 34, 100 30, 100 2" /><path d="M94 10 L100 2 L106 10" style={{ strokeDasharray: 'none' }} /></svg></div>
+      <p className="bx-loop-t">{t('lp2.cl.loop')}</p>
+    </div>
+  )
   return (
     <section ref={ref} className={'lp-sec bx-flow' + (seen ? ' in' : '')} aria-labelledby="bx-flow-h">
       <div className="lp-head center">
         <p className="lp-eb">{t('vz.l.flowEb')}</p>
         <h2 className="lp-h2" id="bx-flow-h"><Words text={t('vz.l.flowH')} /></h2>
       </div>
-      <ol className="bx-flow-row">
-        {STEPS.map(([k, I], i) => (
-          <li key={k} className="bx-node" style={{ '--i': i }}>
-            {i > 0 && <svg className="bx-link" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 12 C 30 2, 70 22, 92 12" pathLength="1" /><path d="M86 6 L 94 12 L 86 18" pathLength="1" className="hd" /></svg>}
-            <span className="bx-node-ic"><I size={22} aria-hidden="true" /></span>
-            <b>{t('vz.l.' + k)}</b>
-            <small>{t('vz.l.' + k + 'S')}</small>
-          </li>
-        ))}
-      </ol>
+      {row}
     </section>
   )
 }

@@ -1,0 +1,58 @@
+/* S4 Claims and evidence */
+.cl .lp-head.center { margin-bottom: 8px; }
+.cl-split { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.2fr); align-items: center; gap: 12px; margin-top: 24px; }
+.cl-card { position: relative; background: var(--sand2); border: 1px solid var(--sand-line); border-radius: 16px; padding: 18px; overflow: hidden; }
+.cl-top { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 10px; }
+.cl-top b { font: 500 12px var(--code); letter-spacing: .14em; text-transform: uppercase; color: var(--tx); }
+.cl-top span { font: 500 11px var(--code); color: var(--mut); }
+.cl-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cl-card li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px; border-radius: 10px; border-left: 2px solid transparent;
+  background: color-mix(in srgb, var(--bg) 40%, transparent); transition: background var(--d1), border-color var(--d1); }
+.cl-card li:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cl-card li.hot { background: var(--hover2); border-left-color: var(--ac); }
+.cl-q { font: 400 19px/1.2 var(--ed); color: var(--tx); }
+html[lang="hi"] .cl-q, html[lang="kn"] .cl-q { font: 600 15px/1.35 var(--sans); }
+.cl-res em { font: 500 10.5px/1 var(--code); font-style: normal; color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); border-radius: 99px; padding: 4px 8px; }
+.cl-ev li span { display: grid; gap: 2px; }
+.cl-ev li b { font-size: 14.5px; font-weight: 600; color: var(--tx); }
+.cl-ev li small { font-size: 12.5px; color: var(--mut); }
+.cl-ok { flex: none; width: 22px; height: 22px; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cl-ok circle { stroke: var(--ok); fill: color-mix(in srgb, var(--ok) 14%, transparent); }
+.cl-ok path { stroke: var(--ok); stroke-dasharray: 1; stroke-dashoffset: 1; }
+.cl-ev li.open .cl-ok circle { stroke: var(--mut); fill: none; stroke-dasharray: 3 3; }
+.cl-ev li.open b { color: var(--mut); font-weight: 500; }
+.cl-scan { position: absolute; left: 0; right: 0; top: 40px; height: 1px; background: var(--ac); box-shadow: 0 0 12px var(--ac); opacity: 0; }
+.cl-mid { position: relative; height: 24px; }
+.cl-mid svg { width: 100%; height: 24px; fill: none; stroke: var(--ac); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cl-mid i { position: absolute; top: 9px; left: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--ac); opacity: 0; }
+/* motion: resume rows type in, scan sweeps, dots travel, evidence lands */
+.cl-res li, .cl-ev li { opacity: 0; transform: translateY(8px); }
+.go .cl-res li { opacity: 1; transform: none; transition: opacity var(--d2), transform var(--d2) var(--e-out), background var(--d1), border-color var(--d1); transition-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms), 0s, 0s; }
+.go .cl-scan { animation: cl-scan var(--d4) var(--e-inout) 500ms 2 alternate both; }
+@keyframes cl-scan { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(240px); } }
+.go .cl-mid i { animation: cl-dot var(--d3) var(--e-inout) calc(700ms + var(--i) * 300ms) both; }
+@keyframes cl-dot { 0% { opacity: 1; transform: translateX(0); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateX(60px); } }
+.go .cl-ev li { opacity: 1; transform: none; transition: opacity var(--d2), transform var(--d2) var(--e-out), background var(--d1), border-color var(--d1); transition-delay: calc(1200ms + var(--i) * 300ms), calc(1200ms + var(--i) * 300ms), 0s, 0s; }
+.go .cl-ok path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--d2) ease calc(1400ms + var(--i) * 300ms); }
+/* flow loop under the split */
+.bx-flow-bare { margin-top: clamp(36px, 5vw, 56px); }
+.bx-loop { position: relative; margin: 18px auto 0; width: 75%; height: 40px; }
+.bx-loop svg { width: 100%; height: 40px; overflow: visible; fill: none; stroke: var(--mut); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.bx-loop p { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); margin: 0; font: 500 12px var(--code); color: var(--mut); white-space: nowrap; background: var(--sand); padding: 0 8px; }
+.bx-loop svg { clip-path: inset(0 0 0 100%); }
+.go .bx-loop svg { clip-path: inset(0 0 0 0); transition: clip-path var(--d4) var(--e-out) 1900ms; }
+@media (max-width: 899px) {
+  .cl-split { grid-template-columns: 1fr; }
+  .cl-mid { height: 40px; width: 24px; margin: 0 auto; transform: rotate(90deg); }
+  .cl-mid i { display: none; }
+  .bx-loop { display: none; }
+  .bx-loop + p, .bx-loop-m { display: block; }
+}
+.bx-loop-m { display: none; margin: 16px 0 0; text-align: center; font: 500 12px var(--code); color: var(--mut); }
+@media (prefers-reduced-motion: reduce) {
+  .cl-res li, .cl-ev li, .cl-ok path, .bx-loop svg { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; clip-path: none !important; transition: none !important; }
+  .cl-scan, .cl-mid i { display: none; }
+}
+.bx-loop-m { display: none !important; }
+.bx-loop-t { margin: 6px 0 0; text-align: center; font: 500 12.5px var(--code); color: var(--mut); }
+.cl.in .bx-link path { stroke-dashoffset: 0; transition: stroke-dashoffset .4s ease-out calc(var(--i, 0) * 110ms + 1600ms); }

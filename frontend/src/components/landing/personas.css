@@ -1,0 +1,48 @@
+/* S14 Personas */
+.pe-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.pe-head .lp-h2 { margin: 0; }
+.pe-tag { font: 500 11.5px var(--code); color: var(--mut); border: 1px solid var(--line2); border-radius: 99px; padding: 6px 12px; }
+.pe-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: auto auto; gap: 14px; }
+.pe-row { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+.pe-card { grid-column: span 7; display: flex; flex-direction: column; gap: 16px; background: var(--s1); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+  opacity: 0; transform: translateY(18px); transition: border-color var(--d1), transform var(--d1); }
+.pe-card.pe-big { grid-column: 1 / span 5; grid-row: 1 / span 3; padding: 30px; min-height: 100%; box-sizing: border-box;
+  background: radial-gradient(90% 70% at 100% 0%, rgba(217,119,87,.12), transparent 60%), var(--s1); }
+.pe-card:nth-child(2) { grid-column: 6 / span 7; }
+.pe-card:nth-child(3) { grid-column: 6 / span 7; margin-left: 24px; }
+.pe-card:nth-child(4) { grid-column: 6 / span 7; margin-left: 48px; }
+.seen .pe-card { opacity: 1; transform: none; transition: opacity var(--d3) var(--e-out) calc(var(--i) * 90ms), transform var(--d3) var(--e-out) calc(var(--i) * 90ms), border-color var(--d1); }
+@media (hover: hover) { .seen .pe-card:hover { transform: translateY(-4px); border-color: var(--line2); transition: transform var(--d1), border-color var(--d1); } }
+.pe-who { display: flex; gap: 14px; align-items: center; }
+.pe-who b { display: block; font-size: 16px; font-weight: 600; color: var(--tx); }
+.pe-who span { display: block; font-size: 13.5px; color: var(--mut); margin-top: 2px; line-height: 1.45; }
+.pe-mark { position: relative; flex: none; width: 64px; height: 64px; display: grid; place-items: center; }
+.pe-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--mut); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pe-mark svg circle:first-child { stroke: var(--line2); }
+.pe-mark svg > :not(circle) { stroke: var(--ac); }
+.pe-mark b { width: 44px; height: 44px; border-radius: 50%; background: var(--s2); display: grid; place-items: center; font: italic 400 24px/1 var(--ed); color: var(--tx); }
+.pe-big .pe-mark { width: 84px; height: 84px; } .pe-big .pe-mark b { width: 56px; height: 56px; font-size: 30px; }
+.pe-q { position: relative; margin: 0; padding-left: 4px; font: 400 20px/1.25 var(--ed); color: var(--tx); }
+.pe-big .pe-q { font-size: 30px; margin-top: auto; }
+html[lang="hi"] .pe-q, html[lang="kn"] .pe-q { font: 600 17px/1.45 var(--sans); }
+html[lang="hi"] .pe-big .pe-q, html[lang="kn"] .pe-big .pe-q { font-size: 22px; }
+.pe-q::before { content: "\201C"; position: absolute; left: -.5em; top: -.08em; color: var(--ac); }
+.pe-q .w { display: inline-block; opacity: 0; }
+.seen .pe-q .w { opacity: 1; transition: opacity var(--d2) calc(300ms + var(--i) * 90ms + var(--w) * 40ms); }
+.pe-with { margin: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--mut); opacity: 0; }
+.seen .pe-with { opacity: 1; transition: opacity var(--d2) calc(900ms + var(--i) * 90ms); }
+.pe-with b { color: var(--tx); font-weight: 600; }
+.pe-with svg { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--ok); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.seen .pe-with svg { stroke-dashoffset: 0; transition: stroke-dashoffset var(--d2) calc(1100ms + var(--i) * 90ms); }
+@media (max-width: 899px) {
+  .pe-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 8px; scrollbar-width: none; }
+  .pe-row::-webkit-scrollbar { display: none; }
+  .pe-card, .pe-card.pe-big { flex: none; width: 84%; margin: 0 !important; scroll-snap-align: center; padding: 20px; }
+  .pe-big .pe-q { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pe-card, .pe-q .w, .pe-with, .pe-with svg { opacity: 1 !important; transform: none !important; transition: none !important; stroke-dashoffset: 0 !important; }
+}
+.pe-card.pe-big { justify-content: space-between; }
+.pe-big .pe-q { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; margin: auto 0; padding: 24px 0 24px 8px; }
+.pe-big .pe-q::before { font-size: 1.4em; top: -.2em; }

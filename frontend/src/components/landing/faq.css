@@ -1,0 +1,36 @@
+/* S16 Questions and S15 job chips */
+.fq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.fq-l { position: sticky; top: 96px; }
+.fq-how { font: 600 15px var(--sans); color: var(--ac); text-decoration: none; }
+.fq-list { border-top: 1px solid var(--line2); }
+.fq-list details { border-bottom: 1px solid var(--line); }
+.fq-list summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 8px 0; cursor: pointer;
+  font: 400 21px/1.3 var(--ed); color: var(--tx); }
+html[lang="hi"] .fq-list summary, html[lang="kn"] .fq-list summary { font: 600 16px/1.45 var(--sans); }
+.fq-list summary::-webkit-details-marker { display: none; }
+.fq-list summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.fq-list summary i { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line2); position: relative; transition: transform var(--d2) var(--e-out), background var(--d2); }
+.fq-list summary i::before { content: ""; position: absolute; left: 11px; top: 9px; width: 6px; height: 6px; border-right: 1.5px solid var(--tx); border-bottom: 1.5px solid var(--tx); transform: rotate(-45deg); }
+.fq-list details[open] summary i { transform: rotate(90deg); background: var(--ac); border-color: var(--ac); }
+.fq-list details[open] summary i::before { border-color: var(--onac); }
+.fq-list summary:hover span { color: var(--onmk); }
+.fq-a { display: grid; grid-template-rows: 1fr; }
+.fq-a > div { overflow: hidden; }
+.fq-a p { margin: 0; padding: 0 48px 22px 0; font-size: 16px; line-height: 1.65; color: var(--mut); max-width: 68ch; }
+.fq-a a { color: var(--ac); }
+@supports (interpolate-size: allow-keywords) {
+  .fq-list details { interpolate-size: allow-keywords; }
+  .fq-list details::details-content { height: 0; overflow: clip; transition: height var(--d2) var(--e-out), content-visibility var(--d2) allow-discrete; }
+  .fq-list details[open]::details-content { height: auto; }
+}
+@media (max-width: 899px) { .fq { grid-template-columns: 1fr; } .fq-l { position: static; } .fq-a p { padding-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .fq-list details::details-content, .fq-list summary i { transition: none !important; } }
+
+.jb-chips { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.jb-chips li { animation: jb-in var(--d3) var(--e-out) calc(var(--i) * 80ms) both; }
+@keyframes jb-in { from { opacity: 0; transform: translateX(24px); } }
+.jb-chips a { display: grid; gap: 2px; padding: 10px 14px; border: 1px solid var(--line2); border-radius: 12px; background: var(--bg); text-decoration: none; transition: border-color var(--d1); }
+.jb-chips a:hover { border-color: var(--ac); }
+.jb-chips b { font-size: 14px; color: var(--tx); font-weight: 600; }
+.jb-chips span { font-size: 12.5px; color: var(--mut); }
+@media (prefers-reduced-motion: reduce) { .jb-chips li { animation: none; } }
