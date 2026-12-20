@@ -4,6 +4,7 @@
 // 2) case questions you answer in your own words, 3) experiments on the canvas, 4) an AI interview drill.
 import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { CAT_COUNT } from '@/components/canvas/catalog'
 import { useSearchParams } from 'next/navigation'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
@@ -71,9 +72,14 @@ function Sandbox() {
         ))}</div>
       </>}
 
-      {sb.canvas.length > 0 && <>
+      {<>
         <div className="sec"><h3>{t('sbx.exp')}</h3><span className="note">{t('sbx.expNote')}</span></div>
         <div className="simgrid">
+          <Link href="/l/canvas" className="sim lift">
+            <TrackIcon icon="lab" />
+            <b>{t('lab.mode.t')}</b>
+            <span className="mini">{t('lab.mode.d', { n: CAT_COUNT })}</span>
+          </Link>
           {sb.canvas.map(id => (
             <Link key={id} href={`/l/canvas?example=${id}&track=${tr.id}`} className="sim lift">
               <TrackIcon icon="lab" />

@@ -489,7 +489,7 @@ function physics(g) {
 }
 
 // ---------- tiny expression language (no eval) ----------
-const FUNCS = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sqrt: Math.sqrt, abs: Math.abs, log: Math.log10, ln: Math.log, exp: Math.exp, floor: Math.floor, round: Math.round, min: Math.min, max: Math.max, pow: Math.pow }
+const FUNCS = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sqrt: Math.sqrt, abs: Math.abs, log: Math.log10, ln: Math.log, exp: Math.exp, floor: Math.floor, ceil: Math.ceil, round: Math.round, min: Math.min, max: Math.max, pow: Math.pow }
 export function parseExpr(src) {
   const toks = []
   const re = /\s*(\d+\.?\d*|\.\d+|[A-Za-z_]\w*|==|!=|<=|>=|\*\*|"[^"]*"|'[^']*'|[-+*/%^()<>,!])/y

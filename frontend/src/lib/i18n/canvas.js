@@ -2,6 +2,8 @@
 // Generated from one table so the three languages stay in sync. Units, formulas, code and chemical formulas stay as written.
 // phrases: exact English text produced by the backend by fixed rules, shown to users, mapped to hi and kn (used by t.p(text)).
 // patterns: [regex, { hi, kn }] for backend text with numbers inside, $1 style groups allowed.
+import lab from './canvas_lab'
+
 const m = {
   en: {
     "lab.title": "Lab",
@@ -1530,4 +1532,6 @@ const m = {
   phrases: {},
   patterns: [],
 }
+// experiment lab strings live in canvas_lab.js
+for (const l of ['en', 'hi', 'kn']) Object.assign(m[l], lab[l])
 export default m

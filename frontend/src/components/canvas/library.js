@@ -63,7 +63,7 @@ export const PARTS = {
   battery: { field: 'electronics', label: 'Battery', icon: 'Battery', handles: [{ id: 'n', side: 'l', kind: 'in', mark: '-' }, { id: 'p', side: 'r', kind: 'out', mark: '+' }], params: [num('volts', 'Voltage', 9, 0, 48, 0.5, 'V')] },
   resistor: { field: 'electronics', label: 'Resistor', icon: 'Spline', handles: two, params: [num('ohms', 'Resistance', 330, 1, 1000000, 1, 'ohm')] },
   led: { field: 'electronics', label: 'LED', icon: 'Lightbulb', handles: [{ id: 'a', side: 'l', kind: 'in', mark: '+' }, { id: 'b', side: 'r', kind: 'out', mark: '-' }], params: [sel('color', 'Colour', 'red', ['red', 'green', 'yellow', 'blue', 'white']), num('vf', 'Forward voltage', 2, 1.5, 3.6, 0.1, 'V'), num('maxmA', 'Safe current', 20, 5, 40, 1, 'mA')] },
-  capacitor: { field: 'electronics', label: 'Capacitor', icon: 'Pause', handles: two, params: [num('uF', 'Capacitance', 1000, 1, 10000, 1, 'uF')] },
+  capacitor: { field: 'electronics', label: 'Capacitor', icon: 'Pause', handles: two, params: [num('uF', 'Capacitance', 1000, 0.0001, 10000, 0.0001, 'uF')] },
   switch: { field: 'electronics', label: 'Switch', icon: 'ToggleRight', handles: two, params: [bool('closed', 'Closed (on)', true)] },
   ammeter: { field: 'electronics', label: 'Ammeter', icon: 'Gauge', handles: two, params: [] },
   voltmeter: { field: 'electronics', label: 'Voltmeter', icon: 'Activity', handles: two, params: [] },
@@ -123,6 +123,9 @@ export const PARTS = {
   clause: { field: 'law', label: 'Claim type', icon: 'Gavel', handles: flow, params: [sel('claim', 'Claim', 'money_lent', Object.keys(CLAIMS))] },
   deadline: { field: 'law', label: 'Limitation deadline', icon: 'CalendarClock', handles: flow, params: [date('start', 'Time starts on', '2023-04-10'), date('fileOn', 'You plan to file on', '2026-03-01')] },
   notice: { field: 'law', label: 'Legal notice', icon: 'Mail', handles: sink, params: [date('sentOn', 'Sent on', '2026-01-15'), bool('parties', 'Names and addresses of both sides', true), bool('facts', 'Facts with dates', true), bool('basis', 'Legal basis of the claim', false), bool('demand', 'Clear demand (amount or action)', true), bool('time', 'Time given to comply', false), bool('signed', 'Date and signature', true)] },
+
+  // concept part from the experiment catalogue (catalog.js): placed, labelled, wired and explained, not simulated
+  item: { field: null, label: 'Concept part', icon: 'Layers', handles: [{ id: 'l', side: 'l' }, { id: 'r', side: 'r' }, { id: 't', side: 't' }, { id: 'b', side: 'b' }], params: [] },
 }
 
 export const SEL_LABELS = { claim: (k, t = EN) => claimLabel(t, k), perYear: (k, t = EN) => (t.has('lab.per.' + k) ? t('lab.per.' + k) : k) }

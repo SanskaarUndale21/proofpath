@@ -2,6 +2,7 @@
 // Prove: every way to create evidence in one place.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { CAT_COUNT } from '@/components/canvas/catalog'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
@@ -13,6 +14,7 @@ const Steps = () => <G><path d="M4 23h6v-6h6v-6h6V5" /><path d="M18 5h4v4" /></G
 const Talk = () => <G><path d="M3 5h22v14H13l-6 5v-5H3z" /><path d="M9 10v4M13 9v6M17 11v2M21 10v4" /></G>
 const Shell = () => <G><path d="M3 4h22v20H3zM3 9h22" /><path d="M7 14l3 2.5L7 19M13 19h6" /></G>
 const Code = () => <G><path d="M10 8l-6 6 6 6M18 8l6 6-6 6" /><path d="M16 5l-4 18" /></G>
+const Flask = () => <G><path d="M10 3h8M11 3v7L4 23h20L17 10V3" /><path d="M7 17h14" /></G>
 const Doc = () => <G><path d="M6 3h11l5 5v17H6zM17 3v5h5" /><path d="M10 16l3 3 5-6" /></G>
 
 const MODES = t => [
@@ -20,6 +22,7 @@ const MODES = t => [
   { href: '/l/interview', Glyph: Talk, title: t('interview'), desc: t('interviewD'), meta: t('prove.ivTime') },
   { href: '/l/technical', Glyph: Code, title: t('tx.prove'), desc: t('tx.proveD'), meta: t('tx.proveMeta') },
   { href: '/l/sandbox', Glyph: Shell, title: t('prove.sandbox'), desc: t('prove.sandboxD'), meta: t('prove.sandboxTime') },
+  { href: '/l/canvas', Glyph: Flask, title: t('lab.mode.t'), desc: t('lab.mode.d', { n: CAT_COUNT }), meta: t('lab.mode.meta') },
   { href: '/l/resume', Glyph: Doc, title: t('prove.resume'), desc: t('prove.resumeD'), meta: t('prove.resumeMeta') },
 ]
 
