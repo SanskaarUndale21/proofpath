@@ -91,7 +91,7 @@ export default function RejectDialog({ open, onClose, apps, onDone }) {
       <textarea value={note} maxLength={300} onChange={e => setNote(e.target.value)} placeholder={t('rc.rej.notePh')} style={{ minHeight: 60 }} />
       <p className="note">{t('rc.rej.never')}</p>
       {err && <p className="note bad-t" role="alert">{t.p(err)}</p>}
-      {res?.results?.filter(r => !r.ok).map(r => <p key={r.id} className="note bad-t">{r.id}: {t.p(r.detail)}</p>)}
+      {res?.results?.filter(r => !r.ok).map(r => { const a = list.find(x => x.id === r.id); return <p key={r.id} className="note bad-t">{a ? <AliasName app={a} /> : r.id}: {t.p(r.detail)}</p> })}
       <div className="sheet-actions">
         <button className="btn ghost" onClick={onClose}>{t('r.kit.cancel')}</button>
         <button className="btn" disabled={busy || !reason || (reason === 'other' && note.trim().length < 5)} onClick={send}>

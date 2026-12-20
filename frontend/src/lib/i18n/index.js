@@ -40,6 +40,7 @@ import rComms from './r_comms'
 import rTeam from './r_team'
 import rTalent from './r_talent'
 import rInsights from './r_insights'
+import rSimple from './r_simple'
 import tracks from './tracks'
 import account from './account'
 import legal from './legal'
@@ -50,7 +51,7 @@ import integrity from './integrity'
 import feed from './feed'
 
 export const LANGS = ['en', 'hi', 'kn']
-const MODULES = [core, learner, proof, interview, jobs, pub, canvas, recruit, rJobs, rDossier, rComms, rTeam, rTalent, rInsights, tracks, technical, legal, trust, account, feed, integrity, compete]
+const MODULES = [rSimple, core, learner, proof, interview, jobs, pub, canvas, recruit, rJobs, rDossier, rComms, rTeam, rTalent, rInsights, tracks, technical, legal, trust, account, feed, integrity, compete]
 
 export const STRINGS = { en: {}, hi: {}, kn: {} }
 const PHRASES = { hi: {}, kn: {} }

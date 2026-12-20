@@ -21,8 +21,10 @@ function Profile() {
   const t = useT(), q = useSearchParams()
   const id = q.get('id')
   const me = useHireMe(true)
-  const p = useLoad(() => (id ? talent.profile(id) : Promise.reject(new Error(t('rtl.p.noId')))), [id])
+  const p = useLoad(() => (id ? talent.profile(id) : null), [id])
   const [inv, setInv] = useState(false), [pool, setPool] = useState(false)
+  if (!id) return <div className="rx-wide"><Link href="/r/talent" className="rx-back"><Icon n="back" size={18} /> {t('rtl.title')}</Link>
+    <Empty title={t('rs.noProfile')} body={t('rs.noProfileBody')} action={<Link className="btn" href="/r/talent">{t('rs.findPeople')}</Link>} /></div>
   if (p.err) return <div className="rx-wide"><Link href="/r/talent" className="rx-back"><Icon n="back" size={18} /> {t('rtl.title')}</Link><ErrorState err={p.err} onRetry={p.reload} /></div>
   if (!p.data) return <div className="rx-wide"><SkelCard /><SkelCard /></div>
   const x = p.data, c = x.card, cred = x.credential

@@ -20,7 +20,8 @@ export default function CampusOverview() {
   const t = useT()
   const { toast } = useUI()
   const me = useHireMe(true)
-  const d = useLoad(() => campusApi.overview(), [])
+  const cell = me?.org_kind === 'institution'
+  const d = useLoad(() => (cell ? campusApi.overview() : null), [cell])
   const dl = fn => fn().catch(e => toast(e.message))
   if (me && me.org_kind !== 'institution') return <div className="rx-wide"><PageHead title={t('tr.co.title')} />
     <Empty title={t('rtl.cam.forCells')} body={t('rtl.cam.forCellsBody')} /></div>

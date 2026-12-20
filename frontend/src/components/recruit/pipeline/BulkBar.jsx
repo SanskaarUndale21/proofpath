@@ -16,16 +16,19 @@ const who = a => (a.revealed && a.name ? a.name : a.alias)
 
 function BulkMove({ open, onClose, apps, onDone }) {
   const t = useT()
+  const { toast } = useUI()
   const [to, setTo] = useState(''), [note, setNote] = useState(''), [busy, setBusy] = useState(false), [res, setRes] = useState(null), [err, setErr] = useState('')
   const can = useMemo(() => Object.fromEntries(BOARD.filter(s => s !== 'offer').map(s => [s, apps.filter(a => (a.allowed || []).includes(s)).length])), [apps])
   const back = to && apps.some(a => (a.allowed || []).includes(to) && needsReason(a.stage, to))
-  const close = () => { setTo(''); setNote(''); setRes(null); setErr(''); onClose() }
+  // the page refresh after a move clears the selection and unmounts this sheet, so it runs only once the result is read
+  const close = () => { const moved = !!res; setTo(''); setNote(''); setRes(null); setErr(''); onClose(); if (moved) onDone?.(res) }
   async function go() {
     setBusy(true); setErr('')
     try {
       const r = await jobsApi.bulk({ ids: apps.map(a => a.id), action: to === 'interview' ? 'invite_interview' : 'stage', to,
         ...(back ? { reason_code: 'moved_back', note: note.trim() } : {}) })
-      setRes(r); onDone?.(r)
+      if (r.failed) setRes(r)
+      else { toast(t('rj.bulk.resOk', { n: r.ok })); setTo(''); setNote(''); onClose(); onDone?.(r) }
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   const byId = Object.fromEntries(apps.map(a => [a.id, a]))
@@ -85,9 +88,8 @@ export default function BulkBar({ apps, jobId, readOnly, onClear, onDone, onComp
     close()
     try {
       const r = await jobsApi.bulk({ ids, action: 'invite_interview' })
-      if (r.failed) setRes(r)
-      else toast(t('rj.bulk.invited', { n: r.ok }))
-      onDone?.()
+      if (r.failed) setRes(r)   // onDone runs when the result sheet closes (a refresh clears the selection and this bar)
+      else { toast(t('rj.bulk.invited', { n: r.ok })); onDone?.() }
     } catch (e) { toast(e.message) }
   }
   async function exportCsv() {
@@ -123,9 +125,9 @@ export default function BulkBar({ apps, jobId, readOnly, onClear, onDone, onComp
         </div>
       </Sheet>
       <BulkMove open={sheet === 'move'} onClose={close} apps={apps} onDone={() => onDone?.()} />
-      <Sheet open={!!res} onClose={() => setRes(null)} title={t('rj.bulk.resTitle')}>
+      <Sheet open={!!res} onClose={() => { setRes(null); onDone?.() }} title={t('rj.bulk.resTitle')}>
         <h2 style={{ marginTop: 0 }}>{t('rj.bulk.resTitle')}</h2>
-        {res && <Results res={res} byId={byId} onClose={() => setRes(null)} />}
+        {res && <Results res={res} byId={byId} onClose={() => { setRes(null); onDone?.() }} />}
       </Sheet>
       <ComposeSheet open={sheet === 'msg'} onClose={close} apps={apps} onSent={after} />
       <RejectDialog open={sheet === 'rej'} onClose={close} apps={apps.filter(a => (a.allowed || []).includes('not_now'))} onDone={after} />

@@ -40,7 +40,8 @@ function Students() {
   const me = useHireMe(true)
   const { toast } = useUI()
   const [f, setF] = useState({ batch: '', branch: '', role: '' })
-  const d = useLoad(() => campus.cohort(f), [f.batch, f.branch, f.role])
+  const cell = me?.org_kind === 'institution'
+  const d = useLoad(() => (cell ? campus.cohort(f) : null), [cell, f.batch, f.branch, f.role])
   const [qq, setQq] = useState(''), [only, setOnly] = useState(''), [sort, setSort] = useState('stuck')
   const [sel, setSel] = useState([]), [nudge, setNudge] = useState(false), [nom, setNom] = useState(false)
   const rows = useMemo(() => {

@@ -35,8 +35,10 @@ function Pool() {
   const t = useT(), q = useSearchParams(), router = useRouter()
   const { toast } = useUI()
   const id = q.get('id')
-  const p = useLoad(() => talent.pool(id), [id])
+  const p = useLoad(() => (id ? talent.pool(id) : null), [id])
   const [sel, setSel] = useState([]), [tag, setTag] = useState(''), [inv, setInv] = useState(null), [msg, setMsg] = useState(null), [edit, setEdit] = useState(false)
+  if (!id) return <div className="rx-wide"><Link href="/r/talent?tab=pools" className="rx-back"><Icon n="back" size={18} /> {t('rtl.tab.pools')}</Link>
+    <Empty title={t('rs.noPool')} body={t('rs.noPoolBody')} action={<Link className="btn" href="/r/talent?tab=pools">{t('rtl.tab.pools')}</Link>} /></div>
   if (p.err) return <div className="rx-wide"><Link href="/r/talent?tab=pools" className="rx-back"><Icon n="back" size={18} /> {t('rtl.tab.pools')}</Link><ErrorState err={p.err} onRetry={p.reload} /></div>
   if (!p.data) return <div className="rx-wide"><SkelCard /><SkelCard /></div>
   const x = p.data
