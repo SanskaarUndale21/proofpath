@@ -179,7 +179,7 @@ function Room({ cfg, onDone, onLeave }) {
   const log = useRef([]), qEndAt = useRef(0), typeAt = useRef(0), t0 = useRef(Date.now()), sayText = useRef(''), started = useRef(false)
   const videoRef = useRef(null)
   const useMic = !typing && mic.supported && !muted
-  const pr = useProctor({ active: true, videoRef, camera: !!stream })
+  const pr = useProctor({ active: true, videoRef, camera: !!stream, identityRef: iv?.interview_id || null })
 
   useEffect(() => {
     const h = setInterval(() => { setSecs(Math.round((Date.now() - t0.current) / 1000)); setNow(Date.now()) }, 250)

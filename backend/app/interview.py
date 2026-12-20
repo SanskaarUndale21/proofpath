@@ -428,9 +428,9 @@ def start(learner_id, role_id, lang, name, persona="meera", length="standard", s
 # Proctoring. The browser sends cumulative counters; the server keeps only known numeric fields
 # and grades them. Signals are for human review, never an automatic fail.
 PROCTOR_FIELDS = ("tab_hidden", "hidden_s", "blur", "blur_s", "fs_exits", "paste_blocked", "copy_blocked", "bulk_insert",
-                  "robotic_typing", "devtools", "split_screen", "multi_screen", "no_face_s", "multi_face", "look_away_s", "camera_off")
+                  "robotic_typing", "devtools", "split_screen", "multi_screen", "no_face_s", "multi_face", "look_away_s", "camera_off", "face_mismatch")
 PROCTOR_W = {"tab_hidden": 2, "blur": 1, "fs_exits": 2, "paste_blocked": 2, "bulk_insert": 3, "robotic_typing": 3, "devtools": 3,
-             "split_screen": 2, "multi_screen": 3, "multi_face": 3}
+             "split_screen": 2, "multi_screen": 3, "multi_face": 3, "face_mismatch": 4}
 
 
 def proctor_grade(p):

@@ -113,7 +113,10 @@ def candidate(lid):
         proctor = t.get("integrity")
         talk = [{"question": x["question"], "answer": x["answer"], "score": x["score"], "move": x["move"]}
                 for x in t["turns"]]
+    from . import identity
+    idn = identity.summary(lid)
     return {"learner_id": lid, "languages": sorted({CODE_OF.get(L["lang"], L["lang"]), "English"}),
+            "identity_checked": idn["identity_checked"], "identity_last_check": idn["last_check_at"], "identity": idn,
             "target_role": L["target_role"], "skills": prof["skills"], "history": prof["history"],
             "integrity": prof.get("integrity", {}), "credential_id": credential.latest_id(lid), "interview": talk,
             "proctor": proctor, "projects": claims.blind_projects(lid), "growth": growth(lid),

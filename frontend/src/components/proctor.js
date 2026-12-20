@@ -4,7 +4,7 @@
 // Anti-proxy: if the learner verified their identity (/l/verify-me), the live face is compared with the
 // enrolled template on the device every 60 s; a mismatch adds to face_mismatch.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { MP_WASM } from './identity/face'
+import { MP_WASM, frameOf } from './identity/face'
 import { useIdentityCheck } from './identity/useIdentityCheck'
 
 const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'
@@ -43,7 +43,7 @@ async function makeDetector() {
   const { FaceDetector, FilesetResolver } = await import('@mediapipe/tasks-vision')
   const fs = await FilesetResolver.forVisionTasks(MP_WASM)
   const d = await FaceDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: MP_MODEL, delegate: 'CPU' }, runningMode: 'VIDEO', minDetectionConfidence: 0.55 })
-  return async v => d.detectForVideo(v, performance.now()).detections.map(x => {
+  return async v => d.detectForVideo(frameOf(v), performance.now()).detections.map(x => {   // upscaled copy: small 320x240 frames miss faces
     const k = x.keypoints || []
     const px = p => p && { x: p.x * v.videoWidth, y: p.y * v.videoHeight }
     return { box: x.boundingBox, re: px(k[0]), le: px(k[1]), nose: px(k[2]), w: v.videoWidth, h: v.videoHeight }

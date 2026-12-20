@@ -24,7 +24,7 @@ export default function Login() {
         ? await api.register({ ...f, role: as, lang, weekly_hours: +f.weekly_hours })
         : await api.login({ handle, pin })
       const u = await signIn(r.token, r.user)
-      router.push(u.role === 'recruiter' ? '/r' : '/l')
+      router.push(u.role === 'recruiter' ? '/r' : mode === 'register' ? '/l/verify-me?next=/l' : '/l')
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   const demo = as === 'learner' ? [['asha', 'Asha, Tier 3, Kannada, basic phone'], ['imran', 'Imran, self-taught, English']]

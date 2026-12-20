@@ -9,6 +9,7 @@ import { Spark } from '@/components/Viz'
 import IntegrityGrid from '@/components/Integrity'
 import { Icon, LevelDots, Sheet, SkelCard, useUI } from '@/components/ui'
 import Growth from '@/components/recruit/Growth'
+import IdentityBadge from '@/components/identity/IdentityBadge'
 
 const STAGES = [['shortlisted', 'shortlist'], ['interview', 'invite'], ['hired', 'Hired'], ['not_now', 'notNow']]
 
@@ -37,6 +38,7 @@ export default function Candidate() {
   return (
     <div style={{ paddingBottom: 90 }}>
       <Link href="/r" className="muted" style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}><Icon n="back" size={18} /> {t('candidates')}</Link>
+      {c.identity && <div style={{ marginTop: 6 }}><IdentityBadge status={c.identity} detail /></div>}
       <div className="spread" style={{ marginTop: 6 }}><h1 style={{ margin: 0 }}>Candidate {id}</h1>{stage && <span className="tag ac">{stage.replace('_', ' ')}</span>}</div>
       <div className="row" style={{ margin: '6px 0 12px' }}>{c.languages.map(l => <span key={l} className="tag">{l}</span>)}<span className="tag">wants: {roleTitle(meta, c.target_role)}</span></div>
 

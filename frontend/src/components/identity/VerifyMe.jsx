@@ -68,6 +68,8 @@ export default function VerifyMe() {
           setHint(!f || !f.faces ? 'We cannot see a face. Move into the light and face the camera.'
             : s.multi ? 'Only one person should be in view.'
             : f.iod < 40 ? 'Come a little closer.'
+            : s.step === 'straight' && !F.frontal(f) ? 'Face the camera straight, head level.'
+            : s.step === 'straight' && !f.neutral ? 'Close your mouth and relax your face.'
             : Date.now() - stepAt > 15000 ? 'Take your time. Good light from the front helps.' : '')
           if (s.step === 'done') { finish(s); return }
         }

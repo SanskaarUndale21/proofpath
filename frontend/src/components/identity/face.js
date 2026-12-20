@@ -63,7 +63,7 @@ export function read(res, src) {
   return {
     faces: faces.length, p, yaw, roll, iod, W, H,
     blink: ((bs.eyeBlinkLeft || 0) + (bs.eyeBlinkRight || 0)) / 2,
-    neutral: (bs.jawOpen || 0) < 0.25 && (bs.mouthSmileLeft || 0) < 0.6 && (bs.mouthSmileRight || 0) < 0.6,
+    neutral: (bs.jawOpen || 0) < 0.3,   // an open jaw moves the chin points; a smile barely moves the rigid points
   }
 }
 export const frontal = f => f && f.faces >= 1 && Math.abs(f.yaw) < 0.09 && Math.abs(f.roll) < 0.25 && f.blink < 0.4 && f.iod > 24
@@ -160,6 +160,17 @@ export function liveStep(s, f, getApp) {
   return s
 }
 
+// Small camera streams (the interview uses 320x240) are copied to a canvas at least 640 wide:
+// the landmarker misses small faces in low resolution video frames.
+let _fr
+export function frameOf(video) {
+  const w = video.videoWidth, h = video.videoHeight, k = w && w < 640 ? 640 / w : 1
+  const cv = (_fr ||= document.createElement('canvas'))
+  if (cv.width !== Math.round(w * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k) }
+  cv.getContext('2d').drawImage(video, 0, 0, cv.width, cv.height)
+  return cv
+}
+
 // Sample a few frames from a running video and compare with the enrolled template.
 // Returns { similarity, result: 'pass' | 'flag' | 'no_face' }. Takes about 3 seconds.
 export async function checkVideo(video, template, { frames = 8, gap = 350 } = {}) {
@@ -170,9 +181,10 @@ export async function checkVideo(video, template, { frames = 8, gap = 350 } = {}
   for (let i = 0; i < frames; i++) {
     if (video.readyState >= 2) {
       try {
-        const f = read(detect(lm, video), video)
+        const src = frameOf(video)
+        const f = read(detect(lm, src), src)
         if (f.faces === 1 && Math.abs(f.yaw) < 0.12 && f.blink < 0.45 && f.iod > 14)
-          got.push(similarity({ g: geometry(f), a: emb ? appearance(emb, f, video) : null }, ref).score)
+          got.push(similarity({ g: geometry(f), a: emb ? appearance(emb, f, src) : null }, ref).score)
       } catch { /* skip frame */ }
     }
     await new Promise(r => setTimeout(r, gap))
