@@ -1,234 +1,90 @@
 'use client'
-// One applicant, the full dossier: trust, resume vs proof, keyword ATS contrast, skill evidence, projects,
-// certificates, interview transcript and timeline. Blind (code only, identity redacted) until shortlisted.
-import { Suspense, useEffect, useState } from 'react'
-import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
-import { api } from '@/lib/api'
-import { Empty, Icon, LevelDots, SkelCard, useUI } from '@/components/ui'
-import { REC, Steps } from '@/components/Screening'
-import Trust, { BANDS, Meter, STAGE_NAMES } from '@/components/recruit/Trust'
-import { hire } from '@/lib/api_hire'
-import Growth from '@/components/recruit/Growth'
-import ResumeView, { Hidden } from '@/components/recruit/ResumeView'
+// One applicant: /r/applicant?id=app_x&tab=resume|proof|interview|trust|growth|team|activity
+// Opens on the Resume tab. Header with the three numbers, blind banner with a logged reveal, tabs, and the decision bar
+// (package C) in the right column on desktop, above the tabs on phones. Package B.
+import { Suspense, useCallback, useEffect, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useT } from '@/lib/i18n'
+import { Empty, Icon, SkelCard } from '@/components/ui'
+import { SubTabs, useLoad } from '@/components/recruit/kit'
+import { dossier } from '@/lib/api_dossier'
+import DecisionBar from '@/components/recruit/comms/DecisionBar'
+import TeamTab from '@/components/recruit/team/TeamTab'
+import { BlindBanner, Glance, Header, ReadOnly } from '@/components/recruit/dossier/Header'
+import ResumeTab from '@/components/recruit/dossier/ResumeTab'
+import ProofTab from '@/components/recruit/dossier/ProofTab'
+import InterviewTab from '@/components/recruit/dossier/InterviewTab'
+import TrustTab from '@/components/recruit/dossier/TrustTab'
+import GrowthTab from '@/components/recruit/dossier/GrowthTab'
+import ActivityTab from '@/components/recruit/dossier/ActivityTab'
+import { EvidenceDrawer } from '@/components/recruit/dossier/parts'
 import '@/components/recruit/recruit.css'
+import '@/components/recruit/dossier/dossier.css'
 
-const ACTIONS = [['review', 'Review'], ['interview', 'Invite to AI interview'], ['shortlisted', 'Shortlist'], ['panel', 'Team interview'], ['offer', 'Offer'], ['hired', 'Hired'], ['not_now', 'Not now']]
-const REVEAL_FROM = ['shortlisted', 'panel', 'offer', 'hired']
-const SK = { met: ['ok', 'Proven'], below: ['bad', 'Below need'], unproven: ['', 'Not proven'] }
-const fmt = at => at ? new Date(at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''
-const MOVES = { next: 'Moved to the next task', harder: 'Made it harder', easier: 'Made it easier' }
-const moveLabel = m => MOVES[m] || (m?.startsWith('probe:') ? `Asked a follow-up on ${m.split(':')[1].replace(/_/g, ' ')}` : m)
-
-function Checks({ groups }) {
-  return groups.map(g => (
-    <div key={g.by} className="rx-group">
-      <h4><Icon n={g.by === 'GitHub' ? 'share' : g.by === 'AI reading' ? 'eye' : g.by === 'Duplicate scan' ? 'cols' : g.by === 'Issuer site' ? 'shield' : 'check'} size={14} />Checked by {g.by}</h4>
-      {g.checks.map(c => <div key={c.name} className={'rx-check ' + (c.ok ? 'ok' : c.ok === false ? 'bad' : '')}>
-        <span className="ic"><Icon n={c.ok ? 'tick' : c.ok === false ? 'x' : 'help'} size={13} /></span>
-        <div><b style={{ fontWeight: 650 }}>{c.name}</b>{c.detail && <div className="muted"><Hidden text={c.detail} /></div>}</div>
-      </div>)}
-    </div>))
-}
-
-function Numbers({ n }) {
-  if (!n) return null
-  const cells = [
-    [n.lines_mine != null ? `${n.lines_mine}` : 'pending', n.lines_all != null ? `of ${n.lines_all} lines added by the candidate` : 'lines (GitHub still computing)', n.lines_all && n.lines_mine / n.lines_all < .5],
-    [n.commits ?? 0, n.commits_total ? `of ${n.commits_total} commits (${n.commit_share}%)` : 'commits by the candidate', n.commit_share != null && n.commit_share < 60],
-    [n.days ?? 0, 'different days with commits', (n.days ?? 0) < 3],
-    [n.uploads, 'commits uploaded through the browser', n.uploads > 0],
-  ]
-  return <div className="rx-nums">{cells.map(([v, l, warn]) => <div key={l} className={warn ? 'warn' : ''}><b>{v}</b><small>{l}</small></div>)}
-    {n.languages?.length > 0 && <div><b style={{ fontSize: 15 }}>{n.languages.join(', ')}</b><small>languages</small></div>}</div>
-}
-
-function Section({ id, title, aside, children }) {
-  return <section id={id} className="rx-sec"><h2>{title}{aside && <span className="muted">{aside}</span>}</h2>{children}</section>
-}
+const TABS = ['resume', 'proof', 'interview', 'trust', 'growth', 'team', 'activity']
 
 function Applicant() {
-  const id = useSearchParams().get('id')
-  const { toast } = useUI()
-  const [d, setD] = useState(null), [err, setErr] = useState(''), [busy, setBusy] = useState('')
-  const load = () => api.application(id).then(setD).catch(e => setErr(e.message))
-  useEffect(() => { if (id) load() }, [id])
-  async function move(s) {
-    setBusy(s)
-    try {
-      await api.appStage(id, s, s === 'not_now' ? { reason_code: 'skill_level' } : undefined)   // interim: package C adds the reject dialog
-      toast(s === 'interview' ? 'Invite sent. It shows in the candidate\'s feed.' : 'Moved to ' + STAGE_NAMES[s].toLowerCase())
-      await load()
-    } catch (e) { toast(e.message) }
-    setBusy('')
+  const t = useT(), router = useRouter(), q = useSearchParams()
+  const id = q.get('id')
+  const tab = TABS.includes(q.get('tab')) ? q.get('tab') : 'resume'
+  const [cycle, setCycle] = useState(null)
+  const [ev, setEv] = useState(null)
+  const { data: d, err, loading, reload } = useLoad(() => (id ? dossier.get(id, cycle) : null), [id, cycle])
+  useEffect(() => { setCycle(null) }, [id])
+  const go = useCallback(k => {
+    const p = new URLSearchParams(q.toString()); p.set('tab', k)
+    router.replace(`/r/applicant?${p.toString()}`, { scroll: false })
+  }, [q, router])
+
+  if (!id) return <Empty title={t('rd.noId')} body={t('rd.noIdSub')} />
+  if (err) {
+    const msg = err.message || ''
+    const other = /another organisation|assigned/i.test(msg)
+    return <Empty title={other ? t('rd.err.other') : /not found/i.test(msg) ? t('rd.err.missing') : t('r.kit.loadFail')} body={other ? msg : msg}
+      action={<button className="btn ghost" onClick={reload}>{t('r.kit.retry')}</button>} />
   }
-  async function reveal() {   // interim: package B adds the reveal dialog with a reason picker
-    setBusy('reveal')
-    try { await hire.reveal(id, { reason_code: d.stage === 'offer' ? 'offer' : 'panel' }); toast('Name revealed. The candidate is told.'); await load() } catch (e) { toast(e.message) }
-    setBusy('')
-  }
-  if (!id) return <Empty title="No applicant picked" body="Open an applicant from a job." />
-  if (!d) return err ? <Empty title="Could not load" body={err} /> : <><SkelCard /><SkelCard /><SkelCard /></>
-  const r = d.report, rec = REC[r.recommendation] || REC.not_yet, iv = d.interview
-  const met = d.skills.filter(s => s.status === 'met').length
+  if (!d) return <div className="rx-wide"><SkelCard /><SkelCard /><SkelCard /></div>
+
+  const fl = (d.trust.flags || []).filter(f => !['cleared', 'confirmed'].includes(f.status)).length
+  const turns = (d.interview.chapters || []).reduce((m, c) => m + c.turns.length, 0)
+  const tabs = [
+    ['resume', t('rd.tab.resume'), d.resume.summary.total ? t('rd.of', { a: d.resume.summary.proven, b: d.resume.summary.total }) : null],
+    ['proof', t('rd.tab.proof'), d.proof.score],
+    ['interview', t('rd.tab.interview'), d.interview.done ? turns : null],
+    ['trust', t('rd.tab.trust'), fl || null],
+    ['growth', t('rd.tab.growth'), null],
+    ['team', t('rd.tab.team'), d.app.scorecards.assigned || null],
+    ['activity', t('rd.tab.activity'), null],
+  ]
+  const skill = ev ? d.proof.skills.find(s => s.skill_id === ev) : null
+  const onEvidence = sid => setEv(sid)
   return (
-    <div className="rx-wide" style={{ paddingBottom: 40 }}>
-      <Link href={`/r/job?id=${d.job.id}`} className="rx-back"><Icon n="back" size={16} /> {d.job.title}</Link>
-
-      <div className="rx-hero" style={{ marginTop: 8 }}>
-        <div>
-          <h1>{d.revealed ? d.name : d.code}
-            <span className={'rx-lock' + (d.revealed ? ' open' : '')}><Icon n={d.revealed ? 'user' : 'lock'} size={13} />{d.revealed ? `name revealed, ${d.code}` : 'name hidden until you reveal it'}</span></h1>
-          <div className="row" style={{ gap: 6 }}>
-            <span className={'tag ' + rec[0]}>{rec[1]}</span>
-            <span className="tag">{STAGE_NAMES[d.stage]}</span>
-            <span className="muted" style={{ fontSize: 14 }}>Rank {d.rank.proof} of {d.rank.of} by proof, {d.rank.keyword} by keywords. Applied {fmt(d.created_at)}.</span>
-            <Link className="btn ghost sm" href={`/report/application?id=${d.id}`}><Icon n="download" size={16} />Download PDF report</Link>
+    <div className="rx-wide" style={{ paddingBottom: 96, opacity: loading ? .75 : 1, transition: 'opacity .15s' }}>
+      <Header d={d} tab={tab} />
+      <BlindBanner d={d} onRevealed={reload} />
+      <ReadOnly d={d} />
+      {d.moved_to_review && <p className="pd-small" style={{ margin: '8px 0 0' }}><Icon n="eye" size={12} /> {t('rd.movedReview')}</p>}
+      <div className="pd-layout">
+        <div className="pd-main">
+          <div className="pd-tabs"><SubTabs tabs={tabs} value={tab} onChange={go} /></div>
+          <div role="tabpanel" aria-label={tabs.find(x => x[0] === tab)[1]}>
+            {tab === 'resume' && <ResumeTab d={d} onEvidence={onEvidence} onCycle={setCycle} />}
+            {tab === 'proof' && <ProofTab d={d} onEvidence={onEvidence} reload={reload} />}
+            {tab === 'interview' && <InterviewTab d={d} go={go} reload={reload} />}
+            {tab === 'trust' && <TrustTab d={d} reload={reload} />}
+            {tab === 'growth' && <GrowthTab d={d} />}
+            {tab === 'team' && <TeamTab appId={d.app.id} revealed={!d.blind} />}
+            {tab === 'activity' && <ActivityTab appId={d.app.id} key={d.app.stage + d.proof.overrides.length} />}
           </div>
-          <ul className="why" style={{ marginTop: 10 }}>{r.why.map((w, i) => <li key={i}>{w}</li>)}</ul>
         </div>
-        <div className="rx-scores">
-          <div className="rx-score hot"><div className="big2">{r.proof_score}</div><small>proof score /100</small><Meter value={r.proof_score} /></div>
-          <div className="rx-score"><div className="big2">{d.trust?.score ?? '?'}</div><small>trust /100</small>{d.trust?.score != null && <Meter value={d.trust.score} />}</div>
-          <div className="rx-score"><div className="big2" style={{ color: 'var(--mut)' }}>{d.ats.score}%</div><small>keyword match, not used</small></div>
-        </div>
+        <aside className="pd-aside" aria-label={t('rd.decide')}>
+          {!d.app.read_only && <div className="pd-decide"><DecisionBar app={d.app} onChange={reload} /></div>}
+          <Glance d={d} go={go} />
+        </aside>
       </div>
-
-      {d.viewer === 'recruiter' && <div className="rx-stages">
-        {ACTIONS.map(([k, l]) => <button key={k} disabled={!!busy || d.stage === k} className={'btn sm ' + (d.stage === k ? 'cur' : k === 'shortlisted' && d.stage === 'applied' ? '' : 'ghost')} onClick={() => move(k)}>
-          {k === 'interview' && <Icon n="mic" size={15} />}{busy === k ? 'Saving' : l}</button>)}
-        {!d.revealed && REVEAL_FROM.includes(d.stage) && <button className="btn sm" disabled={!!busy} onClick={reveal}><Icon n="eye" size={15} />{busy === 'reveal' ? 'Saving' : 'Reveal name'}</button>}
-      </div>}
-      {d.viewer === 'recruiter' && <p className="note" style={{ margin: '4px 0 0' }}>Every move is sent to the candidate with what to improve. Nothing is rejected automatically: you decide.</p>}
-
-      <nav className="rx-nav" aria-label="Sections">
-        {[['resume', 'Resume'], ['trust', 'Proof and trust'], ['ats', 'Keywords vs proof'], ['skills', 'Skills'], ['projects', 'Projects'], ['certs', 'Certificates'], ['interview', 'Interview'], ['growth', 'Growth'], ['timeline', 'Timeline']]
-          .map(([k, l]) => <a key={k} href={'#' + k}>{l}</a>)}
-      </nav>
-
-      <Section id="resume" title="Resume" aside={d.resume.text ? `${d.resume.claims.filter(c => c.status === 'proven').length} of ${d.resume.claims.length} claims proven` : null}>
-        <ResumeView r={d.resume} evidenceHref={c => d.skills.some(s => s.skill_id === c.skill_id) ? '#skills' : '#projects'} />
-      </Section>
-
-      <Section id="trust" title="Trust" aside="Is the evidence itself honest?">
-        <div className="rx-cols">
-          <Trust t={d.trust} hot />
-          <div>
-            <div className="card" style={{ marginTop: 0 }}><div className="kicker">Verification steps</div><Steps steps={r.steps} /></div>
-            {d.challenge_integrity?.answers > 0 && <div className="card"><div className="kicker">Challenge integrity</div>
-              <div className="row" style={{ marginTop: 4 }}><span className="tag">{d.challenge_integrity.answers} answers</span><span className="tag">{d.challenge_integrity.pasted} pasted</span>
-                <span className="tag">{d.challenge_integrity.tab_switches} tab switches</span><span className="tag">{d.challenge_integrity.fast_correct} very fast</span></div>
-              <p className="note">{d.challenge_integrity.note}</p></div>}
-          </div>
-        </div>
-      </Section>
-
-      <Section id="ats" title="Keywords vs proof" aside="Keyword match, not used for ranking">
-        <div className="rx-cols">
-          <div className="card" style={{ marginTop: 0 }}>
-            <div className="spread"><b>Keyword ATS score</b><span className="big2" style={{ fontSize: 26, color: 'var(--mut)' }}>{d.ats.score}%</span></div>
-            <div className="rx-lbl" style={{ display: 'block', margin: '10px 0 4px' }}>Matched ({d.ats.matched.length})</div>
-            <div className="rx-kw hit">{d.ats.matched.length ? d.ats.matched.map(k => <span key={k}>{k}</span>) : <span className="muted">none</span>}</div>
-            <div className="rx-lbl" style={{ display: 'block', margin: '10px 0 4px' }}>Missing ({d.ats.missing.length})</div>
-            <div className="rx-kw miss">{d.ats.missing.map(k => <span key={k}>{k}</span>)}</div>
-          </div>
-          <div className="card" style={{ marginTop: 0 }}>
-            <div className="kicker">Why proof differs</div>
-            <ul className="why">{d.ats.notes.map(n => <li key={n}>{n}</li>)}</ul>
-            <p className="note">A keyword ATS counts words copied from the job post. ProofPath ranks on skills shown in challenges, the interview and defended projects.</p>
-          </div>
-        </div>
-      </Section>
-
-      <Section id="skills" title="Skills" aside={`${met} of ${d.skills.length} proven at the job's level. Tap a skill for the evidence.`}>
-        {d.skills.map(s => (
-          <details key={s.skill_id} className="rx-skill">
-            <summary>
-              <span><b>{s.name}</b><div className="muted" style={{ fontSize: 13 }}>needs level {s.min_level}, proven {s.proven_level ?? 'none'}{s.claimed_level ? `, resume claims ${s.claimed_level}` : ''}{s.confidence ? `, ${s.confidence} confidence` : ''}</div></span>
-              <LevelDots level={s.proven_level || 0} need={s.min_level} />
-              <span className={'tag ' + SK[s.status][0]}>{SK[s.status][1]}</span>
-            </summary>
-            {s.why.length === 0 && <div className="ev muted">No evidence yet. {s.fix}.</div>}
-            {s.why.map((e, i) => <div key={i} className="ev">
-              <span className="rx-src">{e.source}</span><span className="rx-lv">level {e.level}</span> <span className="muted" style={{ fontSize: 12 }}>{fmt(e.at)}</span>
-              <div style={{ marginTop: 4 }}><Hidden text={e.detail} /></div>
-              {e.quotes.map(q => <div key={q} className="quote">"<Hidden text={q} />"</div>)}
-            </div>)}
-          </details>))}
-      </Section>
-
-      <Section id="projects" title="Projects" aside={d.blind ? 'Repository names and links hidden while blind' : null}>
-        {d.projects.length === 0 && <Empty title="No projects" body="The candidate has not added a project link yet. They were asked to." />}
-        {d.projects.map((p, k) => {
-          const b = BANDS[p.band] || ['', p.band]
-          return <div key={p.id} className="card">
-            <div className="spread"><div><b>{p.name || `Project ${k + 1}`}</b><div className="muted" style={{ fontSize: 13 }}>{p.kind}{p.relevant ? ', uses skills this job needs' : ''}</div></div>
-              <span className={'rx-band ' + b[0]}>{b[1]} {p.score}/100</span></div>
-            {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="muted" style={{ fontSize: 13 }}>{p.url}</a>}
-            {p.description && <p className="muted" style={{ margin: '6px 0 0' }}>{p.description}</p>}
-            <Numbers n={p.numbers} />
-            <Checks groups={p.groups} />
-            <div className="rx-group"><h4><Icon n="mic" size={14} />Defense: the candidate explains their own code</h4>
-              {!p.defense ? <p className="muted" style={{ margin: 0, fontSize: 14 }}>Not defended yet.</p> : <>
-                <p style={{ margin: '2px 0 6px' }}><b>{p.defense.score}/4</b> <span className="muted">average over {p.defense.questions.length} question(s), {fmt(p.defense.at)}</span></p>
-                {p.defense.questions.map((q, i) => <div key={i} className="rx-turn">
-                  <div className="q">Q{i + 1}. <Hidden text={q.q} />{q.file && <span className="muted"> ({q.file})</span>}</div>
-                  <div className="a">{q.answer ? <Hidden text={q.answer} /> : <span className="muted">No answer</span>}</div>
-                  <div className="meta"><span className={'rx-sc' + (q.grade >= 3 ? ' hi' : '')}>{q.grade ?? '?'}</span><span className="muted">{q.reason}</span></div>
-                </div>)}</>}
-            </div>
-          </div>
-        })}
-      </Section>
-
-      <Section id="certs" title="Certificates">
-        {d.certificates.length === 0 && <Empty title="No certificates" body="Optional. Certificates count for 10 of 100 proof points." />}
-        {d.certificates.map((c, k) => {
-          const b = BANDS[c.band] || ['', c.band]
-          return <div key={c.id} className="card">
-            <div className="spread"><div><b>{c.title || `${c.kind} ${k + 1}`}</b><div className="muted" style={{ fontSize: 13 }}>{c.kind}{c.issuer ? `, ${c.issuer}` : ''}</div></div>
-              <span className={'rx-band ' + b[0]}>{b[1]} {c.score}/100</span></div>
-            <Checks groups={c.groups} />
-          </div>
-        })}
-      </Section>
-
-      <Section id="interview" title="AI interview" aside={iv.done ? (iv.for_this_job ? 'Taken for this job' : 'Taken for practice, not for this job') : null}>
-        {!iv.done ? <Empty title="Not taken yet" body="Use Invite to AI interview above. The invite appears in the candidate's feed." /> : <>
-          <div className="rx-cols">
-            <div className="card" style={{ marginTop: 0 }}>
-              <div className="spread"><b>Interview score</b><span className="big2" style={{ fontSize: 30 }}>{iv.score}<span className="muted" style={{ fontSize: 15 }}>/100</span></span></div>
-              <p className="muted" style={{ margin: '4px 0 0', fontSize: 14 }}>Average rubric {iv.avg?.toFixed?.(1) ?? iv.avg}/4 over {iv.turns?.length || 0} turns.{iv.job_title ? ` Questions built from ${iv.job_title}.` : ''}</p>
-            </div>
-            <div className="card" style={{ marginTop: 0 }}>
-              <div className="spread"><b>Integrity</b><span className={'rx-risk ' + (iv.risk || 'clear')} style={{ fontSize: 16 }}>{iv.risk || 'not recorded'}</span></div>
-              {iv.integrity?.flags?.length ? <div className="row" style={{ marginTop: 6 }}>{iv.integrity.flags.map(f => <span key={f.name} className="tag bad">{f.name}: {f.value}</span>)}</div>
-                : <p className="muted" style={{ margin: '4px 0 0', fontSize: 14 }}>{iv.integrity?.recorded === false ? 'This interview ran before proctoring.' : 'No flags raised.'}</p>}
-              <p className="note">Signals are for a person to review. They never fail anyone on their own.</p>
-            </div>
-          </div>
-          {(iv.turns || []).map((t, i) => <div key={i} className="rx-turn">
-            <div className="q">Turn {i + 1}{t.kind && t.kind !== 'main' ? `, ${t.kind}` : ''}. {t.q}</div>
-            <div className="a"><Hidden text={t.a} /></div>
-            <div className="meta">
-              <span className={'rx-sc' + (t.score >= 3 ? ' hi' : '')} title="Rubric score 0 to 4">{t.score}</span>
-              <span className="rx-move">{moveLabel(t.move)}</span>
-              <span className="muted">because {t.why}</span>
-            </div>
-            {t.reason && <p className="muted" style={{ margin: '6px 0 0', fontSize: 14 }}>Rubric: {t.reason}</p>}
-            {Object.keys(t.criteria || {}).length > 0 && <div className="rx-crit">{Object.entries(t.criteria).map(([k, v]) => <span key={k}>{k.replace(/_/g, ' ')}: {String(v)}</span>)}</div>}
-          </div>)}
-        </>}
-      </Section>
-
-      <Section id="growth" title="Growth over time" aside="From the signed credential chain">
-        {d.growth ? <Growth g={d.growth} title="Proven level over time" /> : <Empty title="No history yet" body="Growth shows once the candidate has a signed credential." />}
-      </Section>
-
-      <Section id="timeline" title="Timeline">
-        <ul className="rx-tl">{d.timeline.map((x, i) => <li key={i}><time>{fmt(x.at) || 'recorded'}</time><b>{x.what}</b>{x.detail && <div className="muted" style={{ fontSize: 14 }}>{x.detail}</div>}</li>)}</ul>
-      </Section>
+      <EvidenceDrawer skill={skill} onClose={() => setEv(null)} />
     </div>
   )
 }
+
 export default function Page() { return <Suspense><Applicant /></Suspense> }
