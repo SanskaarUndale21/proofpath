@@ -1,0 +1,62 @@
+/* Resume review screen, "Your resume, verified" and the claims check. Theme variables only (marker.css). */
+.rv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.rv-grid .full { grid-column: 1 / -1; }
+.rv-field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--mut); }
+.rv-field input, .rv-field select { margin: 0; }
+.rv-private { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--mut); margin: 0 0 10px; }
+.rv-skill { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.rv-skill:last-child { border-bottom: 0; }
+.rv-skill .rv-name { font-weight: 600; color: var(--tx); }
+.rv-skill .rv-quote { font-size: 13px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-skill .rv-side { display: flex; gap: 6px; align-items: center; }
+.rv-skill select { margin: 0; min-width: 116px; }
+.rv-how { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ac2); }
+.rv-levels { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.rv-levels button { background: transparent; color: var(--mut); border: 0; border-right: 1px solid var(--line); padding: 6px 9px; font-size: 12.5px; cursor: pointer; }
+.rv-levels button:last-child { border-right: 0; }
+.rv-levels button.on { background: var(--acbg); color: var(--ac2); font-weight: 600; }
+.rv-entry { border-top: 1px solid var(--line); padding: 12px 0 4px; }
+.rv-entry:first-of-type { border-top: 0; padding-top: 2px; }
+.rv-entry .rv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rv-bul { margin: 6px 0 0 18px; padding: 0; color: var(--dim); font-size: 13px; }
+.rv-iconbtn { background: transparent; border: 1px solid var(--line); color: var(--mut); border-radius: 6px; padding: 5px 7px; cursor: pointer; display: inline-flex; }
+.rv-iconbtn:hover { color: var(--bad); border-color: var(--bad); }
+.rv-add { display: flex; gap: 8px; margin-top: 10px; }
+.rv-add input { margin: 0; }
+.rv-plan { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.rv-savebar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  padding: 12px 14px; margin-top: 16px; background: var(--s1); border: 1px solid var(--line2); border-radius: 8px; box-shadow: var(--shadow); }
+.rv-savebar .note { margin: 0; }
+
+.rv-prog { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.rv-prog .rv-pct { font: 600 40px/1 var(--display, var(--serif)); color: var(--ac2); }
+.rv-prog .meter { flex: 1; min-width: 160px; }
+.rv-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.rv-next .card { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.rv-next .card.hot { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac), var(--glow, none); }
+.rv-next .card p { margin: 0; color: var(--mut); font-size: 13.5px; flex: 1; }
+.rv-claim { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.rv-claim:last-child { border-bottom: 0; }
+.rv-claim .rv-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rv-claim .rv-meta { font-size: 13px; color: var(--mut); margin-top: 3px; }
+.rv-claim .rv-ev { font-size: 12.5px; color: var(--dim); margin-top: 4px; }
+.rv-claim .rv-act { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.tag.warn { color: var(--warn); background: var(--warnbg); border-color: transparent; }
+.rv-must { color: var(--onmk); background: var(--mk); border-radius: 4px; font-size: 11.5px; padding: 1px 6px; font-weight: 600; }
+.rv-steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rv-steps li { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--mut); }
+.rv-steps li.now { color: var(--tx); font-weight: 600; }
+.rv-steps li.done { color: var(--ok); }
+.rv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line2); flex: none; }
+.rv-steps li.now .rv-dot { background: var(--ac); }
+.rv-steps li.done .rv-dot { background: var(--ok); }
+.rv-jobclaims { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.rv-jobclaims .kicker { margin-bottom: 4px; }
+
+@media (max-width: 720px) {
+  .rv-grid, .rv-entry .rv-grid { grid-template-columns: 1fr; }
+  .rv-skill { grid-template-columns: 1fr; }
+  .rv-claim { grid-template-columns: 1fr; }
+  .rv-claim .rv-act { align-items: stretch; }
+  .rv-levels button { padding: 6px 7px; }
+}

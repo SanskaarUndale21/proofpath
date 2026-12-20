@@ -6,5 +6,7 @@ python-dotenv
 pytest
 psycopg[binary]
 pypdf
+pdfplumber
+python-docx
 edge-tts>=7.0
 sentry-sdk

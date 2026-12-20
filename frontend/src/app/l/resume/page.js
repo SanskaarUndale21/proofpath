@@ -1,8 +1,12 @@
 'use client'
-// Resume and projects: upload, see each claim checked against proof, verify GitHub projects, defend them.
+// Resume and projects: upload (PDF, Word, photo, text), review what was read, then each claim is checked against proof
+// on "Your resume, verified" (/l/resume/verified). Verify GitHub projects, defend them.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { api } from '@/lib/api'
+import { useRouter } from 'next/navigation'
+import { api, getMeta } from '@/lib/api'
+import { rv } from '@/lib/api_resume'
+import ResumeReview from '@/components/resume/ResumeReview'
 import { useAuth } from '@/lib/auth'
 import { useT } from '@/lib/i18n'
 import { Empty, Icon, LevelDots, Sheet, SkelCard, useUI } from '@/components/ui'
@@ -18,23 +22,33 @@ export default function Resume() {
   const t = useT()
   const lid = user.learner_id
   const [data, setData] = useState(null), [busy, setBusy] = useState(false), [err, setErr] = useState('')
-  const [certs, setCerts] = useState([]), [paste, setPaste] = useState(false), [text, setText] = useState(''), [url, setUrl] = useState(''), [defend, setDefend] = useState(null)
+  const [certs] = useState([]), [paste, setPaste] = useState(false), [text, setText] = useState(''), [url, setUrl] = useState(''), [defend, setDefend] = useState(null)
+  const [review, setReview] = useState(null), [meta, setMeta] = useState(null)
+  const router = useRouter()
   const load = () => api.claims(lid).then(setData).catch(e => setErr(e.message))
-  useEffect(() => { load() }, [])
+  useEffect(() => { load(); getMeta().then(setMeta).catch(() => {}) }, [])
 
+  // step 1: read the file (nothing saved), step 2: the learner reviews, step 3: save and verify
   async function upload(file) {
     setBusy(true); setErr('')
     try {
-      if (file.size > 3e6) throw new Error(t('resume.tooBig3'))
-      const r = await api.resume(lid, file.type === 'application/pdf' || file.name.endsWith('.pdf') ? { pdf_b64: await toB64(file) } : { text: await file.text() })
-      toast(t('resume.found', { a: r.claims.length, b: r.projects.length })); setCerts(r.certificates_claimed || []); await load()
-      if (r.errors?.length) setErr(r.errors.join(' '))
+      if (file.size > 6e6) throw new Error(t('rv.tooBig'))
+      const plain = /^text\//.test(file.type) || /\.txt$/i.test(file.name)
+      setReview(await rv.parse(lid, plain ? { text: await file.text() } : { file_b64: await toB64(file), filename: file.name, mime: file.type }))
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function sendText() {
     setBusy(true); setErr('')
-    try { const r = await api.resume(lid, { text }); toast(t('resume.foundSkills', { n: r.claims.length })); setCerts(r.certificates_claimed || []); setPaste(false); await load() }
+    try { setReview(await rv.parse(lid, { text })); setPaste(false) }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
+  }
+  async function confirm(parsed, claims) {
+    setBusy(true); setErr('')
+    try {
+      const r = await rv.confirm(lid, { text: review.text || '', parsed, claims })
+      toast(t('rv.saved', { n: r.claims.length }))
+      router.push('/l/resume/verified')
+    } catch (e) { setErr(e.message); setBusy(false) }
   }
   async function addDoc(file) {
     setBusy(true); setErr('')
@@ -49,6 +63,8 @@ export default function Resume() {
     try { await api.addProject(lid, { url }); setUrl(''); await load() } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
 
+  if (review) return <>{err && <div className="banner bad"><Icon n="alert" /> {err}</div>}
+    <ResumeReview parsed={review} meta={meta} busy={busy} onSave={confirm} onCancel={() => { setReview(null); setErr('') }} /></>
   if (!data) return err ? <Empty title={t('resume.loadErr')} body={err} action={<button className="btn" onClick={load}>{t('c.retry')}</button>} /> : <><SkelCard /><SkelCard /></>
   const st = data.status || []
   return (
@@ -60,17 +76,18 @@ export default function Resume() {
       <aside className="split-side stick">
       <div className="card hot">
         <h3>{data.resume ? t('resume.update') : t('resume.add')}</h3>
-        <p className="muted" style={{ margin: '0 0 10px' }}>{t('resume.addSub')}</p>
+        <p className="muted" style={{ margin: '0 0 10px' }}>{t('rv.addSub')}</p>
         <div className="row">
           <label className="btn" style={{ cursor: busy ? 'wait' : 'pointer' }}>
-            <Icon n="download" size={18} /> {busy ? t('resume.reading') : t('resume.uploadPdf')}
-            <input type="file" accept=".pdf,.txt,application/pdf,text/plain" hidden disabled={busy} onChange={e => e.target.files[0] && upload(e.target.files[0])} />
+            <Icon n="download" size={18} /> {busy ? t('resume.reading') : t('rv.uploadAny')}
+            <input type="file" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp,application/pdf,text/plain,image/*,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden disabled={busy} onChange={e => e.target.files[0] && upload(e.target.files[0])} />
           </label>
           <button className="btn ghost" onClick={() => setPaste(!paste)}>{t('resume.pasteInstead')}</button>
         </div>
         {paste && <><textarea style={{ marginTop: 10 }} value={text} onChange={e => setText(e.target.value)} placeholder={t('resume.pastePh')} />
           <button className="btn block" disabled={busy || text.trim().length < 30} onClick={sendText}>{t('resume.checkMine')}</button></>}
         {err && <p className="bad-t" style={{ marginBottom: 0 }}>{err}</p>}
+        {data.resume && <Link className="btn block" style={{ marginTop: 10 }} href="/l/resume/verified"><Icon n="shield" size={18} /> {t('rv.seeVerified')}</Link>}
         {certs.length > 0 && <div className="note" style={{ marginTop: 10 }}>
           <b>{t('resume.certsHead')}</b> {certs.join('; ')}. {t('resume.certsBody')}</div>}
       </div>
@@ -104,7 +121,7 @@ export default function Resume() {
                 <div className="meta" title={c.line}>"{c.line.slice(0, 90)}"</div>
                 <div className="muted" style={{ fontSize: 13 }}>{t('resume.claimedLine', { c: c.claimed_level, p: c.proven_level ?? t('resume.none') })}</div>
               </div>
-              {c.status !== 'proven' && <Link className="btn sm" href={`/l/challenge?skill=${c.skill_id}`}>{t('resume.proveIt')}</Link>}
+              {c.status !== 'proven' && <Link className="btn sm" href={`/l/resume/check?skill=${c.skill_id}`}>{t('resume.proveIt')}</Link>}
             </div>
           ))}
         </div>

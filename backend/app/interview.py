@@ -298,9 +298,11 @@ def build_plan(ctx, length="standard"):
         rows = {r["skill_id"]: r for r in ctx["report"].get("skills", {}).get("rows", [])}
         gaps = sorted(req, key=lambda s: (rows.get(s["skill_id"], {}).get("status") == "met", (levels.get(s["skill_id"]) or 0) - s["min_level"]))
     gap = gaps[0] if gaps else None
-    # resume: a claim not yet proven, preferring one the job needs
+    # resume: a claim not yet proven. First the ones the adaptive check could not settle (recall questions only, soft
+    # skills, no question bank: claims.status_rows route "interview"), then ones the job needs
     claims_ = [c for c in ctx["claims"] if c["status"] != "proven"] or ctx["claims"]
-    claims_ = sorted(claims_, key=lambda c: (c["skill_id"] not in need, c["status"] == "proven"))
+    claims_ = sorted(claims_, key=lambda c: (c.get("route") != "interview" and c.get("outcome") != "partial",
+                                             c["skill_id"] not in need, c["status"] == "proven"))
     if claims_:
         c = claims_[0]
         topics.append({"id": "R1", "cat": "resume", **_fill(DYN["claim"], line=c["line"][:110], skill=c["skill"]),

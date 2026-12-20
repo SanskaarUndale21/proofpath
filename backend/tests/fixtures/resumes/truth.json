@@ -1,0 +1,742 @@
+{
+ "01_two_column.pdf": {
+  "name": "Priya Nair",
+  "email": "priya.nair.data@example.com",
+  "phone": "9845012345",
+  "skills": [
+   "S05",
+   "S01",
+   "S14",
+   "S10",
+   "S13",
+   "S11",
+   "S12",
+   "S15"
+  ],
+  "levels": {
+   "S05": 3
+  },
+  "education": [
+   "B.Sc Statistics"
+  ],
+  "experience": [
+   {
+    "role": "Data Analyst Intern",
+    "org": "Quantix Analytics Pvt Ltd"
+   }
+  ],
+  "projects": [
+   "Retail Sales Dashboard",
+   "Customer Churn Prediction"
+  ],
+  "certifications": [
+   {
+    "name": "Google Data Analytics Certificate",
+    "issuer": "Coursera",
+    "id": "GDA7781QX"
+   }
+  ],
+  "links": [
+   "github.com/priyanair-data/retail-sales-dashboard",
+   "linkedin.com/in/priya-nair-data",
+   "github.com/priyanair-data"
+  ],
+  "languages": [
+   "English",
+   "Malayalam",
+   "Hindi"
+  ],
+  "kind": "text_pdf"
+ },
+ "02_table_based.pdf": {
+  "name": "Rahul Sharma",
+  "email": "rahul.sharma.dev@example.com",
+  "phone": "9900123456",
+  "skills": [
+   "S01",
+   "S28",
+   "S05",
+   "S04",
+   "S03",
+   "S08",
+   "S09",
+   "S07"
+  ],
+  "levels": {
+   "S01": 3,
+   "S05": 2,
+   "S04": 1,
+   "S03": 2
+  },
+  "education": [
+   "B.Tech Computer Science",
+   "12th"
+  ],
+  "experience": [
+   {
+    "role": "Software Developer Intern",
+    "org": "Codenest Solutions"
+   }
+  ],
+  "projects": [
+   "Online Bus Pass System"
+  ],
+  "certifications": [],
+  "links": [],
+  "languages": [
+   "Hindi",
+   "English"
+  ],
+  "kind": "text_pdf"
+ },
+ "03_sidebar.pdf": {
+  "name": "Ananya Rao",
+  "email": "ananya.rao.ui@example.com",
+  "phone": "9740055667",
+  "skills": [
+   "S29",
+   "S02",
+   "S03",
+   "S04"
+  ],
+  "levels": {},
+  "education": [
+   "BCA"
+  ],
+  "experience": [
+   {
+    "role": "Frontend Developer Intern",
+    "org": "PixelCraft Studio"
+   }
+  ],
+  "projects": [
+   "Recipe Finder",
+   "Kannada Flashcards"
+  ],
+  "certifications": [],
+  "links": [
+   "ananyarao.dev",
+   "github.com/ananyarao-ui/recipe-finder",
+   "ananya-flashcards.netlify.app"
+  ],
+  "languages": [
+   "English",
+   "Kannada",
+   "Telugu"
+  ],
+  "kind": "text_pdf"
+ },
+ "04_designed_icons.pdf": {
+  "name": "Vikram Singh",
+  "email": "vikram.singh.cloud@example.com",
+  "phone": "9829077123",
+  "skills": [
+   "S22",
+   "S21",
+   "S01",
+   "S20",
+   "S23",
+   "S25"
+  ],
+  "levels": {
+   "S22": 3
+  },
+  "education": [
+   "B.Tech Information Technology"
+  ],
+  "experience": [
+   {
+    "role": "Cloud Support Associate",
+    "org": "Nimbus Cloud Services"
+   }
+  ],
+  "projects": [],
+  "certifications": [
+   {
+    "name": "AWS Certified Cloud Practitioner",
+    "issuer": "Amazon Web Services",
+    "id": "AWSCCP48213"
+   }
+  ],
+  "links": [
+   "github.com/vikram-clouds",
+   "credly.com/badges/9f1c2e7a-vikram-ccp"
+  ],
+  "languages": [
+   "Hindi",
+   "English"
+  ],
+  "kind": "text_pdf"
+ },
+ "05_scanned_image.pdf": {
+  "name": "Sunita Patil",
+  "email": "sunita.patil.accts@example.com",
+  "phone": "9422033445",
+  "skills": [
+   "S57",
+   "S60",
+   "S10"
+  ],
+  "levels": {},
+  "education": [
+   "B.Com"
+  ],
+  "experience": [
+   {
+    "role": "Accounts Assistant",
+    "org": "Shree Ganesh Traders"
+   }
+  ],
+  "projects": [],
+  "certifications": [],
+  "links": [],
+  "languages": [
+   "Marathi",
+   "Hindi",
+   "English"
+  ],
+  "kind": "scanned_pdf"
+ },
+ "06_photo_jpg.jpg": {
+  "name": "Mohammed Irfan",
+  "email": "irfan.electric@example.com",
+  "phone": "9008044556",
+  "skills": [
+   "S42",
+   "S41",
+   "S40",
+   "S38"
+  ],
+  "levels": {},
+  "education": [
+   "ITI Electrician"
+  ],
+  "experience": [
+   {
+    "role": "Electrician",
+    "org": "Sai Electricals"
+   }
+  ],
+  "projects": [],
+  "certifications": [],
+  "links": [],
+  "languages": [
+   "Kannada",
+   "Urdu",
+   "Hindi"
+  ],
+  "kind": "photo"
+ },
+ "07_docx.docx": {
+  "name": "Karthik Reddy",
+  "email": "karthik.reddy.qa@example.com",
+  "phone": "9866012340",
+  "skills": [
+   "S09",
+   "S30",
+   "S25",
+   "S05",
+   "S01",
+   "S08"
+  ],
+  "levels": {
+   "S09": 3,
+   "S05": 2
+  },
+  "education": [
+   "B.E. Electronics"
+  ],
+  "experience": [
+   {
+    "role": "QA Engineer Trainee",
+    "org": "TestBridge Technologies"
+   }
+  ],
+  "projects": [
+   "Selenium Test Suite for E-commerce Checkout"
+  ],
+  "certifications": [
+   {
+    "name": "ISTQB Foundation Level",
+    "issuer": "",
+    "id": ""
+   }
+  ],
+  "links": [
+   "github.com/karthik-qa/checkout-tests",
+   "github.com/karthik-qa"
+  ],
+  "languages": [
+   "Telugu",
+   "English",
+   "Hindi"
+  ],
+  "kind": "docx"
+ },
+ "08_hindi_english.pdf": {
+  "name": "Amit Kumar",
+  "email": "amit.kumar.support@example.com",
+  "phone": "9310066778",
+  "skills": [
+   "S24",
+   "S25",
+   "S10",
+   "S16",
+   "S19"
+  ],
+  "levels": {},
+  "education": [
+   "B.A."
+  ],
+  "experience": [
+   {
+    "role": "Customer Support Executive",
+    "org": "Lokmitra Services Pvt Ltd"
+   }
+  ],
+  "projects": [],
+  "certifications": [],
+  "links": [],
+  "languages": [
+   "Hindi",
+   "English",
+   "Bhojpuri"
+  ],
+  "kind": "text_pdf"
+ },
+ "09_short_fresher.pdf": {
+  "name": "Pooja Shetty",
+  "email": "pooja.shetty.bsc@example.com",
+  "phone": "8105566778",
+  "skills": [
+   "S01",
+   "S03",
+   "S05"
+  ],
+  "levels": {},
+  "education": [
+   "B.Sc Computer Science"
+  ],
+  "experience": [],
+  "projects": [
+   "Library Management System"
+  ],
+  "certifications": [],
+  "links": [],
+  "languages": [
+   "English",
+   "Kannada",
+   "Tulu"
+  ],
+  "kind": "text_pdf"
+ },
+ "10_long_experienced.pdf": {
+  "name": "Suresh Iyer",
+  "email": "suresh.iyer.be@example.com",
+  "phone": "9886099001",
+  "skills": [
+   "S28",
+   "S05",
+   "S22",
+   "S08",
+   "S09",
+   "S21",
+   "S01",
+   "S04",
+   "S26",
+   "S07"
+  ],
+  "levels": {
+   "S28": 4
+  },
+  "education": [
+   "B.E. Computer Science and Engineering"
+  ],
+  "experience": [
+   {
+    "role": "Senior Software Engineer",
+    "org": "Finverse Technologies Pvt Ltd"
+   },
+   {
+    "role": "Software Engineer",
+    "org": "Codecraft Solutions"
+   },
+   {
+    "role": "Systems Engineer Trainee",
+    "org": "Infosys Limited"
+   }
+  ],
+  "projects": [
+   "Ledger Reconciliation Engine",
+   "Open-source Rate Limiter"
+  ],
+  "certifications": [
+   {
+    "name": "Oracle Certified Professional, Java SE 11 Developer",
+    "issuer": "Oracle",
+    "id": ""
+   },
+   {
+    "name": "AWS Certified Solutions Architect Associate",
+    "issuer": "Amazon Web Services",
+    "id": "AWS-SAA-55102"
+   }
+  ],
+  "links": [
+   "linkedin.com/in/suresh-iyer-backend",
+   "github.com/sureshiyer/ratelimiter-java"
+  ],
+  "languages": [
+   "English",
+   "Tamil",
+   "Kannada",
+   "Hindi"
+  ],
+  "kind": "text_pdf"
+ },
+ "11_keyword_stuffed.pdf": {
+  "name": "Arjun Mehta",
+  "email": "arjun.mehta.tech@example.com",
+  "phone": "9004011223",
+  "skills": [
+   "S01",
+   "S28",
+   "S02",
+   "S29",
+   "S05",
+   "S22",
+   "S21",
+   "S04",
+   "S15",
+   "S54",
+   "S13",
+   "S10",
+   "S14",
+   "S09",
+   "S25",
+   "S20",
+   "S11",
+   "S32",
+   "S18",
+   "S17",
+   "S19"
+  ],
+  "levels": {},
+  "education": [
+   "B.Sc IT"
+  ],
+  "experience": [],
+  "projects": [
+   "Website"
+  ],
+  "certifications": [],
+  "links": [],
+  "languages": [],
+  "flags": [
+   "many_listed_unused"
+  ],
+  "kind": "text_pdf"
+ },
+ "12_plain_text.txt": {
+  "name": "Fatima Shaikh",
+  "email": "fatima.shaikh.rn@example.com",
+  "phone": "9920077881",
+  "skills": [
+   "S72",
+   "S73",
+   "S74",
+   "S75",
+   "S76"
+  ],
+  "levels": {
+   "S73": 4,
+   "S75": 4
+  },
+  "education": [
+   "B.Sc Nursing"
+  ],
+  "experience": [
+   {
+    "role": "Staff Nurse",
+    "org": "City Care Hospital"
+   }
+  ],
+  "projects": [],
+  "certifications": [
+   {
+    "name": "Basic Life Support (BLS)",
+    "issuer": "American Heart Association",
+    "id": "BLS-2023-88812"
+   }
+  ],
+  "links": [],
+  "languages": [
+   "Urdu",
+   "Marathi",
+   "Hindi",
+   "English"
+  ],
+  "kind": "text"
+ },
+ "13_kannada_english.pdf": {
+  "name": "Deepa Gowda",
+  "email": "deepa.gowda.ece@example.com",
+  "phone": "9611022334",
+  "skills": [
+   "S35",
+   "S37",
+   "S38",
+   "S34",
+   "S33"
+  ],
+  "levels": {
+   "S35": 3
+  },
+  "education": [
+   "B.E. Electronics and Communication"
+  ],
+  "experience": [
+   {
+    "role": "Embedded Intern",
+    "org": "Volta Motors"
+   }
+  ],
+  "projects": [
+   "Smart Irrigation Controller"
+  ],
+  "certifications": [],
+  "links": [
+   "github.com/deepa-gowda/smart-irrigation"
+  ],
+  "languages": [
+   "Kannada",
+   "English",
+   "Hindi"
+  ],
+  "kind": "text_pdf"
+ },
+ "dist/resumes/01_GOOD_Aarav_Deshpande_VLSI.pdf": {
+  "name": "Aarav Deshpande",
+  "email": "aarav.deshpande@example.com",
+  "phone": "9000011111",
+  "skills": [
+   "S34",
+   "S01",
+   "S06",
+   "S04",
+   "S54"
+  ],
+  "education": [
+   "B.E. Electronics and Communication"
+  ],
+  "experience": [],
+  "projects": [
+   "Kestrel-1: SIMT GPU core, RTL to GDS",
+   "10-bit SAR ADC with capacitive DAC",
+   "NovaTorch: CUDA deep learning framework"
+  ],
+  "certifications": [],
+  "links": [
+   "github.com/SanskaarUndale21",
+   "github.com/SanskaarUndale21/kestrel-1-gpu",
+   "github.com/SanskaarUndale21/sar10-cdac-sky130",
+   "github.com/SanskaarUndale21/novatorch"
+  ],
+  "languages": [
+   "English",
+   "Kannada",
+   "Hindi",
+   "Marathi"
+  ],
+  "kind": "text_pdf",
+  "levels": {}
+ },
+ "dist/resumes/02_GOOD_Meera_Kulkarni_FullStack.pdf": {
+  "name": "Meera Kulkarni",
+  "email": "meera.kulkarni@example.com",
+  "phone": "9000022222",
+  "skills": [
+   "S02",
+   "S29",
+   "S03",
+   "S01",
+   "S08",
+   "S22",
+   "S04"
+  ],
+  "education": [
+   "B.E. Computer Science"
+  ],
+  "experience": [],
+  "projects": [
+   "Vaakya.ai: speech-therapy practice for aphasia",
+   "Product intelligence enrichment pipeline",
+   "Ghost Fleet: NASA Space Apps 2026"
+  ],
+  "certifications": [],
+  "links": [
+   "github.com/SanskaarUndale21",
+   "github.com/SanskaarUndale21/vaakya-ai",
+   "vaakya-ai-lovat.vercel.app",
+   "github.com/SanskaarUndale21/unilog-product-intelligence",
+   "unilog-product-intelligence.vercel.app",
+   "github.com/SanskaarUndale21/ghost-fleet-nasa",
+   "ghost-fleet-omega.vercel.app"
+  ],
+  "languages": [
+   "English",
+   "Kannada",
+   "Hindi"
+  ],
+  "kind": "text_pdf",
+  "levels": {}
+ },
+ "dist/resumes/03_GOOD_Kiran_Patil_AI_ML.pdf": {
+  "name": "Kiran Patil",
+  "email": "kiran.patil@example.com",
+  "phone": "9000033333",
+  "skills": [
+   "S01",
+   "S54",
+   "S12",
+   "S22",
+   "S04"
+  ],
+  "education": [
+   "B.E. Electronics and Communication"
+  ],
+  "experience": [],
+  "projects": [
+   "Disha AI: road damage detection and safe routing",
+   "Arecanut plantation monitoring with a virtual drone",
+   "FSOC coarse-alignment tracker (Smart India Hackathon 2026)"
+  ],
+  "certifications": [],
+  "links": [
+   "github.com/SanskaarUndale21",
+   "github.com/SanskaarUndale21/Disha-AI",
+   "github.com/SanskaarUndale21/arecanut-drone-simulation",
+   "github.com/SanskaarUndale21/SIH26169"
+  ],
+  "languages": [
+   "English",
+   "Kannada",
+   "Hindi"
+  ],
+  "kind": "text_pdf",
+  "levels": {}
+ },
+ "dist/resumes/04_BAD_Rohit_Verma_keyword_stuffed.pdf": {
+  "name": "Rohit Verma",
+  "email": "rohit.verma@example.com",
+  "phone": "9000044444",
+  "skills": [
+   "S01",
+   "S28",
+   "S06",
+   "S02",
+   "S29",
+   "S22",
+   "S54",
+   "S55",
+   "S15",
+   "S05",
+   "S10",
+   "S13",
+   "S31",
+   "S18"
+  ],
+  "education": [
+   "B.Tech Computer Science"
+  ],
+  "experience": [],
+  "projects": [
+   "Built the freeCodeCamp learning platform",
+   "Created a multi-agent AI framework",
+   "AI video clipping SaaS",
+   "Blockchain voting system"
+  ],
+  "certifications": [
+   {
+    "name": "AWS Certified Solutions Architect Professional",
+    "issuer": "AWS",
+    "id": ""
+   },
+   {
+    "name": "Google Professional Machine Learning Engineer",
+    "issuer": "Google",
+    "id": ""
+   },
+   {
+    "name": "Microsoft Azure AI Engineer",
+    "issuer": "Microsoft",
+    "id": ""
+   },
+   {
+    "name": "Certified Kubernetes Administrator",
+    "issuer": "",
+    "id": ""
+   }
+  ],
+  "links": [
+   "github.com/SanskaarUndale21",
+   "github.com/SanskaarUndale21/freeCodeCamp",
+   "github.com/SanskaarUndale21/openai-agents-js",
+   "github.com/SanskaarUndale21/ClipOS",
+   "github.com/SanskaarUndale21/blockchain-voting-pro"
+  ],
+  "languages": [],
+  "flags": [
+   "many_listed_unused"
+  ],
+  "kind": "text_pdf",
+  "levels": {}
+ },
+ "dist/resumes/05_BAD_Neha_Joshi_borrowed_projects.pdf": {
+  "name": "Neha Joshi",
+  "email": "neha.joshi@example.com",
+  "phone": "9000055555",
+  "skills": [
+   "S28",
+   "S29",
+   "S54",
+   "S22",
+   "S34",
+   "S01",
+   "S15"
+  ],
+  "education": [
+   "B.E. Information Science"
+  ],
+  "experience": [],
+  "projects": [
+   "React: core maintainer",
+   "TensorFlow: built the training engine",
+   "Personal portfolio",
+   "Kestrel-1 GPU chip"
+  ],
+  "certifications": [
+   {
+    "name": "Deep Learning Specialization",
+    "issuer": "",
+    "id": ""
+   },
+   {
+    "name": "Oracle Java Certified Expert",
+    "issuer": "Oracle",
+    "id": ""
+   }
+  ],
+  "links": [
+   "github.com/neha-joshi-dev-2026",
+   "github.com/facebook/react",
+   "github.com/tensorflow/tensorflow",
+   "neha-joshi-portfolio-2026.vercel.app",
+   "github.com/SanskaarUndale21/kestrel-1-gpu",
+   "coursera.org/account/accomplishments/verify/FAKE2026NJ"
+  ],
+  "languages": [],
+  "kind": "text_pdf",
+  "levels": {}
+ }
+}

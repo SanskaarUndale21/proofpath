@@ -31,9 +31,9 @@ LANG_SKILL = {"Python": "S01", "JavaScript": "S02", "TypeScript": "S02", "HTML":
 
 # ---------- resume ----------
 def pdf_text(raw: bytes) -> str:
-    from pypdf import PdfReader
-    r = PdfReader(io.BytesIO(raw))
-    return "\n".join((p.extract_text() or "") for p in r.pages[:6])
+    """Layout-aware text of a PDF (columns, sidebars, tables), pypdf as a fallback. See resume_parse."""
+    from . import resume_parse
+    return resume_parse.extract_text(raw, "resume.pdf", "application/pdf")["text"]
 
 
 def _alias_index():
@@ -47,6 +47,49 @@ def _alias_index():
 
 
 def extract_claims(text: str, use_ai: bool = True) -> dict:
+    """Claims, repos and links from resume text, via the structured reader (resume_parse). Keeps the old shape."""
+    from . import resume_parse
+    text = text[:20000]
+    parsed = resume_parse.parse_text(text, use_ai)
+    return from_parsed(text, parsed)
+
+
+def from_parsed(text: str, parsed: dict, claims: list | None = None) -> dict:
+    """claims_json for a resume: the (reviewed) structured resume plus the claims the learner kept.
+    claims: [{skill_id, claimed_level}] from the review screen; None keeps the parser's own."""
+    sk = data.skills()
+    found = {s["skill_id"]: s for s in parsed.get("skills", []) if s.get("skill_id") in sk}
+    if claims is not None:
+        rows = []
+        for c in claims:
+            sid = c.get("skill_id")
+            if sid not in sk:
+                continue
+            base = found.get(sid) or {"line": "Added by the learner on review", "evidence": [], "confidence": 1.0, "basis": ["added on review"]}
+            rows.append({**base, "skill_id": sid, "claimed_level": max(1, min(4, int(c.get("claimed_level") or base.get("claimed_level") or 2)))})
+    else:
+        rows = list(found.values())
+    gh = sorted(set(re.findall(r"github\.com/([A-Za-z0-9-]+/[A-Za-z0-9_.-]+)", text)))
+    for l in parsed.get("links", []):
+        m = re.search(r"github\.com/([A-Za-z0-9-]+/[A-Za-z0-9_.-]+)", l.get("url", ""))
+        if m:
+            gh.append(m.group(1))
+    gh = sorted({g.removesuffix(".git").rstrip(".,)") for g in gh})
+    users = sorted(set(re.findall(r"github\.com/([A-Za-z0-9-]+)(?![/A-Za-z0-9-])", text)))
+    links = sorted({l["url"] for l in parsed.get("links", [])} | {u.rstrip(".,)") for u in re.findall(r"https?://[^\s)>\]]+", text)})
+    links = [l for l in links if not re.search(r"github\.com/[^/]+/[^/]+", l)]
+    claims_ = [{"skill_id": r["skill_id"], "skill": sk[r["skill_id"]]["name"], "line": r.get("line") or sk[r["skill_id"]]["name"],
+                "claimed_level": int(r.get("claimed_level") or 2), "confidence": r.get("confidence"), "basis": r.get("basis", []),
+                "evidence": r.get("evidence", [])[:3]} for r in rows]
+    keep = {k: parsed.get(k) for k in ("headline", "summary", "education", "experience", "projects", "certifications", "links", "languages",
+                                        "other_skills", "flags", "meta")}
+    return {"claims": claims_, "repos": gh, "github_user": users[0] if users else (gh[0].split("/")[0] if gh else None),
+            "links": links[:10], "via": parsed.get("via", "rules"), "parsed": keep, "contact": parsed.get("contact") or {},
+            "reviewed": claims is not None}
+
+
+def _extract_claims_v1(text: str, use_ai: bool = True) -> dict:
+    """Old dictionary reader, kept for reference and comparison."""
     text = text[:20000]
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     found = {}
@@ -80,8 +123,9 @@ def extract_claims(text: str, use_ai: bool = True) -> dict:
             "links": links[:10], "via": via}
 
 
-def save_resume(lid: str, text: str, use_ai: bool = True) -> dict:
-    cl = extract_claims(text, use_ai)
+def save_resume(lid: str, text: str, use_ai: bool = True, parsed: dict | None = None, claims: list | None = None) -> dict:
+    """parsed + claims: the learner's reviewed resume from the review screen; else read the text now."""
+    cl = from_parsed(text[:20000], parsed, claims) if parsed is not None else extract_claims(text, use_ai)
     with db.conn() as c:
         c.execute("INSERT INTO resumes(learner_id,text,claims_json,created_at) VALUES(?,?,?,?)", (lid, text[:20000], db.dumps(cl), db.now()))
     return cl
@@ -95,31 +139,237 @@ def latest_resume(lid: str) -> dict | None:
 
 def claims_status(lid: str) -> list:
     """Claimed vs proven, for the learner and (blind) for recruiters."""
-    from . import profile
     res = latest_resume(lid)
     if not res:
         return []
+    return status_rows(res["claims"], lid)
+
+
+# ---------- claim outcomes: confirmed / below claim / partly / not tested ----------
+RECENT_DAYS = 30
+TEST_SOURCES = {"items", "task", "interactive", "sandbox", "technical"}
+SOFT = {"Communication", "Business", "Support"}
+MAX_CLAIM_SKILLS = 6
+
+
+def _evidence(lid):
+    """{skill: [rows latest first]} with source, level, text, at."""
+    out = {}
+    with db.conn() as c:
+        for r in c.execute("SELECT skill_id, source, level, detail_json, created_at FROM evidence WHERE learner_id=? ORDER BY id DESC", (lid,)):
+            d = db.loads(r["detail_json"]) or {}
+            out.setdefault(r["skill_id"], []).append({"source": r["source"], "level": r["level"], "text": d.get("text", ""), "at": r["created_at"]})
+    return out
+
+
+def _tech_kind(sid):
+    try:
+        from . import technical
+    except Exception:
+        return None
+    for t in technical.TASKS.values():
+        if sid in (t.get("skills") or [t.get("skill")]):
+            return t["kind"]
+    return "code" if sid in ("S01", "S02", "S28", "S29") else None
+
+
+def _testable(sid):
+    from . import items
+    return any(it["skill_id"] == sid for it in items.all_items().values())
+
+
+def _capped(evs):
+    """True when the latest proof could not show more than level 2 (recall questions only, or too few answers)."""
+    latest = {}
+    for e in evs:
+        latest.setdefault(e["source"], e)
+    if set(latest) - {"items", "seed"}:
+        return False
+    e = latest.get("items")
+    return bool(e) and e["level"] <= 2 and bool(re.search(r"capped at level 2", e["text"]))
+
+
+def _route(sid, outcome, cat):
+    if outcome == "confirmed":
+        return None
+    if outcome == "partial" or cat in SOFT or not _testable(sid):
+        return "interview"
+    return "test"
+
+
+def status_rows(claims_list, lid):
+    """Each claim with: status (proven / below_claim / unproven, the recruiter's vocabulary), outcome (confirmed /
+    below_claim / partial / not_tested), proven level, the evidence behind it, and how to prove it next (route)."""
+    from . import profile
     lv = profile.levels(lid)
+    ev = _evidence(lid)
+    sk = data.skills()
     out = []
-    for c in res["claims"]:
-        have = lv.get(c["skill_id"])
-        st = "unproven" if have is None else "proven" if have >= c["claimed_level"] else "below_claim"
-        out.append({**c, "proven_level": have, "status": st})
+    for c in claims_list:
+        sid = c["skill_id"]
+        have = lv.get(sid)
+        evs = ev.get(sid, [])
+        if have is None:
+            outcome = "not_tested"
+        elif have >= c["claimed_level"]:
+            outcome = "confirmed"
+        elif _capped(evs) and have >= 2:
+            outcome = "partial"
+        else:
+            outcome = "below_claim"
+        status = {"confirmed": "proven", "below_claim": "below_claim"}.get(outcome, "unproven")
+        cat = sk.get(sid, {}).get("category", "")
+        out.append({**c, "proven_level": have, "status": status, "outcome": outcome, "category": cat,
+                    "route": _route(sid, outcome, cat), "tech": _tech_kind(sid), "testable": _testable(sid),
+                    "proof": [{"source": e["source"], "level": e["level"], "text": e["text"][:200], "at": e["at"]} for e in evs[:3]]})
     return sorted(out, key=lambda x: ["below_claim", "unproven", "proven"].index(x["status"]))
 
 
+def _job(lid, job_id=None, app_id=None):
+    """The job a claims check is for: from an application of this learner, or a job posting. None when neither."""
+    from . import jobs
+    if app_id:
+        a = jobs.get_application(app_id)
+        if a["learner_id"] != lid:
+            raise PermissionError("not your application")
+        job_id = a["job"]["id"]
+    if not job_id:
+        return None
+    return jobs.get_job(job_id)
+
+
+def _recent(at):
+    import datetime as _dt
+    try:
+        t = _dt.datetime.fromisoformat(at.replace("Z", "+00:00"))
+    except Exception:
+        return False
+    return (_dt.datetime.now(_dt.timezone.utc) - t).days <= RECENT_DAYS
+
+
+def claim_queue(lid, job_id=None, app_id=None, only=None):
+    """What to check, in order: the job's must-haves, then its other required skills, then the rest of the resume's
+    claims. Target = the claimed level (or the job's level if higher). Skills already proven at that level in the last
+    30 days are skipped. Returns {"queue": [...], "skipped": [...], "job": {...} | None}."""
+    from . import profile
+    res = latest_resume(lid) or {}
+    claimed = {c["skill_id"]: c["claimed_level"] for c in res.get("claims", [])}
+    job = _job(lid, job_id, app_id)
+    jsk = {s["skill_id"]: s for s in (job or {}).get("skills", [])}
+    sk = data.skills()
+    order = []
+    for s in sorted(jsk.values(), key=lambda s: (not s.get("must"), s["skill_id"] not in claimed, -(s.get("weight") or 3))):
+        order.append((s["skill_id"], "must" if s.get("must") else "required"))
+    for sid, lvl in sorted(claimed.items(), key=lambda x: -x[1]):
+        if sid not in jsk:
+            order.append((sid, "claim"))
+    if only:
+        only = [x for x in only if x in sk]
+        order = [o for o in order if o[0] in only] + [(x, "claim") for x in only if x not in {o[0] for o in order}]
+    ev = _evidence(lid)
+    lv = profile.levels(lid)
+    queue, skipped = [], []
+    for sid, why in order:
+        if sid not in sk:
+            continue
+        cl = claimed.get(sid)
+        need = (jsk.get(sid) or {}).get("min_level") or 0
+        target = max(cl or 0, need) or 2
+        row = {"skill_id": sid, "skill": sk[sid]["name"], "claimed_level": cl, "job_level": need or None, "target": target, "why": why,
+               "testable": _testable(sid), "category": sk[sid]["category"], "proven_level": lv.get(sid)}
+        fresh = [e for e in ev.get(sid, []) if e["source"] in TEST_SOURCES and _recent(e["at"])]
+        if not only and fresh and max(e["level"] for e in fresh) >= target:
+            skipped.append({**row, "reason": "proven_recently"})
+            continue
+        queue.append(row)
+    return {"queue": queue, "skipped": skipped,
+            "job": {k: job[k] for k in ("id", "title", "org", "role_id")} if job else None}
+
+
+def session_result(state):
+    """Per skill of a finished claims session: decision, how sure, items used, measured level."""
+    from . import irt
+    out = []
+    for sid, v in state.get("skills", {}).items():
+        meta = state.get("claims", {}).get(sid, {})
+        n_ok = sum(c for _, c in v["resp"])
+        out.append({"skill_id": sid, "skill": data.skills()[sid]["name"], "claimed_level": meta.get("claimed"), "target": meta.get("target"),
+                    "why": meta.get("why"), "decided": meta.get("decided") or ("unsure" if v["resp"] else "not_reached"),
+                    "p_met": meta.get("p_met"), "items": len(v["resp"]), "correct": n_ok,
+                    "measured_level": irt.theta_to_level(v["theta"], n_ok) if v["resp"] else None})
+    return out
+
+
+def verified(lid, job_id=None, app_id=None):
+    """The "Your resume, verified" page: every claim with its outcome and evidence, overall progress, what the job
+    cares about, and the next steps (adaptive check, AI interview, technical round)."""
+    res = latest_resume(lid)
+    if not res:
+        return {"resume": None, "claims": [], "progress": {"total": 0}, "next": [], "job": None}
+    rows = status_rows(res["claims"], lid)
+    q = claim_queue(lid, job_id, app_id)
+    job = q["job"]
+    jsk = {}
+    if job:
+        full = _job(lid, job["id"])
+        jsk = {s["skill_id"]: s for s in full["skills"]}
+    for r in rows:
+        j = jsk.get(r["skill_id"])
+        r["job"] = {"min_level": j["min_level"], "must": bool(j.get("must"))} if j else None
+    # job skills the resume never claimed: the employer still checks them
+    claimed = {r["skill_id"] for r in rows}
+    unclaimed = [{"skill_id": s, "skill": data.skills()[s]["name"], "min_level": j["min_level"], "must": bool(j.get("must"))}
+                 for s, j in jsk.items() if s not in claimed and s in data.skills()]
+    if jsk:
+        rows.sort(key=lambda r: (r["job"] is None, not (r["job"] or {}).get("must"), ["below_claim", "unproven", "proven"].index(r["status"])))
+    n = len(rows)
+    count = lambda o: sum(1 for r in rows if r["outcome"] == o)
+    prog = {"total": n, "confirmed": count("confirmed"), "below_claim": count("below_claim"), "partial": count("partial"),
+            "not_tested": count("not_tested"), "pct": round(100 * count("confirmed") / n) if n else 0}
+    nxt = []
+    test = [x for x in q["queue"] if x["testable"] and next((r for r in rows if r["skill_id"] == x["skill_id"] and r["outcome"] == "confirmed"), None) is None]
+    if test:
+        sk = test[:MAX_CLAIM_SKILLS]
+        nxt.append({"kind": "test", "skills": [x["skill_id"] for x in sk], "names": [x["skill"] for x in sk], "minutes": max(3, 3 * len(sk))})
+    talk = [r for r in rows if r["route"] == "interview"]
+    weak_proj = [p for p in list_projects(lid) if (p["report"] or {}).get("band") != "verified" and not (p["defense"] or {}).get("score")]
+    if talk or weak_proj:
+        nxt.append({"kind": "interview", "skills": [r["skill_id"] for r in talk][:4], "names": [r["skill"] for r in talk][:4],
+                    "projects": [p["repo"] for p in weak_proj][:2], "minutes": 8})
+    tech_need = [s for s in (jsk or {r["skill_id"]: {} for r in rows if r["claimed_level"] >= 3}) if _tech_kind(s) and
+                 next((r for r in rows if r["skill_id"] == s and r["outcome"] == "confirmed"), None) is None]
+    if tech_need and (job or any(r["claimed_level"] >= 3 for r in rows)):
+        kinds = sorted({_tech_kind(s) for s in tech_need})
+        nxt.append({"kind": "technical", "tech": kinds[0], "kinds": kinds, "skills": tech_need[:3],
+                    "names": [data.skills()[s]["name"] for s in tech_need[:3]], "minutes": 20})
+    return {"resume": {"at": res.get("at"), "headline": (res.get("parsed") or {}).get("headline"), "reviewed": res.get("reviewed", False),
+                       "flags": (res.get("parsed") or {}).get("flags", [])},
+            "claims": rows, "unclaimed": unclaimed, "progress": prog, "queue": q["queue"], "skipped": q["skipped"], "next": nxt, "job": job}
+
+
 # ---------- GitHub ----------
+_gh_down_until = 0.0
+GH_TIMEOUT = 5   # seconds per GitHub call during a live check (the capture script raises it)
+
+
 def _gh(path: str, raw=False):
     key = path
     with db.conn() as c:
         hit = c.execute("SELECT body, fetched_at FROM gh_cache WHERE key=?", (key,)).fetchone()
     if hit and time.time() - float(hit["fetched_at"]) < TTL:
         return db.loads(hit["body"])
+    global _gh_down_until
+    if time.time() < _gh_down_until:   # GitHub unreachable a moment ago: fail at once, the caller shows "check again later"
+        raise RuntimeError("GitHub is not reachable right now. The project will be checked again later.")
     h = {"Accept": "application/vnd.github+json", "User-Agent": "proofpath-verifier"}
     tok = os.getenv("GITHUB_TOKEN")
     if tok:
         h["Authorization"] = "Bearer " + tok
-    r = httpx.get(GH + path, headers=h, timeout=10, follow_redirects=True)
+    try:
+        r = httpx.get(GH + path, headers=h, timeout=GH_TIMEOUT, follow_redirects=True)
+    except httpx.HTTPError:
+        _gh_down_until = time.time() + 60
+        raise RuntimeError("GitHub is not reachable right now. The project will be checked again later.")
     if r.status_code == 404:
         body = None
     elif r.status_code in (403, 429):
@@ -141,11 +391,21 @@ def parse_repo(url: str):
 
 
 def _live(url: str) -> bool:
+    """Does the live demo answer? Cached like the GitHub calls (the pinned demo data ships these answers too)."""
+    key = "live:" + url
+    with db.conn() as c:
+        hit = c.execute("SELECT body, fetched_at FROM gh_cache WHERE key=?", (key,)).fetchone()
+    if hit and time.time() - float(hit["fetched_at"]) < TTL:
+        return bool(db.loads(hit["body"]))
     try:
         r = httpx.get(url, timeout=5, follow_redirects=True)
-        return r.status_code < 400
+        ok = r.status_code < 400
     except Exception:
-        return False
+        return False   # not cached: a network blip should not stick for a day
+    with db.conn() as c:
+        c.execute("INSERT INTO gh_cache(key,body,fetched_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET body=excluded.body, fetched_at=excluded.fetched_at",
+                  (key, db.dumps(ok), time.time()))
+    return ok
 
 
 def check_repo(owner: str, repo: str, claimed_user: str | None, claimed_skills=()) -> dict:
@@ -216,6 +476,8 @@ def check_repo(owner: str, repo: str, claimed_user: str | None, claimed_skills=(
         s = min(s, 25)
     if mine == 0 and not owner_ok:
         s = min(s, 15)   # not their account and not one commit by them: not their work
+    if meta.get("fork") and mine == 0:
+        s = min(s, 20)   # a fork with no commit by them is someone else's code, even in their own account
     s = max(0, min(100, s))
     band = "verified" if s >= 70 else "needs_defense" if s >= 40 else "unverified"
     span = f"{days[0]} to {days[-1]}" if days else "no dated commits"

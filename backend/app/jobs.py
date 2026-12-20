@@ -207,13 +207,7 @@ def _screen_resume(lid, app_id=None):
 
 def claims_status_of(res, lid):
     """claims.claims_status, but for a given resume (the application snapshot) instead of the latest upload."""
-    lv = profile.levels(lid)
-    out = []
-    for c in res.get("claims", []):
-        have = lv.get(c["skill_id"])
-        st = "unproven" if have is None else "proven" if have >= c["claimed_level"] else "below_claim"
-        out.append({**c, "proven_level": have, "status": st})
-    return sorted(out, key=lambda x: ["below_claim", "unproven", "proven"].index(x["status"]))
+    return claims.status_rows(res.get("claims", []), lid)
 
 
 def screen(job, lid, app_id=None):

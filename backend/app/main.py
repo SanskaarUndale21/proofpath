@@ -61,6 +61,10 @@ app.include_router(social_api.router)
 from . import integrity  # noqa: E402
 app.include_router(integrity.router)
 
+# resume reading, the learner's review and "verify my resume" claims checks (resume_api.py, resume_parse.py)
+from . import resume_api  # noqa: E402
+app.include_router(resume_api.router)
+
 
 def _404(fn, *a, **kw):
     try:

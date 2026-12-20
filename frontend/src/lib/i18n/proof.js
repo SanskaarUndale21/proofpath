@@ -3,6 +3,8 @@
 // phrases: exact English text the backend builds by fixed rules (coach.py, claims.py, proof.py, credential.py, report.py, profile.py)
 // and lib/verify.js, mapped to hi and kn. patterns: [regex, { hi, kn }] for the same kind of text with numbers or names inside.
 
+import rv from './resume_verify'
+
 const K = [
   // feedback page and cards
   ['fb.basedOn', 'based on:', 'आधार:', 'ಆಧಾರ:'],
@@ -664,4 +666,5 @@ const patterns = [
 const m = { en: {}, hi: {}, kn: {}, phrases: {}, patterns }
 for (const [k, en, hi, kn] of K) { m.en[k] = en; m.hi[k] = hi; m.kn[k] = kn }
 for (const [en, hi, kn] of P) m.phrases[en] = { hi, kn }
+for (const l of ['en', 'hi', 'kn']) Object.assign(m[l], rv[l])   // resume review and verified page (resume_verify.js)
 export default m

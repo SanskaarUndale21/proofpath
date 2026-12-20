@@ -6,9 +6,12 @@ import { useSearchParams } from 'next/navigation'
 import { api } from '@/lib/api'
 import { Empty, Icon, Sheet, SkelCard, useUI } from '@/components/ui'
 import Screening, { REC } from '@/components/Screening'
+import '@/components/resume/resume.css'
 import { useT } from '@/lib/i18n'
+import { useAuth } from '@/lib/auth'
 
 const STAGE = s => 'ma.stage.' + s
+const OUT = { proven: 'ok', below_claim: 'warn', unproven: '' }
 
 export default function JobsPage() { return <Suspense><Jobs /></Suspense> }
 
@@ -18,7 +21,10 @@ function Jobs() {
   const want = useSearchParams().get('job'), jumped = useRef(false)
   const { toast } = useUI()
   const [jobs, setJobs] = useState(null), [apps, setApps] = useState(null), [err, setErr] = useState(''), [open, setOpen] = useState(null), [busy, setBusy] = useState('')
+  const { user } = useAuth()
+  const [myClaims, setMyClaims] = useState({})   // my resume claims by skill: which of them each employer checks
   const load = () => Promise.all([api.jobs(), api.myApplications()]).then(([j, a]) => { setJobs(j); setApps(a) }).catch(e => setErr(e.message))
+  useEffect(() => { if (user?.learner_id) api.claims(user.learner_id).then(c => setMyClaims(Object.fromEntries((c.status || []).map(x => [x.skill_id, x])))).catch(() => {}) }, [user?.learner_id])
   useEffect(() => { load() }, [])
   useEffect(() => {
     if (!want || !jobs || jumped.current) return
@@ -59,6 +65,12 @@ function Jobs() {
             {applied.has(j.id) ? <span className="tag ok">{t('jobs.applied')}</span> : <button className="btn sm" disabled={!!busy} onClick={() => apply(j)}>{busy === j.id ? t('jobs.checking') : t('jobs.apply')}</button>}</div>
           <p className="muted" style={{ margin: '8px 0' }}>{j.description.slice(0, 180)}</p>
           <div className="row">{j.skills.map(s => <span key={s.skill_id} className="chip">{s.name} {s.min_level}+</span>)}</div>
+          {j.skills.some(s => myClaims[s.skill_id]) && <div className="rv-jobclaims">
+            <div className="kicker">{t('rv.j.cares')}</div>
+            <div className="row">{j.skills.filter(s => myClaims[s.skill_id]).map(s => (
+              <span key={s.skill_id} className={'tag ' + OUT[myClaims[s.skill_id].status]}>{s.must && <span className="rv-must">{t('rv.v.must')}</span>} {s.name}, {t('rv.v.out.' + (myClaims[s.skill_id].outcome || (myClaims[s.skill_id].status === 'proven' ? 'confirmed' : myClaims[s.skill_id].status === 'below_claim' ? 'below_claim' : 'not_tested')))}</span>))}
+              <Link className="linkbtn" href={`/l/resume/verified?job=${j.id}`}>{t('rv.j.see')}</Link></div>
+          </div>}
         </div>))}</div>
 
       <Sheet open={!!open} onClose={() => setOpen(null)} title={t('jobs.application')}>

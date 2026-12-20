@@ -25,12 +25,43 @@ def _progress(state):
     return {"answered": state["answered"], "max": state["max"], "skills": sk}
 
 
+CLAIM_MIN, CLAIM_MAX = 3, 6       # claims mode: answers per skill before a decision, and the most per skill
+CLAIM_SURE = .85                  # posterior probability that decides "claim met" (or 1 - this: "not met")
+
+
+def _claim_open(state, s, pool):
+    """Claims mode: is this skill still undecided and worth another item?"""
+    meta = state["claims"][s]
+    return not meta.get("decided") and pool and len(state["skills"][s]["resp"]) < meta["cap"]
+
+
+def _decide(state, s):
+    """After each answer in claims mode: stop a skill early once the claimed level is clearly met or clearly not met."""
+    from . import irt
+    meta, v = state["claims"][s], state["skills"][s]
+    n = len(v["resp"])
+    p = irt.p_above(v["resp"], meta["cut"], meta["mu"])
+    meta["p_met"] = p
+    if n >= meta["min"] and p >= CLAIM_SURE:
+        meta["decided"] = "met" if not meta.get("recall_cap") else "met_basics"
+    elif n >= meta["min"] and p <= 1 - CLAIM_SURE:
+        meta["decided"] = "not_met"
+    elif n >= meta["cap"]:
+        meta["decided"] = "unsure" if not meta.get("recall_cap") else ("met_basics" if p >= .5 else "not_met")
+
+
 def _next_item(state, rng):
     """Skill with largest SE still under its cap, then max-information item.
     Full test: skills that can be shown by DOING (predict, parsons, spot, bugline, sims) are measured first,
     so the item budget goes where a level above 2 is possible; recall-only skills share what is left."""
     open_skills = []
-    for s, v in state["skills"].items():
+    if state.get("mode") == "claims":   # one claim at a time, in queue order (job must-haves first)
+        for s in state["skills"]:
+            pool = [it for it in items.all_items().values() if it["skill_id"] == s and it["id"] not in state["used"]]
+            if _claim_open(state, s, pool):
+                open_skills = [(True, 0, s, pool)]
+                break
+    for s, v in ([] if state.get("mode") == "claims" else state["skills"].items()):
         cap = PER_SKILL_MAX.get(s, DEFAULT_PER_SKILL)
         pool = [it for it in items.all_items().values()
                 if it["skill_id"] == s and it["id"] not in state["used"]]
@@ -77,7 +108,7 @@ def _save(sid, state, status="active"):
 REPROVE_PER_SKILL = 3
 
 
-def start(learner_id, role_id, lang, focus=None, before=None, sim=False, task=None):
+def start(learner_id, role_id, lang, focus=None, before=None, sim=False, task=None, claims=False, job_id=None, app_id=None):
     """focus: re-prove mode, a short check on these skills only (3 items each, or one task if no items).
     before: current levels, kept so a short re-prove cannot wipe out earlier proof.
     sim: Sandbox mode, only job simulations for the focus skills (an open case task if none exist).
@@ -86,6 +117,8 @@ def start(learner_id, role_id, lang, focus=None, before=None, sim=False, task=No
         raise KeyError("unknown role")
     sid = "s_" + uuid.uuid4().hex[:12]
     rng = random.Random(sid)
+    if claims:
+        return _start_claims(sid, rng, learner_id, role_id, lang, focus, job_id, app_id)
     if task:
         if task not in items.TASKS:
             raise KeyError("unknown task")
@@ -118,6 +151,46 @@ def start(learner_id, role_id, lang, focus=None, before=None, sim=False, task=No
     return {"session_id": sid, "item": item, "progress": _progress(state)}
 
 
+def _start_claims(sid, rng, learner_id, role_id, lang, only, job_id, app_id):
+    """Verify my resume: one adaptive session over the claim set. Skills in queue order (job must-haves, job required
+    skills, other claims); each starts at its claimed level (prior centred on the claim's cut point, so the first item is
+    the most informative one for "is the claim true") and stops early once the claim is clearly met or not met."""
+    from . import claims as claims_mod, irt
+    q = claims_mod.claim_queue(learner_id, job_id, app_id, only=only)
+    have = {}
+    for it in items.all_items().values():
+        have.setdefault(it["skill_id"], set()).add(it["type"])
+    picked = [x for x in q["queue"] if x["skill_id"] in have][:claims_mod.MAX_CLAIM_SKILLS]
+    no_items = [x["skill_id"] for x in q["queue"] if x["skill_id"] not in have][:2]
+    if not picked and not no_items:
+        raise ValueError("nothing to check: every claim was proven recently" if q["skipped"] else "no claims to check yet")
+    skills, meta = {}, {}
+    for x in picked:
+        s = x["skill_id"]
+        recall_only = have[s] == {"mcq"}
+        target = min(x["target"], 2) if recall_only else x["target"]   # recall questions cannot show more than level 2
+        mu = irt.level_cut(target)
+        skills[s] = {"theta": mu, "se": 1.0, "resp": [], "mu": mu}
+        meta[s] = {"claimed": x["claimed_level"], "target": x["target"], "tested_to": target, "cut": mu, "mu": mu, "why": x["why"],
+                   "recall_cap": recall_only and x["target"] > 2, "min": 2 if recall_only else CLAIM_MIN,
+                   "cap": MCQ_ONLY_PER_SKILL + 1 if recall_only else CLAIM_MAX, "decided": None, "p_met": None}
+    tasks = []
+    for s in no_items:
+        t = next((t for t, v in items.TASKS.items() if s in v["skills"]), None)
+        if t and t not in tasks:
+            tasks.append(t)
+    job = q["job"]
+    state = {"lang": lang, "answered": 0, "max": sum(m["cap"] for m in meta.values()), "used": [], "skills": skills,
+             "tasks": tasks, "task_scores": {}, "current": None, "mode": "claims", "focus": [x["skill_id"] for x in picked],
+             "before": {}, "sim": False, "claims": meta, "job": job, "skipped": [x["skill_id"] for x in q["skipped"]]}
+    item = _next_item(state, rng)
+    with db.conn() as c:
+        c.execute("INSERT INTO sessions VALUES(?,?,?,?,?,?,?)",
+                  (sid, learner_id, (job or {}).get("role_id") or role_id, lang, db.dumps(state), "active", db.now()))
+    plan = [{**x, "decided": None} for x in picked]
+    return {"session_id": sid, "item": item, "progress": _progress(state), "plan": plan, "skipped": q["skipped"], "job": job}
+
+
 def answer(sid, ans):
     row, state = _load(sid)
     cur = state.get("current")
@@ -128,8 +201,10 @@ def answer(sid, ans):
              "paste": bool(ans.get("paste")), "tab_switches": int(ans.get("tab_switches", 0))}
     sk = state["skills"][cur["skill_id"]]
     sk["resp"].append([cur["b"], int(ok)])
-    sk["theta"], sk["se"] = irt.eap(sk["resp"])
+    sk["theta"], sk["se"] = irt.eap(sk["resp"], sk.get("mu", 0.0))
     state["answered"] += 1
+    if state.get("mode") == "claims":
+        _decide(state, cur["skill_id"])
     with db.conn() as c:
         c.execute("INSERT INTO responses(session_id,item_id,skill_id,b,correct,ms,flags_json,created_at)"
                   " VALUES(?,?,?,?,?,?,?,?)",
@@ -141,6 +216,8 @@ def answer(sid, ans):
         state["current"] = None
     _save(sid, state)
     out = {"correct": ok, "item": nxt, "progress": _progress(state), "done": nxt is None}
+    if state.get("mode") == "claims":
+        out["claims"] = {s: {k: m.get(k) for k in ("decided", "p_met", "claimed", "tested_to")} for s, m in state["claims"].items()}
     why = fielditems.explain(cur["item_id"])
     if why:
         out["explain"] = why  # method for the item just answered (never the next one)

@@ -26,10 +26,38 @@ def p_correct(theta, b):
     return 1 / (1 + math.exp(-(theta - b)))
 
 
-def eap(responses):
-    """responses: list of (b, correct). Returns (theta, se)."""
+def _prior(mu):
+    return PRIOR if not mu else [math.exp(-(t - mu) ** 2 / 2) for t in GRID]
+
+
+def posterior(responses, mu=0.0):
+    """Normalised posterior weights over GRID with a N(mu, 1) prior."""
     post = []
-    for t, pr in zip(GRID, PRIOR):
+    for t, pr in zip(GRID, _prior(mu)):
+        lik = pr
+        for b, c in responses:
+            p = p_correct(t, b)
+            lik *= p if c else (1 - p)
+        post.append(lik)
+    z = sum(post) or 1e-300
+    return [w / z for w in post]
+
+
+def p_above(responses, cut, mu=0.0):
+    """Posterior probability that ability is at or above cut: how sure we are a claimed level is met."""
+    return round(sum(w for t, w in zip(GRID, posterior(responses, mu)) if t >= cut), 4)
+
+
+def level_cut(level):
+    """theta at which a level starts (the claim boundary). Level 0 or below: -inf."""
+    return next((c for c, l in CUTS if l == level), -9.0)
+
+
+def eap(responses, mu=0.0):
+    """responses: list of (b, correct). mu: prior mean (0 = the population; a claimed level's cut in claims mode).
+    Returns (theta, se)."""
+    post = []
+    for t, pr in zip(GRID, _prior(mu)):
         lik = pr
         for b, c in responses:
             p = p_correct(t, b)
