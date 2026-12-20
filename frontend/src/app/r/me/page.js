@@ -9,6 +9,8 @@ import { PageHead, useLoad } from '@/components/recruit/kit'
 import { useHireMe } from '@/lib/api_hire'
 import { team } from '@/lib/api_team'
 import '@/components/recruit/team/team.css'
+import DataRights from '@/components/account/DataRights'
+import OrgInvites from '@/components/account/OrgInvites'
 
 const CAN = {
   admin: ['move', 'reveal', 'team', 'weights', 'score', 'comment'],
@@ -66,6 +68,9 @@ export default function RecruiterMe() {
           </ol>
         </div>
       </section>
+
+      {['admin', 'tpo'].includes(role) && <OrgInvites />}
+      <DataRights />
 
       <div className="card" style={{ padding: '4px 16px', border: '1.5px solid var(--tx)' }}>
         <button className="linkrow" onClick={() => { signOut(); router.push('/') }}><span className="bad-t">{t('logout')}</span><Icon n="arrow" size={16} /></button>

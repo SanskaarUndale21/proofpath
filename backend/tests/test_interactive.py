@@ -13,6 +13,9 @@ FIELDS = ["software", "ece", "electrical", "chemical", "math", "ai", "finance", 
 def setup_module():
     db.init_db()
     seed.run()
+    # the sessions below belong to the demo learner L031 (asha): her own login
+    tok = client.post("/api/auth/login", json={"handle": "asha", "pin": "1234"}).json()["token"]
+    client.headers.update({"Authorization": "Bearer " + tok})
 
 
 def _sec(tid, sid="t1"):

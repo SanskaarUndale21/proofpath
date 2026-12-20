@@ -43,3 +43,31 @@ SIMLI_FACES = {                                                        # overrid
     "kavya": os.getenv("SIMLI_FACE_KAVYA", "f735e62c-dce7-4c0b-8e85-1c7e21774c45"),
     "arjun": os.getenv("SIMLI_FACE_ARJUN", "a36d66df-a23d-4569-996b-d0e990019857"),
 }
+
+# Accounts: Supabase Auth (email + password). Empty URL or anon key = Supabase sign-in off, demo login only.
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
+SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY", "") or os.getenv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "")
+SUPABASE_JWT_SECRET = os.getenv("SUPABASE_JWT_SECRET", "")              # legacy HS256 projects only (optional)
+SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")  # optional: lets account deletion remove the auth user too
+DEMO_LOGIN = os.getenv("DEMO_LOGIN", "1") != "0"        # handle + PIN for the seeded demo accounts
+# handle + PIN sign-up for new accounts: only when Supabase sign-in is off (offline / local), unless set explicitly
+PIN_SIGNUP = os.getenv("PIN_SIGNUP", "0" if (SUPABASE_URL and SUPABASE_ANON_KEY) else "1") != "0"
+# browsers allowed to call the API directly (comma separated). The web app itself calls through its own /api proxy.
+CORS_ORIGINS = [o.strip().rstrip("/") for o in os.getenv(
+    "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,https://proofpath-cb26.netlify.app,https://proofpath-chi.vercel.app"
+).split(",") if o.strip()]
+RATE_LIMIT = os.getenv("RATE_LIMIT", "1") != "0"
+
+# Realtime speech to text (Sarvam saaras:v4 over WebSocket, proxied by /api/stt/stream). On when the key is set.
+SARVAM_API_KEY = os.getenv("SARVAM_API_KEY", "")
+SARVAM_STT_WS_URL = os.getenv("SARVAM_STT_WS_URL", "wss://api.sarvam.ai/speech-to-text-realtime/ws")
+SARVAM_STT_MODEL = os.getenv("SARVAM_STT_MODEL", "saaras:v4")
+SARVAM_STT_STREAM_TYPE = os.getenv("SARVAM_STT_STREAM_TYPE", "fast")      # fast | balanced
+SARVAM_STT_SILENCE_MS = int(os.getenv("SARVAM_STT_SILENCE_MS", "800"))   # pause that ends an utterance (final)
+# serverless hosts (Vercel) cannot hold WebSockets: off there unless forced
+STT_STREAM = os.getenv("STT_STREAM", "0" if os.getenv("VERCEL") else "1") != "0"
+STT_MAX_SESSION_S = int(os.getenv("STT_MAX_SESSION_S", "900"))     # one socket at most 15 min (client reconnects)
+STT_IDLE_S = int(os.getenv("STT_IDLE_S", "60"))                    # no audio and no ping for this long: close
+STT_MAX_CONCURRENT = int(os.getenv("STT_MAX_CONCURRENT", "2"))     # open sessions per user
+STT_SESSIONS_PER_MIN = int(os.getenv("STT_SESSIONS_PER_MIN", "12"))
+STT_DAILY_SECONDS = int(os.getenv("STT_DAILY_SECONDS", "7200"))    # audio seconds per user per day

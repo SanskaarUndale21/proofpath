@@ -7,6 +7,7 @@ import { api, getMeta } from '@/lib/api'
 import { LangCtx, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { Icon, useUI } from '@/components/ui'
+import DataRights from '@/components/account/DataRights'
 
 export default function Me() {
   const t = useT(), router = useRouter()
@@ -49,6 +50,7 @@ export default function Me() {
         <button className="linkrow" onClick={() => { signOut(); router.push('/') }}><span className="bad-t">{t('logout')}</span></button>
       </div>
       </div>
+      <DataRights />
       <div className="note">{t('me.never')}</div>
     </>
   )

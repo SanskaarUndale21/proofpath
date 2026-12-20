@@ -842,6 +842,8 @@ def dossier(aid, user):
            "challenge_integrity": prof.get("integrity")}
     if not blind:
         out["learner_id"] = lid
+    if user["role"] != "recruiter":   # a learner never sees where they stand among the other applicants
+        out.pop("rank", None)
     return out
 
 

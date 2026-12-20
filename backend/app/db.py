@@ -51,12 +51,21 @@ TABLES = [
     ("learner_tracks", """learner_id TEXT, track_id TEXT, role_id TEXT, joined_at TEXT, last_at TEXT"""),
     # focus skill the learner picked inside the active track (no row = automatic: next gap)
     ("learner_focus", """learner_id TEXT PRIMARY KEY, skill_id TEXT, updated_at TEXT"""),
+    # accounts (backend/app/accounts.py): Supabase Auth user -> app user, org invite codes, consent records (DPDP)
+    ("auth_identities", """id TEXT PRIMARY KEY, provider TEXT, subject TEXT, user_id TEXT, email TEXT, created_at TEXT,
+      last_seen_at TEXT"""),
+    ("org_invites", """code TEXT PRIMARY KEY, org_id TEXT, team_role TEXT, created_by TEXT, max_uses INT, uses INT DEFAULT 0,
+      expires_at TEXT, revoked INT DEFAULT 0, created_at TEXT"""),
+    ("consent_records", """id {AUTO}, user_id TEXT, learner_id TEXT, purpose TEXT, version TEXT, granted INT, text_hash TEXT,
+      meta_json TEXT, at TEXT"""),
 ]
 INDEXES = ["CREATE INDEX IF NOT EXISTS ev_learner ON evidence(learner_id)",
            "CREATE INDEX IF NOT EXISTS cr_learner ON credentials(learner_id)",
            "CREATE INDEX IF NOT EXISTS fb_learner ON feedback(learner_id)",
            "CREATE INDEX IF NOT EXISTS pr_learner ON progress(learner_id)",
-           "CREATE INDEX IF NOT EXISTS xp_learner ON xp_events(learner_id)"]
+           "CREATE INDEX IF NOT EXISTS xp_learner ON xp_events(learner_id)",
+           "CREATE INDEX IF NOT EXISTS ai_user ON auth_identities(user_id)",
+           "CREATE INDEX IF NOT EXISTS cons_user ON consent_records(user_id)"]
 
 
 def is_pg():
@@ -89,10 +98,23 @@ _batch = threading.local()
 
 @contextmanager
 def batch():
-    """SQLite only: every db.conn() inside this block (same thread) shares one connection and one commit at the end.
-    Used by the seed, which makes thousands of small writes. Outside a batch nothing changes."""
-    if is_pg() or getattr(_batch, "c", None) is not None:
+    """Every db.conn() inside this block (same thread) shares one connection and one commit at the end.
+    Used by the seed, which makes thousands of small writes (on Postgres through the pooler this is one connection
+    instead of thousands; any error rolls the whole seed back). Outside a batch nothing changes."""
+    if getattr(_batch, "c", None) is not None:
         yield
+        return
+    if is_pg():
+        import psycopg
+        from psycopg.rows import dict_row
+        raw = psycopg.connect(config.DATABASE_URL, row_factory=dict_row, prepare_threshold=None)
+        _batch.c = _PgConn(raw)
+        try:
+            yield
+            raw.commit()
+        finally:
+            _batch.c = None
+            raw.close()
         return
     config.DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(config.DB_PATH)
@@ -108,7 +130,7 @@ def batch():
 
 @contextmanager
 def conn():
-    shared = None if is_pg() else getattr(_batch, "c", None)
+    shared = getattr(_batch, "c", None)
     if shared is not None:
         yield shared
         return

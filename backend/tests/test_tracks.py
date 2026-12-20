@@ -91,18 +91,18 @@ def test_dose_maths_items_check_with_tolerance():
 def test_sandbox_mode_serves_only_job_simulations_and_pays_xp():
     h, lid = _new("simuser", "J22")
     s = client.post("/api/assess/start", json={"learner_id": lid, "role_id": "J22", "lang": "en",
-                                               "skills": ["S69"], "sim": True}).json()
+                                               "skills": ["S69"], "sim": True}, headers=h).json()
     item, n = s["item"], 0
     while item:
         assert item["kind"] in ("spot", "parsons", "bugline", "predict_output")
         assert simitems.is_sim(items.all_items()[item["item_id"]])
         _, st = assess.session(s["session_id"])
         r = client.post(f"/api/assess/{s['session_id']}/answer",
-                        json={"item_id": item["item_id"], "answer": st["current"]["answer"], "ms": 20000}).json()
+                        json={"item_id": item["item_id"], "answer": st["current"]["answer"], "ms": 20000}, headers=h).json()
         assert r["correct"] and r["xp"] > 0
         item, n = r["item"], n + 1
     assert n >= 1
-    out = client.post(f"/api/assess/{s['session_id']}/finish").json()
+    out = client.post(f"/api/assess/{s['session_id']}/finish", headers=h).json()
     assert out["delta"]["xp"] >= xp.DAILY["sandbox"]
     # a finished simulation is evidence of its own kind (like the interactive challenge), labelled for recruiters
     sk = next(x for x in out["skills"] if x["skill_id"] == "S69")
@@ -190,10 +190,10 @@ def test_notes_videos_sandbox():
 
 def test_sandbox_case_question_is_just_that_task():
     h, lid = _new("caseuser", "J24")
-    s = client.post("/api/assess/start", json={"learner_id": lid, "role_id": "J24", "lang": "en", "task": "P23"}).json()
+    s = client.post("/api/assess/start", json={"learner_id": lid, "role_id": "J24", "lang": "en", "task": "P23"}, headers=h).json()
     assert s["item"] is None
-    assert [t["task_id"] for t in client.get(f"/api/assess/{s['session_id']}/tasks").json()] == ["P23"]
-    assert client.post("/api/assess/start", json={"learner_id": lid, "role_id": "J24", "lang": "en", "task": "PX"}).status_code == 404
+    assert [t["task_id"] for t in client.get(f"/api/assess/{s['session_id']}/tasks", headers=h).json()] == ["P23"]
+    assert client.post("/api/assess/start", json={"learner_id": lid, "role_id": "J24", "lang": "en", "task": "PX"}, headers=h).status_code == 404
 
 
 def test_sort_and_slider_sims():

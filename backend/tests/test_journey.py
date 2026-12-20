@@ -65,14 +65,14 @@ def test_recruiter_ask_pins_plan_and_home():
 def test_reprove_short_and_delta():
     h, u = _login("imran")
     lid = u["learner_id"]
-    s = client.post("/api/assess/start", json={"learner_id": lid, "role_id": "J01", "lang": "en", "skills": ["S01"]}).json()
+    s = client.post("/api/assess/start", json={"learner_id": lid, "role_id": "J01", "lang": "en", "skills": ["S01"]}, headers=h).json()
     n = 0
     item = s["item"]
     while item:
-        r = client.post(f"/api/assess/{s['session_id']}/answer", json={"item_id": item["item_id"], "answer": "x", "ms": 5000}).json()
+        r = client.post(f"/api/assess/{s['session_id']}/answer", json={"item_id": item["item_id"], "answer": "x", "ms": 5000}, headers=h).json()
         item, n = r["item"], n + 1
     assert n <= 3
-    out = client.post(f"/api/assess/{s['session_id']}/finish").json()
+    out = client.post(f"/api/assess/{s['session_id']}/finish", headers=h).json()
     d = out["delta"]
     assert {"changed", "ready_pct", "next"} <= set(d) and d["next"]["kind"]
     # all wrong in a re-prove drops at most one level
@@ -80,9 +80,9 @@ def test_reprove_short_and_delta():
         assert c["to"] >= c["from"] - 1
     # skill with nothing to serve gets one rubric task (S24 now has MCQs, but no job simulations)
     t = client.post("/api/assess/start", json={"learner_id": lid, "role_id": "J06", "lang": "en", "skills": ["S24"],
-                                               "sim": True}).json()
+                                               "sim": True}, headers=h).json()
     assert t["item"] is None
-    assert client.get(f"/api/assess/{t['session_id']}/tasks").json()[0]["task_id"] == "P5"
+    assert client.get(f"/api/assess/{t['session_id']}/tasks", headers=h).json()[0]["task_id"] == "P5"
 
 
 def test_pipeline_and_saved_search():
@@ -100,13 +100,13 @@ def test_pipeline_and_saved_search():
 
 def test_interview_proctoring_graded_and_shown():
     from app import interview
-    _, u = _login("imran")
+    hi, u = _login("imran")
     lid = u["learner_id"]
-    iv = client.post("/api/interview/start", json={"learner_id": lid, "lang": "en", "length": "short"}).json()
+    iv = client.post("/api/interview/start", json={"learner_id": lid, "lang": "en", "length": "short"}, headers=hi).json()
     integ = {"tab_hidden": 2, "hidden_s": 25, "paste_blocked": 1, "multi_face": 1, "look_away_s": 40, "junk": "x"}
-    r = client.post(f"/api/interview/{iv['interview_id']}/answer", json={"text": "I would restart the router and check DNS", "integrity": integ})
+    r = client.post(f"/api/interview/{iv['interview_id']}/answer", json={"text": "I would restart the router and check DNS", "integrity": integ}, headers=hi)
     assert r.status_code == 200
-    t = client.post(f"/api/interview/{iv['interview_id']}/finish").json()
+    t = client.post(f"/api/interview/{iv['interview_id']}/finish", headers=hi).json()
     g = t["integrity"]
     assert "junk" not in g and g["tab_hidden"] == 2 and g["risk"] in ("review", "high")
     rh, _ = _login("rao")

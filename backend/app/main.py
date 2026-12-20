@@ -9,11 +9,10 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import Depends, Header, FastAPI, HTTPException, Response
-from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import (assess, auth, claims, feed, jobs, config, credential, data, db, fairness, feedback, gap, interview, items, journey, labs,
-               llm, profile, recruiter, scorer, tracks, xp)
+from . import (accounts, assess, auth, claims, feed, jobs, config, credential, data, db, fairness, feedback, gap, interview, items, journey, labs,
+               llm, profile, recruiter, scorer, security, tracks, xp)
 from .schemas import (RoleReq, Answer, AnswerResp, Gap, LearnerSummary, Meta, NewLearner, Profile, Roadmap, Search,
                       SearchResp, StartReq, StartResp, Task, TaskAnswer, TaskScore, VerifyReq, VerifyResp)
 
@@ -21,6 +20,7 @@ from .schemas import (RoleReq, Answer, AnswerResp, Gap, LearnerSummary, Meta, Ne
 @asynccontextmanager
 async def lifespan(_app):
     db.init_db()
+    auth.startup_check()
     credential.issuer()  # creates signing key on first run
     from . import seed
     with db.conn() as c:
@@ -32,7 +32,8 @@ async def lifespan(_app):
 
 
 app = FastAPI(title="ProofPath API", version="0.2.0", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+security.install(app)          # CORS to configured origins, rate limits, API security headers (security.py)
+app.include_router(accounts.router)   # Supabase onboarding, org invite codes, consents, export and delete (accounts.py)
 
 # hiring product: every route under /api/hire (backend/app/hire), errors as {detail, ...} with 400/403/404/409/410/429
 from . import hire  # noqa: E402
@@ -81,6 +82,20 @@ def _seen(lid, authorization):
     if not hire_core.can_see_learner(u, lid):
         raise HTTPException(401 if not u else 403, "login required" if not u else "You cannot see this learner")
     return L
+
+
+def _acting(lid, authorization, strict=False):
+    """Writes and sessions for one learner: only that learner. Anonymous practice learners (no account, not mock data)
+    stay open unless strict (interviews always need a login)."""
+    L = _learner(lid)
+    u = _maybe_user(authorization)
+    if u and u["role"] == "learner" and u["learner_id"] == lid:
+        return L
+    if not strict and not L["is_mock"]:
+        with db.conn() as c:
+            if not c.execute("SELECT 1 FROM users WHERE learner_id=?", (lid,)).fetchone():
+                return L
+    raise HTTPException(401 if not u else 403, "login required" if not u else "not your profile")
 
 
 # ---------- meta ----------
@@ -138,6 +153,8 @@ class Login(BaseModel):
 
 @app.post("/api/auth/register")
 def register(b: Register):
+    if not config.PIN_SIGNUP:
+        raise HTTPException(403, "Sign up with your email. PIN accounts are only for the demo.")
     lid = None
     if b.role == "learner":
         nl = NewLearner(display_name=b.display_name or b.handle, lang=b.lang if b.lang in items.LANGS else "en",
@@ -266,15 +283,16 @@ def get_graph(lid: str, role: str | None = None, authorization: str = Header(def
 
 # ---------- assessment ----------
 @app.post("/api/assess/start", response_model=StartResp)
-def assess_start(b: StartReq):
-    _learner(b.learner_id)
+def assess_start(b: StartReq, authorization: str = Header(default="")):
+    _acting(b.learner_id, authorization)
     before = profile.levels(b.learner_id) if b.skills or b.task else None
     return _404(assess.start, b.learner_id, b.role_id, b.lang, b.skills, before, b.sim, b.task)
 
 
 @app.post("/api/assess/{sid}/answer", response_model=AnswerResp)
-def assess_answer(sid: str, b: Answer):
+def assess_answer(sid: str, b: Answer, authorization: str = Header(default="")):
     row, state = _404(assess.session, sid)
+    _acting(row["learner_id"], authorization)
     cur = state.get("current") or {}
     out = _404(assess.answer, sid, b.model_dump())
     if cur.get("item_id") == b.item_id:
@@ -283,13 +301,15 @@ def assess_answer(sid: str, b: Answer):
 
 
 @app.get("/api/assess/{sid}/tasks", response_model=list[Task])
-def assess_tasks(sid: str):
+def assess_tasks(sid: str, authorization: str = Header(default="")):
+    _acting(_404(assess.session, sid)[0]["learner_id"], authorization)
     return _404(assess.tasks, sid)
 
 
 @app.post("/api/assess/{sid}/task", response_model=TaskScore)
-def assess_task(sid: str, b: TaskAnswer):
+def assess_task(sid: str, b: TaskAnswer, authorization: str = Header(default="")):
     row, state = _404(assess.session, sid)
+    _acting(row["learner_id"], authorization)
     if b.task_id not in state["tasks"]:
         raise HTTPException(400, "task not in this session")
     s = scorer.score(b.task_id, b.text, b.lang)  # only task id, text, language. No identity.
@@ -304,19 +324,21 @@ from .schemas import InteractiveAnswer, InteractiveRun  # noqa: E402
 
 
 @app.post("/api/assess/i/start")
-def interactive_start(b: StartReq):
-    _learner(b.learner_id)
+def interactive_start(b: StartReq, authorization: str = Header(default="")):
+    _acting(b.learner_id, authorization)
     before = profile.levels(b.learner_id) if b.skills else None
     return _404(interactive.start, b.learner_id, b.role_id, b.lang, b.skills, before)
 
 
 @app.post("/api/assess/i/{sid}/run")
-def interactive_run(sid: str, b: InteractiveRun):
+def interactive_run(sid: str, b: InteractiveRun, authorization: str = Header(default="")):
+    _acting(_404(assess.session, sid)[0]["learner_id"], authorization)
     return _404(interactive.run, sid, b.task_id)
 
 
 @app.post("/api/assess/i/{sid}/submit")
-def interactive_submit(sid: str, b: InteractiveAnswer):
+def interactive_submit(sid: str, b: InteractiveAnswer, authorization: str = Header(default="")):
+    _acting(_404(assess.session, sid)[0]["learner_id"], authorization)
     return _404(interactive.submit, sid, b.model_dump())
 
 
@@ -326,8 +348,9 @@ def interactive_bank():
 
 
 @app.post("/api/assess/{sid}/finish", response_model=Profile)
-def assess_finish(sid: str):
+def assess_finish(sid: str, authorization: str = Header(default="")):
     row, state = _404(assess.session, sid)
+    _acting(row["learner_id"], authorization)
     lid = row["learner_id"]
     if row["status"] != "done":
         snap = journey.snapshot(lid)
@@ -366,9 +389,13 @@ class IvAnswer(BaseModel):
 
 
 @app.post("/api/interview/start")
-def interview_start(b: IvStart):
-    L = _learner(b.learner_id)
+def interview_start(b: IvStart, authorization: str = Header(default="")):
+    """Logged-in learner, own profile only. role_id: a known job role (practice) or, with app_id, the learner's own
+    application (the job's role is used)."""
+    L = _acting(b.learner_id, authorization, strict=True)
     role = b.role_id or L["target_role"]
+    if not b.app_id and role not in data.roles():
+        raise HTTPException(400, "unknown role")
     if b.app_id:
         return _run(interview.start, b.learner_id, role, b.lang if b.lang in items.LANGS else "en", L["display_name"],
                     b.persona, b.length, b.style, b.app_id)
@@ -376,14 +403,21 @@ def interview_start(b: IvStart):
                 b.persona, b.length, b.style)
 
 
+def _iv_owner(iid, authorization):
+    row, _st = _404(interview._load, iid)
+    _acting(row["learner_id"], authorization, strict=True)
+    return row
+
+
 @app.post("/api/interview/{iid}/answer")
-def interview_answer(iid: str, b: IvAnswer):
+def interview_answer(iid: str, b: IvAnswer, authorization: str = Header(default="")):
+    _iv_owner(iid, authorization)
     return _404(interview.answer, iid, b.text, b.mode, b.ms, b.integrity)
 
 
 @app.post("/api/interview/{iid}/finish")
-def interview_finish(iid: str):
-    row, st = _404(interview._load, iid)
+def interview_finish(iid: str, authorization: str = Header(default="")):
+    row = _iv_owner(iid, authorization)
     snap = journey.snapshot(row["learner_id"]) if row["status"] != "done" else None
     _404(interview.finish, iid)
     out = _404(interview.transcript, iid)
@@ -394,7 +428,12 @@ def interview_finish(iid: str):
 
 
 @app.get("/api/interview/{iid}")
-def interview_get(iid: str):
+def interview_get(iid: str, authorization: str = Header(default="")):
+    row, _st = _404(interview._load, iid)
+    u = auth.current_user(authorization)
+    if not ((u["role"] == "learner" and u["learner_id"] == row["learner_id"]) or
+            (u["role"] == "recruiter" and hire_core.can_see_learner(u, row["learner_id"]))):
+        raise HTTPException(403, "not your interview")
     return _404(interview.transcript, iid)
 
 
@@ -408,7 +447,7 @@ _TTS_CACHE: dict = {}
 
 
 @app.post("/api/tts")
-def tts(b: Speak):
+def tts(b: Speak, u=Depends(auth.current_user)):
     """Avatar voice. 204 = no cloud voice configured; the browser speaks instead.
     Cached: greetings and reactions repeat across interviews."""
     key = (b.text.strip(), b.lang, b.persona)
@@ -433,7 +472,7 @@ class AvatarReq(BaseModel):
 
 
 @app.post("/api/avatar/session")
-def avatar_session(b: AvatarReq):
+def avatar_session(b: AvatarReq, u=Depends(auth.current_user)):
     """Short-lived token for the real-time human avatar (Simli). The API key never leaves the server.
     503 when no key is set; the room then uses the drawn avatar."""
     if not config.SIMLI_API_KEY:
@@ -458,7 +497,7 @@ class Listen(BaseModel):
 
 
 @app.post("/api/stt")
-def stt(b: Listen):
+def stt(b: Listen, u=Depends(auth.current_user)):
     """Speech to text for browsers without built-in recognition (Firefox, some Android webviews)."""
     text = llm.stt(b.audio_b64, b.mime, b.lang)
     if text is None:
@@ -732,8 +771,8 @@ def get_issuer():
 
 
 @app.post("/api/learners/{lid}/credential")
-def issue_credential(lid: str):
-    _learner(lid)
+def issue_credential(lid: str, authorization: str = Header(default="")):
+    _acting(lid, authorization)
     return credential.issue(profile.build(lid))
 
 
@@ -872,8 +911,7 @@ class PostIn(BaseModel):
 
 
 def _maybe_user(authorization):
-    tok = authorization.removeprefix("Bearer ").strip()
-    return auth.user_from_token(tok) if tok else None
+    return auth.maybe_user(authorization)
 
 
 @app.get("/api/feed")
@@ -1071,7 +1109,9 @@ def identity_me(u=Depends(auth.require("learner"))):
 
 @app.post("/api/identity/enroll")
 def identity_enroll(b: IdEnroll, u=Depends(auth.require("learner"))):
-    return _404(identity.enroll, u["learner_id"], b.template, b.liveness, b.consent)
+    out = _404(identity.enroll, u["learner_id"], b.template, b.liveness, b.consent)
+    accounts.record_consent(u["id"], u["learner_id"], "face_template", identity.VERSION, True, {"context": "enroll"}, identity.CONSENT_TEXT)
+    return out
 
 
 @app.post("/api/identity/check")
@@ -1081,6 +1121,7 @@ def identity_check(b: IdCheck, u=Depends(auth.require("learner"))):
 
 @app.delete("/api/identity/me")
 def identity_delete(u=Depends(auth.require("learner"))):
+    accounts.record_consent(u["id"], u["learner_id"], "face_template", identity.VERSION, False, {"context": "delete"})
     return identity.delete(u["learner_id"])
 
 

@@ -7,8 +7,12 @@ export const store = {
   del: k => localStorage.removeItem('pp_' + k),
 }
 
+// Supabase sessions refresh their token; auth.jsx registers a source that always returns the current one.
+let tokenSource = null
+export const setTokenSource = fn => { tokenSource = fn }
+
 export async function req(method, path, body, raw, signal) {
-  const tok = store.get('token')
+  const tok = (tokenSource && await tokenSource().catch(() => null)) || store.get('token')
   const headers = {}
   if (body) headers['Content-Type'] = 'application/json'
   if (tok) headers.Authorization = 'Bearer ' + tok

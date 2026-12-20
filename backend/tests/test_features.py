@@ -41,18 +41,18 @@ def test_interactive_items_check():
 def test_interview_adapts_and_writes_evidence():
     h, u = _login("asha")
     lid = u["learner_id"]
-    r = client.post("/api/interview/start", json={"learner_id": lid, "lang": "kn"}).json()
+    r = client.post("/api/interview/start", json={"learner_id": lid, "lang": "kn"}, headers=h).json()
     iid = r["interview_id"]
     assert r["say"] and r["question"]["text"]
-    r = client.post(f"/api/interview/{iid}/answer", json={"text": "I do not know."}).json()
+    r = client.post(f"/api/interview/{iid}/answer", json={"text": "I do not know."}, headers=h).json()
     assert r["last"]["move"] in ("easier", "next")
     for _ in range(8):
         if r["done"]:
             break
         r = client.post(f"/api/interview/{iid}/answer", json={
             "text": "First I would check because it narrows the cause, for example like a book index. "
-                    "But it costs space, so I tested it with 50 entries and fixed it."}).json()
-    t = client.post(f"/api/interview/{iid}/finish").json()
+                    "But it costs space, so I tested it with 50 entries and fixed it."}, headers=h).json()
+    t = client.post(f"/api/interview/{iid}/finish", headers=h).json()
     assert t["turns"] and all("why" in x for x in t["turns"])
     prof = client.get(f"/api/learners/{lid}/profile", headers=h).json()
     assert any(e["source"] == "interview" for s in prof["skills"] for e in s["why"])
@@ -61,7 +61,7 @@ def test_interview_adapts_and_writes_evidence():
 def test_credential_evidence_chain_revoke():
     h, u = _login("imran")
     lid = u["learner_id"]
-    cred = client.post(f"/api/learners/{lid}/credential").json()
+    cred = client.post(f"/api/learners/{lid}/credential", headers=h).json()
     v = client.post("/api/verify", json={"credential": cred}).json()
     names = {c["name"]: c["ok"] for c in v["checks"]}
     assert v["valid"] and names["evidence"] and names["expiry"] and names["chain"]

@@ -11,10 +11,14 @@ def setup_module():
     seed.run()
 
 
+_H = {}
+
+
 def _new(handle, role="J06"):
     r = client.post("/api/auth/register", json={"role": "learner", "handle": handle, "pin": "4321",
                                                  "display_name": "Tester", "lang": "en", "target_role": role}).json()
-    return {"Authorization": "Bearer " + r["token"]}, r["user"]["learner_id"]
+    _H[r["user"]["learner_id"]] = {"Authorization": "Bearer " + r["token"]}
+    return _H[r["user"]["learner_id"]], r["user"]["learner_id"]
 
 
 def _login(h):
@@ -23,13 +27,13 @@ def _login(h):
 
 
 def _interview(lid):
-    iv = client.post("/api/interview/start", json={"learner_id": lid, "lang": "en", "length": "short"}).json()
+    iv = client.post("/api/interview/start", json={"learner_id": lid, "lang": "en", "length": "short"}, headers=_H[lid]).json()
     for _ in range(12):
         r = client.post(f"/api/interview/{iv['interview_id']}/answer", json={
-            "text": "I would check the router lights first because they show the fault. For example in my hostel the wifi failed and a restart fixed it. Then I test with ping."}).json()
+            "text": "I would check the router lights first because they show the fault. For example in my hostel the wifi failed and a restart fixed it. Then I test with ping."}, headers=_H[lid]).json()
         if r["done"]:
             break
-    client.post(f"/api/interview/{iv['interview_id']}/finish")
+    client.post(f"/api/interview/{iv['interview_id']}/finish", headers=_H[lid])
     return iv["interview_id"]
 
 
