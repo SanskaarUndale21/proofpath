@@ -16,6 +16,8 @@ import { Flow, Marquee, Results } from '@/components/landing/Bold'
 
 const VerifyLive = dynamic(() => import('@/components/landing/VerifyLive'), { ssr: false, loading: () => <div className="lp-sec vf-ph" id="verify" /> })
 const ReRank = dynamic(() => import('@/components/landing/ReRank'), { ssr: false, loading: () => <div className="lp-sec rr-ph" id="recruiters" /> })
+const LangProof = dynamic(() => import('@/components/landing/LangProof'), { ssr: false, loading: () => <div className="lp-sec lg-ph" id="learners" /> })
+const IntegrityLine = dynamic(() => import('@/components/landing/IntegrityLine'), { ssr: false, loading: () => <div className="lp-sec il-ph" id="fair" /> })
 const FieldOrbit = dynamic(() => import('@/components/landing/FieldOrbit'), { ssr: false, loading: () => <div className="orbit-ph" /> })
 
 export default function Landing() {
@@ -99,11 +101,9 @@ export default function Landing() {
 
       <Results />
 
-      <section className="lp-sec lp-box lp-fair">
-        <p className="lp-eb">{t('land.eb.fair')}</p>
-        <h2 className="lp-h2"><MarkText text={t('land.fairHm')} mark={t('land.fairHmk')} /></h2>
-        <p>{t('land.fairP')} <Link href="/fairness">{t('land.fairLink')}</Link></p>
-      </section>
+      <LangProof />
+
+      <IntegrityLine />
 
       <section className="lp-sec lp-jobs lp-box">
         <div>

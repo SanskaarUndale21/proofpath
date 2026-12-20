@@ -121,3 +121,19 @@ html[lang="hi"] .bx-node b, html[lang="kn"] .bx-node b { font: 600 19px/1.3 var(
   .bx-lane { grid-template-columns: minmax(0, 1fr) auto; row-gap: 10px; padding: 10px 0; }
   .bx-lane-t { grid-column: 1 / -1; grid-row: 2; margin: 0 11px; }
 }
+/* results band additions: simulation tags, more numbers, caveat */
+.bx-ember-in { padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 48px); }
+.bx-sim { display: inline-block; margin: 8px 0 0; font: 500 10px/1 var(--code); font-style: normal; text-transform: uppercase; letter-spacing: .08em; color: var(--ember-mut); border: 1px solid var(--ember-line); border-radius: 99px; padding: 3px 7px; }
+.bx-stat dd .bx-sim { display: table; }
+.bx-more { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--ember-line); }
+.bx-more li { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--ember-line); }
+.bx-more b { font: 400 34px/1 var(--ed); color: var(--onmk); white-space: nowrap; }
+.bx-ember .bx-more b { color: var(--ember-num); }
+.bx-more span { font-size: 15px; color: var(--ember-tx); }
+.bx-more .bx-sim { margin: 0 0 0 10px; vertical-align: 2px; }
+.bx-cav { margin: 18px 0 0; font-size: 14px; color: var(--ember-mut); display: flex; gap: 12px 24px; flex-wrap: wrap; justify-content: space-between; }
+.bx-cav a { color: var(--ember-tx); font-weight: 600; }
+.lp-rv .bx-more li { opacity: 0; transform: translateY(12px); }
+.lp-rv.in .bx-more li, .bx-ember.in .bx-more li { opacity: 1; transform: none; transition: opacity .4s ease calc(800ms + var(--i) * 80ms), transform .4s var(--e-out) calc(800ms + var(--i) * 80ms); }
+@media (max-width: 560px) { .bx-more li { grid-template-columns: 1fr; gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { .bx-more li { opacity: 1 !important; transform: none !important; } }

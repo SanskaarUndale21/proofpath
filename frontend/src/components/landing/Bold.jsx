@@ -59,21 +59,23 @@ export function Results() {
   const t = useT()
   const [ref, seen] = useInView(0.25)
   const pct1 = n => t.num(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'
+  // headline numbers, docs/RESULTS.md (one array: update here when the report is regenerated)
   const STATS = [
-    { k: 'r1', v: <><CountUp value={2} /><span className="bx-of">/2</span></> },
-    { k: 'r2', v: <><CountUp value={54} />%</> },
-    { k: 'r3', v: <CountUp value={0.4} format={pct1} /> },
-    { k: 'r4', v: <><CountUp value={3} /><span className="bx-of">/3</span></> },
+    { k: 'vz.l.r1', v: <><CountUp value={2} /><span className="bx-of">/2</span></> },
+    { k: 'vz.l.r2', v: <><CountUp value={54} />%</>, sim: true },
+    { k: 'vz.l.r3', v: <CountUp value={0.4} format={pct1} />, sim: true },
+    { k: 'lp2.res.r4', v: <><CountUp value={3} /><span className="bx-of">/3</span></> },
   ]
+  const MORE = [['7 / 8', 'lp2.res.m1'], ['100%', 'lp2.res.m2', true], ['100% / 94%', 'lp2.res.m3']]
   const N = 47
   const race = [['raceKw', 1], ['raceProof', 18]]
   return (
-    <section ref={ref} className={'bx-ember' + (seen ? ' in' : '')} aria-labelledby="bx-res-h">
+    <section ref={ref} className={'bx-ember' + (seen ? ' in' : '')} id="results" aria-labelledby="bx-res-h">
       <div className="bx-ember-in">
         <p className="lp-eb">{t('vz.l.resEb')}</p>
         <h2 className="lp-h2" id="bx-res-h"><Words text={t('vz.l.resH')} /></h2>
         <dl className="bx-stats">
-          {STATS.map((s, i) => <div key={s.k} className="bx-stat" style={{ '--i': i }}><dt>{s.v}</dt><dd>{t('vz.l.' + s.k)}</dd></div>)}
+          {STATS.map((s, i) => <div key={s.k} className="bx-stat" style={{ '--i': i }}><dt>{s.v}</dt><dd>{t(s.k)}{s.sim && <em className="bx-sim">{t('lp2.res.sim')}</em>}</dd></div>)}
         </dl>
         <div className="bx-race">
           <h3>{t('vz.l.raceH')}</h3>
@@ -84,8 +86,12 @@ export function Results() {
               <span className="bx-lane-v">{seen ? t('vz.l.rank', { n: r }) : t('vz.l.rank', { n: 1 })}</span>
             </div>
           ))}
-          <p className="bx-note">{t('vz.l.raceNote')} <Link href={SRC} target="_blank" rel="noopener noreferrer">{t('vz.l.method')}</Link></p>
+          <p className="bx-note">{t('vz.l.raceNote')}</p>
         </div>
+        <ul className="bx-more">
+          {MORE.map(([n, k, sim], i) => <li key={k} style={{ '--i': i }}><b>{n}</b><span>{t(k)}{sim && <em className="bx-sim">{t('lp2.res.sim')}</em>}</span></li>)}
+        </ul>
+        <p className="bx-cav">{t('lp2.res.cav')} <Link href={SRC} target="_blank" rel="noopener noreferrer">{t('vz.l.method')} <span aria-hidden="true">{'\u2192'}</span></Link></p>
       </div>
     </section>
   )

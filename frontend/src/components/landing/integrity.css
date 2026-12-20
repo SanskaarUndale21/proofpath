@@ -1,0 +1,85 @@
+/* S13 Integrity timeline (M7) */
+.il { background: var(--s1); border: 1px solid var(--line); border-radius: 20px; padding: clamp(24px, 4vw, 52px); }
+.il .lp-h2 { max-width: 22ch; }
+.il-tog { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--line2); border-radius: 99px; background: var(--bg); margin: 8px 0 26px; }
+.il-tog button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: var(--mut); font: 500 14px var(--sans); cursor: pointer; transition: background var(--d2) var(--e-inout), color var(--d2); }
+.il-tog button.on { background: var(--tx); color: var(--bg); }
+.il-box { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 36px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; }
+.il-track { position: relative; height: 150px; }
+.il-t0, .il-t1 { position: absolute; top: 66px; font-size: 11px; color: var(--dim); }
+.il-t0 { left: 0; } .il-t1 { right: 0; }
+.il-line { position: absolute; left: 0; right: 0; top: 56px; height: 2px; background: var(--line2); }
+.il-line b { position: absolute; inset: 0; background: var(--mut); transform-origin: left; transform: scaleX(0); }
+.il-head { position: absolute; top: 44px; left: 0; right: 0; height: 26px; opacity: 0; pointer-events: none; }
+.il-head::after { content: ""; position: absolute; left: -1px; top: 0; width: 2px; height: 100%; background: var(--ac); }
+.il-track.go .il-line b { animation: il-run var(--run) linear forwards; }
+.il-track.go .il-head { opacity: 1; animation: il-head var(--run) linear forwards; }
+@keyframes il-run { to { transform: scaleX(1); } }
+@keyframes il-head { from { transform: translateX(0); } to { transform: translateX(100%); } }
+.il-evs { list-style: none; margin: 0; padding: 0; }
+.il-ev { position: absolute; top: 51px; left: calc(var(--x) * 100%); width: 0; }
+.il-ev i { position: absolute; left: -6px; top: 0; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; background: var(--bg); border: 1.5px solid var(--line2); transform: scale(0); }
+.il-ev::before { content: ""; position: absolute; left: -22px; top: -16px; width: 44px; height: 44px; }
+.il-ev.on i { transform: none; transition: transform var(--d1) var(--e-stamp); }
+.il-ev.med i { background: var(--warn); border-color: var(--warn); }
+.il-ev.high i { background: var(--bad); border-color: var(--bad); }
+.il-ev span { position: absolute; left: -70px; width: 140px; bottom: 22px; text-align: center; display: grid; gap: 2px; opacity: 0; transform: translateY(4px); }
+.il-ev.dn span { bottom: auto; top: 24px; }
+.il-ev.on span { opacity: 1; transform: none; transition: opacity var(--d2), transform var(--d2) var(--e-out); }
+.il-ev.ign.on span { opacity: .55; }
+.il-ev b { font: 500 12.5px/1.3 var(--sans); color: var(--tx); }
+.il-ev small { font: 500 11px/1.2 var(--code); color: var(--mut); }
+.il-ev.med small { color: var(--warn); } .il-ev.high small { color: var(--bad); }
+.il-ev:focus-visible { outline: none; }
+.il-ev:focus-visible i { outline: 2px solid var(--ring); outline-offset: 3px; transform: none; }
+.il-ev:focus-visible span { opacity: 1; }
+.il-res { display: grid; gap: 10px; }
+.il-pts { display: flex; align-items: baseline; justify-content: space-between; font: 500 12px var(--code); color: var(--mut); }
+.il-pts b { font: 400 44px/1 var(--ed); color: var(--tx); }
+.il-scale { position: relative; display: grid; grid-template-columns: 4fr 8fr 4fr; height: 8px; border-radius: 4px; overflow: visible; }
+.il-scale i { display: block; } .il-scale .z1 { background: color-mix(in srgb, var(--ok) 30%, transparent); border-radius: 4px 0 0 4px; }
+.il-scale .z2 { background: color-mix(in srgb, var(--warn) 30%, transparent); } .il-scale .z3 { background: color-mix(in srgb, var(--bad) 30%, transparent); border-radius: 0 4px 4px 0; }
+.il-scale em { position: absolute; left: 0; right: 0; top: -4px; height: 16px; transition: transform var(--d2) var(--e-out); }
+.il-scale s { position: absolute; left: -2px; top: 0; width: 4px; height: 16px; border-radius: 2px; background: var(--tx); }
+.il-zl { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font: 500 11px/1.4 var(--code); color: var(--dim); }
+.il-grade { margin: 6px 0 0; display: flex; align-items: center; gap: 8px; font: 500 14px/1.4 var(--sans); color: var(--mut); }
+.il-grade i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line2); display: grid; place-items: center; font: 700 11px/1 var(--sans); font-style: normal; }
+.il-grade.in.clear { color: var(--ok); } .il-grade.in.clear i { background: var(--ok); border-color: var(--ok); color: #06140D; } .il-grade.in.clear i::after { content: "\2713"; }
+.il-grade.in.review { color: var(--bad); } .il-grade.in.review i { border-color: var(--bad); color: var(--bad); } .il-grade.in.review i::after { content: "!"; }
+.il-grade.in { animation: il-in var(--d2) var(--e-out); }
+@keyframes il-in { from { opacity: 0; transform: translateY(6px); } }
+.il-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.il-card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+.il-card h3 { margin: 0 0 12px; font: 400 24px/1.1 var(--ed); color: var(--tx); }
+html[lang="hi"] .il-card h3, html[lang="kn"] .il-card h3 { font: 600 18px/1.3 var(--sans); }
+.il-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; color: var(--tx); }
+.il-card li::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--ac); margin: 0 10px 2px 0; }
+.il-never { grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 22px !important; margin-bottom: 14px !important; }
+.il-never li::before { display: none; }
+.il-never span { position: relative; font: 400 22px/1.2 var(--ed); color: var(--mut); }
+.il-never span::after { content: ""; position: absolute; left: -3px; right: -3px; top: 55%; height: 1.5px; background: var(--bad); transform-origin: left; transform: scaleX(0); }
+.seen .il-never span::after { transform: scaleX(1); transition: transform var(--d2) var(--e-out) calc(400ms + var(--i) * 70ms); }
+.il-card p { margin: 0; font-size: 14px; color: var(--mut); }
+.il-stat { display: flex; align-items: baseline; gap: 18px; margin-top: 30px; flex-wrap: wrap; }
+.il-stat b { font: 400 clamp(44px, 5vw, 64px)/1 var(--ed); color: var(--onmk); }
+.il-stat p { margin: 0; font-size: 16px; color: var(--tx); max-width: 52ch; }
+.il-sim { font: 500 10px/1 var(--code); font-style: normal; text-transform: uppercase; letter-spacing: .08em; color: var(--mut); border: 1px solid var(--line2); border-radius: 99px; padding: 3px 7px; margin-left: 6px; vertical-align: 2px; }
+.il-sent { margin: 12px 0 0; font-size: 16px; color: var(--mut); max-width: 64ch; }
+.il-foot { margin: 16px 0 0; font-size: 13px; color: var(--dim); display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+.il-foot a { color: var(--ac); font: 600 15px var(--sans); text-decoration: none; }
+@media (max-width: 899px) {
+  .il-box { grid-template-columns: 1fr; padding: 18px; }
+  .il-track { height: auto; }
+  .il-line, .il-head, .il-t0, .il-t1 { display: none; }
+  .il-evs { display: grid; gap: 8px; }
+  .il-ev { position: relative; top: 0; left: 0; width: auto; display: flex; align-items: center; gap: 12px; min-height: 36px; }
+  .il-ev i { position: relative; left: 0; flex: none; }
+  .il-ev::before { display: none; }
+  .il-ev span, .il-ev.dn span { position: static; width: auto; display: flex; justify-content: space-between; flex: 1; text-align: left; gap: 10px; }
+  .il-cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .il-track.go .il-line b, .il-track.go .il-head, .il-ev i, .il-ev span, .il-scale em, .il-grade.in, .il-never span::after { animation: none !important; transition: none !important; }
+  .il-track.go .il-line b { transform: scaleX(1); } .il-track.go .il-head { transform: translateX(100%); }
+  .il-ev.on i, .il-never span::after { transform: none; }
+}
