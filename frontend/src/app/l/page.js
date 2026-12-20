@@ -61,8 +61,10 @@ export default function Home() {
   const p = h.plan || {}, s = h.streak || {}
   const invites = apps.filter(a => a.stage === 'interview')
   const otherApps = apps.filter(a => a.stage !== 'interview').slice(0, 3)
-  // proof at a glance: best proof score from applications, else the average proven level of your skills
-  const scored = apps.map(a => a.report?.proof_score).filter(x => typeof x === 'number')
+  // proof at a glance: the per-job proof score of your open applications (the same number the invite and the
+  // application show), else the average proven level of your skills. Closed ones (not selected, withdrawn) do not count.
+  const openApps = apps.filter(a => !['not_now', 'withdrawn'].includes(a.stage))
+  const scored = openApps.map(a => a.report?.proof_score).filter(x => typeof x === 'number')
   const pskills = (prof?.skills || []).filter(x => typeof x.level === 'number')
   const dial = scored.length ? { v: Math.max(...scored), label: t('vz.proofScore'), sub: t('vz.bestOf', { n: scored.length }) }
     : pskills.length ? { v: Math.round(100 * pskills.reduce((a, x) => a + x.level, 0) / (4 * pskills.length)), label: t('vz.provenLevel'), sub: t('vz.fromSkills') } : null

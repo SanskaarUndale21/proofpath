@@ -8,7 +8,8 @@ Gating rules (explicit, in order):
   Interview  unlocks after the track checkpoint: at least CHECKPOINT_PCT of required skills proven. A recruiter invite
              (interview stage, technical round or invite to apply) skips the gate. AI interview 50%, technical round 50%.
   Apply      always open. A matched job is "ready to apply" when every skill it asks for is proven at its level.
-             Done once an application is active.
+             50% while an application is in progress (applied, review, interview), done (100%) once one passes
+             screening (shortlisted or later).
   Hired      offer 50%, hired 100%.
 Current stage: the first stage not done and not locked. Next action: an invite first (it skips the gate), else the
 current stage's action. When a newly proven skill makes a matched job ready, the learner gets one "You are ready" note.
@@ -117,6 +118,7 @@ def journey(lid, notify_ready=True):
     matched = _jobs(lid, L, levels)
     ready = [j for j in matched if j["ready"]]
     active = [a for a in apps if a["stage"] not in ("withdrawn", "not_now")]
+    advanced = [a for a in active if a["stage"] in ("shortlisted", "panel", "offer", "hired")]
     offer = next((a for a in apps if a["stage"] == "offer" or offers.get(a["id"]) in ("sent", "accepted")), None)
     hired = next((a for a in apps if a["stage"] == "hired"), None)
     iv_pct = 50 * (ivs > 0) + 50 * tech_done
@@ -127,7 +129,7 @@ def journey(lid, notify_ready=True):
         "prove": {"pct": prove_pct, "done": prove_pct >= 100, "locked": False, "detail": {"done": len(proven), "total": len(req)}},
         "interview": {"pct": iv_pct, "done": iv_pct >= 100, "locked": not (checkpoint or invited or ivs > 0),
                       "detail": {"ai": ivs > 0, "technical": tech_done, "invited": invited, "checkpoint": CHECKPOINT_PCT}},
-        "apply": {"pct": 100 if active else (50 if ready else 0), "done": bool(active), "locked": False,
+        "apply": {"pct": 100 if advanced else 50 if active else 0, "done": bool(advanced), "locked": False,
                   "detail": {"ready": len(ready), "matched": len(matched), "applied": len(active)}},
         "hired": {"pct": 100 if hired else 50 if offer else 0, "done": bool(hired), "locked": not (offer or hired), "detail": {}},
     }

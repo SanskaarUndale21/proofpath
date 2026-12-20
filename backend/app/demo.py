@@ -1,7 +1,7 @@
 """Pinned demo data: the exact state the live demo script (docs/DEMO.md) expects, rebuilt the same way every time.
 
 On top of seed.run() (120 kit learners, Asha with an interview invite on Rao's Python job, a rejection with
-feedback and an offer waiting, the placement cell) this adds:
+feedback, the placement cell; story() below makes Asha and Imran mid journey) this adds:
   - the 5 resumes in dist/resumes as applicants on Rao's "Junior software developer" job, already screened:
     resume text parsed by rules, every claimed GitHub repo checked from a pinned snapshot of the real GitHub answers
     (demo_data/github_snapshot.json, captured once by backend/scripts/capture_demo_github.py), so the result is the
@@ -145,6 +145,134 @@ def build() -> dict:
             out.append(_candidate(cand, r["text"], job_id, seed_hire.ago(6 - i)))
     return {"job_id": job_id, "candidates": out, "verify_code": VERIFY_CODE, "verify_cred": _pin_verify_code(),
             "asha": asha_state()}
+
+
+# ---------------------------------------------------------------- the two demo learners' story (seed.run calls story())
+# Activity tables a plain reseed leaves behind for a mock learner: cleared for the demo learners so a reset is exact.
+STORY_IDS = ("L031", "L032")
+_ACTIVITY = ["sessions", "interviews", "progress", "xp_events", "learner_tracks", "learner_focus", "notify_outbox",
+             "integrity_sessions", "integrity_events", "integrity_appeals", "tech_rounds", "identity_checks"]
+STORY_TAG = "demo_story"
+
+# Asha (L031), target Technical support associate (J06: S24 3, S16 3, S23 2, S25 2, S17 2). Mid journey: 3 of 5 proven,
+# Customer handling one level short, Written communication two short. (skill, source, level, days ago, detail)
+ASHA = [
+    ("S16", "items", 1, 11, {"text": "5 of 8 adaptive items correct, ability -0.62 (+/- 0.55)", "theta": -0.62, "se": 0.55, "n": 8}),
+    ("S23", "items", 2, 10, {"text": "9 of 13 adaptive items correct, ability +0.21 (+/- 0.41)", "theta": 0.21, "se": 0.41, "n": 13}),
+    ("S17", "items", 2, 8, {"text": "8 of 12 adaptive items correct, ability +0.10 (+/- 0.44)", "theta": 0.10, "se": 0.44, "n": 12}),
+    ("S23", "task", 2, 6, {"text": "Task P5: rubric 2/4. Found the printer was offline and walked the caller through it; no check that it printed.",
+                           "scorer": "rubric", "criteria": {"example": True, "reasoning": True, "tradeoff or check": False, "specific": True}}),
+    ("S24", "task", 2, 6, {"text": "Task P5: rubric 2/4. Calm and polite, repeated the problem back; did not set a time to call again.",
+                           "scorer": "rubric", "criteria": {"example": True, "reasoning": True, "tradeoff or check": False, "specific": True}}),
+    ("S25", "sandbox", 3, 4, {"text": "12 of 14 adaptive items correct, ability +0.94 (+/- 0.36). Job simulations in the Sandbox: "
+                                      "logged, prioritised and routed 6 clinic tickets", "theta": 0.94, "se": 0.36, "n": 14}),
+]
+ASHA_IV = [  # practice AI interview for her target role, 3 days ago, camera on, nothing flagged
+    ("D1", "S24", 2, "A clinic receptionist calls, angry: the billing screen froze during a queue of patients. What do you do?",
+     "First I tell her I understand the queue is waiting. I ask what she sees on the screen, then I ask her to note the patient "
+     "names on paper so nobody is lost, and I restart the billing app with her on the line.", "Keeps the caller calm and gives a "
+     "workaround first; no follow-up time agreed."),
+    ("D2", "S17", 2, "Explain to the clinic owner, in simple words, why the Wi-Fi drops when the microwave is on.",
+     "Both use the same kind of radio waves, so the microwave makes noise on the same channel. Moving the router or changing "
+     "the channel to 5 GHz stops it.", "Clear and correct, in plain words; could check that the owner understood."),
+]
+# Imran (L032), self-taught, target QA tester (J04: S09 2, S30 2, S31 3, S16 2, S07 1): 4 of 5 proven, strong project.
+IMRAN = [
+    ("S07", "items", 2, 3, {"text": "9 of 13 adaptive items correct, ability +0.30 (+/- 0.40)", "theta": 0.30, "se": 0.40, "n": 13}),
+    ("S30", "task", 2, 7, {"text": "Task P4: rubric 2/4. Steps to reproduce and expected result present; one edge case missed.",
+                           "scorer": "rubric", "criteria": {"example": True, "reasoning": True, "tradeoff or check": False, "specific": True}}),
+    ("S31", "task", 3, 7, {"text": "Task P4: rubric 3/4. Spotted the wrong total and the date bug, both with exact inputs.",
+                           "scorer": "rubric", "criteria": {"example": True, "reasoning": True, "tradeoff or check": True, "specific": True}}),
+    ("S16", "task", 1, 7, {"text": "Task P4: rubric 1/4. The bug report title is vague and the actual result is missing.",
+                           "scorer": "rubric", "criteria": {"example": True, "reasoning": False, "tradeoff or check": False, "specific": False}}),
+    ("S31", "items", 3, 5, {"text": "12 of 14 adaptive items correct, ability +1.02 (+/- 0.35)", "theta": 1.02, "se": 0.35, "n": 14}),
+    ("S30", "sandbox", 2, 2, {"text": "10 of 13 adaptive items correct, ability +0.48 (+/- 0.40). Job simulations in the Sandbox: "
+                                      "wrote test cases for a bus booking page", "theta": 0.48, "se": 0.40, "n": 13}),
+]
+
+
+def _ev(c, lid, sid, source, level, at, detail):
+    c.execute("INSERT INTO evidence(learner_id,skill_id,source,level,detail_json,created_at) VALUES(?,?,?,?,?,?)",
+              (lid, sid, source, level, db.dumps({**detail, "story": STORY_TAG}), at))
+
+
+def _clear_activity():
+    # only tables this database already has (a failed statement would abort the seed's Postgres transaction)
+    q = ("SELECT table_name AS name FROM information_schema.tables WHERE table_schema='public'" if db.is_pg()
+         else "SELECT name FROM sqlite_master WHERE type='table'")
+    with db.conn() as c:
+        have = {r["name"] for r in c.execute(q)}
+        for t in _ACTIVITY:
+            if t in have:
+                c.executemany(f"DELETE FROM {t} WHERE learner_id=?", [(l,) for l in STORY_IDS])
+
+
+def _tick_plan(lid, days, left=1):
+    """Mark the learning plan's steps done except the last `left` (the step still to learn), one active day each."""
+    from . import journey
+    _, rm = journey.plan(lid)
+    items = [i for w in rm["weeks"] for i in w["items"]]
+    todo = items[:len(items) - left] if left else items
+    with db.conn() as c:
+        for k, it in enumerate(todo):
+            d = days[k % len(days)]
+            kind, ref = ("read", it["resource_id"]) if it["resource_id"].startswith("notes:") else ("lesson", it["resource_id"])
+            c.execute("INSERT INTO progress(learner_id,kind,ref,skill_id,minutes,created_at) VALUES(?,?,?,?,?,?)",
+                      (lid, kind, ref[:40], it["skill_id"], min(30, it.get("minutes") or 15), _ago(d, 2 + k % 5)))
+        for d in days:   # a short practice every active day, so the streak and the week view are real
+            c.execute("INSERT INTO progress(learner_id,kind,ref,skill_id,minutes,created_at) VALUES(?,?,?,?,?,?)",
+                      (lid, "sandbox", "practice", None, 12, _ago(d, 1)))
+
+
+def _ago(days, hours=0):
+    from .hire import seed_hire
+    return seed_hire.ago(days, hours)
+
+
+def story():
+    """Asha and Imran as coherent mid-journey learners: proof rows with sources (challenge, sandbox, task, interview,
+    proctoring clear), a practice interview, lessons done on consecutive days, a project for Imran and a new signed
+    credential version. Runs inside seed.run after the kit evidence and before the hiring seed, so their applications
+    are screened with this proof. Deterministic apart from dates, which are relative to now."""
+    from .seed import _gh_checks, _gh_report, _interview_row, _turn
+    from .interview import proctor_grade
+    _clear_activity()
+    with db.conn() as c:
+        have = {r["id"] for r in c.execute("SELECT id FROM learners WHERE id IN (?,?)", STORY_IDS)}
+    if "L031" in have:
+        with db.conn() as c:
+            for sid, src, lvl, d, det in ASHA:
+                _ev(c, "L031", sid, src, lvl, _ago(d, 3), det)
+        iid, at = f"iv_{STORY_TAG}_asha", _ago(3, 4)
+        crit = {"example": True, "reasoning": True, "tradeoff or check": False, "specific": True}
+        turns = [_turn(t, "main", q, a, sc, "next", "enough evidence for this task", crit, why) for t, _, sc, q, a, why in ASHA_IV]
+        st, scores = _interview_row(iid, "L031", None, "Asha", {"title": "Practice: Technical support associate", "org": "HireUp practice"},
+                                    turns, {"tab_hidden": 0}, {t: [s] for t, s, *_ in ASHA_IV})
+        st["practice"] = True
+        with db.conn() as c:
+            c.execute("INSERT INTO interviews(id,learner_id,role_id,lang,state_json,status,created_at) VALUES(?,?,?,?,?,?,?)",
+                      (iid, "L031", "J06", "kn", db.dumps(st), "done", at))
+            for t, sid, *_ in ASHA_IV:
+                sc = scores[t]
+                _ev(c, "L031", sid, "interview", sc["score"], at, {
+                    "text": f"Interview task {t}: rubric {sc['score']}/4. {sc['reason']}", "quotes": sc["quotes"], "scorer": "rubric",
+                    "interview_id": iid, "criteria": sc["criteria"], "proctor": proctor_grade({"tab_hidden": 0})})
+        _tick_plan("L031", [0, 1, 2, 3, 4, 5, 6])
+        credential.issue(profile.build("L031"), issued_at=_ago(1, 6))
+    if "L032" in have:
+        with db.conn() as c:
+            for sid, src, lvl, d, det in IMRAN:
+                _ev(c, "L032", sid, src, lvl, _ago(d, 5), det)
+            u = "imran-demo"
+            rep = _gh_report(_gh_checks(u, 38, 36, 14, "2026-08-03 to 2026-11-28", 2610, 2730, live=None, acct_days=310,
+                                        langs="Python 91%, YAML 9%", msgs=(33, 38)), 82, 36, 14,
+                             "API tests for a public weather service: pytest, a bug report per failure, runs on every push.",
+                             skills=("S09", "S30", "S31"), created="2026-08-03")
+            c.execute("INSERT INTO projects(learner_id,url,owner,repo,report_json,defense_json,status,created_at) VALUES(?,?,?,?,?,?,?,?)",
+                      ("L032", f"https://github.com/{u}/weather-api-tests", u, "weather-api-tests", db.dumps(rep), db.dumps(None),
+                       "verified", _ago(12)))
+        _tick_plan("L032", [0, 1, 2, 3, 4], left=0)
+        credential.issue(profile.build("L032"), issued_at=_ago(2, 6))
 
 
 def asha_state() -> dict:

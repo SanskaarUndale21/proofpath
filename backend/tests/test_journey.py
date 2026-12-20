@@ -38,11 +38,13 @@ def test_lesson_then_reprove_and_streak():
     with db.conn() as c:
         c.execute("INSERT INTO evidence(learner_id,skill_id,source,level,detail_json,created_at) VALUES(?,?,?,?,?,?)",
                   (lid, "S01", "items", 2, "{}", "2026-01-01T00:00:00.000Z"))
-    ref = sk["lessons"][0]["ref"] if sk["lessons"] else "practice"
+    # imran's one open gap for his QA target is Written communication (demo.story): a lesson there leads to proving it
+    gap = client.get(f"/api/learners/{lid}/skills/S16", headers=h).json()
+    ref = gap["lessons"][0]["ref"] if gap["lessons"] else "practice"
     r = client.post(f"/api/learners/{lid}/progress", headers=h,
-                    json={"kind": "lesson", "ref": ref, "skill_id": "S23", "minutes": 20}).json()
+                    json={"kind": "lesson", "ref": ref, "skill_id": "S16", "minutes": 20}).json()
     assert r["ok"] and r["streak"]["days"] >= 1 and r["streak"]["week_minutes"] >= 20
-    assert r["next"]["kind"] in ("reprove", "checkpoint") and "S23" in (r["next"].get("skills") or [r["next"]["skill_id"]])
+    assert r["next"]["kind"] in ("reprove", "checkpoint") and "S16" in (r["next"].get("skills") or [r["next"]["skill_id"]])
     assert client.get(f"/api/learners/{lid}/skills/S23", headers=h).json()["lessons"][0]["done"] in (True, False)
 
 
@@ -55,11 +57,11 @@ def test_recruiter_ask_pins_plan_and_home():
                   (lid, "S24", "task", 1, "{}", "2026-01-01T00:00:00.000Z"))
     from app import feedback
     _, ru = _login("rao")
-    feedback.give(lid, {"id": ru["id"], "org": ru["org"]}, "not_now", ["S25"], "learn tickets")   # what a reject with feedback writes
+    feedback.give(lid, {"id": ru["id"], "org": ru["org"]}, "not_now", ["S16"], "write clearer tickets")   # what a reject with feedback writes
     home = client.get(f"/api/learners/{lid}/home", headers=h).json()
-    assert home["next"]["kind"] == "lesson" and home["next"]["skill_id"] == "S25" and home["next"]["org"]
+    assert home["next"]["kind"] == "lesson" and home["next"]["skill_id"] == "S16" and home["next"]["org"]
     week1 = client.get(f"/api/learners/{lid}/roadmap", headers=h).json()["weeks"][0]
-    assert week1["items"][0]["skill_id"] == "S25" and week1["items"][0]["requested_by"]
+    assert week1["items"][0]["skill_id"] == "S16" and week1["items"][0]["requested_by"]
 
 
 def test_reprove_short_and_delta():

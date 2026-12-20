@@ -9,12 +9,18 @@ locally, or `POST /api/demo/reset` on the hosted demo, gives the exact state bel
 
 | Who | Login | What is waiting |
 |---|---|---|
-| Asha (learner) | `asha` / `1234`, or "Try the demo as: Asha" on /login | Interview invite on Rao's Python job, a "Not now" with a reason on the support job, an offer on the web internship |
-| Imran (self-taught) | `imran` / `1234` | No degree story, resume upload |
+| Asha (learner) | `asha` / `1234`, or "Try the demo as: Asha" on /login | Mid journey, target Technical support associate: 3 of 5 skills proven, Customer handling and Written communication still to learn. Interview invite on Rao's Python job (still open), a "Not now" with a reason on the support job, 3 matched jobs she has not applied to, a 7 day streak |
+| Imran (self-taught) | `imran` / `1234` | No degree story: 4 of 5 QA tester skills proven, a verified test project on GitHub, no applications yet; resume upload |
 | Mr Rao (recruiter) | `rao` / `1234` | "Junior software developer, Python and SQL" with 47 applicants, including the 5 resumes from `dist/resumes`, already screened |
 | Dr Menon (placement cell) | `menon` / `1234` | KLE Tech placement cell: cohort, drives |
 
 Verify code for Asha's credential: **202631031** (fixed by the reset, works logged out at `/verify?code=202631031`).
+
+Asha's Home after a reset (numbers are fixed by `demo.story()` in the seed):
+- Journey: Learn 80%, Prove 60% (3 of 5), Interview 50% (one practice interview done; Rao's invite is the next step), Apply 50% (one application in progress), Hired 0%.
+- "Your skills vs the job" radar: Ticketing tools 3, Troubleshooting 2, Explaining ideas 2 (all at or above need), Customer handling 2 of 3, Written communication 1 of 3.
+- Two different numbers, labelled as such: the **proof score for a job** (0 to 100, per application: 34 for Rao's Python job, shown the same on the invite, the Home dial and the application) and **total proof points** in the feed (all proven skills plus interview and project points, used for the leaderboard).
+- Jobs for you: IT support executive (Kaveri, 80% ready), Customer support executive (Kaveri, 60%), Web development intern (Rao, 40%).
 
 Open these tabs before you go on stage (all at 100% zoom, logged out):
 1. `/login`

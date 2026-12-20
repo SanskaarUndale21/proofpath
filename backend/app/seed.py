@@ -91,6 +91,8 @@ def _run(reset=True):
                                                  f"ability {th:+.2f} (+/- {se:.2f}), simulated history"}), at))
             credential.issue(profile.build(lid), issued_at=at)
     seed_field_demos()
+    from . import demo
+    demo.story()   # Asha and Imran mid journey: proof rows, a practice interview, lessons, a new credential version
     from . import auth
     accounts = DEMO_ACCOUNTS + [{"role": "learner", "handle": d["handle"], "pin": "1234", "learner_id": d["id"]}
                                 for d in FIELD_DEMOS]
@@ -176,6 +178,8 @@ def seed_hiring():
     need = {s["skill_id"]: s["min_level"] for s in job["skills"]}
     scored = []
     for lid in data.learners():
+        if lid in ("L031", "L032"):   # the demo learners' applications are written by hire.seed_hire, not picked here
+            continue
         lv = profile.levels(lid)
         scored.append((sum(min(lv.get(k, 0), v) for k, v in need.items()), lid))
     scored.sort(reverse=True)

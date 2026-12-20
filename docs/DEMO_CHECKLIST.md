@@ -32,7 +32,7 @@ Do this 30 minutes before judging, then again 5 minutes before (the short list a
 - [ ] Hosted: `curl -s -X POST https://<api-host>/api/demo/reset -H "X-Demo-Token: $DEMO_RESET_TOKEN"` returns
       `"ok": true` and 5 candidates (about 10 s).
 - [ ] Local: `DATABASE_URL= .venv/Scripts/python backend/scripts/reset_demo.py`, then `--check` prints:
-      Asha with `interview`, `not_now` and `offer`; the 5 demo resumes ranked Meera, Kiran, Aarav, then Rohit (around 18th) and Neha (around 42nd); verify code 202631031.
+      Asha with `interview` and `not_now` (no offer yet: Hired is 0%); the 5 demo resumes ranked Meera, Kiran, Aarav, then Rohit (around 18th) and Neha (around 42nd); verify code 202631031.
 - [ ] Do the reset after any rehearsal: a rehearsal interview changes Asha's state.
 
 ## 4. Browser

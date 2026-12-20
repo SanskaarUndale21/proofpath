@@ -6,7 +6,7 @@
 
 What it does: a fresh seed of the mock data (mock rows only; real sign ups are kept), then app.demo.build():
   - Asha (asha / 1234): interview invite on Rao's "Junior software developer" job, a rejection with a reason on the
-    support job, an offer waiting on the web internship, a signed credential with the fixed verify code 202631031
+    support job, 3 of her 5 target skills proven, a signed credential with the fixed verify code 202631031
   - Rao (rao / 1234): that job with ranked applicants, including the 5 resumes in dist/resumes already screened
     (projects checked from the pinned GitHub snapshot, so no network is needed)
   - Imran (imran / 1234) and Dr Menon (menon / 1234, placement cell) as seeded

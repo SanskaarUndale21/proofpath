@@ -31,7 +31,7 @@ DEMOTE = 5
 DEMOTE_MIN_GROUP = 11       # bottom 5 only move down when the group has more than 10 people
 MIN_GROUP = 5               # privacy: smaller boards show no rows
 MIN_FRIENDS = 3             # friends board: you plus at least 2 visible friends
-VERIFIED = {"items", "task", "interactive", "interview", "technical", "project", "seed"}  # seed: the kit's simulated past checks
+VERIFIED = {"items", "sandbox", "task", "interactive", "interview", "technical", "project", "seed"}  # seed: the kit's simulated past checks
 LEVEL_PTS = {0: 0, 1: 10, 2: 25, 3: 45, 4: 70}
 TOP_SKILLS = 8
 PROJECT_PTS = {"defended": 40, "verified": 25}
@@ -742,7 +742,7 @@ def seed_demo(now=None):
                 at = (last_start + timedelta(days=d)).replace(hour=19, minute=10 + d)
                 xp_rows.append((lid, "item", f"demo:last:{d}", 60, iso(at)))
         # proof gains: about 4 in 10 mock learners proved one skill a level higher recently (simulated, like the kit)
-        if (h >> 18) % 10 < 4:
+        if (h >> 18) % 10 < 4 and lid not in demo_ids:   # the demo accounts' proof is pinned by demo.story()
             ev_rows.append((lid, (h >> 22) % 26, n - timedelta(days=(h >> 24) % 26, hours=1)))
     with db.conn() as c:
         c.execute("DELETE FROM xp_events WHERE ref LIKE 'demo:%'")

@@ -61,6 +61,34 @@ def _gh(owner, repo, desc, lang, stars):
             "title": f"{owner}/{repo}", "desc": desc, "language": lang, "stars": stars}
 
 
+# open jobs from the two partner companies, so the demo learners have matched jobs they have not applied to yet
+# (handle, role, title, location, pay, deadline, days ago, description)
+PARTNER_JOBS = [
+    ("kaveri_hr", "J05", "IT support executive, fleet tracking", "Hubballi", "Rs 19,000 a month", "2027-02-05", 3,
+     "Keep the truck tracking system and the depot computers running: Linux basics, networks, and calm help on the phone."),
+    ("kaveri_hr", "J06", "Customer support executive, Kannada and Hindi", "Hubballi", "Rs 17,000 a month", "2027-02-15", 5,
+     "Answer drivers and customers on calls and chat, log every issue as a ticket and follow it to the end."),
+    ("nimbus_hr", "J04", "QA tester trainee", "Dharwad, hybrid", "Rs 16,000 a month", "2027-02-20", 4,
+     "Test our dashboards before every release: write test cases, find bugs, report them so a developer can replay them."),
+    ("nimbus_hr", "J03", "Junior data analyst, February batch", "Dharwad", "Rs 20,000 a month", "2027-02-28", 6,
+     "Clean messy sales data, answer questions with SQL and Excel, and explain three charts to a shop owner."),
+]
+
+
+def _partner_jobs(U):
+    from . import jobs
+    with db.conn() as c:
+        old = [r["job_id"] for r in c.execute("SELECT job_id FROM job_specs WHERE org_id IN ('org_demo_nimbus','org_demo_kaveri')")]
+        for jid in old:
+            c.execute("DELETE FROM applications WHERE job_id=?", (jid,))
+            c.execute("DELETE FROM job_specs WHERE job_id=?", (jid,))
+            c.execute("DELETE FROM jobs WHERE id=?", (jid,))
+        recs = {r["handle"]: dict(r) for r in c.execute("SELECT * FROM users WHERE handle IN ('nimbus_hr','kaveri_hr')")}
+    for h, role, title, loc, pay, dl, d, body in PARTNER_JOBS:
+        if h in recs:
+            jobs.create_job(recs[h], title, role, loc, body, kind="job", pay=pay, deadline=dl, at=_ago(d, 2))
+
+
 def seed_demo():
     from .hire import core
     _clear()
@@ -80,6 +108,7 @@ def seed_demo():
         core.ensure_org(oid, name, kind, {"city": "Hubballi"})
         U[h] = auth.create_user("recruiter", h, secrets.token_hex(8), None, name)
         core.add_member(U[h], oid, "admin", person)
+    _partner_jobs(U)
     for h in ("asha", "imran"):
         if h in U:
             _profile(U[h], 0, "", auto=1 if h == "asha" else 0)

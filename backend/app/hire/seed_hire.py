@@ -454,15 +454,9 @@ def run(ctx):
     put("J06", a6["id"], "not_now")
     spread("J06", 24, [("shortlisted", 2), ("interview_done", 2), ("interview_invite", 2), ("review", 5), ("applied", 10), ("not_now", 2)],
            extra={"L031": 1})
-    a2 = jobs.apply(j02["id"], "L031", at=ago(18))
-    applicants_of["J02"].add("L031")
-    s2 = Spread(cx["rao"], j02)
-    s2.team = users
-    s2.go(a2["id"], "L031", ["review", "interview", "shortlisted", "panel", "offer"], 17, done_iv=True, reveal_reason="panel")
-    named["asha_offer"] = a2["id"]
-    put("J02", a2["id"], "offer")
-    spread("J02", 14, [("shortlisted", 1), ("interview_done", 1), ("interview_invite", 1), ("review", 3), ("applied", 6), ("not_now", 1)],
-           extra={"L031": 1})
+    # the web internship stays open for her (it is one of her "Jobs for you"); she has no offer yet, so Hired is 0%
+    applicants_of["J02"].add("L031")   # keeps her out of the bulk pick (counted, so the job still gets 14 applicants)
+    spread("J02", 15, [("shortlisted", 1), ("interview_done", 1), ("interview_invite", 1), ("review", 3), ("applied", 6), ("not_now", 1)])
 
     # ----- placement cell jobs: J17 accountant (priya shortlisted, revealed: she gets slots to pick), J09 embedded (karthik in review)
     j17, j09 = J["J17"], J["J09"]
