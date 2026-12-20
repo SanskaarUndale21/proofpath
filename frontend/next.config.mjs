@@ -25,18 +25,18 @@ const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.e
 if (!SUPABASE_URL || !SUPABASE_ANON_KEY) console.warn('[proofpath] Supabase URL or anon key missing: email sign-in is off, demo login only.')
 
 // Content Security Policy. Allows what the app really loads: Supabase Auth, MediaPipe (jsDelivr wasm + Google storage
-// models), Simli real-time avatar (API + websocket + LiveKit media), YouTube no-cookie embeds, Razorpay checkout,
+// models), Simli real-time avatar (API + websocket + LiveKit media), YouTube no-cookie embeds,
 // Sentry error reports. Inline scripts stay allowed (theme script, Next bootstrap); eval only in dev.
 const supaWs = SUPABASE_URL.replace(/^http/, 'ws')
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ''} https://cdn.jsdelivr.net https://checkout.razorpay.com`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ''} https://cdn.jsdelivr.net`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.googleusercontent.com https://i.ytimg.com",
   "font-src 'self' data:",
   "media-src 'self' blob: data: https://*.simli.ai",
-  `connect-src 'self' ${SUPABASE_URL} ${supaWs} https://cdn.jsdelivr.net https://storage.googleapis.com https://*.simli.ai wss://*.simli.ai https://*.livekit.cloud wss://*.livekit.cloud https://*.razorpay.com https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://*.ingest.us.sentry.io${isDev ? ' ws://localhost:* http://localhost:*' : ''}`.replace(/\s+/g, ' '),
-  "frame-src 'self' https://www.youtube-nocookie.com https://*.razorpay.com",
+  `connect-src 'self' ${SUPABASE_URL} ${supaWs} https://cdn.jsdelivr.net https://storage.googleapis.com https://*.simli.ai wss://*.simli.ai https://*.livekit.cloud wss://*.livekit.cloud https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://*.ingest.us.sentry.io${isDev ? ' ws://localhost:* http://localhost:*' : ''}`.replace(/\s+/g, ' '),
+  "frame-src 'self' https://www.youtube-nocookie.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
@@ -49,7 +49,7 @@ const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), display-capture=(self), fullscreen=(self), geolocation=(), payment=(self "https://checkout.razorpay.com"), usb=()' },
+  { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), display-capture=(self), fullscreen=(self), geolocation=(), payment=(), usb=()' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
   ...(isDev ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' }]),
 ]

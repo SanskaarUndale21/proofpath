@@ -6,7 +6,7 @@ export async function signIn(page, handle, pin = '1234') {
   const r = await page.request.post('/api/auth/login', { data: { handle, pin } })
   expect(r.ok(), `login ${handle}: ${r.status()}`).toBeTruthy()
   const { token, user } = await r.json()
-  const home = user.role === 'recruiter' ? '/r' : user.role === 'admin' ? '/admin' : '/l'
+  const home = user.role === 'recruiter' ? '/r' : '/l'
   // the first page a cold dev server compiles can be slow enough for the session check to give up; set the token and retry
   for (let k = 0; k < 3; k++) {
     await page.goto('/')
@@ -14,7 +14,7 @@ export async function signIn(page, handle, pin = '1234') {
       localStorage.setItem('pp_token', JSON.stringify(tk))
       localStorage.setItem('pp_user', JSON.stringify(u))
       localStorage.setItem('pp_lang', 'en')
-      for (const r of ['learner', 'recruiter', 'admin']) localStorage.setItem('pp_guide_' + r, '1')   // skip the first-run tour
+      for (const r of ['learner', 'recruiter']) localStorage.setItem('pp_guide_' + r, '1')   // skip the first-run tour
     }, [token, user])
     await page.goto(home)
     await page.waitForTimeout(2500)

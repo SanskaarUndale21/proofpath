@@ -6,7 +6,6 @@ const PAGES = [
   ['/how', null],
   ['/fairness', null],
   ['/verify', null],
-  ['/impact', /Skills proven, people hired/i],
   ['/login', null],
 ]
 
@@ -21,12 +20,6 @@ for (const [path, text] of PAGES) {
     expect(errors, errors.join('\n')).toEqual([])
   })
 }
-
-test('impact page shows aggregate numbers', async ({ page }) => {
-  await page.goto('/impact')
-  await expect(page.getByText('Learners verified')).toBeVisible()
-  await expect(page.getByText('Median time to hire')).toBeVisible()
-})
 
 test('api health reports providers', async ({ request }) => {
   const r = await request.get('/api/health')

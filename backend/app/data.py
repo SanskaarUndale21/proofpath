@@ -109,14 +109,8 @@ def _norm_resource(r):
     return r
 
 
-def resources():
-    """Curated resources with admin edits on top (ops/content.py)."""
-    from .ops import content
-    return content.resources(_resources_base())
-
-
 @lru_cache
-def _resources_base():
+def resources():
     """Curated real resources (content/resources_curated.csv, every URL checked) come first.
     For a skill that has curated rows, older kit/content rows are kept only if their URL is one
     of the checked curated URLs; rows with no URL or a fake URL are dropped for that skill.
@@ -149,15 +143,9 @@ def probe_pairs():
 
 # ---------- career fields (content/) ----------
 @lru_cache
-def _fields_base():
-    return _content_json("fields.json", [])
-
-
 def fields():
-    """[{id, name, icon, description, categories, role_ids}], Software and IT first. Admin edits on top; a track an
-    admin disabled carries disabled=True (hidden from the track list for anyone not already in it)."""
-    from .ops import content
-    return content.fields(_fields_base())
+    """[{id, name, icon, description, categories, role_ids}], Software and IT first."""
+    return _content_json("fields.json", [])
 
 
 def field_of_role(role_id):

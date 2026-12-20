@@ -26,14 +26,3 @@ test('learner takes a short check and sees the proof page', async ({ page }) => 
   await expect(page).toHaveURL(/\/l\/proof/)
   await expect(page.locator('.app-body h1, .app-body h2').first()).toBeVisible()
 })
-
-test('learner can report a question', async ({ page }) => {
-  await signIn(page, 'imran')
-  await page.goto('/l/challenge?mode=quiz')
-  await page.locator('.ic-mode').nth(1).click()
-  await page.locator('button.btn.block').last().click()
-  await page.getByRole('button', { name: 'Report this question' }).click()
-  await page.getByLabel('The question is unclear').check()
-  await page.getByRole('button', { name: 'Send report' }).click()
-  await expect(page.getByText('Our team will check this question')).toBeVisible()
-})

@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LangCtx, useT } from '@/lib/i18n'
 import { AuthProvider, homeFor, useAuth } from '@/lib/auth'
-import { trackPage } from '@/lib/api_ops'
 import { initSentry } from '@/lib/sentry'
 import { Icon, Logo, Mark, ThemeToggle, UIProvider } from './ui'
 import Guide from './Guide'
@@ -98,11 +97,9 @@ function AppFrame({ children }) {
   )
 }
 
-// First-party page views (no cookies, DNT respected) and browser error reporting when a Sentry DSN is set.
+// Browser error reporting when a Sentry DSN is set.
 function Observe() {
-  const path = usePathname()
   useEffect(() => { initSentry() }, [])
-  useEffect(() => { if (path) trackPage(path) }, [path])
   return null
 }
 

@@ -2,7 +2,6 @@
 // Renders every challenge kind. Answers go to the server; keys never reach the phone.
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '@/lib/i18n'
-import ReportQuestion from '@/components/ops/ReportQuestion'
 
 export default function ItemView({ item, busy, onAnswer, onPaste }) {
   const t = useT()
@@ -79,7 +78,6 @@ export default function ItemView({ item, busy, onAnswer, onPaste }) {
 
       {item.kind === 'sort' && <SortItem key={item.item_id + item.cards.map(c => c.id).join('')} item={item} busy={busy} onAnswer={onAnswer} t={t} />}
       {item.kind === 'slider' && <SliderItem key={item.item_id + item.given} item={item} busy={busy} onAnswer={onAnswer} t={t} />}
-      <ReportQuestion itemId={item.item_id} />
     </div>
   )
 }

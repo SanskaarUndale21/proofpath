@@ -27,7 +27,7 @@ from .. import config, db
 request_id = contextvars.ContextVar("request_id", default="")
 log = logging.getLogger("proofpath.request")
 _RID_OK = re.compile(r"^[A-Za-z0-9._-]{6,64}$")
-SKIP_LIMIT = re.compile(r"^/api/(health$|billing/webhook$|events$)")
+SKIP_LIMIT = re.compile(r"^/api/health$")
 _sentry = {"on": False}
 
 
@@ -56,7 +56,7 @@ def _scrub(event, _hint):
     req = event.get("request") or {}
     hdrs = req.get("headers") or {}
     for k in list(hdrs):
-        if k.lower() in ("authorization", "cookie", "x-razorpay-signature"):
+        if k.lower() in ("authorization", "cookie"):
             hdrs[k] = "[removed]"
     if "data" in req:
         req["data"] = "[removed]"
@@ -195,7 +195,6 @@ def health_extra():
         edge = False
     cloud_tts = "openai" if (config.OPENAI_API_KEY and config.LLM_PROVIDER == "openai") else "gemini" if config.GEMINI_API_KEY else None
     tts_p = "edge-neural" if (config.NEURAL_TTS and edge) else cloud_tts or "device"
-    from . import billing
     per_min = _limit()
     return {
         "checks": {
@@ -206,7 +205,6 @@ def health_extra():
             "stt": {"ok": True, "provider": "gemini" if config.GEMINI_API_KEY else "browser",
                     "server": bool(config.GEMINI_API_KEY), "fallback": "browser speech"},
             "avatar": {"ok": True, "provider": "simli" if config.SIMLI_API_KEY else "off"},
-            "payments": {"ok": True, "provider": "razorpay", "mode": billing.mode()},
             "sentry": {"ok": True, "on": _sentry["on"]},
         },
         "rate_limit": {"per_min": per_min},

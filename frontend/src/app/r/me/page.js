@@ -50,8 +50,6 @@ export default function RecruiterMe() {
           <Card href="/r/me/team" icon="people" title={t('rt.acc.teamT')} go={t('rt.acc.teamGo')}
             body={sum ? t('rt.acc.teamB', { n: sum.items.length, o: sum.items.reduce((a, m) => a + m.owe, 0) }) : t('r.kit.loading')} />
           {!inst && <Card href="/r/me/templates" icon="send" title={t('rt.acc.tplT')} body={t('rt.acc.tplB')} go={t('rt.acc.open')} />}
-          {!inst && <Card href="/r/me/billing" icon="gem" title={t('op.acc.billT')} body={t('op.acc.billB')} go={t('rt.acc.open')} />}
-          {!inst && <Card href="/r/me/verify" icon="shield" title={t('op.acc.verT')} body={t('op.acc.verB')} go={t('rt.acc.open')} />}
           <Card href="/r/me/privacy" icon="lock" title={t('rt.acc.privT')} body={t('rt.acc.privB')} go={t('rt.acc.open')} />
           <Card href="/r/settings/notifications" icon="send" title={t('tr.acc.notifT')} body={t('tr.acc.notifB')} go={t('rt.acc.open')} />
           {!inst && <Card href="/r/settings/integrations" icon="layers" title={t('tr.acc.intT')} body={t('tr.acc.intB')} go={t('rt.acc.open')} />}

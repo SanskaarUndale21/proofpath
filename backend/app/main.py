@@ -27,7 +27,6 @@ async def lifespan(_app):
         row = c.execute("SELECT COUNT(*) AS n FROM learners").fetchone()
     if not (row["n"] if db.is_pg() else row[0]):
         seed.run()  # empty DB (fresh Supabase or serverless /tmp): load mock kit
-    ops.boot()  # billing, admin, analytics tables and the demo admin (backend/app/ops)
     yield
 
 
@@ -41,7 +40,7 @@ from .hire import core as hire_core  # noqa: E402
 hire_core.install(app)
 app.include_router(hire.router)
 
-# billing, admin console, analytics, impact, observability (backend/app/ops)
+# observability: Sentry, JSON request logs with request ids, overall rate limit, health details (backend/app/ops)
 from . import ops  # noqa: E402
 ops.install(app)
 

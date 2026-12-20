@@ -114,7 +114,7 @@ def _card(f, levels=None, role=None, joined=None, active=False, lid=None):
 
 def list_tracks(lid=None):
     if not lid:
-        return [_card(f) for f in data.fields() if not f.get("disabled")]
+        return [_card(f) for f in data.fields()]
     L = _learner(lid)
     _ensure_active_joined(lid, L)
     levels = profile.levels(lid)
@@ -122,8 +122,6 @@ def list_tracks(lid=None):
     out = []
     for f in data.fields():
         j = joined.get(f["id"])
-        if f.get("disabled") and not j:
-            continue
         out.append(_card(f, levels if j else None, role_for(lid, f["id"], L) if j else None, j, f["id"] == act, lid))
     return out
 

@@ -90,8 +90,8 @@ export function AuthProvider({ children }) {
 
 export const useAuth = () => useContext(AuthCtx)
 
-// Where each role lands after sign in (admin: ops console).
-export const homeFor = role => (role === 'recruiter' ? '/r' : role === 'admin' ? '/admin' : '/l')
+// Where each role lands after sign in.
+export const homeFor = role => (role === 'recruiter' ? '/r' : '/l')
 
 export function Guard({ role, children }) {
   const { user, ready, pending } = useAuth()

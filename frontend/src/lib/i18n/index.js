@@ -5,7 +5,7 @@
 // 1. Pick the area file in this folder: core.js (nav, common c.* words), learner.js (home, path, lesson, me, login),
 //    proof.js (proof, verify, feedback, reports, resume), interview.js (interview, identity), jobs.js (feed, jobs),
 //    public.js (landing, how, fairness), canvas.js (visual lab), recruit.js (shared recruiter r.*), r_jobs.js (rj.),
-//    r_dossier.js (rd.), r_comms.js (rc.), r_team.js (rt.), r_talent.js (rtl.), r_insights.js (ri.), ops.js (op.: billing, admin, impact), feed.js (sf.: social feed). New area: copy a module file, import it below
+//    r_dossier.js (rd.), r_comms.js (rc.), r_team.js (rt.), r_talent.js (rtl.), r_insights.js (ri.), feed.js (sf.: social feed). New area: copy a module file, import it below
 //    and add it to MODULES.
 // 2. Add the same key to en, hi and kn, namespaced by page: 'home.title': 'Hi {name}'. Missing hi/kn falls back to en.
 //    Simple words: a learner from a small town should understand them. No em dashes.
@@ -42,7 +42,6 @@ import rTalent from './r_talent'
 import rInsights from './r_insights'
 import tracks from './tracks'
 import account from './account'
-import ops from './ops'
 import legal from './legal'
 import trust from './trust'
 import technical from './technical'
@@ -50,7 +49,7 @@ import integrity from './integrity'
 import feed from './feed'
 
 export const LANGS = ['en', 'hi', 'kn']
-const MODULES = [core, learner, proof, interview, jobs, pub, canvas, recruit, rJobs, rDossier, rComms, rTeam, rTalent, rInsights, tracks, technical, legal, trust, ops, account, feed, integrity]
+const MODULES = [core, learner, proof, interview, jobs, pub, canvas, recruit, rJobs, rDossier, rComms, rTeam, rTalent, rInsights, tracks, technical, legal, trust, account, feed, integrity]
 
 export const STRINGS = { en: {}, hi: {}, kn: {} }
 const PHRASES = { hi: {}, kn: {} }

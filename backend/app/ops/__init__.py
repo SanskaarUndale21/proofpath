@@ -1,30 +1,17 @@
-"""Operations: billing (Razorpay), admin console, first-party analytics and the public impact numbers, observability.
+"""Operations: observability (Sentry, JSON request logs with request ids, friendly errors, overall rate limit) and
+provider status for /api/health.
 
-main.py calls install(app) once (routers + middleware) and boot() at startup (tables, demo admin, demo rows)."""
+main.py calls install(app) once (middleware). Tables from the removed billing, admin and
+analytics features (bill_*, content_overrides, question_reports, org_verifications, admin_audit, events, ops_meta)
+are no longer created or read; an older database that still has them keeps working, nothing drops them."""
 import logging
 
 log = logging.getLogger("ops")
 
 
 def install(app):
-    from . import admin, analytics, billing, observe
+    from . import observe
     observe.install(app)
-    for r in (billing.router, admin.router, analytics.router):
-        app.include_router(r)
-
-
-def boot():
-    """Idempotent startup work. Never stops the API from starting."""
-    try:
-        from . import admin, analytics, billing, common, content, schema
-        schema.ensure()
-        common.ensure_admin_user()
-        billing.ensure()
-        admin.seed_demo()
-        content.invalidate()
-        analytics.sync_funnel()
-    except Exception:
-        log.exception("ops boot failed")
 
 
 def health_extra():

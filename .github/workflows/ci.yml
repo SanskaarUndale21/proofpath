@@ -15,7 +15,7 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-# No secrets: every provider (LLM, voice, payments, Sentry, Supabase) runs in its off or test mode.
+# No secrets: every provider (LLM, voice, Sentry, Supabase) runs in its off or test mode.
 env:
   DATABASE_URL: ""
   NEURAL_TTS: "0"
