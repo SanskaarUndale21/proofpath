@@ -3,6 +3,7 @@
 // Text keys: how.r{n}.need / .how / .why and how.r{n}.s{m} for the link labels.
 import Link from 'next/link'
 import { useT } from '@/lib/i18n'
+import Measured from '@/components/landing/Measured'
 
 const ROWS = [
   { k: 'how.r1', see: [['/l/challenge', 's1'], ['/l/interview', 's2']] },
@@ -35,6 +36,7 @@ export default function HowBody() {
           <div className="row">{r.see.map(([href, s]) => <Link key={href + s} className="btn ghost sm" href={href}>{t(r.k + '.' + s)}</Link>)}</div>
         </section>
       ))}
+      <Measured />
     </main>
   )
 }

@@ -57,7 +57,9 @@ def _run(reset=True):
     if reset:
         with db.conn() as c:
             mock = [r["id"] for r in c.execute("SELECT id FROM learners WHERE is_mock=1")]
-            for t, col in [("evidence", "learner_id"), ("credentials", "learner_id"), ("learners", "id")]:
+            # resumes and projects too: left behind they point at learners that no longer exist
+            for t, col in [("evidence", "learner_id"), ("credentials", "learner_id"), ("resumes", "learner_id"),
+                           ("projects", "learner_id"), ("learners", "id")]:
                 c.executemany(f"DELETE FROM {t} WHERE {col}=?", [(m,) for m in mock])
     by_l = defaultdict(list)
     for a in data.past_attempts():

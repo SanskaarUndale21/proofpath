@@ -38,7 +38,7 @@ def _band(s):
 
 def _fetch(url: str):
     try:
-        r = httpx.get(url, timeout=8, follow_redirects=True, headers=UA)
+        r = httpx.get(url, timeout=4, follow_redirects=True, headers=UA)
         return r.status_code, str(r.url), r.text[:400_000] if "text" in r.headers.get("content-type", "") else ""
     except Exception:
         return None, url, ""

@@ -31,6 +31,8 @@ FAST_MS = 3000  # correct answers faster than this get an integrity flag
 
 
 def llm_ready() -> bool:
+    if LLM_PROVIDER == "offline":   # LLM_PROVIDER=offline: rule-based questions, scoring and parsing only (demo safety switch)
+        return False
     if LLM_PROVIDER == "openai":
         return bool(OPENAI_API_KEY)
     return bool(GEMINI_API_KEY)
@@ -57,6 +59,8 @@ CORS_ORIGINS = [o.strip().rstrip("/") for o in os.getenv(
     "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,https://proofpath-cb26.netlify.app,https://proofpath-chi.vercel.app"
 ).split(",") if o.strip()]
 RATE_LIMIT = os.getenv("RATE_LIMIT", "1") != "0"
+# POST /api/demo/reset rebuilds the pinned demo data; only when DEMO_LOGIN is on and this token is set and matches
+DEMO_RESET_TOKEN = os.getenv("DEMO_RESET_TOKEN", "")
 
 # Realtime speech to text (Sarvam saaras:v4 over WebSocket, proxied by /api/stt/stream). On when the key is set.
 SARVAM_API_KEY = os.getenv("SARVAM_API_KEY", "")

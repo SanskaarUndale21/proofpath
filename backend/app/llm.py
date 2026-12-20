@@ -9,17 +9,42 @@ import httpx
 
 from . import config
 
-TIMEOUT = 20
+TIMEOUT = 8   # no demo step waits longer than this on the model; callers fall back to their rule-based path
+
+# circuit breaker: after a timeout or a connection or server error the model is skipped for a short while, so a
+# page that makes several model calls falls back at once instead of waiting TIMEOUT on each one
+COOLDOWN = 45
+_down_until = 0.0
+
+
+def _is_down() -> bool:
+    import time
+    return time.time() < _down_until
+
+
+def _trip(e: Exception):
+    """Open the breaker on network trouble, quota or a server error. Bad JSON from a healthy model does not trip it."""
+    global _down_until
+    import time
+    code = getattr(getattr(e, "response", None), "status_code", None)
+    if isinstance(e, (httpx.TimeoutException, httpx.TransportError)) or code == 429 or (code or 0) >= 500:
+        _down_until = time.time() + COOLDOWN
+
+
+def available() -> bool:
+    """A model is configured and not cooling down after a failure."""
+    return config.llm_ready() and not _is_down()
 
 
 def complete_json(system: str, user: str) -> dict | None:
-    if not config.llm_ready():
+    if not available():
         return None
     try:
         if config.LLM_PROVIDER == "openai":
             return _openai(system, user)
         return _gemini(system, user)
-    except Exception:
+    except Exception as e:
+        _trip(e)
         return None
 
 
@@ -60,6 +85,7 @@ VOICE = {"meera": ("nova", "Kore"), "kavya": ("shimmer", "Aoede"), "arjun": ("on
 
 
 _tts_off_until = 0.0
+_neural_off_until = 0.0
 
 
 NEURAL = {  # (female, male) natural voices per language
@@ -82,7 +108,9 @@ def persona_voice(lang: str, persona: str) -> str:
 def _neural(text: str, lang: str, persona: str) -> tuple[bytes, str] | None:
     """Microsoft neural voices through edge-tts: no key, real Hindi and Kannada voices, about 1 to 2 s.
     Returns mp3 or None (then Gemini or OpenAI voice, then the device voice)."""
-    if not config.NEURAL_TTS:
+    global _neural_off_until
+    import time
+    if not config.NEURAL_TTS or time.time() < _neural_off_until:
         return None
     try:
         import asyncio
@@ -96,9 +124,10 @@ def _neural(text: str, lang: str, persona: str) -> tuple[bytes, str] | None:
                 if ch["type"] == "audio":
                     buf += ch["data"]
             return buf
-        audio = asyncio.run(asyncio.wait_for(go(), 9))
+        audio = asyncio.run(asyncio.wait_for(go(), 6))
         return (audio, "audio/mpeg") if len(audio) > 500 else None
     except Exception:
+        _neural_off_until = time.time() + 60   # voice service down: the device voice speaks at once for a minute
         return None
 
 
@@ -110,7 +139,7 @@ def tts(text: str, lang: str, persona: str = "meera") -> tuple[bytes, str] | Non
     out = _neural(text, lang, persona)          # free natural Indian voices, fast; first choice
     if out:
         return out
-    if time.time() < _tts_off_until:
+    if time.time() < _tts_off_until or config.LLM_PROVIDER == "offline" or _is_down():
         return None
     try:
         if config.OPENAI_API_KEY and config.LLM_PROVIDER == "openai":
@@ -139,7 +168,7 @@ def tts(text: str, lang: str, persona: str = "meera") -> tuple[bytes, str] | Non
 
 def stt(audio_b64: str, mime: str, lang: str) -> str | None:
     """Transcribe a short answer clip with Gemini. Returns None when no key or on failure."""
-    if not config.GEMINI_API_KEY:
+    if not config.GEMINI_API_KEY or config.LLM_PROVIDER == "offline" or _is_down():
         return None
     name = {"en": "English with an Indian accent", "hi": "Hindi, often mixed with English", "kn": "Kannada, often mixed with English"}.get(lang, "English or an Indian language")
     body = {"contents": [{"parts": [
@@ -156,7 +185,8 @@ def stt(audio_b64: str, mime: str, lang: str) -> str | None:
         r.raise_for_status()
         parts = r.json()["candidates"][0]["content"].get("parts", [])
         return " ".join(p.get("text", "") for p in parts).strip().strip('"')
-    except Exception:
+    except Exception as e:
+        _trip(e)
         return None
 
 
@@ -167,23 +197,24 @@ def _wav(pcm: bytes, rate=24000) -> bytes:
 
 def read_document(b64: str, mime: str, prompt: str) -> dict | None:
     """Gemini reads a PDF or image (certificate, offer letter, marksheet) and returns JSON. None without a key."""
-    if not config.GEMINI_API_KEY or config.LLM_PROVIDER == "openai":
+    if not config.GEMINI_API_KEY or config.LLM_PROVIDER in ("openai", "offline") or _is_down():
         return None
     body = {"contents": [{"parts": [{"text": prompt}, {"inlineData": {"mimeType": mime.split(";")[0], "data": b64}}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODEL}:generateContent"
-        r = httpx.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=40)
+        r = httpx.post(url, params={"key": config.GEMINI_API_KEY}, json=body, timeout=12)
         r.raise_for_status()
         return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
-    except Exception:
+    except Exception as e:
+        _trip(e)
         return None
 
 
 def complete_json_timed(system: str, user: str, timeout: float = 6.0, temperature: float = 0.4) -> dict | None:
     """Like complete_json but with a hard time cap and some variety, for the live interviewer agent.
     None on no key, timeout or bad JSON (the caller then uses its rule-based fallback)."""
-    if not config.llm_ready():
+    if not available():
         return None
     try:
         if config.LLM_PROVIDER == "openai":
@@ -203,5 +234,6 @@ def complete_json_timed(system: str, user: str, timeout: float = 6.0, temperatur
         r.raise_for_status()
         out = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
         return out if isinstance(out, dict) else None
-    except Exception:
+    except Exception as e:
+        _trip(e)
         return None

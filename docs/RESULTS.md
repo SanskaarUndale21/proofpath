@@ -51,7 +51,6 @@ Ranking on Rao's job (all applicants, simulated kit learners included):
  By keywords alone the keyword stuffed resume ranks 1 of 5; by proof it ranks 4 of 5.
 
 **Limits, honestly:** 5 resumes is a demo, not a benchmark. Rohit's resume points at a real, well built repo (ClipOS) in an account he claims; without the candidate signing in with GitHub we cannot prove the account is his, so that repo scores as verified. What catches him is the rest: forks with none of his commits, a repo that does not exist, and resume claims far above the levels he proved. Skill levels for these 5 candidates are simulated challenge history (labelled so in the app); the project checks are real. The fork cap (a fork with none of the candidate's commits scores at most 20) was added after this evaluation showed forks scoring 55.
-Rebuilding the whole demo (seed + screening) took 12.7 s on a laptop.
 
 ## b. Adaptive test efficiency (simulation)
 
@@ -123,7 +122,7 @@ Independent kit answers to the same prompt overlap at most 0.01 (mean 0.00); the
 
 ## e. Resume parsing accuracy
 
-The labelled resume corpus built by the resume work (`backend/tests/fixtures/resumes/truth.json`): 18 resumes (docx, photo, scanned_pdf, text, text_pdf), rules only, no AI (the scanned and photo resumes need the AI reader, so they mostly fail here by design). Parsed in 1.7 s total.
+The labelled resume corpus built by the resume work (`backend/tests/fixtures/resumes/truth.json`): 18 resumes (docx, photo, scanned_pdf, text, text_pdf), rules only, no AI (the scanned and photo resumes need the AI reader, so they mostly fail here by design).
 
 | Field | Precision | Recall | Correct / predicted / true |
 |---|---:|---:|---|

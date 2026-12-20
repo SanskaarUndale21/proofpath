@@ -1,7 +1,7 @@
 'use client'
 // Accounts: "Sign in" / "Create account" with email + password (Supabase Auth), forgot password, a clear "check your
-// email" state with resend, then onboarding. Demo accounts (handle + PIN, server flag DEMO_LOGIN) sit in a small
-// secondary section below. Without Supabase keys the forms still render with a clear "not configured yet" message.
+// email" state with resend, then onboarding. Demo accounts (handle + PIN, server flag DEMO_LOGIN) are a one-click
+// "Try the demo as" row above the card. Without Supabase keys the forms still render with a clear "not configured yet" message.
 import { useContext, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -11,6 +11,7 @@ import { LangCtx, useT } from '@/lib/i18n'
 import { homeFor, useAuth } from '@/lib/auth'
 import { authErrorKey, callbackUrl, supabase, supabaseReady } from '@/lib/supabase'
 import { Icon } from '@/components/ui'
+import DemoRow from '@/components/account/DemoRow'
 import '@/components/account/account.css'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -37,7 +38,6 @@ export default function Login() {
   const [f, setF] = useState({ name: '', email: '', password: '', role: q.get('as') === 'recruiter' ? 'recruiter' : 'learner', lang })
   const [sent, setSent] = useState('')
   const [err, setErr] = useState(''), [busy, setBusy] = useState(''), [info, setInfo] = useState('')
-  const [showDemo, setShowDemo] = useState(false)
   const on = supabaseReady() && cfg?.supabase !== false
   useEffect(() => { account.config().then(setCfg).catch(() => setCfg({ supabase: false, demo_login: true, pin_signup: false })) }, [])
   useEffect(() => { setF(x => ({ ...x, lang })) }, [lang])
@@ -110,6 +110,7 @@ export default function Login() {
 
   return (
     <div className="au-wrap">
+      {cfg?.demo_login && <DemoRow onPick={demo} busy={busy} />}
       <div className="au-card">
         <div className="au-tabs" role="tablist">
           <button role="tab" aria-selected={mode === 'in'} className={mode === 'in' ? 'on' : ''} onClick={() => sw('in')}>{t('au.signIn')}</button>
@@ -158,26 +159,6 @@ export default function Login() {
         {cfg?.pin_signup && !on && <PinForm onDone={async r => { const u = await signIn(r.token, r.user); router.push(next || homeFor(u.role)) }} />}
       </div>
 
-      {cfg?.demo_login !== false && (
-        <section className="au-demo" aria-labelledby="au-demo-h">
-          <button className="au-demo-toggle" aria-expanded={showDemo} onClick={() => setShowDemo(!showDemo)} id="au-demo-h">
-            <span>{t('au.demoT')}</span><small>{t('au.demoB')}</small><Icon n={showDemo ? 'x' : 'next'} size={16} />
-          </button>
-          {showDemo && <>
-            <h3>{t('au.demoLearner')}</h3>
-            <div className="au-demo-list">
-              {[['asha', 'login.demo.asha'], ['imran', 'login.demo.imran']].map(([h, k]) => (
-                <button key={h} className="au-demo-btn" disabled={!!busy} onClick={() => demo(h)}><b>{h}</b><span>{busy === h ? t('au.working') : t(k)}</span></button>))}
-            </div>
-            <h3>{t('au.demoRecruiter')}</h3>
-            <div className="au-demo-list">
-              {[['rao', 'login.demo.rao'], ['menon', 'login.demo.menon']].map(([h, k]) => (
-                <button key={h} className="au-demo-btn" disabled={!!busy} onClick={() => demo(h)}><b>{h}</b><span>{busy === h ? t('au.working') : t(k)}</span></button>))}
-            </div>
-            <p className="au-note">{t('login.demoNote')}</p>
-          </>}
-        </section>
-      )}
     </div>
   )
 }

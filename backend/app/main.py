@@ -27,6 +27,8 @@ async def lifespan(_app):
         row = c.execute("SELECT COUNT(*) AS n FROM learners").fetchone()
     if not (row["n"] if db.is_pg() else row[0]):
         seed.run()  # empty DB (fresh Supabase or serverless /tmp): load mock kit
+    from . import demo
+    demo.ensure()  # pinned demo extras (the 5 screened demo resumes, Asha's fixed verify code), once per fresh database
     yield
 
 
@@ -60,6 +62,10 @@ app.include_router(social_api.router)
 # teaching content: learners report a broken resource link; 3 reports from different learners hide it (learn.py)
 from . import learn  # noqa: E402
 app.include_router(learn.router)
+
+# pinned demo data: POST /api/demo/reset (token guarded) and GET /api/demo/info (demo.py)
+from . import demo as _demo  # noqa: E402
+app.include_router(_demo.router)
 
 # integrity event log for every assessment: batched events, timelines, reviews and appeals (integrity.py)
 from . import integrity  # noqa: E402
@@ -497,7 +503,7 @@ def avatar_session(b: AvatarReq, u=Depends(auth.current_user)):
                        headers={"x-simli-api-key": config.SIMLI_API_KEY, "Content-Type": "application/json"},
                        json={"faceId": config.SIMLI_FACES.get(b.persona, config.SIMLI_FACES["meera"]),
                              "handleSilence": True, "maxSessionLength": 1200, "maxIdleTime": 120},
-                       timeout=10)
+                       timeout=6)
         if r.status_code >= 400:
             raise HTTPException(502, f"Avatar service said {r.status_code}: {r.text[:160]}")
         return {"session_token": r.json()["session_token"], "face": b.persona}
@@ -606,7 +612,13 @@ def post_resume(lid: str, b: ResumeIn, u=Depends(auth.current_user)):
         raise HTTPException(400, "The resume looks empty. Scanned image PDFs have no text: paste the text instead.")
     cl = claims.save_resume(lid, text)
     projects, errors = [], []
+    import time as _time
+    t0 = _time.time()   # checks run inline: past a few seconds the rest are left for the Proof page, so the upload never hangs
+    late = lambda: _time.time() - t0 > 4.0
     for r in cl["repos"][:4]:
+        if late():
+            errors.append(f"{r}: not checked yet. Open Proof and press check to verify it.")
+            continue
         try:
             projects.append(claims.add_project(lid, "https://github.com/" + r, cl.get("github_user")))
         except Exception as e:
@@ -614,6 +626,9 @@ def post_resume(lid: str, b: ResumeIn, u=Depends(auth.current_user)):
     from . import proof
     skip = re.compile(r"linkedin\.com/in/|github\.com/[^/]+/?$|twitter\.com|x\.com|instagram\.com|facebook\.com|mailto:", re.I)
     for link in [l for l in cl.get("links", []) if not skip.search(l)][:4]:   # certificate verify links and project links in the resume
+        if late():
+            errors.append(f"{link}: not checked yet. Open Proof and press check to verify it.")
+            continue
         try:
             projects.append(claims.add_project(lid, link))
         except Exception as e:

@@ -91,7 +91,7 @@ def part_a():
           "resume claims far above the levels he proved. Skill levels for these 5 candidates are simulated challenge history "
           "(labelled so in the app); the project checks are real. The fork cap (a fork with none of the candidate's commits "
           "scores at most 20) was added after this evaluation showed forks scoring 55.",
-          f"Rebuilding the whole demo (seed + screening) took {secs:.1f} s on a laptop.", ""]
+          ""]
     return L, {"verified_good": verified_good, "caught": caught}
 
 
@@ -390,7 +390,7 @@ def part_e():
     L = ["## e. Resume parsing accuracy", "",
          f"The labelled resume corpus built by the resume work (`backend/tests/fixtures/resumes/truth.json`): {len(cases)} resumes "
          f"({', '.join(kinds)}), rules only, no AI (the scanned and photo resumes need the AI reader, so they mostly fail here "
-         f"by design). Parsed in {secs:.1f} s total.", "",
+         f"by design).", "",
          "| Field | Precision | Recall | Correct / predicted / true |", "|---|---:|---:|---|"]
     for k in ra.FIELDS:
         tp, n_p, n_t = tot.get(k, (0, 0, 0))

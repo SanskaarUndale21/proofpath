@@ -38,6 +38,9 @@ export default function RealAvatar({ persona, photo, name, onState, onFail, onRe
   useEffect(() => {
     let client = null, dead = false, speaking = false, waiters = []
     const fail = why => { if (!dead) { dead = true; setAvatarSink(null); voiceLog('avatar-failed', { why }); onFail?.(why) } }
+    // the face gets 8 s from mount to connect; after that the room uses the photo and the voice, never waits longer
+    let ready8 = false
+    const t = setTimeout(() => { if (!ready8) fail('timeout') }, 8000)
     ;(async () => {
       try {
         const { session_token } = await api.avatarSession({ persona })
@@ -49,9 +52,9 @@ export default function RealAvatar({ persona, photo, name, onState, onFail, onRe
         client.on('error', d => fail(String(d)))
         client.on('startup_error', d => fail(String(d)))
         client.on('stop', () => fail('stopped'))
-        const t = setTimeout(() => fail('timeout'), 20000)
         await client.start(); clearTimeout(t)
         if (dead) return
+        ready8 = true
         setReady(true); onReady?.()
         setAvatarSink(async (buf, ac, last = true) => {
           const pcm = await toPcm16(buf)
@@ -75,7 +78,7 @@ export default function RealAvatar({ persona, photo, name, onState, onFail, onRe
         }, () => { try { client.ClearBuffer() } catch { } waiters.splice(0).forEach(f => f()) })
       } catch (e) { fail(e?.message || String(e) || 'unavailable') }
     })()
-    return () => { dead = true; setAvatarSink(null); waiters.splice(0).forEach(f => f()); try { client?.stop() } catch { } }
+    return () => { clearTimeout(t); dead = true; setAvatarSink(null); waiters.splice(0).forEach(f => f()); try { client?.stop() } catch { } }
   }, [persona])
   return (
     <div className={'real-avatar' + (ready ? ' on' : '')}>
