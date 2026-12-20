@@ -63,6 +63,13 @@ app.include_router(social_api.router)
 from . import learn  # noqa: E402
 app.include_router(learn.router)
 
+# realtime speech to text: WebSocket proxy to Sarvam streaming STT (stt_stream.py)
+from . import stt_stream  # noqa: E402
+app.include_router(stt_stream.router)
+# near realtime speech to text over HTTP (works on serverless): short PCM windows to Sarvam REST (stt_sarvam.py)
+from . import stt_sarvam  # noqa: E402
+app.include_router(stt_sarvam.router)
+
 # pinned demo data: POST /api/demo/reset (token guarded) and GET /api/demo/info (demo.py)
 from . import demo as _demo  # noqa: E402
 app.include_router(_demo.router)
@@ -127,7 +134,7 @@ def _acting(lid, authorization, strict=False):
 @app.get("/api/health")
 def health():
     return {"ok": True, "llm_provider": config.LLM_PROVIDER, "llm_ready": config.llm_ready(),
-            "db": "postgres" if db.is_pg() else "sqlite", **ops.health_extra()}
+            "db": "postgres" if db.is_pg() else "sqlite", **stt_stream.capability(), "stt_sarvam": stt_sarvam.available(), **ops.health_extra()}
 
 
 @app.get("/api/meta", response_model=Meta)

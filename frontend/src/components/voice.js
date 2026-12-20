@@ -3,10 +3,14 @@
 // Speaker: natural neural voices from the server first (Hindi, Kannada, Indian English), then the device's own voice.
 //   When a real-time human avatar is connected, the audio is streamed into it so the face speaks it with lip sync.
 //   Text is spoken sentence by sentence with a watchdog, because Chrome can stop long utterances without firing onend.
-// Listener: Web Speech recognition where available (Chrome, Edge, Safari); otherwise record and transcribe on the server.
+// Listener, best first: 'stream' realtime speech to text (Sarvam, through the API's WebSocket proxy, live partial words;
+//   only where the API runs as a long lived server), then 'chunks' (Sarvam over plain HTTP: short PCM windows of the
+//   current phrase, works on serverless hosts), then Web Speech recognition where available (Chrome, Edge, Safari),
+//   then record phrases and transcribe on the server (Gemini). Language is the one passed in (the speak picker), never
+//   the UI language, and nothing is ever translated. Silence is never sent. Nothing here ever submits an answer.
 //   Each recognition session is a fresh object so a late 'end' from an old session can never kill the new one.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { api } from '@/lib/api'
+import { api, authToken } from '@/lib/api'
 import { SPEECH_LANG } from '@/lib/i18n'
 
 let ctx = null
@@ -176,10 +180,43 @@ export function useSpeaker(lang, persona = 'meera') {
   return { say, stop, prefetch, open, wide, speaking, noVoice, deviceVoice }
 }
 
+// Sarvam speech to text, as the API reports it (SARVAM_API_KEY set on the server). Asked once per page load.
+//   stream: WebSocket proxy (local / long lived servers; serverless hosts have no WebSockets). chunks: HTTP windows.
+let sttCap = null
+const NO_CAP = { stream: false, chunks: false }
+const sttCaps = () => (sttCap ||= api.health().then(h => ({ stream: !!h?.stt_stream, chunks: !!h?.stt_sarvam })).catch(() => { sttCap = null; return NO_CAP }))
+// chunks mode: a phrase ends on this much quiet; its first partial goes out at FIRST ms, then every PARTIAL ms;
+// long phrases are cut at a soft pause after SOFT ms, or at HARD ms regardless
+const SEG_PAUSE_MS = 600, SEG_FIRST_MS = 1000, SEG_PARTIAL_MS = 1300, SEG_SOFT_MAX_MS = 6000, SEG_HARD_MAX_MS = 9000
+const pcmB64 = frames => {
+  let n = 0; for (const f of frames) n += f.byteLength
+  const u = new Uint8Array(n); let o = 0
+  for (const f of frames) { u.set(new Uint8Array(f), o); o += f.byteLength }
+  let bin = ''; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000))
+  return btoa(bin)
+}
+const workletLoad = new WeakMap()
+const HANG_MS = 1400     // keep sending this long after the voice drops, so the server sees the pause that ends a sentence
+const PRE_CHUNKS = 3     // 300 ms kept from before the voice starts, so first syllables are not cut
+// ScriptProcessor fallback for browsers without AudioWorklet: same downsampling as public/stt-worklet.js.
+function pcm16Downsampler(rate, emit) {
+  const ratio = rate / 16000; let t = 0, sum = 0, cnt = 0, out = new Int16Array(1600), n = 0, sq = 0
+  return ch => {
+    for (let i = 0; i < ch.length; i++) {
+      sum += ch[i]; cnt++; t += 1
+      if (t >= ratio) {
+        t -= ratio; const v = Math.max(-1, Math.min(1, sum / cnt)); sum = 0; cnt = 0; sq += v * v
+        out[n++] = v < 0 ? v * 0x8000 : v * 0x7fff
+        if (n === out.length) { emit(out.buffer, Math.sqrt(sq / n)); out = new Int16Array(1600); n = 0; sq = 0 }
+      }
+    }
+  }
+}
+
 const blobToB64 = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(b) })
 
 export function useListener(lang) {
-  const [mode, setModeS] = useState(null)          // 'browser' | 'server' | null (no mic support)
+  const [mode, setModeS] = useState(null)          // 'stream' | 'chunks' | 'browser' | 'server' | null (no mic support)
   // refs, not state, inside start/stop: callers keep the hook's first-render functions (e.g. an effect that
   // runs once), and a stale `mode` of null there silently stopped the mic from ever starting.
   const modeRef = useRef(null), langRef = useRef(lang); langRef.current = lang
@@ -188,12 +225,21 @@ export function useListener(lang) {
   const [lastAt, setLastAt] = useState(0), [firstAt, setFirstAt] = useState(0), [error, setError] = useState(null), [level, setLevel] = useState(0)
   const textRef = useRef(''), want = useRef(false), rec = useRef(null), base = useRef(''), sess = useRef(0)
   const media = useRef(null), mr = useRef(null), vad = useRef(0), browserOk = useRef(false), heardAt = useRef(0), fails = useRef(0), watchSet = useRef(false)
+  const baseMode = useRef(null), streamOk = useRef(false), streamDead = useRef(false), streamRef = useRef(null)
+  const chunkOk = useRef(false), chunkDead = useRef(false), chunkRef = useRef(null)
+  const bestMode = () => streamOk.current && !streamDead.current ? 'stream' : chunkOk.current && !chunkDead.current ? 'chunks' : baseMode.current
 
   useEffect(() => {
     const R = window.SpeechRecognition || window.webkitSpeechRecognition
     const srv = !!(window.MediaRecorder && navigator.mediaDevices?.getUserMedia)
     const force = (() => { try { return localStorage.getItem('pp_stt') } catch { return null } })()   // 'server' to skip browser speech
-    setMode(R && force !== 'server' ? 'browser' : srv ? 'server' : null)
+    const m = R && force !== 'server' ? 'browser' : srv ? 'server' : null
+    baseMode.current = m; setMode(m)
+    const can = !!(navigator.mediaDevices?.getUserMedia && (window.AudioContext || window.webkitAudioContext))
+    if (can && force !== 'server' && force !== 'browser') sttCaps().then(c => {
+      streamOk.current = c.stream && !!window.WebSocket && force !== 'chunks'; chunkOk.current = c.chunks
+      if (!want.current) setMode(bestMode())
+    })
   }, [])
   const setText = t => { textRef.current = t; setTextS(t) }
 
@@ -326,21 +372,244 @@ export function useListener(lang) {
     begin(); loop(); setOn(true); setError(null)
   }
 
+  // Stream mode: mic -> 16 kHz PCM (AudioWorklet, ScriptProcessor fallback) -> WebSocket -> Sarvam realtime STT.
+  // Partial words show live in the answer box (text so far + current partial); each final replaces its partial.
+  // Silence is not sent (simple loudness VAD with a short hangover), to save data on patchy networks.
+  function untap(s) {
+    for (const n of [s.src, s.node, s.sinkG, s.an]) { try { n.disconnect() } catch { } }
+    if (s.node.port) s.node.port.onmessage = null
+    s.node.onaudioprocess = null
+  }
+  // mic -> 16 kHz mono PCM in 100 ms frames (AudioWorklet, ScriptProcessor fallback) + the level meter.
+  // Shared by 'stream' and 'chunks'. Returns null (and shows the mic error) when the mic cannot be opened.
+  async function tapPcm(id, onChunk, tag) {
+    try {
+      const ask = () => navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } })
+      const timed = () => Promise.race([ask(), new Promise((_, no) => setTimeout(() => no(new Error('mic timeout')), 4000))])
+      media.current ||= await timed().catch(e => e.message === 'mic timeout' ? timed() : Promise.reject(e))
+    } catch (e) {
+      voiceLog('mic-' + tag + '-fail', { err: e.name + ' ' + e.message })
+      if (id === sess.current) { want.current = false; setError(e.name === 'NotFoundError' ? 'nomic' : 'blocked'); setOn(false) }
+      return null
+    }
+    if (id !== sess.current) return null
+    const ac = audioCtx(); await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 800))])
+    if (id !== sess.current) return null
+    const src = ac.createMediaStreamSource(media.current), sinkG = ac.createGain(); sinkG.gain.value = 0
+    let node
+    try {
+      if (!ac.audioWorklet || !window.AudioWorkletNode) throw new Error('no worklet')
+      if (!workletLoad.has(ac)) workletLoad.set(ac, ac.audioWorklet.addModule('/stt-worklet.js').catch(e => { workletLoad.delete(ac); throw e }))
+      await workletLoad.get(ac)
+      node = new AudioWorkletNode(ac, 'pp-pcm16', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1, channelCountMode: 'explicit' })
+      node.port.onmessage = e => onChunk(e.data.pcm, e.data.rms)
+    } catch {
+      node = ac.createScriptProcessor(4096, 1, 1)
+      const down = pcm16Downsampler(ac.sampleRate, onChunk)
+      node.onaudioprocess = e => down(e.inputBuffer.getChannelData(0))
+    }
+    if (id !== sess.current) { try { src.disconnect() } catch { } return null }
+    src.connect(node); node.connect(sinkG); sinkG.connect(ac.destination)   // muted sink: keeps the node pulled, plays nothing
+    const an = ac.createAnalyser(); an.fftSize = 512; src.connect(an)
+    const td = new Uint8Array(an.fftSize)
+    const meter = () => {
+      if (id !== sess.current) return
+      an.getByteTimeDomainData(td); let e = 0; for (const v of td) e += ((v - 128) / 128) ** 2
+      setLevel(Math.min(1, Math.sqrt(e / td.length) * 6)); vad.current = requestAnimationFrame(meter)
+    }
+    meter()
+    return { src, node, sinkG, an }
+  }
+  const run = m => m === 'stream' ? startStream() : m === 'chunks' ? startChunks() : m === 'browser' ? startBrowser() : startServer()
+  // a Sarvam path failed for good this page load: go to the next best mode and keep listening
+  function fallTo(reason, id) {
+    voiceLog('mic-fallback', { reason })
+    sess.current++
+    const b = bestMode(); setMode(b)
+    if (!b) { want.current = false; setOn(false); setHearing(false); setError('server'); return }
+    setTimeout(() => { if (want.current) run(b) }, 150)
+  }
+
+  function endStream() {
+    const s = streamRef.current; streamRef.current = null
+    if (!s) return
+    clearInterval(s.st.pinger)
+    untap(s)
+    const ws = s.st.ws; s.st.ws = null
+    if (ws) {
+      ws.onclose = ws.onmessage = ws.onerror = null
+      try { if (ws.readyState === 1) ws.send('{"type":"stop"}') } catch { }
+      setTimeout(() => { try { ws.close(1000) } catch { } }, 1500)
+    }
+  }
+  function streamFallback(reason, id) {
+    if (id !== sess.current) return
+    streamDead.current = true; endStream(); fallTo(reason, id)
+  }
+  async function startStream() {
+    const id = ++sess.current, t0 = Date.now()
+    voiceLog('mic-stream-start', { lang: langRef.current })
+    const st = { ws: null, queue: [], pre: [], speaking: false, hangUntil: 0, lastSend: Date.now(), committed: '', inUtt: false, retries: 0, pinger: 0 }
+    const send = buf => {
+      if (st.ws?.readyState === 1) { st.ws.send(buf); st.lastSend = Date.now() }
+      else { st.queue.push(buf); if (st.queue.length > 30) st.queue.shift() }   // keep 3 s while (re)connecting
+    }
+    const onChunk = (buf, rms) => {
+      if (id !== sess.current) return
+      const now = Date.now(), loud = Math.min(1, rms * 6) > .08
+      if (loud) { st.hangUntil = now + HANG_MS; setHearing(true); setLastAt(now) }
+      if (loud || now < st.hangUntil) {
+        if (!st.speaking) { st.speaking = true; st.pre.forEach(send); st.pre = [] }
+        send(buf)
+      } else {
+        if (st.speaking) { st.speaking = false; setHearing(false) }
+        st.pre.push(buf); if (st.pre.length > PRE_CHUNKS) st.pre.shift()
+      }
+    }
+    const tap = await tapPcm(id, onChunk, 'stream')
+    if (!tap) return
+    streamRef.current = { ...tap, st }
+    st.pinger = setInterval(() => { if (st.ws?.readyState === 1 && Date.now() - st.lastSend > 15000) { st.ws.send('{"type":"ping"}'); st.lastSend = Date.now() } }, 5000)
+    const open = async () => {
+      const tok = await authToken().catch(() => null)
+      if (id !== sess.current) return
+      if (!tok) return streamFallback('stream: not signed in', id)
+      const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/api/stt/stream')
+      ws.binaryType = 'arraybuffer'; st.ws = ws
+      let ready = false, fatal = '', opened = Date.now()
+      ws.onopen = () => {
+        ws.send(JSON.stringify({ type: 'start', token: tok, lang: langRef.current }))
+        for (const b of st.queue) ws.send(b)
+        st.queue = []; st.lastSend = Date.now()
+      }
+      ws.onmessage = e => {
+        if (id !== sess.current || typeof e.data !== 'string') return
+        let m; try { m = JSON.parse(e.data) } catch { return }
+        if (m.type === 'ready') { ready = true; st.retries = 0; setError(null); voiceLog('mic-stream-ready', { ms: Date.now() - opened, lang: m.lang }) }
+        else if (m.type === 'partial' || m.type === 'final') {
+          const t = (m.text || '').trim()
+          if (!st.inUtt) { st.committed = textRef.current || ''; st.inUtt = true }
+          if (t) { const now = Date.now(); setFirstAt(f => f || now); setLastAt(now); if (!st.said) { st.said = true; voiceLog('mic-stream-first-words', { ms: now - t0 }) } }
+          setText(((st.committed ? st.committed + ' ' : '') + t).replace(/\s+/g, ' ').trim())
+          if (m.type === 'final') { st.inUtt = false; voiceLog('mic-stream-final', { len: t.length }) }
+        }
+        else if (m.type === 'error') { voiceLog('mic-stream-error', { code: m.code }); if (m.fatal) fatal = m.code || 'fatal' }
+      }
+      ws.onclose = ev => {
+        if (id !== sess.current || st.ws !== ws) return
+        st.ws = null
+        if (!want.current) return
+        // a final still pending is lost with the socket: keep the partial text that is on screen
+        st.inUtt = false
+        if (fatal || (!ready && ++st.retries >= 2) || st.retries >= 4) return streamFallback('stream closed ' + (fatal || ev.code), id)
+        if (ready) st.retries++
+        setTimeout(() => { if (id === sess.current && want.current) open() }, 300 * st.retries)
+      }
+    }
+    open(); setOn(true); setError(null)
+  }
+
+  // Chunks mode (works on serverless hosts, no WebSocket): the phrase being spoken goes to /api/stt/sarvam over plain
+  // HTTP, a partial at ~1 s and every ~1.3 s while it lasts and the whole phrase once more as final on a pause (~0.6 s). Each
+  // reply replaces that phrase's text, so words are never cut at a window edge. Phrases stay in speaking order even
+  // when replies come back out of order, and an older take of a phrase never overwrites a newer one. Silence and
+  // clicks (under 300 ms of voice) are never sent. Typing in the box while listening wins over the transcript.
+  function endChunks(flush) {
+    const s = chunkRef.current; chunkRef.current = null
+    if (!s) return
+    untap(s)
+    if (flush) s.st.flush()
+  }
+  function chunkFallback(reason, id) {
+    if (id !== sess.current) return
+    chunkDead.current = true; endChunks(false); fallTo(reason, id)
+  }
+  async function startChunks() {
+    const id = ++sess.current, t0 = Date.now()
+    voiceLog('mic-chunks-start', { lang: langRef.current })
+    const st = { segs: [], cur: null, pre: [], base: textRef.current || '', shown: textRef.current || '', fails: 0, holdUntil: 0, said: false }
+    const render = () => {
+      const live = id === sess.current
+      if (textRef.current !== st.shown) {
+        if (!live) return                                   // the session ended and the text moved on: leave it
+        st.base = textRef.current || ''; st.segs = st.segs.filter(g => !g.done)   // the person typed: their text is the new base
+      }
+      st.shown = [st.base, ...st.segs.map(g => g.text)].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim()
+      setText(st.shown)
+    }
+    const post = async (g, final) => {
+      const n = ++g.sent
+      if (!final) g.busy = true
+      try {
+        const r = await api.sttSarvam({ audio_b64: pcmB64(g.frames), lang: langRef.current, final })
+        st.fails = 0
+        if (n < g.shownN || (!final && id !== sess.current)) return
+        g.shownN = n
+        const t = (r.text || '').trim()
+        if (t) {
+          g.text = t; const now = Date.now(); setFirstAt(f => f || now); setLastAt(now)
+          if (!st.said) { st.said = true; voiceLog('mic-chunks-first-words', { ms: now - t0, upstream: r.ms }) }
+        }
+        if (final) g.done = true
+        render(); if (id === sess.current) setError(null)
+      } catch (e) {
+        if (final) g.done = true
+        if (id !== sess.current) return
+        voiceLog('mic-chunks-error', { status: e.status, err: e.message })
+        if (e.status === 401 || e.status === 503 || (e.status === 429 && /daily/i.test(e.message))) return chunkFallback('chunks ' + e.status, id)
+        if (e.status === 429) { st.holdUntil = Date.now() + 4000; return }      // slow down: skip partials for a bit
+        if (++st.fails >= 3) chunkFallback('chunks failing ' + (e.status || e.message), id)
+      } finally { if (!final) g.busy = false }
+    }
+    const close = g => {
+      st.cur = null
+      if (g.voiced < 3) { st.segs = st.segs.filter(x => x !== g); return }   // a click or a cough
+      const extra = Math.floor(g.quiet / 100) - 3; if (extra > 0) g.frames.splice(g.frames.length - extra)   // keep 300 ms of tail
+      post(g, true)
+    }
+    st.flush = () => { if (st.cur) close(st.cur) }
+    const onChunk = (buf, rms) => {
+      if (id !== sess.current) return
+      const now = Date.now(), loud = Math.min(1, rms * 6) > .08
+      if (loud) { setHearing(true); setLastAt(now) }
+      let g = st.cur
+      if (!g) {
+        if (!loud) { st.pre.push(buf); if (st.pre.length > PRE_CHUNKS) st.pre.shift(); return }
+        g = st.cur = { frames: st.pre.concat([buf]), text: '', done: false, sent: 0, shownN: 0, busy: false, quiet: 0, voiced: 1, lastPart: 0 }
+        st.pre = []; st.segs.push(g); return
+      }
+      g.frames.push(buf)
+      if (loud) { g.quiet = 0; g.voiced++ } else g.quiet += 100
+      const dur = g.frames.length * 100
+      if (g.quiet >= SEG_PAUSE_MS || dur >= SEG_HARD_MAX_MS || (dur >= SEG_SOFT_MAX_MS && g.quiet >= 200)) { setHearing(false); return close(g) }
+      if (!g.busy && dur - g.lastPart >= (g.lastPart ? SEG_PARTIAL_MS : SEG_FIRST_MS) && now >= st.holdUntil) { g.lastPart = dur; post(g, false) }
+    }
+    api.sttSarvam({ audio_b64: 'AAAAAAAAAAA=', lang: langRef.current, warm: true }).catch(() => { })   // open the upstream connection now
+    const tap = await tapPcm(id, onChunk, 'chunks')
+    if (!tap) return
+    chunkRef.current = { ...tap, st }
+    setOn(true); setError(null)
+  }
+
   function start() {
+    if (want.current) return
+    const best = bestMode()
+    if ((best === 'stream' || best === 'chunks') && modeRef.current !== best) setMode(best)
     const m = modeRef.current
-    if (!m || want.current) return
+    if (!m) return
     want.current = true; heardAt.current = 0; watchSet.current = false
-    voiceLog('mic-start', { mode: m })
-    m === 'browser' ? startBrowser() : startServer()
+    voiceLog('mic-start', { mode: m, lang: langRef.current })
+    run(m)
   }
   function stop() {
     want.current = false; sess.current++
     try { rec.current?.abort() } catch { }
     if (mr.current?.state === 'recording') mr.current.stop()
+    endStream(); endChunks(true)    // the phrase in progress still gets its final text
     cancelAnimationFrame(vad.current); setOn(false); setHearing(false); setLevel(0)
   }
   const reset = () => { setText(''); setFirstAt(0); setLastAt(0); base.current = '' }
-  useEffect(() => () => { want.current = false; sess.current++; try { rec.current?.abort() } catch { } cancelAnimationFrame(vad.current); media.current?.getTracks().forEach(t => t.stop()) }, [])
+  useEffect(() => () => { want.current = false; sess.current++; try { rec.current?.abort() } catch { } endStream(); endChunks(false); cancelAnimationFrame(vad.current); media.current?.getTracks().forEach(t => t.stop()) }, [])
   return { supported: !!mode, mode, text, setText, on, start, stop, reset, lastAt, firstAt, error, hearing, level }
 }
 

@@ -75,6 +75,7 @@ export const api = {
   applicants: (jid, sort) => req('GET', `/jobs/${jid}/applicants?sort=${sort}`),
   appStage: (aid, stage, extra) => req('POST', `/applications/${aid}/stage`, { stage, ...extra }),   // extra: {reason_code, note, override}
   stt: b => req('POST', '/stt', b),
+  sttSarvam: b => req('POST', '/stt/sarvam', b),   // near realtime: one short PCM window of the phrase being spoken
   resume: (lid, b) => req('POST', `/learners/${lid}/resume`, b),
   claims: lid => req('GET', `/learners/${lid}/claims`),
   addProject: (lid, b) => req('POST', `/learners/${lid}/projects`, b),

@@ -22,6 +22,7 @@ RULES = [
     ("invite", "GET", r"^/api/auth/invite/", 20, 10),
     ("delete", "POST", r"^/api/me/delete$", 3, 1),
     ("export", "GET", r"^/api/me/export$", 6, 2),
+    ("stt_sarvam", "POST", r"^/api/stt/sarvam$", 90, 90),   # short live caption windows: ~1 a second while talking
     ("stt", "POST", r"^/api/stt", 40, 40),
     ("tts", "POST", r"^/api/tts$", 90, 90),
     ("avatar", "POST", r"^/api/avatar/session$", 6, 3),
