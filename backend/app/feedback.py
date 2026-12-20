@@ -62,6 +62,19 @@ def give(learner_id, user, decision, reasons, note):
     return {"ok": True}
 
 
+def from_application(learner_id, cx, skill_ids, note="", at=None):
+    """A rejection with feedback from the hiring pipeline (hire/outcome.py). Stored in the same table as the old
+    recruiter decisions, so journey.priority_skills pins these skills at the top of the learner's own path."""
+    reasons = [{"skill_id": s, "skill": data.skills()[s]["name"]} for s in dict.fromkeys(skill_ids) if s in data.skills()]
+    if not reasons:
+        return {"ok": False}
+    with db.conn() as c:
+        c.execute("INSERT INTO feedback(learner_id,from_user,org,decision,reasons_json,note,created_at) VALUES(?,?,?,?,?,?,?)",
+                  (learner_id, cx["user_id"], cx.get("org_name") or cx.get("org") or "Recruiter", "not_now", db.dumps(reasons),
+                   (note or "")[:500], at or db.now()))
+    return {"ok": True}
+
+
 def coach_summary(lid, lang=None):
     """Compact AI coach summary (headline + top action) for Home. Full report: coach.feedback / GET /api/learners/{lid}/coach."""
     from . import coach

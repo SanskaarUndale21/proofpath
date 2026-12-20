@@ -1,52 +1,107 @@
 'use client'
-// Recruiter jobs: post a role, applicants arrive already verified.
-import { useEffect, useState } from 'react'
+// Jobs: every job of the organisation (Open, Draft, Closed) with counts per stage, or one board across all open jobs
+// (?view=pipeline). Start here: post a job, open its workspace, then an applicant, then decide.
+import { Suspense, useCallback, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { api, store } from '@/lib/api'
-import { STAGE_NAMES } from '@/components/recruit/Trust'
-import '@/components/recruit/recruit.css'
-import { Empty, Icon, Sheet, SkelCard, useUI } from '@/components/ui'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useT } from '@/lib/i18n'
+import { Empty, Icon, SkelCard } from '@/components/ui'
+import { ErrorState, PageHead, useLoad } from '@/components/recruit/kit'
+import { useHireMe } from '@/lib/api_hire'
+import { jobsApi } from '@/lib/api_jobs'
+import JobCard from '@/components/recruit/jobs/JobCard'
+import { useJobActions } from '@/components/recruit/jobs/CloseDialog'
+import UpdateSheet from '@/components/recruit/jobs/UpdateSheet'
+import Board from '@/components/recruit/pipeline/Board'
+import BulkBar from '@/components/recruit/pipeline/BulkBar'
+import { useMove } from '@/components/recruit/pipeline/MoveMenu'
+import '@/components/recruit/pipeline/pipeline.css'
+import '@/components/recruit/jobs/jobs.css'
 
-export default function RJobs() {
-  const { toast } = useUI()
-  const [jobs, setJobs] = useState(null), [roles, setRoles] = useState([]), [form, setForm] = useState(null), [err, setErr] = useState('')
-  const load = () => api.jobs(true).then(setJobs).catch(e => setErr(e.message))
-  useEffect(() => { load(); api.meta().then(m => setRoles(m.roles || [])) }, [])
-  async function post() {
-    try { await api.createJob(form); toast('Job posted'); setForm(null); load() } catch (e) { setErr(e.message) }
-  }
-  if (!jobs) return err ? <Empty title="Could not load" body={err} /> : <><SkelCard /><SkelCard /></>
+const STATUSES = ['open', 'draft', 'closed']
+
+function useSelection() {
+  const [sel, setSel] = useState(() => new Map())
+  const one = useCallback((a, on) => setSel(m => { const n = new Map(m); on ? n.set(a.id, a) : n.delete(a.id); return n }), [])
+  const many = useCallback((xs, on) => setSel(m => { const n = new Map(m); for (const a of xs) on ? n.set(a.id, a) : n.delete(a.id); return n }), [])
+  const clear = useCallback(() => setSel(new Map()), [])
+  return { sel, ids: useMemo(() => new Set(sel.keys()), [sel]), one, many, clear }
+}
+
+function AllBoard({ me }) {
+  const t = useT()
+  const sp = useSearchParams(), router = useRouter(), path = usePathname()
+  const job = sp.get('job') || '', sort = sp.get('sort') || 'proof'
+  const s = useSelection()
+  const { data, err, reload } = useLoad(() => jobsApi.allBoard({ job_id: job, sort }), [job, sort])
+  const mover = useMove({ onDone: () => { s.clear(); reload() }, admin: me?.can?.admin })
+  const setQ = p => { const u = new URLSearchParams(sp.toString()); for (const [k, v] of Object.entries(p)) v ? u.set(k, v) : u.delete(k); router.replace(path + '?' + u.toString(), { scroll: false }) }
+  if (err) return <ErrorState err={err} onRetry={reload} />
+  if (!data) return <><SkelCard /><SkelCard /></>
+  return <>
+    <div className="pj-bar">
+      <div className="pj-bar-l">
+        <label className="pj-sort">{t('rj.all.job')}
+          <select value={job} onChange={e => setQ({ job: e.target.value })}>
+            <option value="">{t('rj.all.every', { n: data.jobs.length })}</option>
+            {data.jobs.map(j => <option key={j.id} value={j.id}>{j.title}</option>)}
+          </select></label>
+        <label className="pj-sort">{t('rj.sort.label')}
+          <select value={sort} onChange={e => setQ({ sort: e.target.value === 'proof' ? '' : e.target.value })}>
+            {['proof', 'newest', 'waiting', 'trust'].map(k => <option key={k} value={k}>{t('rj.sort.' + k)}</option>)}
+          </select></label>
+      </div>
+      <span className="pj-count">{t('rj.all.total', { n: data.total })}</span>
+    </div>
+    {data.total === 0 ? <Empty title={t('rj.all.empty')} body={t('rj.all.emptyBody')} action={<Link className="btn" href="/r/jobs/new">{t('rj.postJob')}</Link>} />
+      : <Board data={data} sort={sort} selected={s.ids} onSelect={s.one} onSelectMany={s.many} mover={mover} showJob />}
+    <BulkBar apps={[...s.sel.values()]} onClear={s.clear} onDone={() => { s.clear(); reload() }} />
+    {mover.ui}
+  </>
+}
+
+function Jobs() {
+  const t = useT()
+  const sp = useSearchParams(), router = useRouter(), path = usePathname()
+  const me = useHireMe(true)
+  const view = sp.get('view') === 'pipeline' ? 'pipeline' : 'list'
+  const status = STATUSES.includes(sp.get('status')) ? sp.get('status') : 'open'
+  const [upd, setUpd] = useState(false)
+  const can = me ? me.can?.move : true
+  const { data, err, reload } = useLoad(() => jobsApi.list(status), [status])
+  const acts = useJobActions({ onChanged: reload, can })
+  const setQ = p => { const u = new URLSearchParams(); for (const [k, v] of Object.entries({ view: view === 'list' ? '' : view, status: status === 'open' ? '' : status, ...p })) if (v) u.set(k, v); router.replace(path + (u.toString() ? '?' + u : ''), { scroll: false }) }
+  const tally = data?.tally || {}
+
   return (
-    <>
-      <div className="spread"><h1>Jobs</h1><span className="row" style={{ gap: 8 }}><Link href="/r/cohort" className="btn ghost"><Icon n="people" size={18} /> Cohort view</Link><button className="btn" onClick={() => setForm({ role_id: roles[0]?.role_id || '', title: '', location: '' })}><Icon n="brief" size={18} /> Post a job</button></span></div>
-      <p className="lede" style={{ marginTop: -6 }}>Applicants are checked when they apply: skills proven against your levels, GitHub and project work verified, certificates confirmed. You get a shortlist ranked by proof, not keywords.</p>
-      {jobs.length === 0 && <Empty title="No jobs posted" body="Post your first job. Required skills are filled in from the role and you can see every applicant's proof." />}
-      {jobs.map(j => {
-        const seen = store.get('seen_' + j.id)
-        const fresh = (j.applied_at || []).filter(t => !seen || t > seen).length
-        return <Link key={j.id} href={`/r/job?id=${j.id}`} className="card rx-job">
-          <div><h3>{j.title}{fresh > 0 && <span className="rx-new">{fresh} new since your last visit</span>}</h3>
-            <div className="muted" style={{ fontSize: 14 }}>{j.location || 'Any location'}, {j.skills.length} required skills{j.status !== 'open' ? `, ${j.status}` : ''}</div></div>
-          <div style={{ textAlign: 'right' }}><div className="big2">{j.applicants}</div><div className="muted" style={{ fontSize: 13 }}>applicants</div></div>
-          {j.stages && j.applicants > 0 && <div className="rx-funnel">{Object.entries(STAGE_NAMES).map(([k, l]) =>
-            <span key={k} className={j.stages[k] ? '' : 'zero'}><b>{j.stages[k] || 0}</b>{l.toLowerCase()}</span>)}</div>}
-        </Link>
-      })}
-      <Sheet open={!!form} onClose={() => setForm(null)} title="Post a job">
-        {form && <>
-          <h2 style={{ marginTop: 0 }}>Post a job</h2>
-          <label className="lbl">Role</label>
-          <select value={form.role_id} onChange={e => setForm({ ...form, role_id: e.target.value })}>
-            {roles.map(r => <option key={r.role_id} value={r.role_id}>{r.title}</option>)}</select>
-          <label className="lbl">Title shown to applicants</label>
-          <input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} placeholder={roles.find(r => r.role_id === form.role_id)?.title} />
-          <label className="lbl">Location</label>
-          <input value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} placeholder="Hubballi, hybrid" />
-          <p className="note">Required skills and levels come from the role. Applicants are screened on proof of those skills.</p>
-          {err && <p className="bad-t">{err}</p>}
-          <div className="sheet-actions"><button className="btn" disabled={!form.role_id} onClick={post}>Post job</button></div>
-        </>}
-      </Sheet>
-    </>
+    <div className="rx-wide">
+      <PageHead title={t('rj.jobs')} sub={me?.org_kind === 'institution' ? t('rj.subCell') : t('rj.sub')} actions={<>
+        <button className="btn ghost" onClick={() => setUpd(true)}><Icon n="send" size={16} /> {t('rj.postUpdate')}</button>
+        {can && <Link className="btn" href="/r/jobs/new"><Icon n="brief" size={16} /> {t('rj.postJob')}</Link>}
+      </>} />
+      <div className="pj-jobtools">
+        <div className="seg" role="tablist" aria-label={t('rj.view')}>
+          <button role="tab" aria-selected={view === 'list'} className={view === 'list' ? 'on' : ''} onClick={() => setQ({ view: '' })}>{t('rj.viewList')}</button>
+          <button role="tab" aria-selected={view === 'pipeline'} className={view === 'pipeline' ? 'on' : ''} onClick={() => setQ({ view: 'pipeline' })}>{t('rj.viewBoard')}</button>
+        </div>
+        {view === 'list' && <div className="seg" role="tablist" aria-label={t('rj.statusPick')}>
+          {STATUSES.map(s => <button key={s} role="tab" aria-selected={status === s} className={status === s ? 'on' : ''} onClick={() => setQ({ status: s === 'open' ? '' : s })}>
+            {t('rj.status.' + s)}{tally[s] != null ? ` ${tally[s]}` : ''}</button>)}
+        </div>}
+      </div>
+
+      {view === 'pipeline' ? <AllBoard me={me} /> : <>
+        {err && <ErrorState err={err} onRetry={reload} />}
+        {!data && !err && <><SkelCard /><SkelCard /><SkelCard /></>}
+        {data && data.items.length === 0 && (status === 'open'
+          ? <Empty title={t('rj.empty.open')} body={t('rj.empty.openBody')} action={can && <Link className="btn" href="/r/jobs/new">{t('rj.postFirst')}</Link>} />
+          : <Empty title={t('rj.empty.' + status)} body={t('rj.empty.' + status + 'Body')} />)}
+        {data && data.items.length > 0 && <div className="pj-jobs">{data.items.map(j => <JobCard key={j.id} job={j} onMenu={acts.menu} />)}</div>}
+      </>}
+      <UpdateSheet open={upd} onClose={() => setUpd(false)} onDone={() => setUpd(false)} />
+      {acts.ui}
+    </div>
   )
 }
+
+export default function Page() { return <Suspense><Jobs /></Suspense> }

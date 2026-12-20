@@ -63,8 +63,8 @@ def like(pid, u):
 
 
 def invites(lid):
-    """Applications moved to interview: shown at the top of the learner's feed."""
-    with db.conn() as c:
-        rows = [dict(r) for r in c.execute("SELECT a.id, a.stage, j.title, j.org, j.role_id FROM applications a JOIN jobs j ON j.id=a.job_id "
-                                           "WHERE a.learner_id=? AND a.stage IN ('shortlisted','interview','offer','hired') ORDER BY a.updated_at DESC", (lid,))]
-    return rows
+    """Applications that need the learner now (answer an offer, pick a time, take the AI interview, read feedback,
+    re-apply): next-action cards at the top of the learner's feed. Built by the learner mirror (hire/my.py)."""
+    from .hire import my
+    return [{"id": s["id"], "stage": s["stage"], "title": s["job"]["title"], "org": s["job"]["org"], "next_action": s["next_action"],
+             "unread": s["unread"]} for s in my.next_actions(lid)]

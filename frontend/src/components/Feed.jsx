@@ -8,9 +8,12 @@ import { useAuth } from '@/lib/auth'
 import { useT } from '@/lib/i18n'
 import { Empty, Icon, Sheet, SkelCard, useUI } from '@/components/ui'
 import Screening from '@/components/Screening'
+import { my } from '@/lib/api_comms'
+import AppList from '@/components/learner/apps/AppList'
+import NextAction from '@/components/learner/apps/NextAction'
 
 const KIND = k => 'feed.kind.' + k
-const STAGE = s => 'feed.stage.' + s
+const STAGE = s => 'ma.stage.' + s
 const toB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f) })
 const ago = (t, iso) => { const m = (Date.now() - new Date(iso)) / 6e4; return m < 60 ? t('feed.agoMin', { n: Math.max(1, Math.round(m)) }) : m < 1440 ? t('feed.agoH', { n: Math.round(m / 60) }) : t('feed.agoD', { n: Math.round(m / 1440) }) }
 
@@ -19,27 +22,41 @@ export default function Feed() {
   const { user } = useAuth()
   const [d, setD] = useState(null), [kind, setKind] = useState(''), [err, setErr] = useState('')
   const [compose, setCompose] = useState(false), [applyTo, setApplyTo] = useState(null)
+  const [tab, setTab] = useState('jobs'), [apps, setApps] = useState(null)
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('tab') === 'apps') setTab('apps') }, [])
+  const learner = user?.role === 'learner'
   const load = () => api.feed(kind).then(setD).catch(e => setErr(e.message))
+  const loadApps = () => learner && my.apps().then(setApps).catch(() => {})
   useEffect(() => { load() }, [kind])
+  useEffect(() => { loadApps() }, [learner])
+  const pickTab = k => { setTab(k); try { const u = new URL(window.location.href); if (k === 'apps') u.searchParams.set('tab', 'apps'); else u.searchParams.delete('tab'); window.history.replaceState(null, '', u) } catch { /* old browser */ } }
   const like = async p => { if (!user) return; const n = await api.like(p.id); setD({ ...d, posts: d.posts.map(x => x.id === p.id ? n : x) }) }
   if (!d) return err ? <Empty title={t('feed.loadErr')} body={err} action={<button className="btn" onClick={load}>{t('c.retry')}</button>} /> : <><SkelCard /><SkelCard /></>
   const rec = user?.role === 'recruiter'
+  const unread = (apps?.items || []).reduce((n, a) => n + (a.unread || 0), 0)
   return (
     <div className="feed">
-      <div className="spread"><h1>{t('feed.title')}</h1>{rec && <button className="btn" onClick={() => setCompose(true)}><Icon n="send" size={18} /> Post</button>}</div>
-      <p className="lede" style={{ marginTop: -6 }}>{rec ? 'Post a role and every applicant arrives with verified proof, ranked by what they can do.' : t('feed.ledeLearner')}</p>
+      <div className="spread"><h1>{t('feed.title')}</h1>
+        {rec && <button className="btn" onClick={() => setCompose(true)}><Icon n="send" size={18} /> {t('rc.feed.post')}</button>}
+        {learner && <Link className="btn ghost sm" href="/l/inbox"><Icon n="send" size={16} /> {t('ma.inbox')}{unread > 0 && <span className="pcl-unread" style={{ marginLeft: 6 }}>{unread}</span>}</Link>}</div>
+      <p className="lede" style={{ marginTop: -6 }}>{rec ? t('rc.feed.lede') : t('feed.ledeLearner')}</p>
 
-      {d.invites?.filter(i => i.stage !== 'applied').map(i => (
-        <div key={i.id} className={'invite ' + i.stage}>
-          <Icon n={i.stage === 'interview' ? 'mic' : 'check'} />
-          <div style={{ flex: 1 }}><b>{t(STAGE(i.stage))}: {i.title}</b><div className="muted">{i.org}</div></div>
-          {i.stage === 'interview' && <Link className="btn sm" href={`/l/interview?app=${i.id}`}>{t('feed.startInterview')}</Link>}
+      {d.invites?.filter(i => i.next_action).map(i => (
+        <div key={i.id} className={'invite pcl-invite ' + (i.next_action.type === 'start_interview' ? 'interview' : i.stage)}>
+          <Icon n={{ start_interview: 'mic', pick_slot: 'people', answer_offer: 'star', open_path: 'path', reapply: 'again' }[i.next_action.type] || 'check'} />
+          <div style={{ flex: 1, minWidth: 0 }}><b>{t('ma.next.' + i.next_action.type, { skill: i.next_action.skill || '' })}</b>
+            <div className="muted"><Link href={`/l/applications?id=${i.id}`}>{i.title}</Link>, {i.org}</div></div>
+          <NextAction action={i.next_action} appId={i.id} compact />
         </div>))}
+
+      {learner && <div className="seg pcl-tabs" role="tablist">{[['jobs', t('ma.tabJobs')], ['apps', t('ma.tabApps', { n: apps?.total ?? '' })]].map(([k, l]) =>
+        <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => pickTab(k)}>{l}{k === 'apps' && apps?.needs_you > 0 && <small>{apps.needs_you}</small>}</button>)}</div>}
+      {learner && tab === 'apps' ? <><AppList data={apps} onChange={() => { loadApps(); load() }} />{!apps && <><SkelCard /><SkelCard /></>}</> : <>
 
       <div className="seg">{[['', 'feed.f.all'], ['job', 'feed.f.job'], ['internship', 'feed.f.internship'], ['opportunity', 'feed.f.opportunity']].map(([k, l]) =>
         <button key={k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{t(l)}</button>)}</div>
 
-      {d.posts.length === 0 && <Empty title={t('feed.empty')} body={rec ? 'Post the first opportunity.' : t('feed.emptyLearner')} />}
+      {d.posts.length === 0 && <Empty title={t('feed.empty')} body={rec ? t('rc.feed.emptyRec') : t('feed.emptyLearner')} />}
       {d.posts.map(p => (
         <article key={p.id} className="post">
           <header>
@@ -60,43 +77,40 @@ export default function Feed() {
             {p.job && <span className="muted">{t('feed.appliedN', { n: p.job.applicants })}</span>}
             <span style={{ flex: 1 }} />
             {p.job && user?.role === 'learner' && (p.application
-              ? <span className="tag ok">{t(STAGE(p.application.stage))}</span>
+              ? <Link className="tag ok" href={`/l/applications?id=${p.application.id}`}>{t(STAGE(p.application.stage))}</Link>
               : <button className="btn sm" onClick={() => setApplyTo(p)}>{t('feed.apply')}</button>)}
-            {p.job && p.mine && <Link className="btn sm ghost" href={`/r/job?id=${p.job_id}`}>Applicants</Link>}
+            {p.job && p.mine && <Link className="btn sm ghost" href={`/r/job?id=${p.job_id}`}>{t('rc.feed.applicants')}</Link>}
             {p.job && !user && <Link className="btn sm" href="/login">{t('feed.loginToApply')}</Link>}
           </footer>
         </article>))}
+      </>}
 
       {rec && <Compose open={compose} onClose={() => setCompose(false)} onDone={() => { setCompose(false); load() }} />}
-      <Apply post={applyTo} user={user} onClose={() => setApplyTo(null)} onDone={load} />
+      <Apply post={applyTo} user={user} onClose={() => setApplyTo(null)} onDone={() => { load(); loadApps() }} />
     </div>
   )
 }
 
 function Compose({ open, onClose, onDone }) {
-  const t = useT()   // only for the post kind labels shared with the feed
+  // Jobs and internships are posted from the job builder (/r/jobs/new); the feed composer is for opportunities and updates.
+  const t = useT()
   const { toast } = useUI()
-  const [f, setF] = useState({ kind: 'job', title: '', body: '', role_id: '', location: '', pay: '', deadline: '' }), [roles, setRoles] = useState([]), [err, setErr] = useState('')
-  useEffect(() => { api.meta().then(m => { setRoles(m.roles); setF(x => ({ ...x, role_id: m.roles[0]?.role_id })) }) }, [])
+  const [f, setF] = useState({ kind: 'opportunity', title: '', body: '', location: '', pay: '', deadline: '' }), [err, setErr] = useState('')
   const set = k => e => setF({ ...f, [k]: e.target.value })
-  async function post() { try { await api.createPost(f); toast('Posted'); onDone() } catch (e) { setErr(e.message) } }
-  const job = f.kind === 'job' || f.kind === 'internship'
+  async function post() { try { await api.createPost(f); toast(t('rc.feed.posted')); onDone() } catch (e) { setErr(e.message) } }
   return (
-    <Sheet open={open} onClose={onClose} title="New post">
-      <h2 style={{ marginTop: 0 }}>New post</h2>
-      <div className="seg">{['job', 'internship', 'opportunity', 'update'].map(k => <button key={k} className={f.kind === k ? 'on' : ''} onClick={() => setF({ ...f, kind: k })}>{t(KIND(k))}</button>)}</div>
-      <label className="lbl">Title</label><input value={f.title} onChange={set('title')} placeholder={job ? 'Support associate, Kannada speaking' : 'Free workshop on Excel for finance'} />
-      {job && <><label className="lbl">Role it maps to</label>
-        <select value={f.role_id} onChange={set('role_id')}>{roles.map(r => <option key={r.role_id} value={r.role_id}>{r.title}</option>)}</select>
-        <p className="note" style={{ marginTop: 6 }}>Applicants are checked against this role's skills and levels.</p></>}
-      <label className="lbl">Details</label><textarea value={f.body} onChange={set('body')} placeholder="What the work is, who it suits, how you hire" />
+    <Sheet open={open} onClose={onClose} title={t('rc.feed.newPost')}>
+      <h2 style={{ marginTop: 0 }}>{t('rc.feed.newPost')}</h2>
+      <p className="note">{t('rc.feed.jobsHint')} <Link href="/r/jobs/new">{t('rc.feed.jobBuilder')}</Link></p>
+      <div className="seg">{['opportunity', 'update'].map(k => <button key={k} className={f.kind === k ? 'on' : ''} onClick={() => setF({ ...f, kind: k })}>{t(KIND(k))}</button>)}</div>
+      <label className="lbl">{t('rc.feed.titleL')}</label><input value={f.title} maxLength={140} onChange={set('title')} placeholder={t('rc.feed.titlePh')} />
+      <label className="lbl">{t('rc.feed.details')}</label><textarea value={f.body} maxLength={4000} onChange={set('body')} placeholder={t('rc.feed.detailsPh')} />
       <div className="grid2">
-        <div><label className="lbl">Location</label><input value={f.location} onChange={set('location')} placeholder="Hubballi, hybrid" /></div>
-        <div><label className="lbl">{f.kind === 'internship' ? 'Stipend' : 'Pay'}</label><input value={f.pay} onChange={set('pay')} placeholder="Rs 18,000 a month" /></div>
+        <div><label className="lbl">{t('rc.feed.where')}</label><input value={f.location} maxLength={80} onChange={set('location')} placeholder={t('rc.feed.wherePh')} /></div>
+        <div><label className="lbl">{t('rc.feed.when')}</label><input type="date" value={f.deadline} onChange={set('deadline')} /></div>
       </div>
-      <label className="lbl">Apply by</label><input type="date" value={f.deadline} onChange={set('deadline')} />
-      {err && <p className="bad-t">{err}</p>}
-      <div className="sheet-actions"><button className="btn" disabled={!f.title.trim() || !f.body.trim()} onClick={post}>Post</button></div>
+      {err && <p className="bad-t">{t.p(err)}</p>}
+      <div className="sheet-actions"><button className="btn" disabled={!f.title.trim() || !f.body.trim()} onClick={post}>{t('rc.feed.post')}</button></div>
     </Sheet>
   )
 }
@@ -136,7 +150,7 @@ function Apply({ post, user, onClose, onDone }) {
       {step === 'done' && res && <>
         <div className="banner ok"><Icon n="check" /> {t('feed.appliedBanner')}</div>
         <Screening r={res.report} learner />
-        <div className="sheet-actions"><button className="btn" onClick={onClose}>{t('done')}</button></div>
+        <div className="sheet-actions"><Link className="btn ghost" href={`/l/applications?id=${res.id}`}>{t('ma.seeApp')}</Link><button className="btn" onClick={onClose}>{t('done')}</button></div>
       </>}
     </Sheet>
   )

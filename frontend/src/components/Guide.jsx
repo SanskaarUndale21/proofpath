@@ -13,11 +13,13 @@ const STEPS = {
     { icon: 'again', t: 'guide.l4t', b: 'guide.l4b' },
     { icon: 'shield', t: 'guide.l5t', b: 'guide.l5b' },
   ],
+  // recruiter steps follow the one flow: Home -> Jobs -> applicant -> decision (rt.guide.* in lib/i18n/r_team.js)
   recruiter: [
-    { icon: 'search', t: 'guide.r1t', b: 'guide.r1b' },
-    { icon: 'people', t: 'guide.r2t', b: 'guide.r2b' },
-    { icon: 'eye', t: 'guide.r3t', b: 'guide.r3b' },
-    { icon: 'tick', t: 'guide.r4t', b: 'guide.r4b' },
+    { icon: 'home', t: 'rt.guide.1t', b: 'rt.guide.1b' },
+    { icon: 'brief', t: 'rt.guide.2t', b: 'rt.guide.2b' },
+    { icon: 'eye', t: 'rt.guide.3t', b: 'rt.guide.3b' },
+    { icon: 'list', t: 'rt.guide.4t', b: 'rt.guide.4b' },
+    { icon: 'send', t: 'rt.guide.5t', b: 'rt.guide.5b' },
   ],
 }
 
