@@ -427,3 +427,6 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   --vz-track: rgba(10,10,11,.07); --vz-need: #52525B; --vz-grid: rgba(10,10,11,.09);
   --grain-o: .04;
 }
+/* QR plate: always light with dark modules so every phone camera can scan it */
+:root, [data-theme="dark"] { --qr-bg: #F4F1EA; --qr-fg: #121211; }
+[data-theme="light"] { --qr-bg: #FFFFFF; --qr-fg: #121211; }

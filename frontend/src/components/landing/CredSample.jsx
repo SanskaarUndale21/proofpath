@@ -1,19 +1,31 @@
 'use client'
 // Landing hero visual: a sample credential as it appears in the register. Static, fictional data.
+import { useEffect, useState } from 'react'
+import QRCode from 'qrcode'
 import { useT } from '@/lib/i18n'
+import Seal from '@/components/viz/Seal'
+import TiltCard from '@/components/viz/TiltCard'
 
 const ROWS = [['cs.s1', 3, 'cs.e1'], ['cs.s2', 3, 'cs.e2'], ['cs.s3', 2, 'cs.e3'], ['cs.s4', 0, 'cs.e4']]
 
 export default function CredSample() {
   const t = useT()
+  const [qr, setQr] = useState('')
+  useEffect(() => {
+    // a real QR for the sample code; module colour comes from the theme (currentColor), the plate from --qr-bg
+    QRCode.toString(`${location.origin}/verify?code=482913075`, { type: 'svg', margin: 0, errorCorrectionLevel: 'L' })
+      .then(svg => setQr(svg.replace(/<path fill="#[0-9a-f]+"[^>]*\/>/i, '').replace(/stroke="#[0-9a-f]+"/gi, 'stroke="currentColor"')))
+      .catch(() => {})
+  }, [])
   return (
+    <TiltCard className="vz-cred cs-tilt" max={5}>
     <figure className="cred" aria-label={t('land.cs.title')}>
       <header className="cred-h">
         <div>
           <span className="cred-k">{t('land.cs.reg')}</span>
           <b>{t('land.cs.title')}</b>
         </div>
-        <span className="cred-st"><i aria-hidden="true" />{t('land.cs.status')}</span>
+        <span className="cs-sealbox"><span className="cred-st"><i aria-hidden="true" />{t('land.cs.status')}</span><Seal ring sheen size={64} /></span>
       </header>
       <dl className="cred-meta">
         <div><dt>{t('land.cs.holder')}</dt><dd>{t('land.cs.holderV')}</dd></div>
@@ -36,7 +48,12 @@ export default function CredSample() {
         <div><dt>{t('land.cs.issued')}</dt><dd className="mono">01 Dec 2026</dd></div>
         <div><dt>{t('land.cs.sig')}</dt><dd className="mono">{t('land.cs.sigv')}</dd></div>
       </dl>
+      <div className="cs-sigrow">
+        {qr && <span className="vz-qrframe cs-qr" role="img" aria-label={t('vz.scan')} dangerouslySetInnerHTML={{ __html: qr }} />}
+        <div className="vz-sig"><span className="vz-sig-ln" aria-hidden="true">HireUp</span><small>{t('vz.sigNote')}</small></div>
+      </div>
       <figcaption className="cred-cap">{t('land.cs.sample')}. {t('land.cs.check')}</figcaption>
     </figure>
+    </TiltCard>
   )
 }

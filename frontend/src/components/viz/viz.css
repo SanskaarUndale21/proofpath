@@ -253,3 +253,14 @@ html .rs-sum.rec-shortlist .vz-dial.tone-ac .vz-dial-v { color: var(--tx); }
 /* applicant rows: room for the mini skill row */
 html .rs-row { align-items: center; padding-top: 12px; padding-bottom: 12px; }
 .vz-dial figcaption b { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+
+/* landing sample credential: physical card with seal, QR and signature */
+.cs-tilt { border-radius: 8px; }
+.cs-sealbox { display: inline-flex; align-items: center; gap: 12px; }
+.cs-sigrow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: end; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.cs-sigrow .vz-sig { margin: 0; grid-template-columns: minmax(0, 1fr); }
+.vz-qrframe.cs-qr { margin: 0; padding: 7px; border-radius: 10px; background: var(--qr-bg); color: var(--qr-fg); }
+.vz-qrframe.cs-qr::before { inset: 3px; border-radius: 8px; }
+.vz-qrframe.cs-qr svg { width: 68px; height: 68px; border-radius: 2px; }
+@media (max-width: 520px) { .cs-sealbox .vz-seal { display: none; } }
+@media (min-width: 521px) { .cs-sealbox .cred-st { display: none; } }
