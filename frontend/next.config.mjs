@@ -35,7 +35,7 @@ const csp = [
   "img-src 'self' data: blob: https://*.googleusercontent.com https://i.ytimg.com",
   "font-src 'self' data:",
   "media-src 'self' blob: data: https://*.simli.ai",
-  `connect-src 'self' ${SUPABASE_URL} ${supaWs} https://cdn.jsdelivr.net https://storage.googleapis.com https://*.simli.ai wss://*.simli.ai https://*.livekit.cloud wss://*.livekit.cloud https://*.razorpay.com https://*.ingest.sentry.io https://*.ingest.de.sentry.io${isDev ? ' ws://localhost:* http://localhost:*' : ''}`.replace(/\s+/g, ' '),
+  `connect-src 'self' ${SUPABASE_URL} ${supaWs} https://cdn.jsdelivr.net https://storage.googleapis.com https://*.simli.ai wss://*.simli.ai https://*.livekit.cloud wss://*.livekit.cloud https://*.razorpay.com https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://*.ingest.us.sentry.io${isDev ? ' ws://localhost:* http://localhost:*' : ''}`.replace(/\s+/g, ' '),
   "frame-src 'self' https://www.youtube-nocookie.com https://*.razorpay.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
