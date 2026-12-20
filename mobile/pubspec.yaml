@@ -1,29 +1,28 @@
-name: proofpath
-description: "ProofPath learner app: prove skills, learn the gaps, share signed proof."
+name: hireup
+description: "HireUp for Android: the full HireUp web product (AI video interview, proctoring, feed, leaderboards, resume upload, technical round) in a native shell."
 publish_to: 'none'
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.14.0
 
 dependencies:
-  audioplayers: ^6.8.1
   flutter:
     sdk: flutter
-  http: ^1.7.0
-  material_ui: ^1.1.0
-  path_provider: ^2.1.7
-  qr_flutter: ^4.1.0
-  record: ^7.2.0
-  share_plus: ^13.3.1
-  shared_preferences: ^2.5.6
+  flutter_inappwebview: ^6.1.5
+  material_ui: ^1.14.0
+  permission_handler: ^13.1.1
   url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+
 flutter:
   uses-material-design: true
-  assets:
-    - assets/avatars/
+
+# Vendored copy patched for Android Gradle Plugin 9 (R8 rejects proguard-android.txt). See packages/flutter_inappwebview_android/HIREUP_PATCH.txt
+dependency_overrides:
+  flutter_inappwebview_android:
+    path: packages/flutter_inappwebview_android

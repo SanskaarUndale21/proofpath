@@ -1,0 +1,4 @@
+flutter_inappwebview_android 1.1.3 from pub.dev, patched for AGP 9:
+- android/build.gradle: proguard-android-optimize.txt, compileSdk 36, lint block, minSdk 21
+- AndroidManifest.xml: package attribute removed (namespace set in Gradle)
+example/ and test/ dropped.
