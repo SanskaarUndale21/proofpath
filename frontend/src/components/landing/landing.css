@@ -7,9 +7,9 @@
   -webkit-mask-image: linear-gradient(#000 45%, transparent 92%); mask-image: linear-gradient(#000 45%, transparent 92%); }
 .lp-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 52% 48% at 50% 42%, #2A120A, rgba(42,18,10,.55) 42%, transparent 74%); }
 [data-theme="light"] .lp-glow { background: radial-gradient(ellipse 55% 50% at 50% 42%, rgba(193,95,60,.14), rgba(193,95,60,.04) 45%, transparent 72%); }
-.lp-fluid { position: absolute; inset: 0; opacity: .42; pointer-events: none; mix-blend-mode: screen; filter: blur(6px) saturate(.85); }
+.lp-fluid { position: absolute; inset: 0; opacity: .8; pointer-events: none; mix-blend-mode: screen; filter: blur(2px); }
 .lp-fluid canvas { pointer-events: none; }
-[data-theme="light"] .lp-fluid { opacity: .3; mix-blend-mode: multiply; filter: blur(6px) saturate(.7); }
+[data-theme="light"] .lp-fluid { opacity: .55; mix-blend-mode: multiply; filter: blur(6px) saturate(.7); }
 .lp-chip { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 clamp(20px, 3vw, 30px); padding: 5px 12px; border: 1px solid var(--line2); border-radius: 99px;
   font: 500 11.5px/1 var(--code); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); background: color-mix(in srgb, var(--bg) 70%, transparent); }
 .lp-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
@@ -279,9 +279,9 @@ html[lang="hi"] .lp-h2 em, html[lang="kn"] .lp-h2 em { font-style: normal; }
 }
 /* keep the fluid faint behind the headline: a soft veil over the text side of the hero */
 .lp-fx::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 55% 45% at 50% 40%, color-mix(in srgb, var(--bg) 55%, transparent), transparent 75%); }
+  background: radial-gradient(ellipse 55% 45% at 50% 40%, color-mix(in srgb, var(--bg) 30%, transparent), transparent 75%); }
 @media (min-width: 1080px) {
-  .lp-fx::after { background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 62%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 38%, transparent 62%); }
+  .lp-fx::after { background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 35%, transparent) 0%, color-mix(in srgb, var(--bg) 18%, transparent) 38%, transparent 62%); }
 }
 .lp-sec { margin-top: clamp(80px, 10vw, 140px); }
 .lp-fair p.lp-eb { font: 500 11.5px/1 var(--code); letter-spacing: .14em; color: var(--mut); max-width: none; margin: 0 0 18px; }
