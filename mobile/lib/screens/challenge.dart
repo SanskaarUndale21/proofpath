@@ -1,5 +1,7 @@
-// Skill challenge (full screen). Full mode: adaptive tasks for the role, then one written answer.
-// Re-prove mode (skills given): a 3 minute check on those skills. Both end on "What changed".
+// Quick quiz and Sandbox runner on the adaptive item engine (full screen). Quiz mode: multiple choice and
+// short coding items for the role, then one written answer. Re-prove (skills given): a 3 minute check.
+// Sandbox (sim): job simulations only (sort into buckets, set a slider). Case (task): one open question.
+// All end on "What changed".
 import 'package:material_ui/material_ui.dart';
 
 import '../api.dart';
@@ -8,6 +10,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/delta_view.dart';
 import '../widgets/item_view.dart';
+import '../widgets/voice_input.dart';
 
 Future<Json>? _metaCache;
 Future<Json> cachedMeta() => _metaCache ??= api.meta().catchError((Object e) {
@@ -15,21 +18,24 @@ Future<Json> cachedMeta() => _metaCache ??= api.meta().catchError((Object e) {
       throw e;
     });
 
-class ChallengeScreen extends StatefulWidget {
-  const ChallengeScreen({super.key, this.skills});
+class QuizScreen extends StatefulWidget {
+  const QuizScreen({super.key, this.skills, this.sim = false, this.task, this.track});
   final List<String>? skills;
+  final bool sim;
+  final String? task, track;
 
   @override
-  State<ChallengeScreen> createState() => _ChallengeScreenState();
+  State<QuizScreen> createState() => _QuizScreenState();
 }
 
-class _ChallengeScreenState extends State<ChallengeScreen> with WidgetsBindingObserver {
+class _QuizScreenState extends State<QuizScreen> with WidgetsBindingObserver {
   String? sid;
   Json? item, prog, delta;
   List<Json>? tasks;
   int ti = 0;
   bool? last;
-  bool busy = false;
+  bool busy = false, voice = false;
+  int gain = 0;
   String err = '';
   Map<String, String> names = {};
   int tabSwitches = 0;
@@ -46,7 +52,7 @@ class _ChallengeScreenState extends State<ChallengeScreen> with WidgetsBindingOb
       if (!mounted) return;
       setState(() => names = {for (final s in asList(m['skills'])) '${s['id']}': '${s['name']}'});
     }).catchError((_) {});
-    if (focus != null) WidgetsBinding.instance.addPostFrameCallback((_) => _begin());
+    if (focus != null || widget.task != null) WidgetsBinding.instance.addPostFrameCallback((_) => _begin());
   }
 
   @override
@@ -81,7 +87,8 @@ class _ChallengeScreenState extends State<ChallengeScreen> with WidgetsBindingOb
 
   Future<void> _begin() => _guard(() async {
         final app = context.appRead;
-        final s = await api.start(learnerId: app.learnerId, roleId: app.roleId, lang: app.lang, skills: focus);
+        final s = await api.start(
+            learnerId: app.learnerId, roleId: app.roleId, lang: app.lang, skills: focus, sim: widget.sim, task: widget.task);
         sid = s['session_id'] as String;
         setState(() {
           item = (s['item'] as Map?)?.cast<String, dynamic>();
@@ -107,13 +114,16 @@ class _ChallengeScreenState extends State<ChallengeScreen> with WidgetsBindingOb
   Future<void> _end() async {
     final app = context.appRead;
     final out = await api.finish(sid!);
-    await api
-        .progress(app.learnerId,
-            kind: focus != null ? 'reprove' : 'challenge',
-            ref: sid,
-            skillId: focus?.first,
-            minutes: focus != null ? 3 : 10)
-        .catchError((_) => <String, dynamic>{});
+    if (!widget.sim && widget.task == null) {
+      // sandbox runs are recorded by the server when they finish
+      await api
+          .progress(app.learnerId,
+              kind: focus != null ? 'reprove' : 'challenge',
+              ref: sid,
+              skillId: focus?.first,
+              minutes: focus != null ? 3 : 10)
+          .catchError((_) => <String, dynamic>{});
+    }
     app.dataChanged();
     if (mounted) setState(() => delta = (out['delta'] as Map?)?.cast<String, dynamic>() ?? const {});
   }
@@ -128,6 +138,7 @@ class _ChallengeScreenState extends State<ChallengeScreen> with WidgetsBindingOb
         });
         setState(() {
           last = r['correct'] == true;
+          gain = asInt(r['xp']);
           prog = (r['progress'] as Map?)?.cast<String, dynamic>();
           item = (r['item'] as Map?)?.cast<String, dynamic>();
         });
@@ -143,11 +154,12 @@ class _ChallengeScreenState extends State<ChallengeScreen> with WidgetsBindingOb
           'task_id': tasks![ti]['task_id'],
           'text': _text.text.trim(),
           'lang': context.appRead.lang,
-          'mode': 'text',
+          'mode': voice ? 'voice' : 'text',
           'ms': _ms,
           'paste': false,
         });
         _text.clear();
+        voice = false;
         shown = DateTime.now();
         if (ti + 1 < tasks!.length) {
           setState(() => ti++);
@@ -175,9 +187,14 @@ class _ChallengeScreenState extends State<ChallengeScreen> with WidgetsBindingOb
   @override
   Widget build(BuildContext context) {
     final p = PP.of(context);
-    final title = focus != null
-        ? '${context.t('reprove')}, ${focus!.map((s) => names[s] ?? s).join(', ')}'
-        : context.t('challenge');
+    final names0 = focus?.map((s) => names[s] ?? s).join(', ') ?? '';
+    final title = widget.task != null
+        ? '${context.t('m_sandbox')}, ${context.t('caseQ')}'
+        : widget.sim
+            ? '${context.t('m_sandbox')}, $names0'
+            : focus != null
+                ? '${context.t('reprove')}, $names0'
+                : context.t('quickQuiz');
     return PopScope(
       canPop: sid == null || delta != null,
       onPopInvokedWithResult: (didPop, _) async {
@@ -221,10 +238,20 @@ class _ChallengeScreenState extends State<ChallengeScreen> with WidgetsBindingOb
 
   Widget _body(BuildContext context) {
     final p = PP.of(context);
-    if (delta != null) return DeltaView(d: delta!);
+    if (delta != null) {
+      return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
+        DeltaView(d: delta!, embedded: true),
+        if (widget.track != null)
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.route),
+            label: Text(context.t('backToPath')),
+          ),
+      ]);
+    }
 
     if (sid == null) {
-      if (focus != null) {
+      if (focus != null || widget.task != null) {
         return ListView(padding: const EdgeInsets.all(20), children: [
           if (err.isEmpty) ...const [Skel(h: 28, w: 220), SizedBox(height: 16), Skel(h: 140)],
           if (err.isNotEmpty) ErrorView(error: ApiError(err), onRetry: _begin),
@@ -291,7 +318,8 @@ class _ChallengeScreenState extends State<ChallengeScreen> with WidgetsBindingOb
                   Icon(last! ? Icons.check_circle_outline : Icons.tune, size: 18, color: last! ? p.ok : p.warn),
                   const SizedBox(width: 6),
                   Text(context.t(last! ? 'correctHarder' : 'notQuite'),
-                      style: TextStyle(color: last! ? p.ok : p.warn, fontWeight: FontWeight.w600)),
+                      style: TextStyle(color: last! ? p.ok : p.warn, fontWeight: FontWeight.w800)),
+                  if (last! && gain > 0) ...[const SizedBox(width: 8), Tag(context.t('xpPlus', {'n': gain}), hi: true)],
                 ]),
               ),
       ),
@@ -318,6 +346,8 @@ class _ChallengeScreenState extends State<ChallengeScreen> with WidgetsBindingOb
       const SizedBox(height: 8),
       Text('${t['prompt']}', style: heading(context, 19, weight: FontWeight.w600)),
       if (t['code'] != null) CodeBox('${t['code']}'),
+      const SizedBox(height: 10),
+      VoiceInput(controller: _text, onVoice: () => setState(() => voice = true)),
       const SizedBox(height: 10),
       TextField(
         controller: _text,

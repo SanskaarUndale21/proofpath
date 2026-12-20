@@ -1,4 +1,4 @@
-// ProofPath mark: a violet ink stamp. Outer ring, dotted inner ring, a rising path that ends in a tick.
+// ProofPath mark, same drawing as the web Mark: outer ring, dotted inner ring, a rising path.
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -13,7 +13,7 @@ class StampMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox.square(
         dimension: size,
-        child: CustomPaint(painter: _StampPainter(color ?? PP.of(context).primary)),
+        child: CustomPaint(painter: _StampPainter(color ?? PP.of(context).text)),
       );
 }
 
@@ -23,35 +23,26 @@ class _StampPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final s = size.width;
-    final c = Offset(s / 2, s / 2);
+    final k = size.width / 32;
+    final c = Offset(16 * k, 16 * k);
     final stroke = Paint()
       ..color = ink
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-
-    // outer ring
-    canvas.drawCircle(c, s * 0.46, stroke..strokeWidth = s * 0.06);
-
-    // dotted inner ring
-    final dot = Paint()..color = ink.withValues(alpha: 0.8);
-    const n = 24;
+    canvas.drawCircle(c, 14.5 * k, stroke..strokeWidth = 2 * k);
+    final dot = Paint()..color = ink;
+    const n = 22;
     for (var i = 0; i < n; i++) {
       final a = 2 * math.pi * i / n;
-      canvas.drawCircle(c + Offset(math.cos(a), math.sin(a)) * (s * 0.36), s * 0.018, dot);
+      canvas.drawCircle(c + Offset(math.cos(a), math.sin(a)) * (11 * k), 0.55 * k, dot);
     }
-
-    // rising path ending in a tick
     final path = Path()
-      ..moveTo(s * 0.24, s * 0.66)
-      ..lineTo(s * 0.38, s * 0.56)
-      ..lineTo(s * 0.47, s * 0.61)
-      ..lineTo(s * 0.58, s * 0.47)
-      ..moveTo(s * 0.55, s * 0.40)
-      ..lineTo(s * 0.63, s * 0.48)
-      ..lineTo(s * 0.78, s * 0.30);
-    canvas.drawPath(path, stroke..strokeWidth = s * 0.075);
+      ..moveTo(8.5 * k, 19.5 * k)
+      ..lineTo(12.5 * k, 16 * k)
+      ..lineTo(15.5 * k, 18.5 * k)
+      ..lineTo(22.5 * k, 10.5 * k);
+    canvas.drawPath(path, stroke..strokeWidth = 2.4 * k);
   }
 
   @override
@@ -63,9 +54,12 @@ class Wordmark extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
-        StampMark(size: size * 1.35),
-        SizedBox(width: size * 0.4),
-        Text('ProofPath', style: heading(context, size)),
-      ]);
+  Widget build(BuildContext context) => Semantics(
+        label: 'ProofPath',
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          StampMark(size: size * 1.3),
+          SizedBox(width: size * 0.35),
+          Text('ProofPath', style: heading(context, size).copyWith(letterSpacing: -0.8)),
+        ]),
+      );
 }

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../api.dart';
 import '../screens/challenge.dart';
+import '../screens/interactive.dart';
 import '../screens/lesson.dart';
 import '../state.dart';
 import '../theme.dart';
@@ -29,7 +30,7 @@ class _SkillSheetState extends State<SkillSheet> {
   void _go(Widget screen) {
     final nav = Navigator.of(context);
     nav.pop();
-    nav.push(MaterialPageRoute<void>(fullscreenDialog: screen is ChallengeScreen, builder: (_) => screen));
+    nav.push(MaterialPageRoute<void>(fullscreenDialog: screen is InteractiveScreen || screen is QuizScreen, builder: (_) => screen));
   }
 
   @override
@@ -158,7 +159,7 @@ class _SkillSheetState extends State<SkillSheet> {
             ]),
           if (lessons.isNotEmpty)
             block(
-                [context.t('learnIt'), if (week != null) context.t('inWeek', {'w': week})].join(', '),
+                [context.t('learnIt'), if (week != null) context.t('inWeek', {'n': week})].join(', '),
                 [
                   for (final l in lessons.take(3))
                     LinkRow(
@@ -180,7 +181,7 @@ class _SkillSheetState extends State<SkillSheet> {
             child: SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
-                onPressed: () => _go(ChallengeScreen(skills: ['${s['skill_id']}'])),
+                onPressed: () => _go(InteractiveScreen(skills: ['${s['skill_id']}'])),
                 icon: const Icon(Icons.bolt_outlined, size: 20),
                 label: Text(context.t('reprove')),
               ),

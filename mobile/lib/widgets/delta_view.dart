@@ -9,8 +9,11 @@ import 'common.dart';
 import 'next_step.dart';
 
 class DeltaView extends StatelessWidget {
-  const DeltaView({super.key, required this.d});
+  const DeltaView({super.key, required this.d, this.embedded = false});
   final Json d;
+
+  /// Inside another scroll view: a plain column instead of a list.
+  final bool embedded;
 
   @override
   Widget build(BuildContext context) {
@@ -20,8 +23,10 @@ class DeltaView extends StatelessWidget {
     final up = to - from;
     final changed = asList(d['changed']);
     final next = (d['next'] as Map?)?.cast<String, dynamic>();
-    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 32), children: [
+    final xp = asInt(d['xp']);
+    final kids = <Widget>[
       Kicker(context.t('whatChanged')),
+      if (xp > 0) ...[const SizedBox(height: 10), Banner2(context.t('xpPlus', {'n': xp}), ok: true)],
       const SizedBox(height: 10),
       PCard(
         hot: true,
@@ -61,7 +66,10 @@ class DeltaView extends StatelessWidget {
       if (next != null) ...[const SizedBox(height: 16), NextStepCard(n: next, replace: true)],
       const SizedBox(height: 8),
       TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(context.t('backHome'))),
-    ]);
+    ];
+    return embedded
+        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: kids)
+        : ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 32), children: kids);
   }
 
   Widget _row(BuildContext context, Json c) {

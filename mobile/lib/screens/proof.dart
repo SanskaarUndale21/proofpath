@@ -1,4 +1,5 @@
-// Proof: the signed credential (QR, share, history) and the evidence behind every level.
+// Proof: the signed credential (QR, 9-digit code, share, history), verify by code, coach feedback and the
+// evidence behind every level.
 import 'dart:convert';
 import 'dart:io' show ZLibEncoder;
 
@@ -40,6 +41,21 @@ class _ProofScreenState extends State<ProofScreen> {
   bool busy = false;
   List<Json>? diff;
   int _version = -1;
+  final codes = <String, String>{};
+
+  Future<void> _code(Json c) async {
+    final id = '${c['id']}';
+    if (codes.containsKey(id)) return;
+    codes[id] = '';
+    try {
+      final k = await api.credCode(id);
+      if (mounted) setState(() => codes[id] = k);
+    } catch (_) {
+      codes.remove(id);
+    }
+  }
+
+  String _fmt(String k) => k.length == 9 ? '${k.substring(0, 3)} ${k.substring(3, 6)} ${k.substring(6)}' : k;
 
   @override
   void didChangeDependencies() {
@@ -101,7 +117,7 @@ class _ProofScreenState extends State<ProofScreen> {
         diff = d;
       });
       app.dataChanged();
-      toast(context, context.t('valid'));
+      toast(context, app.t('credIssued'));
     } on ApiError catch (e) {
       if (mounted) toast(context, e.message);
     } finally {
@@ -110,12 +126,14 @@ class _ProofScreenState extends State<ProofScreen> {
   }
 
   Future<void> _share() async {
+    final app = context.appRead;
     final link = verifyLink(cred!);
     final name = (cred!['credentialSubject'] as Map?)?['displayName'] ?? '';
+    final code = codes['${cred!['id']}'] ?? '';
     await SharePlus.instance.share(ShareParams(
-      title: 'ProofPath credential',
-      subject: 'ProofPath credential for $name',
-      text: 'My ProofPath skill credential, signed and checkable in seconds: $link',
+      title: app.t('shareTitle'),
+      subject: app.t('shareSubject', {'name': name}),
+      text: app.t('shareText', {'link': link, 'code': code.isEmpty ? '-' : _fmt(code), 'web': '$webBase/verify'}),
     ));
   }
 
@@ -128,9 +146,29 @@ class _ProofScreenState extends State<ProofScreen> {
       onRefresh: _load,
       child: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
         Text(context.t('yourProof'), style: heading(context, 28)),
-        const SizedBox(height: 16),
+        const SizedBox(height: 4),
+        Muted(context.t('proofLede'), size: 14),
+        const SizedBox(height: 14),
         if (diff != null) ...[_diffCard(context, p), const SizedBox(height: 12)],
         if (cred == null) _emptyCred(context) else _credCard(context, p, cred!),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: () => openVerify(context),
+              icon: const Icon(Icons.verified_outlined, size: 18),
+              label: Text(context.t('verifyCode'), maxLines: 1),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: () => openFeedback(context),
+              icon: const Icon(Icons.insights_outlined, size: 18),
+              label: Text(context.t('coachBtn'), maxLines: 1),
+            ),
+          ),
+        ]),
         SectionHead(context.t('evidence')),
         _evidence(context, p),
         if (asInt((prof?['integrity'] as Map?)?['answers']) > 0) ...[
@@ -145,18 +183,16 @@ class _ProofScreenState extends State<ProofScreen> {
               for (final (i, c) in list!.reversed.indexed)
                 LinkRow(
                   title: ymd(c['validFrom']),
-                  sub: 'Total level ${_total(c)}, linked to the one before',
+                  sub: context.t('totalLevel', {'n': _total(c)}),
                   trailing: i == 0
-                      ? Tag('latest', color: p.ok)
+                      ? Tag(context.t('latest'), color: p.ok)
                       : (identical(c, cred) ? Icon(Icons.qr_code_2, size: 18, color: p.primary) : const Chevron()),
                   onTap: () => setState(() => cred = c),
                 ),
             ]),
           ),
           const SizedBox(height: 8),
-          const Muted(
-              "Each credential carries the fingerprint of the one before it, so history can't be rewritten quietly.",
-              size: 12),
+          Muted(context.t('chainNote'), size: 12),
         ],
       ]),
     );
@@ -191,7 +227,7 @@ class _ProofScreenState extends State<ProofScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(context.t('credNone'), style: heading(context, 22)),
           const SizedBox(height: 6),
-          const Muted('Sign your current levels into a credential any employer can check in seconds.', size: 14),
+          Muted(context.t('credNoneB'), size: 14),
           const SizedBox(height: 14),
           FilledButton.icon(
             onPressed: busy ? null : _issue,
@@ -204,6 +240,8 @@ class _ProofScreenState extends State<ProofScreen> {
   Widget _credCard(BuildContext context, PP p, Json c) {
     final link = verifyLink(c);
     final subj = (c['credentialSubject'] as Map?) ?? const {};
+    _code(c);
+    final code = codes['${c['id']}'] ?? '';
     return PCard(
       hot: true,
       padding: const EdgeInsets.all(20),
@@ -232,9 +270,16 @@ class _ProofScreenState extends State<ProofScreen> {
             errorCorrectionLevel: QrErrorCorrectLevel.L,
             eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: Color(0xFF182028)),
             dataModuleStyle: const QrDataModuleStyle(dataModuleShape: QrDataModuleShape.square, color: Color(0xFF182028)),
-            semanticsLabel: 'QR code to verify this credential',
+            semanticsLabel: context.t('qrLabel'),
           ),
         ),
+        const SizedBox(height: 12),
+        Kicker(context.t('codeK')),
+        const SizedBox(height: 4),
+        code.isEmpty
+            ? const Skel(h: 30, w: 170)
+            : SelectableText(_fmt(code), style: heading(context, 30).copyWith(letterSpacing: 2, fontFeatures: const [FontFeature.tabularFigures()])),
+        Muted(context.t('codeHint', {'web': webBase.replaceFirst('https://', '')}), size: 12, align: TextAlign.center),
         const SizedBox(height: 10),
         Muted(link.contains('?c=') ? context.t('qrOffline') : context.t('qrLink'), size: 12),
         const SizedBox(height: 14),
@@ -259,7 +304,7 @@ class _ProofScreenState extends State<ProofScreen> {
         for (final s in asList(subj['skills']))
           LinkRow(
             title: '${s['skill']}',
-            sub: '${s['confidence']} confidence',
+            sub: context.t('confidenceN', {'c': s['confidence']}),
             trailing: LevelDots(level: asInt(s['level']), size: 8),
             onTap: () => openSkill(context, '${s['skill_id']}'),
           ),
@@ -278,7 +323,7 @@ class _ProofScreenState extends State<ProofScreen> {
             title: '${s['skill']}',
             sub: [
               sourceLabel[asList(s['why']).firstOrNull?['source']] ?? '${asList(s['why']).firstOrNull?['source'] ?? ''}',
-              if (s['confidence'] != null) '${s['confidence']} confidence',
+              if (s['confidence'] != null) context.t('confidenceN', {'c': s['confidence']}),
             ].where((x) => x.isNotEmpty).join(', '),
             trailing: Row(mainAxisSize: MainAxisSize.min, children: [
               LevelDots(level: asInt(s['level']), size: 8),
@@ -297,10 +342,10 @@ class _ProofScreenState extends State<ProofScreen> {
         Text(context.t('integrity'), style: const TextStyle(fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         Wrap(spacing: 6, runSpacing: 6, children: [
-          Tag('${g['answers']} answers'),
-          t('very fast', asInt(g['fast_correct']), good: false),
-          t('pasted', asInt(g['pasted']), good: false),
-          t('app switches', asInt(g['tab_switches']), good: false),
+          Tag(context.t('nAnswers', {'n': g['answers']})),
+          t(context.t('veryFast'), asInt(g['fast_correct']), good: false),
+          t(context.t('pasted'), asInt(g['pasted']), good: false),
+          t(context.t('appSwitches'), asInt(g['tab_switches']), good: false),
         ]),
         if (g['note'] != null) ...[const SizedBox(height: 8), Muted('${g['note']}', size: 12)],
       ]),

@@ -125,7 +125,7 @@ class _LessonScreenState extends State<LessonScreen> {
               Tag('${l['type']}'),
               if ('${l['language'] ?? ''}'.isNotEmpty) Tag('${l['language']}'),
               Tag('${l['minutes']} ${context.t('min')}'),
-              Tag('${l['data_use']} data'),
+              Tag('${context.t('data')}: ${l['data_use']}'),
               if (s['asked_by'] != null) Tag(context.t('askedBy', {'org': s['asked_by']}), color: p.primary),
             ]),
             const SizedBox(height: 16),
@@ -133,7 +133,7 @@ class _LessonScreenState extends State<LessonScreen> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(context.t('studyFor', {'m': l['minutes']}), style: const TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 6),
-                Muted('${context.t('fromKit')}. Teaches up to level ${l['up_to'] ?? s['need'] ?? 2}.', size: 14),
+                Muted(context.t('teachesUpTo', {'n': l['up_to'] ?? s['need'] ?? 2}), size: 14),
                 const SizedBox(height: 12),
                 Row(children: [
                   Muted(context.t('level'), size: 14),
@@ -155,6 +155,22 @@ class _LessonScreenState extends State<LessonScreen> {
                 ]),
               ),
             const SizedBox(height: 20),
+            if ('${l['url'] ?? ''}'.startsWith('http')) ...[
+              BigButton(
+                label: context.t('openResource'),
+                icon: Icons.open_in_new,
+                ghost: true,
+                onPressed: () => openUrl(context, '${l['url']}'),
+              ),
+              const SizedBox(height: 8),
+            ],
+            BigButton(
+              label: context.t('m_read'),
+              icon: Icons.description_outlined,
+              ghost: true,
+              onPressed: () => openRead(context, widget.skillId),
+            ),
+            const SizedBox(height: 8),
             SizedBox(
               height: 54,
               child: FilledButton.icon(

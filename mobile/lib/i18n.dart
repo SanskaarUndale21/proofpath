@@ -1,11 +1,13 @@
 // UI strings in English, Hindi and Kannada. Shared keys mirror the web app (frontend/src/lib/i18n.js).
 // Missing keys fall back to English, then to the key itself.
 
+import 'strings.dart';
+
 const langs = ['en', 'hi', 'kn'];
 const langNames = {'en': 'English', 'hi': 'हिन्दी', 'kn': 'ಕನ್ನಡ'};
 
 String tr(String lang, String key, [Map<String, Object?>? p]) {
-  var s = _extra[lang]?[key] ?? _strings[lang]?[key] ?? _extra['en']![key] ?? _strings['en']![key] ?? key;
+  var s = more[lang]?[key] ?? _extra[lang]?[key] ?? _strings[lang]?[key] ?? _extra['en']![key] ?? _strings['en']![key] ?? key;
   if (p != null) {
     p.forEach((k, v) => s = s.replaceAll('{$k}', '${v ?? ''}'));
   }

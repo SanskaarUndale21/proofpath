@@ -1,4 +1,5 @@
-// Learner Home: one next step, readiness, streak, skills, recent proof, recruiter signals, credential.
+// Learner Home (hub, the teammate's web design): XP strip, one Continue card for the current track,
+// hiring actions that need you, your tracks, recommended, explore all tracks, badges, recruiter signals, credential.
 import 'package:material_ui/material_ui.dart';
 
 import '../api.dart';
@@ -7,8 +8,7 @@ import '../state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/next_step.dart';
-
-const _srcIcon = {'items': Icons.bolt_outlined, 'task': Icons.menu_book_outlined, 'interview': Icons.mic_none};
+import '../widgets/tracks.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -16,116 +16,95 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = context.app;
-    return Fetch<Json>(
+    return Fetch<(Json, Json?)>(
       reloadKey: app.dataVersion,
-      load: () => api.home(app.learnerId),
-      builder: (context, h, reload) => RefreshIndicator(onRefresh: reload, child: _HomeBody(h: h)),
+      load: () async {
+        final r = await Future.wait<Object?>([
+          api.hub(app.learnerId),
+          api.myApps().then<Json?>((v) => v).catchError((_) => null),
+        ]);
+        return (r[0] as Json, r[1] as Json?);
+      },
+      builder: (context, d, reload) => RefreshIndicator(onRefresh: reload, child: _HomeBody(h: d.$1, apps: d.$2)),
     );
   }
 }
 
 class _HomeBody extends StatelessWidget {
-  const _HomeBody({required this.h});
+  const _HomeBody({required this.h, this.apps});
   final Json h;
+  final Json? apps;
 
   @override
   Widget build(BuildContext context) {
     final p = PP.of(context);
-    final app = context.app;
-    final learner = (h['learner'] as Map?) ?? const {};
-    final streak = (h['streak'] as Map?) ?? const {};
-    final days = asInt(streak['days']);
-    final next = (h['next'] as Map?)?.cast<String, dynamic>() ?? {'kind': 'challenge'};
-    final skills = asList(h['skills']);
-    final recent = asList(h['recent']);
+    final learner = asMap(h['learner']);
+    final xp = asMap(h['xp']);
+    final c = asMap(h['continue']);
+    final tr = c['track'] == null ? null : asMap(c['track']);
+    final nx = c['next'] == null ? null : asMap(c['next']);
+    final mine = asList(h['mine']);
+    final recs = asList(h['recommended']);
+    final explore = asList(h['explore']);
     final signals = asList(h['signals']);
-    final cred = (h['credential'] as Map?)?.cast<String, dynamic>();
-    final active = ((streak['active_days'] as List?) ?? const []).map((e) => e == true).toList();
+    final cred = h['credential'] == null ? null : asMap(h['credential']);
+    final badges = asList(xp['badges']);
+    final invites = asList(apps?['invites']);
+    final todo = asList(apps?['items']).where((a) => a['next_action'] != null).toList();
 
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(2, 4, 2, 14),
-        child: Row(children: [
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Muted('${learner['role'] ?? ''}', size: 13, maxLines: 1),
-              const SizedBox(height: 2),
-              Text('${learner['name'] ?? ''}', style: heading(context, 28)),
-            ]),
+    return ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 32), children: [
+      Kicker('${learner['role'] ?? ''}'),
+      const SizedBox(height: 4),
+      Text('${learner['name'] ?? ''}', style: heading(context, 32)),
+      const SizedBox(height: 14),
+      if (xp.isNotEmpty) XpStrip(xp: xp),
+      const SizedBox(height: 14),
+      if (tr != null && nx != null) _ContinueCard(c: c, tr: tr, nx: nx) else NextStepCard(n: asMap(h['next'])),
+
+      if (invites.isNotEmpty || todo.isNotEmpty) ...[
+        SectionHead(context.t('needsYou'), action: context.t('seeAll'), onAction: () => openApplications(context)),
+        for (final i in invites) _InviteCard(inv: i),
+        for (final a in todo) _ActionCard(a: a),
+      ],
+
+      if (mine.isNotEmpty) ...[
+        SectionHead(context.t('trkYours'), action: context.t('tPath'), onAction: () => context.appRead.goTab(tabPath)),
+        for (final x in mine) Padding(padding: const EdgeInsets.only(bottom: 10), child: TrackCard(tr: x)),
+      ],
+
+      if (recs.isNotEmpty) ...[
+        SectionHead(context.t('trkRec')),
+        SizedBox(
+          height: 168,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            itemCount: recs.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            itemBuilder: (context, i) => RecCard(r: recs[i], track: tr?['id'] as String?),
           ),
-          if (days > 0)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(99),
-                border: Border.all(color: p.warn.withValues(alpha: 0.4)),
-                color: p.warn.withValues(alpha: 0.08),
-              ),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(Icons.local_fire_department_outlined, size: 16, color: p.warn),
-                const SizedBox(width: 4),
-                Text(context.t('streak', {'n': days}),
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: p.warn)),
-              ]),
-            ),
-        ]),
-      ),
-      NextStepCard(
-        n: next,
-        alt: next['kind'] != 'challenge'
-            ? TextButton(
-                onPressed: () => app.goTab(tabProve),
-                child: Text('${context.t('or')} ${context.t('proveTitle').toLowerCase()}'),
-              )
-            : null,
-      ),
-      const SizedBox(height: 12),
-      PCard(
-        child: Row(children: [
-          ReadyRing(pct: asInt(h['ready_pct'])),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(context.t('skillsMet', {'met': h['met'], 'total': h['total']}),
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-              const SizedBox(height: 2),
-              Muted('${context.t('readyFor')} ${learner['role'] ?? ''}', maxLines: 2),
-              const SizedBox(height: 10),
-              Row(children: [
-                for (final on in active)
-                  Container(
-                    width: 9,
-                    height: 9,
-                    margin: const EdgeInsets.only(right: 4),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: on ? p.ok : Colors.transparent,
-                      border: Border.all(color: on ? p.ok : p.line, width: 1.5),
-                    ),
-                  ),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Muted(
-                    '${streak['week_minutes'] ?? 0}/${streak['goal_minutes'] ?? 0} ${context.t('min')} ${context.t('thisWeek')}',
-                    size: 11,
-                    maxLines: 1,
-                  ),
-                ),
-              ]),
-            ]),
-          ),
-        ]),
-      ),
-      SectionHead(context.t('yourSkills'), action: context.t('tPath'), onAction: () => app.goTab(tabPath)),
-      SizedBox(
-        height: 84,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          itemCount: skills.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 8),
-          itemBuilder: (context, i) => SkillChip(s: skills[i]),
         ),
-      ),
+      ],
+
+      SectionHead(context.t('trkExplore'), note: context.t('nTracks', {'n': explore.length})),
+      LayoutBuilder(builder: (context, k) {
+        final cols = k.maxWidth >= 520 ? 3 : 2;
+        return GridView.count(
+          crossAxisCount: cols,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: 0.98,
+          children: [for (final x in explore) ExploreTile(tr: x)],
+        );
+      }),
+
+      if (badges.isNotEmpty) ...[
+        SectionHead(context.t('xpBadges'), note: '${badges.where((b) => b['earned'] == true).length}/${badges.length}'),
+        Badges(list: badges),
+      ],
+
       if (signals.isNotEmpty) ...[
         SectionHead(context.t('signals')),
         for (final g in signals)
@@ -134,56 +113,38 @@ class _HomeBody extends StatelessWidget {
             child: PCard(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Expanded(child: Text('${g['org']}', style: const TextStyle(fontWeight: FontWeight.w700))),
+                  Expanded(child: Text('${g['org']}', style: const TextStyle(fontWeight: FontWeight.w900))),
                   Tag('${g['decision']}'.replaceAll('_', ' '), color: g['decision'] == 'not_now' ? p.bad : p.ok),
                 ]),
-                if ('${g['note'] ?? ''}'.isNotEmpty) ...[const SizedBox(height: 6), Muted('${g['note']}', size: 14)],
+                if ('${g['note'] ?? ''}'.isNotEmpty) QuoteBox('${g['note']}'),
                 for (final r in asList(g['reasons']))
                   LinkRow(
                     title: '${r['skill']}',
-                    sub: context.t('addedToPlan'),
-                    trailing: const Chevron(),
+                    trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Tag(context.t('addedToPlan'), hi: true),
+                      const SizedBox(width: 6),
+                      const Chevron(),
+                    ]),
                     onTap: () => openSkill(context, '${r['skill_id']}'),
                   ),
               ]),
             ),
           ),
       ],
-      if (recent.isNotEmpty) ...[
-        SectionHead(context.t('recentProof'), action: context.t('tProof'), onAction: () => app.goTab(tabProof)),
-        PCard(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-          child: Column(children: [
-            for (final e in recent)
-              LinkRow(
-                leading: _IconWell(_srcIcon[e['source']] ?? Icons.check),
-                title: '${e['skill']}',
-                sub: '${e['source']}, ${ymd(e['at'])}',
-                trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Text('${context.t('level')} ${e['level']}',
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: p.primary)),
-                ]),
-                onTap: () => openSkill(context, '${e['skill_id']}'),
-              ),
-          ]),
-        ),
-      ],
+
       SectionHead(context.t('credential')),
       PCard(
-        onTap: () => app.goTab(tabProof),
+        onTap: () => context.appRead.goTab(tabProof),
         child: Row(children: [
-          Icon(Icons.verified_user_outlined, size: 30, color: cred != null ? p.ok : p.muted),
+          IconWell(Icons.verified_user_outlined, on: cred != null),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(
-                cred != null ? context.t('credSigned', {'date': ymd(cred['issued_at'])}) : context.t('credNone'),
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
+              Text(cred != null ? context.t('credSigned', {'date': ymd(cred['issued_at'])}) : context.t('credNone'),
+                  style: const TextStyle(fontWeight: FontWeight.w800)),
               if (cred?['stale'] == true)
                 Text(context.t('improvedSince', {'n': (cred!['improved'] as List?)?.length ?? 0}),
-                    style: TextStyle(fontSize: 13, color: p.primary)),
-              if (cred != null && cred['stale'] != true) Muted('${cred['skills']} skills, ${context.t('signedBy')}', size: 12),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
             ]),
           ),
           const Chevron(),
@@ -193,55 +154,148 @@ class _HomeBody extends StatelessWidget {
   }
 }
 
-class _IconWell extends StatelessWidget {
-  const _IconWell(this.icon);
-  final IconData icon;
+class _ContinueCard extends StatelessWidget {
+  const _ContinueCard({required this.c, required this.tr, required this.nx});
+  final Json c, tr, nx;
 
   @override
   Widget build(BuildContext context) {
-    final p = PP.of(context);
-    return Container(
-      width: 34,
-      height: 34,
-      decoration: BoxDecoration(color: p.primarySoft, borderRadius: BorderRadius.circular(R.button)),
-      child: Icon(icon, size: 18, color: p.primary),
+    final kind = '${nx['kind']}';
+    final iv = kind == 'interview';
+    final label = context.t('m_$kind');
+    final cta = kind == 'check'
+        ? context.t('takeCheckpoint')
+        : iv
+            ? context.t('startInterview')
+            : context.t('modeNow', {'m': label});
+    return PCard(
+      hot: true,
+      padding: const EdgeInsets.all(16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          TrackIcon(tr['icon'] as String?, lg: true),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Kicker('${context.t('trkContinue')}: ${tr['name']}'),
+              const SizedBox(height: 6),
+              Text(iv ? context.t('interview') : '${nx['skill'] ?? ''}', style: heading(context, 22)),
+              const SizedBox(height: 2),
+              Muted(
+                  '${iv ? context.t('m_interview_sub') : '$label: ${nx['title'] ?? ''}'}'
+                  '${asInt(nx['minutes']) > 0 ? ', ${nx['minutes']} ${context.t('min')}' : ''}',
+                  size: 13.5),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 12),
+        Bar(pct: asNum(c['ready_pct'])),
+        const SizedBox(height: 6),
+        Muted(context.t('readyLine', {'met': c['met'], 'total': c['total'], 'role': tr['role'], 'pct': c['ready_pct']}), size: 12.5),
+        const SizedBox(height: 14),
+        BigButton(
+          label: cta,
+          icon: stepIcon(kind),
+          onPressed: () => openMode(context, kind, skill: nx['skill_id'] as String?, track: tr['id'] as String?, role: nx['role_id'] as String?),
+        ),
+        Center(
+          child: TextButton(
+            onPressed: () => openTrack(context, '${tr['id']}'),
+            child: Text(context.t('trkOpenPath')),
+          ),
+        ),
+      ]),
     );
   }
 }
 
-/// Skill pill: name and level dots. Tap opens the skill sheet.
-class SkillChip extends StatelessWidget {
-  const SkillChip({super.key, required this.s});
-  final Json s;
+class _InviteCard extends StatefulWidget {
+  const _InviteCard({required this.inv});
+  final Json inv;
+
+  @override
+  State<_InviteCard> createState() => _InviteCardState();
+}
+
+class _InviteCardState extends State<_InviteCard> {
+  bool busy = false;
+
+  Future<void> _answer(bool yes) async {
+    setState(() => busy = true);
+    final app = context.appRead;
+    try {
+      await api.answerInvite('${widget.inv['id']}', yes);
+      if (mounted) toast(context, app.t(yes ? 'inviteAccepted' : 'inviteDeclined'));
+      app.dataChanged();
+    } on ApiError catch (e) {
+      if (mounted) toast(context, e.message);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final p = PP.of(context);
-    final level = asInt(s['level']);
-    final need = asIntN(s['need']);
-    final status = s['status'] ?? (need != null && level >= need ? 'met' : 'gap');
-    final edge = status == 'met' ? p.ok : (s['priority'] == true ? p.primary : p.line);
-    return Material(
-      color: p.surface,
-      shape: StadiumBorder(side: BorderSide(color: edge)),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: () => openSkill(context, '${s['skill_id']}'),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 170),
-              child: Text('${s['skill']}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
-            ),
-            const SizedBox(height: 6),
-            LevelDots(level: level, need: need, size: 9),
+    final i = widget.inv;
+    final job = asMap(i['job']);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: PCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Kicker(context.t('inviteToApply')),
+          const SizedBox(height: 6),
+          Text('${job['title']}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+          Muted('${i['org']}${job['location'] != null ? ', ${job['location']}' : ''}'),
+          if ('${i['note'] ?? ''}'.isNotEmpty) QuoteBox('${i['note']}'),
+          const SizedBox(height: 10),
+          Row(children: [
+            Expanded(child: OutlinedButton(onPressed: busy ? null : () => _answer(false), child: Text(context.t('decline')))),
+            const SizedBox(width: 8),
+            Expanded(child: FilledButton(onPressed: busy ? null : () => _answer(true), child: Text(context.t('acceptApply')))),
           ]),
-        ),
+        ]),
       ),
     );
   }
 }
+
+class _ActionCard extends StatelessWidget {
+  const _ActionCard({required this.a});
+  final Json a;
+
+  @override
+  Widget build(BuildContext context) {
+    final job = asMap(a['job']);
+    final na = asMap(a['next_action']);
+    final type = '${na['type']}';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: PCard(
+        onTap: () => openNextAction(context, na, appId: '${a['id']}'),
+        child: Row(children: [
+          IconWell(_naIcon(type), on: type == 'answer_offer'),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(context.t('na_$type', {'skill': na['skill'] ?? ''}), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+              Muted('${job['title']}, ${job['org']}', size: 12.5, maxLines: 2),
+            ]),
+          ),
+          const Chevron(),
+        ]),
+      ),
+    );
+  }
+}
+
+IconData _naIcon(String t) => switch (t) {
+      'answer_offer' => Icons.celebration_outlined,
+      'pick_slot' => Icons.event_available_outlined,
+      'start_interview' => Icons.mic_none,
+      'prove' => Icons.bolt,
+      'open_path' => Icons.route_outlined,
+      'reapply' => Icons.replay,
+      _ => Icons.arrow_forward,
+    };
+
+IconData nextActionIcon(String t) => _naIcon(t);
