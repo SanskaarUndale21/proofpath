@@ -96,7 +96,9 @@ export function useSpeaker(lang, persona = 'meera') {
   useEffect(() => () => { cancelAnimationFrame(raf.current); window.speechSynthesis?.cancel(); try { src.current?.stop() } catch { } }, [])
 
   async function cloud(parts) {
-    const ac = audioCtx(); await ac.resume()
+    voiceLog('mic-server-media', { tracks: media.current.getAudioTracks().length })
+    const ac = audioCtx(); await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 800))])
+    voiceLog('mic-server-ac', { state: ac.state })
     const get = async t => { try { return await fetchClip(t, lang, persona) } catch { return await fetchClip(t, lang, persona, 12000) } }  // one retry
     const jobs = parts.map(get)   // fetch all sentences at once, play in order
     jobs.forEach(j => j.catch(() => {}))
@@ -179,34 +181,58 @@ export function useSpeaker(lang, persona = 'meera') {
 const blobToB64 = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(b) })
 
 export function useListener(lang) {
-  const [mode, setMode] = useState(null)          // 'browser' | 'server' | null (no mic support)
+  const [mode, setModeS] = useState(null)          // 'browser' | 'server' | null (no mic support)
+  // refs, not state, inside start/stop: callers keep the hook's first-render functions (e.g. an effect that
+  // runs once), and a stale `mode` of null there silently stopped the mic from ever starting.
+  const modeRef = useRef(null), langRef = useRef(lang); langRef.current = lang
+  const setMode = m => { modeRef.current = m; setModeS(m) }
   const [text, setTextS] = useState(''), [on, setOn] = useState(false), [hearing, setHearing] = useState(false)
   const [lastAt, setLastAt] = useState(0), [firstAt, setFirstAt] = useState(0), [error, setError] = useState(null), [level, setLevel] = useState(0)
   const textRef = useRef(''), want = useRef(false), rec = useRef(null), base = useRef(''), sess = useRef(0)
-  const media = useRef(null), mr = useRef(null), vad = useRef(0)
+  const media = useRef(null), mr = useRef(null), vad = useRef(0), browserOk = useRef(false), heardAt = useRef(0)
 
   useEffect(() => {
     const R = window.SpeechRecognition || window.webkitSpeechRecognition
-    setMode(R ? 'browser' : (window.MediaRecorder && navigator.mediaDevices?.getUserMedia) ? 'server' : null)
+    const srv = !!(window.MediaRecorder && navigator.mediaDevices?.getUserMedia)
+    const force = (() => { try { return localStorage.getItem('pp_stt') } catch { return null } })()   // 'server' to skip browser speech
+    setMode(R && force !== 'server' ? 'browser' : srv ? 'server' : null)
   }, [])
   const setText = t => { textRef.current = t; setTextS(t) }
 
   function startBrowser() {
     const R = window.SpeechRecognition || window.webkitSpeechRecognition
     const id = ++sess.current
-    const r = new R(); r.lang = SPEECH_LANG[lang]; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1
+    const r = new R(); r.lang = SPEECH_LANG[langRef.current]; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1
     base.current = textRef.current ? textRef.current + ' ' : ''
-    r.onsoundstart = r.onspeechstart = () => { if (id === sess.current) setHearing(true) }
+    // Watchdog: some browsers expose speech recognition but have no working speech service (no network to it,
+    // Brave, some Edge setups). Sound is heard but no words ever arrive. Then switch to server transcription.
+    const fallback = () => {
+      if (browserOk.current || !want.current || modeRef.current !== 'browser') return
+      voiceLog('mic-fallback', { reason: 'no words from browser speech' })
+      setMode('server'); sess.current++
+      // let the browser recognizer release the microphone first, or getUserMedia can wait on it
+      const r0 = rec.current; let go = false
+      const next = () => { if (go) return; go = true; setTimeout(() => want.current && startServer(), 150) }
+      if (r0) { r0.onend = next; try { r0.abort() } catch { next() } setTimeout(next, 1500) } else next()
+    }
+    r.onsoundstart = r.onspeechstart = () => {
+      if (id !== sess.current) return
+      setHearing(true)
+      if (!browserOk.current && !heardAt.current) { heardAt.current = Date.now(); voiceLog('mic-sound'); setTimeout(fallback, 5000) }
+    }
     r.onspeechend = () => { if (id === sess.current) setHearing(false) }
     r.onresult = e => {
       if (id !== sess.current) return
       let fin = '', mid = ''
       for (const res of e.results) (res.isFinal ? (fin += res[0].transcript + ' ') : (mid += res[0].transcript))
+      if (!(fin + mid).trim()) return          // empty results (seen when the speech service is unreachable)
+      browserOk.current = true
       const now = Date.now(); setFirstAt(f => f || now); setLastAt(now); setHearing(true)
       setText((base.current + fin + mid).replace(/\s+/g, ' ').trim())
     }
     r.onerror = e => {
       if (id !== sess.current) return
+      if (e.error !== 'no-speech' && e.error !== 'aborted') voiceLog('mic-error', { error: e.error })
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { want.current = false; setError('blocked'); setOn(false) }
       else if (e.error === 'audio-capture') { want.current = false; setError('nomic'); setOn(false) }
       else if (e.error === 'network' || e.error === 'language-not-supported') { setMode('server'); sess.current++; setTimeout(() => want.current && startServer(), 100) }
@@ -225,20 +251,24 @@ export function useListener(lang) {
   // Server mode: record, detect pauses by loudness, send each phrase for transcription.
   async function startServer() {
     const id = ++sess.current
+    voiceLog('mic-server-start', { want: want.current })
     try {
-      media.current ||= await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
-    } catch (e) { want.current = false; setError(e.name === 'NotFoundError' ? 'nomic' : 'blocked'); setOn(false); return }
+      const ask = () => navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+      const timed = () => Promise.race([ask(), new Promise((_, no) => setTimeout(() => no(new Error('mic timeout')), 4000))])
+      media.current ||= await timed().catch(e => e.message === 'mic timeout' ? timed() : Promise.reject(e))
+    } catch (e) { voiceLog('mic-server-fail', { err: e.name + ' ' + e.message }); want.current = false; setError(e.name === 'NotFoundError' ? 'nomic' : 'blocked'); setOn(false); return }
     const ac = audioCtx(); await ac.resume()
     const srcN = ac.createMediaStreamSource(media.current), an = ac.createAnalyser(); an.fftSize = 512; srcN.connect(an)
     const td = new Uint8Array(an.fftSize)
     const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => MediaRecorder.isTypeSupported?.(m)) || ''
-    let chunks = [], spoke = false, quietSince = 0
+    let chunks = [], spoke = false, quietSince = 0, frames = 0
     const begin = () => { chunks = []; spoke = false; const m = new MediaRecorder(media.current, mime ? { mimeType: mime } : {}); m.ondataavailable = e => e.data.size && chunks.push(e.data); m.onstop = flush; mr.current = m; m.start(250) }
     const flush = async () => {
       const blob = new Blob(chunks, { type: mr.current?.mimeType || mime || 'audio/webm' })
+      voiceLog('mic-flush', { spoke, size: blob.size })
       if (spoke && blob.size > 2000) {
         try {
-          const { text: t } = await api.stt({ audio_b64: await blobToB64(blob), mime: blob.type, lang })
+          const { text: t } = await api.stt({ audio_b64: await blobToB64(blob), mime: blob.type, lang: langRef.current })
           if (t) { const now = Date.now(); setFirstAt(f => f || now); setLastAt(now); setText(((textRef.current ? textRef.current + ' ' : '') + t).trim()) }
         } catch { setError('server') }
       }
@@ -257,9 +287,11 @@ export function useListener(lang) {
   }
 
   function start() {
-    if (!mode || want.current) return
-    want.current = true
-    mode === 'browser' ? startBrowser() : startServer()
+    const m = modeRef.current
+    if (!m || want.current) return
+    want.current = true; heardAt.current = 0
+    voiceLog('mic-start', { mode: m })
+    m === 'browser' ? startBrowser() : startServer()
   }
   function stop() {
     want.current = false; sess.current++
