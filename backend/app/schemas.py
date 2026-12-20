@@ -113,7 +113,7 @@ class Item(BaseModel):
     slider: given + label/unit/min/max/step (+look) -> answer the number"""
     item_id: str
     skill_id: str
-    kind: Literal["predict_output", "mcq", "parsons", "spot", "bugline", "sort", "slider"]
+    kind: Literal["predict_output", "mcq", "parsons", "spot", "bugline", "sort", "slider", "fixline", "livechart", "livelog", "hotspot"]
     head: str
     code: Optional[str] = None
     options: Optional[list[str]] = None
@@ -131,6 +131,10 @@ class Item(BaseModel):
     max: Optional[float] = None
     step: Optional[float] = None
     look: Optional[str] = None
+    visual: Optional[dict] = None     # what the spoken stage animates (bars, line, table, log, code, bits, wave, circuit)
+    variant: Optional[str] = None     # short code of the generated parameters (shown in the watermark, traceable)
+    param: Optional[bool] = None      # generated from a template for this learner and attempt
+    personal: Optional[bool] = None   # built from the learner's own resume or projects
 
 
 class SkillProgress(BaseModel):
@@ -154,9 +158,16 @@ class StartResp(BaseModel):
 class Answer(BaseModel):
     item_id: str
     answer: str
-    ms: int = 0
+    ms: int = 0                       # from when the item rendered or finished playing on the device
     paste: bool = False
     tab_switches: int = 0
+    listen_ms: int = 0
+    idle_ms: int = 0                  # longest stretch with no touch, key or pointer while the item was up
+    away_ms: int = 0                  # time the tab or window was not in front
+    resume_ms: Optional[int] = None   # from coming back (after a pause or being away) to answering
+    delivery: str = "video"           # video | audio | text
+    hearing: bool = False
+    extra_time: bool = False
 
 
 class InteractiveRun(BaseModel):
@@ -182,6 +193,7 @@ class AnswerResp(BaseModel):
     done: bool
     explain: Optional[str] = None  # how to solve the item just answered (field items)
     xp: int = 0  # effort points earned by this answer (never affects the level)
+    probe: Optional[dict] = None  # explain-why follow up: {probe_id, item_id, head}; answered at /assess/{sid}/probe
 
 
 class Task(BaseModel):

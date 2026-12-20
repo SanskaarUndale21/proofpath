@@ -6,7 +6,7 @@ Secret answers of served variants stay in sessions.state_json, never in response
 import random
 import uuid
 
-from . import config, data, db, fielditems, irt, items, simitems
+from . import config, data, db, fielditems, irt, items, paramitems, simitems
 
 PER_SKILL_MAX = {"S01": 5}  # Python has 28 items; others have 1 to 5
 DEFAULT_PER_SKILL = 3
@@ -79,16 +79,53 @@ def _next_item(state, rng):
     if not open_skills or state["answered"] >= state["max"]:
         return None
     _, _, s, pool = max(open_skills, key=lambda x: (x[0], x[1]))
+    pers = _personal(state, s, rng)
+    if pers:
+        return pers
     it = irt.pick_item(state["skills"][s]["theta"], pool, items.KIND_WEIGHT)
-    public, secret = items.present(it, state["lang"], rng)
+    public, secret, extra = items.present_ex(it, state["lang"], rng, state.get("seed"))
     state["used"].append(it["id"])
-    state["current"] = {"item_id": it["id"], "skill_id": s, "b": it["b"], "answer": secret}
-    tol = fielditems.tolerance(it["id"])
+    state["current"] = {"item_id": it["id"], "skill_id": s, "b": it["b"], "answer": secret,
+                        "pub": _shape(public)}   # what the time budget is computed from (never sent back)
+    tol = extra.get("tol")
+    if tol is None:
+        tol = fielditems.tolerance(it["id"])
     if tol is None:
         tol = simitems.tolerance(it["id"])  # slider sims
     if tol is not None:
         state["current"]["tol"] = tol  # numeric answers are checked with a tolerance
+    if extra.get("fix"):
+        state["current"]["fix"] = extra["fix"]
     return public
+
+
+PERSONAL_MAX = 2
+
+
+def _personal(state, s, rng):
+    """Now and then (after the first answer, at most twice a session) an item built from the learner's own resume
+    and projects instead of a bank item. Not in the Sandbox (job simulations only)."""
+    if state.get("sim") or not state.get("seed") or state["answered"] < 1:
+        return None
+    n = state.get("personal_n", 0)
+    if n >= PERSONAL_MAX or rng.random() > 0.45:
+        return None
+    from . import personal
+    try:
+        made = personal.make(state["seed"].split(":")[0], s, state["lang"], state["seed"], n + 1)
+    except Exception:
+        return None
+    if not made:
+        return None
+    public, secret, meta = made
+    state["personal_n"] = n + 1
+    state["current"] = {"item_id": public["item_id"], "skill_id": s, "b": meta["b"], "answer": secret, "pub": _shape(public),
+                        "personal": meta["source"], "why": meta["why"]}
+    return public
+
+
+def _shape(p):
+    return {k: p.get(k) for k in ("kind", "head", "options", "lines", "code") if p.get(k) is not None}
 
 
 def _load(sid):
@@ -139,7 +176,7 @@ def start(learner_id, role_id, lang, focus=None, before=None, sim=False, task=No
         mx = REPROVE_PER_SKILL * len(skills)
     else:
         skills, tasks, mx = _role_item_skills(role_id), items.tasks_for_role(role_id), config.MAX_ITEMS
-    state = {"lang": lang, "answered": 0, "max": mx, "used": [],
+    state = {"lang": lang, "answered": 0, "max": mx, "used": [], "seed": f"{learner_id}:{sid}",
              "skills": {s: {"theta": 0.0, "se": 1.0, "resp": []} for s in skills},
              "tasks": tasks, "task_scores": {}, "current": None,
              "mode": "reprove" if focus else "full", "focus": focus or [], "before": before or {},
@@ -180,7 +217,7 @@ def _start_claims(sid, rng, learner_id, role_id, lang, only, job_id, app_id):
         if t and t not in tasks:
             tasks.append(t)
     job = q["job"]
-    state = {"lang": lang, "answered": 0, "max": sum(m["cap"] for m in meta.values()), "used": [], "skills": skills,
+    state = {"lang": lang, "answered": 0, "max": sum(m["cap"] for m in meta.values()), "used": [], "skills": skills, "seed": f"{learner_id}:{sid}",
              "tasks": tasks, "task_scores": {}, "current": None, "mode": "claims", "focus": [x["skill_id"] for x in picked],
              "before": {}, "sim": False, "claims": meta, "job": job, "skipped": [x["skill_id"] for x in q["skipped"]]}
     item = _next_item(state, rng)
@@ -196,9 +233,20 @@ def answer(sid, ans):
     cur = state.get("current")
     if not cur or cur["item_id"] != ans["item_id"]:
         raise ValueError("item mismatch")
-    ok = items.check(ans["answer"], cur["answer"], cur.get("tol"))
+    ok = paramitems.check_fix(ans["answer"], cur["fix"]) if cur.get("fix") else items.check(ans["answer"], cur["answer"], cur.get("tol"))
     flags = {"fast": ok and 0 < ans.get("ms", 0) < config.FAST_MS,
              "paste": bool(ans.get("paste")), "tab_switches": int(ans.get("tab_switches", 0))}
+    # Timing: ms runs from when the item rendered or finished playing on the device. Pattern flags are for a
+    # person to review; they are computed after the score and never feed back into it.
+    budget = paramitems.budget_s(cur.get("pub") or {}, cur["b"], ans.get("delivery") or "video",
+                                 bool(ans.get("extra_time")), bool(ans.get("hearing")))
+    tf = paramitems.timing_flags(ok, cur["b"], int(ans.get("ms") or 0), budget, ans.get("idle_ms") or 0,
+                                 ans.get("away_ms") or 0, ans.get("resume_ms"), bool(ans.get("extra_time")))
+    flags["budget_s"] = budget
+    flags["delivery"] = ans.get("delivery") or "video"
+    if tf:
+        flags["timing"] = tf
+        state.setdefault("timing", []).append({"item_id": cur["item_id"], "skill_id": cur["skill_id"], "flags": [f["type"] for f in tf]})
     sk = state["skills"][cur["skill_id"]]
     sk["resp"].append([cur["b"], int(ok)])
     sk["theta"], sk["se"] = irt.eap(sk["resp"], sk.get("mu", 0.0))
@@ -210,15 +258,19 @@ def answer(sid, ans):
                   " VALUES(?,?,?,?,?,?,?,?)",
                   (sid, cur["item_id"], cur["skill_id"], cur["b"], int(ok), ans.get("ms", 0),
                    db.dumps(flags), db.now()))
+    from . import probes
+    if state.get("probe_open"):          # a follow up left unanswered counts as skipped (confidence only)
+        probes.record(state, state["probe_open"]["id"], "")
+    probe = probes.maybe_offer(state, cur, ok, random.Random(sid + "probe" + str(state["answered"])))
     rng = random.Random(sid + str(state["answered"]))
     nxt = _next_item(state, rng)
     if nxt is None:
         state["current"] = None
     _save(sid, state)
-    out = {"correct": ok, "item": nxt, "progress": _progress(state), "done": nxt is None}
+    out = {"correct": ok, "item": nxt, "progress": _progress(state), "done": nxt is None, "probe": probe}
     if state.get("mode") == "claims":
         out["claims"] = {s: {k: m.get(k) for k in ("decided", "p_met", "claimed", "tested_to")} for s, m in state["claims"].items()}
-    why = fielditems.explain(cur["item_id"])
+    why = fielditems.explain(cur["item_id"]) or (paramitems.meta(cur["item_id"])["why"] if paramitems.has(cur["item_id"]) else None) or cur.get("why")
     if why:
         out["explain"] = why  # method for the item just answered (never the next one)
     return out

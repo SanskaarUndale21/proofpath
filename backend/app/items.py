@@ -8,7 +8,7 @@ import re
 
 from functools import lru_cache
 
-from . import data, fielditems, labs, simitems  # simitems registers dose-maths items into fielditems
+from . import data, fielditems, labs, paramitems, simitems  # simitems registers dose-maths items into fielditems
 
 LANGS = ["en", "hi", "kn"]
 
@@ -100,11 +100,21 @@ def all_items():
     """Kit item bank + interactive performance items (parsons, spot, bugline)
     + items for the extra career fields (numeric generators and fact MCQs)
     + job simulations for the Sandbox (simitems)."""
-    return {**data.item_bank(), **labs.bank(), **fielditems.bank(), **simitems.bank()}
+    return {**data.item_bank(), **labs.bank(), **fielditems.bank(), **simitems.bank(), **paramitems.bank()}
 
 
 # Applied (doing) items are preferred over recall MCQ when information is close.
-KIND_WEIGHT = {"mcq": 0.7, "predict_output": 1.0, "parsons": 1.1, "spot": 1.1, "bugline": 1.15, "sort": 1.1, "slider": 1.1}
+KIND_WEIGHT = {"mcq": 0.7, "predict_output": 1.0, "parsons": 1.1, "spot": 1.1, "bugline": 1.15, "sort": 1.1, "slider": 1.1,
+               "fixline": 1.2, "livechart": 1.15, "livelog": 1.15, "hotspot": 1.15}
+
+
+def present_ex(item, lang, rng, seed=None):
+    """Like present, plus checker extras (tol, fix). Items with a template (paramitems) get fresh numbers, names and
+    data per learner and attempt: seed is "learner:session", so a reload shows the same question and nobody else does."""
+    if paramitems.has(item["id"]):
+        return paramitems.present(item, lang if lang in LANGS else "en", seed or str(rng.random()))
+    pub, ans = present(item, lang, rng)
+    return pub, ans, {}
 
 
 def present(item, lang, rng):

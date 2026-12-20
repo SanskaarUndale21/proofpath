@@ -14,6 +14,7 @@ import Watermark from './Watermark'
 import './quiz.css'
 
 export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
+const PICK = ['livechart', 'livelog', 'hotspot']
 const CHUNK = 6                     // words per caption line
 const sentences = text => (String(text).match(/[^.!?।]+[.!?।]*\s*/g) || [String(text)]).map(s => s.trim()).filter(Boolean)
 
@@ -108,7 +109,8 @@ export default function QuestionStage({ item, lang, delivery = 'video', hearing 
         {delivery === 'video' && <div className={'qg-face' + (playing ? ' talk' : '')} aria-hidden="true">
           <Avatar persona="meera" open={sp.open} wide={sp.wide} scene={false} state={playing ? 'speaking' : 'idle'} />
         </div>}
-        <div className="qg-visual"><Visual spec={item.visual} item={item} level={sp.open} k={key} /></div>
+        <div className="qg-visual">{PICK.includes(item.kind) ? <Visual level={sp.open} k={key} />  /* the item itself draws the chart, log or circuit */
+          : <Visual spec={item.visual} item={item} level={sp.open} k={key} />}</div>
         <div className="qg-cap" aria-live={caps ? 'polite' : 'off'}>{caps && cap ? <span key={cap}>{cap}</span> : null}</div>
         {needTap && <button className="btn qg-play" onClick={() => { unlockAudio(); go() }}>{t('qg.play')}</button>}
       </div>

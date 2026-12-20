@@ -407,6 +407,18 @@ def derived(sess):
             if words >= 40 and wpm > 150:
                 out.append({"type": "impossible_timing", "t_ms": None, "duration_s": round(ms / 1000, 1),
                             "details": {"item": item, "words": words, "wpm": round(wpm)}})
+    # quiz timing patterns (assess.py stores them with each response): idle or away, then a fast correct answer
+    if kind in ("challenge", "sandbox"):
+        st0 = _parse(sess["started_at"])
+        with db.conn() as c:
+            rs = [dict(r) for r in c.execute("SELECT item_id, ms, flags_json, created_at FROM responses WHERE session_id=? ORDER BY id", (sid,))]
+        for r in rs:
+            for f in (db.loads(r["flags_json"]) or {}).get("timing") or []:
+                at = _parse(r["created_at"])
+                out.append({"type": "timing_pattern", "t_ms": max(0, int((at - st0).total_seconds() * 1000)) if at and st0 else None,
+                            "duration_s": round((r["ms"] or 0) / 1000, 1),
+                            "details": {"item": r["item_id"], "pattern": f.get("type"), "idle_s": f.get("idle_s"), "resume_s": f.get("resume_s"),
+                                        "budget": f.get("budget")}})
     # device and network changes inside the session
     with db.conn() as c:
         bs = [dict(r) for r in c.execute("SELECT ip_hash, ua_hash, at FROM integrity_batches WHERE sess_id=? ORDER BY at", (sess["id"],))]
@@ -437,7 +449,7 @@ def derived(sess):
                 break
     for e in out:
         e["severity"] = severity(e["type"], e["duration_s"], e["details"])
-        e["id"] = "s:" + e["type"] + ":" + str((e["details"] or {}).get("item") or "")
+        e["id"] = "s:" + e["type"] + ":" + str((e["details"] or {}).get("item") or "") + ("" if e["type"] != "timing_pattern" else ":" + str(e["t_ms"]))
         e["source"] = "server"
     return out
 

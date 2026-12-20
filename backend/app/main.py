@@ -71,6 +71,10 @@ app.include_router(_demo.router)
 from . import integrity  # noqa: E402
 app.include_router(integrity.router)
 
+# explain-why follow ups and per skill confidence for quiz sessions (probes.py)
+from . import probes as _probes  # noqa: E402
+app.include_router(_probes.router)
+
 # resume reading, the learner's review and "verify my resume" claims checks (resume_api.py, resume_parse.py)
 from . import resume_api  # noqa: E402
 app.include_router(resume_api.router)

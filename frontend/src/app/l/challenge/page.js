@@ -15,6 +15,8 @@ import { unlockAudio, useListener } from '@/components/voice'
 import QuestionStage, { DeliverySettings } from '@/components/quiz/QuestionStage'
 import { usePrefs } from '@/components/quiz/prefs'
 import { useGuard } from '@/components/quiz/useGuard'
+import { Confidence, ProbeCard } from '@/components/quiz/Probe'
+import { useConsentCamera } from '@/components/quiz/useConsentCamera'
 import { Icon, Skel } from '@/components/ui'
 import Interactive, { KINDS } from '@/components/challenge/Interactive'
 import { words } from '@/components/challenge/strings'
@@ -102,8 +104,11 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
   const [gain, setGain] = useState(0)
   const shown = useRef(0), pasted = useRef(false), tabs = useRef(0)
   const mic = useListener(lang)
-  const ig = useIntegrity({ kind: sim || task ? 'sandbox' : 'challenge', sessionId: sess?.session_id || null, mode: 'light', active: !delta })
+  const cam = useConsentCamera()
+  const ig = useIntegrity({ kind: sim || task ? 'sandbox' : 'challenge', sessionId: sess?.session_id || null, mode: 'light', active: !delta,
+    camera: cam.on, videoRef: cam.videoRef })
   const prefs = usePrefs(), guard = useGuard(!!sess && !delta)
+  const [probe, setProbe] = useState(null)   // explain-why follow up, holds the next step until answered or skipped
   const spoken = prefs.delivery !== 'text'
   useEffect(() => { if (sess && prefs.ready && prefs.delivery === 'text') ig.emit('text_mode', { d: { reason: 'chosen' } }) }, [sess?.session_id, prefs.ready]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { guard.reset() }, [item?.item_id, item?.variant, ti, tasks]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -139,9 +144,18 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
       const r = await api.answer(sess.session_id, { item_id: item.item_id, answer: v, ...meta_(), tab_switches: tabs.current })
       setLast(r.correct); setGain(r.xp || 0); setProg(r.progress); pasted.current = false
       setTimeout(() => setLast(null), 1100)
-      setItem(r.item); shown.current = Date.now()
-      if (!r.item) { const ts = await api.tasks(sess.session_id); if (ts.length) setTasks(ts); else await end(sess.session_id) }
+      if (r.probe) { setItem(null); setProbe({ ...r.probe, next: r }); return }
+      await advance(r)
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
+  }
+  async function advance(r) {
+    setItem(r.item); shown.current = Date.now()
+    if (!r.item) { const ts = await api.tasks(sess.session_id); if (ts.length) setTasks(ts); else await end(sess.session_id) }
+  }
+  async function afterProbe() {
+    const r = probe.next
+    setProbe(null); setBusy(true)
+    try { await advance(r) } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function submitTask() {
     setBusy(true)
@@ -159,6 +173,7 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
       : focus ? `${t('reprove')}, ${focus.map(s => skillName(meta, s)).join(', ')}` : t('challenge')}</span></div>
 
   if (delta) return <>{close}<Delta d={delta} />
+    {sess && <Confidence sid={sess.session_id} skillName={s => skillName(meta, s)} />}
     {sess && <div className="card" style={{ marginTop: 12 }}><MyIntegrity kind={sim || task ? 'sandbox' : 'challenge'} sid={sess.session_id} /></div>}
     {track && <Link className="btn ghost block" style={{ marginTop: 12 }} href={`/l/track?id=${track}`}><Icon n="path" size={18} /> {t('trk.backPath')}</Link>}</>
 
@@ -174,11 +189,16 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
         {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? w.correctHarder : w.notQuite}
           {last && gain > 0 && <span className="xpchip xppop">{t('xp.plus', { n: gain })}</span>}</span>}
       </div>
-      <details className="qg-details"><summary className="note">{t('qg.setH')}</summary><DeliverySettings prefs={prefs} emit={ig.emit} /></details>
+      <details className="qg-details"><summary className="note">{t('qg.setH')}</summary><DeliverySettings prefs={prefs} emit={ig.emit} />
+        <label className="qg-set"><input type="checkbox" checked={cam.on} onChange={e => (e.target.checked ? cam.start() : cam.stop())} />
+          <span><b>{t('qg.cam')}</b><small>{t('qg.camD')}</small></span></label></details>
+      {cam.on && <div className="qg-cam"><video ref={cam.videoRef} muted playsInline autoPlay aria-hidden="true" /><span className="note">{t('qg.camOn')}</span></div>}
+      {cam.failed && <p className="note">{t('qg.camFail')}</p>}
+      {probe && <ProbeCard sid={sess.session_id} probe={probe} lang={lang} onDone={afterProbe} />}
       <div className={'qg-guard' + (guard.away ? ' qg-away' : '')}>
       {guard.away && <div className="qg-awaymsg" role="status">{t('qg.away')}</div>}
       <div className="card">
-        {item ? <QuestionStage key={item.item_id + (item.variant || '')} item={item} lang={lang} delivery={prefs.delivery} hearing={prefs.hearing}
+        {probe ? null : item ? <QuestionStage key={item.item_id + (item.variant || '')} item={item} lang={lang} delivery={prefs.delivery} hearing={prefs.hearing}
             handle={user?.handle} emit={ig.emit} onDelivered={guard.delivered}>
             <ItemView key={item.item_id} item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} spoken={spoken} />
           </QuestionStage>

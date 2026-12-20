@@ -18,6 +18,7 @@ const en = {
   'qg.confH': 'How sure we are', 'qg.conf.high': 'High confidence', 'qg.conf.medium': 'Medium confidence', 'qg.conf.low': 'Low confidence',
   'qg.confD': 'Confidence is separate from your level. It drops when an answer was right but the follow up did not match, or the timing pattern needs a look. It never lowers the level.',
   'qg.personal': 'About your own work',
+  'item.k.fixline': 'Fix the line', 'item.k.livechart': 'Live chart', 'item.k.livelog': 'Live log', 'item.k.hotspot': 'Find the fault',
 }
 const hi = {
   'qg.optSay': 'विकल्प {l}: {o}।', 'qg.optsA': 'जवाब के विकल्प', 'qg.play': 'सवाल चलाइए', 'qg.tapToPlay': 'सवाल सुनने के लिए टैप करें',
@@ -38,6 +39,7 @@ const hi = {
   'qg.confH': 'हम कितने निश्चित हैं', 'qg.conf.high': 'ऊँचा भरोसा', 'qg.conf.medium': 'मध्यम भरोसा', 'qg.conf.low': 'कम भरोसा',
   'qg.confD': 'भरोसा आपके स्तर से अलग है। यह तब घटता है जब जवाब सही था पर बाद का सवाल मेल नहीं खाया, या समय का पैटर्न देखने लायक है। यह स्तर कभी नहीं घटाता।',
   'qg.personal': 'आपके अपने काम के बारे में',
+  'item.k.fixline': 'लाइन ठीक करें', 'item.k.livechart': 'लाइव चार्ट', 'item.k.livelog': 'लाइव लॉग', 'item.k.hotspot': 'खराबी ढूँढें',
 }
 const kn = {
   'qg.optSay': 'ಆಯ್ಕೆ {l}: {o}.', 'qg.optsA': 'ಉತ್ತರದ ಆಯ್ಕೆಗಳು', 'qg.play': 'ಪ್ರಶ್ನೆ ಪ್ಲೇ ಮಾಡಿ', 'qg.tapToPlay': 'ಪ್ರಶ್ನೆ ಕೇಳಲು ಟ್ಯಾಪ್ ಮಾಡಿ',
@@ -58,6 +60,7 @@ const kn = {
   'qg.confH': 'ನಾವು ಎಷ್ಟು ಖಚಿತ', 'qg.conf.high': 'ಹೆಚ್ಚಿನ ವಿಶ್ವಾಸ', 'qg.conf.medium': 'ಮಧ್ಯಮ ವಿಶ್ವಾಸ', 'qg.conf.low': 'ಕಡಿಮೆ ವಿಶ್ವಾಸ',
   'qg.confD': 'ವಿಶ್ವಾಸ ನಿಮ್ಮ ಮಟ್ಟದಿಂದ ಬೇರೆ. ಉತ್ತರ ಸರಿ ಆದರೆ ಮುಂದಿನ ಪ್ರಶ್ನೆ ಹೊಂದದಿದ್ದಾಗ ಅಥವಾ ಸಮಯದ ಮಾದರಿ ಪರಿಶೀಲನೆಗೆ ಯೋಗ್ಯವಾದಾಗ ಇದು ಇಳಿಯುತ್ತದೆ. ಮಟ್ಟವನ್ನು ಎಂದಿಗೂ ಇಳಿಸುವುದಿಲ್ಲ.',
   'qg.personal': 'ನಿಮ್ಮ ಸ್ವಂತ ಕೆಲಸದ ಬಗ್ಗೆ',
+  'item.k.fixline': 'ಸಾಲು ಸರಿಪಡಿಸಿ', 'item.k.livechart': 'ನೇರ ಚಾರ್ಟ್', 'item.k.livelog': 'ನೇರ ಲಾಗ್', 'item.k.hotspot': 'ದೋಷ ಹುಡುಕಿ',
 }
 // event names shown in the integrity timeline, with the innocent causes a reviewer should keep in mind
 const EV = {

@@ -82,3 +82,12 @@
 .qg-stage input, .qg-stage textarea { user-select: text; -webkit-user-select: text; }
 .qg-details { margin: 0 0 8px; }
 .qg-details summary { cursor: pointer; }
+.qg-probe { border-color: var(--ac); }
+.qg-conf { margin-top: 12px; display: grid; gap: 8px; }
+.qg-confrow { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+.qg-confrow small { grid-column: 1 / -1; }
+.qg-cl.high { color: var(--ok); }
+.qg-cl.medium { color: var(--warn); }
+.qg-cl.low { color: var(--bad); }
+.qg-cam { display: flex; gap: 10px; align-items: center; margin: 0 0 8px; }
+.qg-cam video { width: 64px; height: 48px; object-fit: cover; border-radius: var(--r); border: 1px solid var(--line2); background: var(--s2); }

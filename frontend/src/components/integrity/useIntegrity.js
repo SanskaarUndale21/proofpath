@@ -15,6 +15,21 @@ import { useIdentityCheck } from '../identity/useIdentityCheck'
 import { push, wire } from './queue'
 
 const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'
+// COCO object detector, only its "cell phone" class is used: a phone held up to photograph the screen
+const OBJ_MODEL = 'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite'
+
+async function makeObjectDetector() {
+  const { ObjectDetector, FilesetResolver } = await import('@mediapipe/tasks-vision')
+  const fs = await FilesetResolver.forVisionTasks(MP_WASM)
+  const d = await ObjectDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: OBJ_MODEL, delegate: 'CPU' }, runningMode: 'VIDEO',
+    scoreThreshold: 0.45, maxResults: 3, categoryAllowlist: ['cell phone'] })
+  return v => d.detectForVideo(frameOf(v), performance.now()).detections.map(x => ({ label: x.categories?.[0]?.categoryName, score: x.categories?.[0]?.score || 0 }))
+}
+const headDown = f => {
+  if (!f.re || !f.le || !f.nose) return false
+  const my = (f.re.y + f.le.y) / 2, d = Math.hypot(f.re.x - f.le.x, f.re.y - f.le.y) || 1
+  return (f.nose.y - my) / d > 0.9
+}
 
 export const ZERO = { tab_hidden: 0, hidden_s: 0, blur: 0, blur_s: 0, fs_exits: 0, paste_blocked: 0, copy_blocked: 0, bulk_insert: 0, robotic_typing: 0,
   devtools: 0, split_screen: 0, multi_screen: 0, no_face_s: 0, multi_face: 0, look_away_s: 0, camera_off: 0, face_mismatch: 0 }
@@ -85,7 +100,7 @@ function deviceInfo() {
 }
 
 export function useIntegrity({ kind, sessionId = null, mode = 'full', active = true, videoRef = null, camera = false, audioStream = null,
-  quietRef = null, identityContext = 'interview', identityRef = null }) {
+  quietRef = null, identityContext = 'interview', identityRef = null, objects = true }) {
   const full = mode === 'full'
   const c = useRef({ ...ZERO })
   const [counts, setCounts] = useState({ ...ZERO })
@@ -236,6 +251,16 @@ export function useIntegrity({ kind, sessionId = null, mode = 'full', active = t
     let stop = false, timer, detect, tickN = 0
     let noFaceAt = 0, awayAt = 0, multiAt = 0, maxFaces = 0, labelChecked = false
     let prev = null, stillAt = 0, frozenFlagged = false
+    // phone in view (about once a second, every 2 s on low-end phones), head down glances while the screen is idle, lens covered
+    const lowEnd = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 2
+    const objEvery = lowEnd ? 2000 : 1000
+    let objDet = null, lastObj = 0, phoneAt = 0, phoneHits = 0, phoneMiss = 0, phoneBest = 0
+    let lastInput = performance.now(), wasDown = false, downs = [], lastDownFlag = 0, darkAt = 0
+    const onInput = () => { lastInput = performance.now() }
+    const inputs = ['pointerdown', 'keydown', 'touchstart', 'wheel']
+    inputs.forEach(e => window.addEventListener(e, onInput, { passive: true }))
+    if (objects) makeObjectDetector().then(d => { if (!stop) objDet = d }).catch(() => { /* offline or blocked: no phone check, nothing else changes */ })
+    const endPhone = () => { if (phoneAt) emit('phone_in_frame', { start: phoneAt, dur: (performance.now() - phoneAt) / 1000, d: { score: Math.round(phoneBest * 100) / 100 } }); phoneAt = 0; phoneHits = 0; phoneBest = 0 }
     const hashes = [], loopHits = []
     const cv = document.createElement('canvas'); cv.width = 32; cv.height = 24
     const ctx = cv.getContext('2d', { willReadFrequently: true })
@@ -248,6 +273,11 @@ export function useIntegrity({ kind, sessionId = null, mode = 'full', active = t
         const y = new Float32Array(768)
         for (let i = 0; i < 768; i++) y[i] = 0.3 * px[i * 4] + 0.59 * px[i * 4 + 1] + 0.11 * px[i * 4 + 2]
         const now = performance.now()
+        let lum = 0
+        for (let i = 0; i < 768; i++) lum += y[i]
+        lum /= 768
+        if (lum < 12) { if (!darkAt) darkAt = now }
+        else if (darkAt && lum > 20) { const s = (now - darkAt) / 1000; if (s >= 3) emit('camera_covered', { start: darkAt, dur: s }); darkAt = 0 }
         if (prev) {
           let diff = 0
           for (let i = 0; i < 768; i++) diff += Math.abs(y[i] - prev[i])
@@ -278,6 +308,16 @@ export function useIntegrity({ kind, sessionId = null, mode = 'full', active = t
         if (hit) { emit('camera_virtual', { d: { brand: hit[1] } }); bump('camera_off', 0, 'camera_virtual') }
       }
       if (v && v.readyState >= 2 && ++tickN % 2 === 0) frameCheck(v)
+      if (objDet && v && v.readyState >= 2 && performance.now() - lastObj >= objEvery) {
+        lastObj = performance.now()
+        try {
+          const hit = objDet(v).find(o => o.label === 'cell phone')
+          if (hit) {
+            phoneMiss = 0; phoneBest = Math.max(phoneBest, hit.score)
+            if (++phoneHits >= 2 && !phoneAt) phoneAt = lastObj - objEvery   // seen twice in a row: started a second ago
+          } else if (phoneHits && ++phoneMiss >= 2) { endPhone(); phoneMiss = 0 }
+        } catch { /* skip */ }
+      }
       if (detect && v && v.readyState >= 2) {
         try {
           const fs = await detect(v)
@@ -290,6 +330,12 @@ export function useIntegrity({ kind, sessionId = null, mode = 'full', active = t
           if (fs.length > 1) { maxFaces = Math.max(maxFaces, fs.length); if (!multiAt) { multiAt = now; bump('multi_face') } setFace('multi') }
           else if (multiAt) { end(multiAt, 'multi_face', { faces: maxFaces }); multiAt = 0; maxFaces = 0 }
           if (fs.length === 1) {
+            const down = headDown(fs[0])
+            if (down && !wasDown && now - lastInput > 5000) {
+              downs.push(now); downs = downs.filter(x => now - x < 60000)
+              if (downs.length >= 3 && now - lastDownFlag > 60000) { lastDownFlag = now; emit('head_down_idle', { d: { glances: downs.length } }); downs = [] }
+            }
+            wasDown = down
             if (lookingAway(fs[0])) {
               if (!awayAt) awayAt = now
               c.current.look_away_s += 0.5; setFace('away')
@@ -304,11 +350,14 @@ export function useIntegrity({ kind, sessionId = null, mode = 'full', active = t
     tick()
     return () => {
       stop = true; clearTimeout(timer)
+      inputs.forEach(e => window.removeEventListener(e, onInput))
+      endPhone()
+      if (darkAt && (performance.now() - darkAt) / 1000 >= 3) emit('camera_covered', { start: darkAt, dur: (performance.now() - darkAt) / 1000 })
       if (noFaceAt && (performance.now() - noFaceAt) / 1000 >= 3) end(noFaceAt, 'no_face')
       if (awayAt && (performance.now() - awayAt) / 1000 >= 2) end(awayAt, 'look_away')
       if (multiAt) end(multiAt, 'multi_face', { faces: maxFaces })
     }
-  }, [active, camera, videoRef, bump, emit])
+  }, [active, camera, videoRef, bump, emit, objects])
 
   // Background voice: only while the candidate is NOT answering by voice and the interviewer is quiet (quietRef).
   // Speech band energy well above the room's noise floor for most of 5 s is noted. Conservative on purpose.
