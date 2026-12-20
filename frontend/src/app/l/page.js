@@ -10,24 +10,46 @@ import { useAuth } from '@/lib/auth'
 import NextStep from '@/components/NextStep'
 import { FeedbackSummary } from '@/components/feedback/Feedback'
 import { Ring } from '@/components/Viz'
-import { Empty, Icon, SkelCard } from '@/components/ui'
-import { Badges, Bar, ExploreTile, MODE, RecCard, TrackCard, TrackIcon, XpStrip, modeHref, trackName } from '@/components/Tracks'
+import { Empty, Icon, SkelCard, useUI } from '@/components/ui'
+import { Badges, Bar, ExploreTile, FocusSheet, MODE, RecCard, TrackCard, TrackIcon, XpStrip, modeHref, trackName } from '@/components/Tracks'
 import '@/components/path/path.css'
 
 export default function Home() {
   const t = useT()
   const { user } = useAuth()
+  const { toast } = useUI()
   const [h, setH] = useState(null), [err, setErr] = useState(false), [apps, setApps] = useState([])
+  const [fOpen, setFOpen] = useState(false), [fBusy, setFBusy] = useState(false)
   const load = () => {
     setErr(false)
-    api.hub(user.learner_id).then(setH).catch(() => setErr(true))
+    api.hub(user.learner_id).then(async x => {
+      // an older API's hub has no readiness, plan or recent: take them from /home so the cards never show NaN
+      if (x && (x.ready_pct == null || x.total == null || !x.plan)) {
+        const hm = await api.home(user.learner_id).catch(() => null)
+        if (hm) x = { ...x, ready_pct: x.ready_pct ?? hm.ready_pct, met: x.met ?? hm.met, total: x.total ?? hm.total,
+          plan: x.plan || hm.plan, recent: x.recent || hm.recent, next: x.next || hm.next }
+      }
+      setH(x)
+    }).catch(() => setErr(true))
     api.myApplications().then(setApps).catch(() => setApps([]))
   }
   useEffect(load, [user.learner_id])
+  async function pickFocus(sid) {
+    setFBusy(true)
+    try {
+      await api.setFocus(user.learner_id, sid)
+      const s = h.continue?.skills?.find(x => x.skill_id === sid)
+      toast(sid ? t('trk.focus.set', { s: t.p(s?.skill || '') }) : t('trk.focus.cleared'))
+      setFOpen(false); load()
+    } catch (e) { toast(e.message) } finally { setFBusy(false) }
+  }
   if (err) return <Empty title={t('c.cantReach')} body={t('c.checkConn')} action={<button className="btn" onClick={load}>{t('c.retry')}</button>} />
   if (!h) return <><SkelCard /><SkelCard /><SkelCard /></>
   const c = h.continue, tr = c?.track, nx = c?.next
-  const others = h.mine.filter(x => !x.active)
+  const mine = h.mine || [], recommended = h.recommended || [], explore = h.explore || []
+  const canFocus = Array.isArray(c?.skills) && c.skills.length > 0  // older API: no focus info, no control
+  const fSkill = canFocus && c.focus ? c.skills.find(x => x.skill_id === c.focus) : null
+  const hasReady = typeof h.ready_pct === 'number' && typeof h.total === 'number'
   const p = h.plan || {}, s = h.streak || {}
   const invites = apps.filter(a => a.stage === 'interview')
   const otherApps = apps.filter(a => a.stage !== 'interview').slice(0, 3)
@@ -66,22 +88,34 @@ export default function Home() {
           <Link className="btn block" href={modeHref(nx.kind, { skill: nx.skill_id, track: tr.id, role: nx.role_id })}>
             <Icon n={MODE[nx.kind].icon} size={20} /> {cta(nx)}
           </Link>
-          <Link className="alt" href={`/l/track?id=${tr.id}`}>{t('trk_open')}: {t('home.seeWhole')}</Link>
+          {canFocus && <div className="focusline">
+            <span className="grow"><span className="note">{t('trk.focus.label')}</span> <b>{fSkill ? t.p(fSkill.skill) : t('trk.focus.auto')}</b></span>
+            <button className="btn ghost sm" onClick={() => setFOpen(true)}><Icon n="target" size={16} /> {t('trk.focus.change')}</button>
+          </div>}
+          <span className="focuslinks">
+            <Link className="alt" href={`/l/track?id=${tr.id}`}>{t('trk_open')}: {t('home.seeWhole')}</Link>
+            <Link className="alt" href="/l/track">{t('trk.switch')}</Link>
+          </span>
+          {canFocus && <FocusSheet open={fOpen} onClose={() => setFOpen(false)} skills={c.skills} focus={c.focus} busy={fBusy}
+            track={trackName(t, tr)} role={t.p(tr.role || h.learner.role)} onPick={pickFocus} />}
         </section>
-      ) : <NextStep n={h.next} alt={h.next.kind !== 'challenge' && <Link className="alt" href="/l/prove">{t('or')} {t('proveTitle').toLowerCase()}</Link>} />}
+      ) : h.next ? <NextStep n={h.next} alt={h.next.kind !== 'challenge' && <Link className="alt" href="/l/prove">{t('or')} {t('proveTitle').toLowerCase()}</Link>} />
+        : <section className="card"><Link className="btn" href="/l/track"><Icon n="compass" size={18} /> {t('trk_explore')}</Link></section>}
 
-      {h.mine.length > 0 && <>
-        <div className="sec"><h3>{t('trk_yours')}</h3>{others.length > 0 && <Link href="/l/path">{t('tPath')}</Link>}</div>
-        <div className="tcards">{h.mine.map(x => <TrackCard key={x.id} tr={x} />)}</div>
+      {mine.length > 0 && <>
+        <div className="sec"><h3>{t('trk_yours')}</h3><Link href="/l/track">{t('trk.switch')}</Link></div>
+        <div className="tcards">{mine.map(x => <TrackCard key={x.id} tr={x} />)}</div>
       </>}
 
-      {h.recommended.length > 0 && <>
+      {recommended.length > 0 && <>
         <div className="sec"><h3>{t('trk_rec')}</h3></div>
-        <div className="recs">{h.recommended.map((r, i) => <RecCard key={i} r={r} track={tr?.id} />)}</div>
+        <div className="recs">{recommended.map((r, i) => <RecCard key={i} r={r} track={tr?.id} />)}</div>
       </>}
 
-      <div className="sec"><h3>{t('trk_explore')}</h3><span className="note">{t('trk.nTracks', { n: h.explore.length })}</span></div>
-      <div className="tgrid">{h.explore.map(x => <ExploreTile key={x.id} tr={x} />)}</div>
+      {explore.length > 0 && <>
+        <div className="sec"><h3>{t('trk_explore')}</h3><span className="note">{t('trk.nTracks', { n: explore.length })}</span></div>
+        <div className="tgrid">{explore.map(x => <ExploreTile key={x.id} tr={x} />)}</div>
+      </>}
      </div>
 
      <aside className="homeside" aria-label={t('home.progressAria')}>
@@ -91,6 +125,7 @@ export default function Home() {
         <Badges list={h.xp.badges} />
       </>}
 
+      {hasReady && <>
       <div className="sec"><h3>{t('home.readyJob')}</h3><span className="row" style={{ gap: 12 }}><Link href="/l/rank">{t('home.leaderboard')}</Link><Link href="/l/path?view=plan">{t('home.seeRoad')}</Link></span></div>
       <Link href="/l/path?view=plan" className="card hm-ready">
         <Ring pct={h.ready_pct} size={56} />
@@ -108,6 +143,7 @@ export default function Home() {
         </span>
         <Icon n="arrow" size={18} />
       </Link>
+      </>}
 
       <div id="home-feedback-slot"><FeedbackSummary lid={user.learner_id} /></div>
 
@@ -124,7 +160,7 @@ export default function Home() {
         </div>
       </>}
 
-      {h.signals.length > 0 && <>
+      {h.signals?.length > 0 && <>
         <div className="sec"><h3>{t('signals')}</h3></div>
         <div className="card hm-list">
           {h.signals.map((g, i) => (

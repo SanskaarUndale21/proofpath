@@ -32,6 +32,13 @@ export default function PathPage() {
     catch { toast(t('path.roleFail')) }
     setBusy(false)
   }
+  async function setFocus(sid) {
+    try {
+      await api.setFocus(lid, sid); setP(await api.track(lid, p.track.id))
+      const u = p.units.find(x => x.skill_id === sid)
+      toast(sid ? t('trk.focus.set', { s: t.p(u?.skill || '') }) : t('trk.focus.cleared'))
+    } catch (e) { toast(e.message) }
+  }
   async function markDone(i) {
     setBusy(true)
     try { await api.progress(lid, { kind: 'lesson', ref: i.resource_id, skill_id: i.skill_id, minutes: Math.min(i.minutes, 240) }); await load(); toast(t('path.marked')) }
@@ -64,7 +71,7 @@ export default function PathPage() {
           {others.length > 0 && <div className="row" style={{ margin: '10px 0 0' }}><span className="note">{t('path.otherTracks')}</span>
             {others.map(x => <Link key={x.id} className="chip" href={`/l/track?id=${x.id}`}>{trackName(t, x)}</Link>)}</div>}
         </aside>
-        <div className="split-main"><Pathway path={p} track={p.track.id} /></div>
+        <div className="split-main"><Pathway path={p} track={p.track.id} onFocus={setFocus} /></div>
       </div>)}
 
       {view === 'map' && (!g ? <SkelCard /> : <div className="card" style={{ padding: 12 }}>

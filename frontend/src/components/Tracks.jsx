@@ -171,7 +171,7 @@ function nodeState(u, n) {
 const nodeTitle = (t, n) => n.kind === 'sandbox' && n.variant === 'sim' ? n.title : t('trk.node.' + (n.kind === 'sandbox' ? n.variant || 'sim' : n.kind))
 const xpLabel = (t, x) => typeof x === 'number' ? t('xp.plus', { n: x }) : t('xp.upTo', { n: parseInt(String(x).replace(/\D+/g, ''), 10) || 0 })
 
-export function Pathway({ path, track }) {
+export function Pathway({ path, track, onFocus }) {
   const t = useT()
   const [pick, setPick] = useState(null)
   let k = 0, unitNo = 0
@@ -192,11 +192,12 @@ export function Pathway({ path, track }) {
         unitNo++
         const firstOpen = u.current ? u.nodes.findIndex(n => !n.done && n.available !== false) : -1
         return (
-          <section key={u.skill_id} className={'unit' + (u.status === 'met' ? ' met' : '') + (!u.open && u.status !== 'met' ? ' locked' : '')}>
+          <section key={u.skill_id} className={'unit' + (u.status === 'met' ? ' met' : '') + (!u.open && u.status !== 'met' ? ' locked' : '') + (u.focus ? ' focus' : '')}>
             <div className="unithead">
               <div style={{ minWidth: 0 }}>
                 <div className="n">{t('trk.unit', { n: unitNo })}{u.prereq_of?.length ? t('trk.foundation') : ''}</div>
                 <h3>{t.p(u.skill)}</h3>
+                {u.focus && <span className="focusbadge"><Icon n="target" size={12} /> {t('trk.focus.badge')}</span>}
               </div>
               <div className="lv"><b>{u.have}/{u.need}</b>{t(u.status === 'met' ? 'trk.st.proven' : u.status === 'unassessed' ? 'trk.st.unchecked' : u.provisional ? 'trk.st.provisional' : 'trk.st.level')}</div>
             </div>
@@ -224,12 +225,12 @@ export function Pathway({ path, track }) {
         <p className="muted" style={{ marginTop: 8 }}>{path.met === path.total && path.total > 0 ? t('trk.allProven') : t('trk.proveAll', { n: path.total, role: t.p(path.role) })}</p>
         {path.met === path.total && path.total > 0 && <Link className="btn" href="/l/proof?issue=1"><Icon n="shield" size={18} /> {t('trk.getCred')}</Link>}
       </div>
-      <NodeSheet pick={pick} track={track} path={path} onClose={() => setPick(null)} />
+      <NodeSheet pick={pick} track={track} path={path} onClose={() => setPick(null)} onFocus={onFocus && path.active ? (sid => { setPick(null); onFocus(sid) }) : null} />
     </div>
   )
 }
 
-function NodeSheet({ pick, track, path, onClose }) {
+function NodeSheet({ pick, track, path, onClose, onFocus }) {
   const t = useT()
   const u = pick?.u, n = pick?.n
   const kinds = ['read', 'watch', 'sandbox', 'check']
@@ -247,6 +248,9 @@ function NodeSheet({ pick, track, path, onClose }) {
             : u.status === 'met' ? t('trk.sh.met', { have: u.have, role: t.p(path.role), need: u.need })
               : u.status === 'unassessed' ? t('trk.sh.unchecked', { role: t.p(path.role), need: u.need }) : t('trk.sh.gap', { have: u.have, role: t.p(path.role), need: u.need })}
         </p>
+        {onFocus && <button className="btn ghost sm focusbtn" onClick={() => onFocus(u.focus ? null : u.skill_id)}>
+          <Icon n="target" size={16} /> {t(u.focus ? 'trk.focus.unset' : 'trk.focus.make')}
+        </button>}
         <div className="modelist">
           {(pick.st === 'locked' ? ['check', ...kinds.filter(k => k !== 'check')] : [n.kind, ...kinds.filter(k => k !== n.kind)]).map((k, i) => {
             const node = u.nodes.find(x => x.kind === k)
@@ -266,6 +270,35 @@ function NodeSheet({ pick, track, path, onClose }) {
           </Link>
         </div>
       </>}
+    </Sheet>
+  )
+}
+
+// ---------- focus skill: choose what to learn inside the active track (null = automatic, the next gap) ----------
+export const levelTag = (t, s) => s.status === 'met' ? t('trk.st.proven') : s.status === 'unassessed' ? t('trk.st.unchecked') : s.provisional ? t('trk.st.provisional') : t('trk.focus.lv', { a: s.have, b: s.need })
+export function FocusSheet({ open, onClose, skills = [], focus, track, role, onPick, busy }) {
+  const t = useT()
+  return (
+    <Sheet open={open} onClose={onClose} title={t('trk.focus.title')}>
+      <div className="kicker">{t('trk.focus.label')}</div>
+      <h2 style={{ margin: '2px 0 4px' }}>{t('trk.focus.title')}</h2>
+      <p className="muted" style={{ margin: 0 }}>{t('trk.focus.lede', { track: track || '' })}</p>
+      <div className="modelist focuslist" role="radiogroup" aria-label={t('trk.focus.label')}>
+        <button role="radio" aria-checked={!focus} disabled={busy} className={'moderow' + (!focus ? ' primary' : '')} onClick={() => onPick(null)}>
+          <span className={'ticon' + (!focus ? ' on' : '')}><Icon n={!focus ? 'tick' : 'sparkles'} size={20} /></span>
+          <span className="t"><b>{t('trk.focus.auto')}</b><span className="mini">{t('trk.focus.autoSub', { role: role || '' })}</span></span>
+        </button>
+        {skills.map(s => {
+          const on = focus === s.skill_id
+          return (
+            <button key={s.skill_id} role="radio" aria-checked={on} disabled={busy} className={'moderow' + (on ? ' primary' : '')} onClick={() => onPick(s.skill_id)}>
+              <span className={'ticon' + (on ? ' on' : '')}><Icon n={on ? 'tick' : s.status === 'met' ? 'trophy' : 'target'} size={20} /></span>
+              <span className="t"><b>{t.p(s.skill)}</b><span className="mini">{s.foundation ? t('trk.foundation').replace(/^,\s*/, '') : ''}</span></span>
+              <span className={'tag' + (s.status === 'met' ? ' ok' : s.status === 'unassessed' ? '' : ' ac')}>{levelTag(t, s)}</span>
+            </button>
+          )
+        })}
+      </div>
     </Sheet>
   )
 }

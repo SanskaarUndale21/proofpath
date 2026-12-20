@@ -191,6 +191,8 @@ def patch_learner(lid: str, b: LearnerPatch, u=Depends(auth.current_user)):
     with db.conn() as c:
         for k, v in b.model_dump(exclude_none=True).items():
             c.execute(f"UPDATE learners SET {k}=? WHERE id=?", (v, lid))
+    if b.target_role:
+        tracks.reconcile_focus(lid)  # a focus skill outside the new job's pathway goes back to automatic
     return {"ok": True}
 
 
@@ -673,6 +675,23 @@ class JoinTrack(BaseModel):
 def learner_track_join(lid: str, tid: str, b: JoinTrack, u=Depends(auth.current_user)):
     _owner(lid, u)
     return _404(tracks.join, lid, tid, b.role_id, b.active)
+
+
+class FocusIn(BaseModel):
+    skill_id: str | None = None
+
+
+@app.get("/api/learners/{lid}/focus")
+def learner_focus(lid: str, u=Depends(auth.current_user)):
+    """The skill the learner is working on in the active track (null = automatic, the next gap) and the choices."""
+    _owner(lid, u)
+    return _run(tracks.focus, lid)
+
+
+@app.put("/api/learners/{lid}/focus")
+def learner_focus_set(lid: str, b: FocusIn, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    return _run(tracks.set_focus, lid, b.skill_id or None)
 
 
 @app.get("/api/learners/{lid}/xp")

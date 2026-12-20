@@ -9,7 +9,7 @@ import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { Empty, Icon, SkelCard, useUI } from '@/components/ui'
-import { Bar, ExploreTile, MODE, Pathway, TrackCard, TrackIcon, modeHref, trackName, trackTag } from '@/components/Tracks'
+import { Bar, ExploreTile, FocusSheet, MODE, Pathway, TrackCard, TrackIcon, modeHref, trackName, trackTag } from '@/components/Tracks'
 
 export default function Page() { return <Suspense fallback={<SkelCard />}><TrackPage /></Suspense> }
 
@@ -43,7 +43,7 @@ function TrackPage() {
   const { toast } = useUI()
   const lid = user.learner_id
   const [p, setP] = useState(null), [role, setRole] = useState(null), [err, setErr] = useState(''), [busy, setBusy] = useState(false)
-  const [joined, setJoined] = useState(null)
+  const [joined, setJoined] = useState(null), [fOpen, setFOpen] = useState(false)
   const load = r => api.track(lid, tid, r).then(x => { setP(x); setRole(x.role_id) }).catch(e => setErr(e.message))
   useEffect(() => {
     if (!tid) return
@@ -62,12 +62,24 @@ function TrackPage() {
     } catch (e) { toast(e.message) } finally { setBusy(false) }
   }
   function pickRole(r) { setRole(r); load(r) }
+  async function pickFocus(sid) {
+    setBusy(true)
+    try {
+      await api.setFocus(lid, sid)
+      const u = p.units.find(x => x.skill_id === sid)
+      toast(sid ? t('trk.focus.set', { s: t.p(u?.skill || '') }) : t('trk.focus.cleared'))
+      setFOpen(false); await load(role)
+    } catch (e) { toast(e.message) } finally { setBusy(false) }
+  }
 
   if (!tid) return <AllTracks />
   if (err) return <Empty title={t('trk.cantOpen')} body={err} action={<Link className="btn" href="/l/track">{t('trk_tracks')}</Link>} />
   if (!p) return <><SkelCard /><SkelCard /><SkelCard /></>
   const cur = p.units.find(u => u.current) || p.units.find(u => u.skill_id)
   const isActive = p.active && p.role_id === user.learner.target_role
+  const canFocus = isActive && 'focus' in p  // older API: no focus info, no control
+  const skills = p.units.filter(u => u.skill_id).map(u => ({ ...u, foundation: !!u.prereq_of?.length }))
+  const fUnit = p.focus ? skills.find(u => u.skill_id === p.focus) : null
   const role_ = t.p(p.role)
 
   return (
@@ -78,6 +90,7 @@ function TrackPage() {
         <div style={{ minWidth: 0 }}>
           <h1>{trackName(t, p.track)}</h1>
           <div className="muted">{trackTag(t, p.track)}</div>
+          {isActive && <span className="tag ok" style={{ marginTop: 6 }}><Icon n="tick" size={12} /> {t('trk.mainNow')}</span>}
         </div>
       </div>
       {p.track.id === 'health' && <div className="warnbox">{t('trk.healthNote')}</div>}
@@ -114,7 +127,14 @@ function TrackPage() {
       </div>
 
       <div className="sec"><h3>{t('trk_pathway')}</h3><span className="note">{t('trk.tapStep')}</span></div>
-      <Pathway path={p} track={tid} />
+      {canFocus && <div className="card focusline">
+        <span className="grow"><span className="note">{t('trk.focus.label')}</span> <b>{fUnit ? t.p(fUnit.skill) : t('trk.focus.auto')}</b></span>
+        <button className="btn ghost sm" disabled={busy} onClick={() => setFOpen(true)}><Icon n="target" size={16} /> {t('trk.focus.change')}</button>
+      </div>}
+      {!isActive && joined && <div className="note" style={{ marginBottom: 8 }}>{t('trk.focus.onlyMain')}</div>}
+      <Pathway path={p} track={tid} onFocus={canFocus ? pickFocus : null} />
+      {canFocus && <FocusSheet open={fOpen} onClose={() => setFOpen(false)} skills={skills} focus={p.focus} busy={busy}
+        track={trackName(t, p.track)} role={role_} onPick={pickFocus} />}
     </>
   )
 }

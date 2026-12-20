@@ -400,3 +400,14 @@ a.plain, a.plain:hover { color: inherit; text-decoration: none; background: none
 .homeside .hm-ready { align-items: flex-start; }
 .homeside .hm-ready .b { min-width: 0; }
 .homeside .hm-week { flex-wrap: wrap; }
+
+/* focus skill */
+.unit.focus .unithead { box-shadow: 0 0 0 3px var(--mk); }
+.focusbadge { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 2px 8px; border-radius: 3px; background: var(--mk); color: var(--onmk); font: 800 12px/1.4 var(--sans); }
+.focusline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.focusline .grow { flex: 1; min-width: 0; }
+.focuslinks { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.focuslist .moderow { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.focuslist .moderow .t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.focuslist .moderow .tag { margin: 0; white-space: nowrap; }
+.focusbtn { margin-top: 12px; }

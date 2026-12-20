@@ -49,6 +49,8 @@ TABLES = [
     # P3 gamification + tracks: XP ledger (effort only, never used for levels) and the tracks a learner joined
     ("xp_events", """id {AUTO}, learner_id TEXT, kind TEXT, ref TEXT, xp INT, created_at TEXT"""),
     ("learner_tracks", """learner_id TEXT, track_id TEXT, role_id TEXT, joined_at TEXT, last_at TEXT"""),
+    # focus skill the learner picked inside the active track (no row = automatic: next gap)
+    ("learner_focus", """learner_id TEXT PRIMARY KEY, skill_id TEXT, updated_at TEXT"""),
 ]
 INDEXES = ["CREATE INDEX IF NOT EXISTS ev_learner ON evidence(learner_id)",
            "CREATE INDEX IF NOT EXISTS cr_learner ON credentials(learner_id)",

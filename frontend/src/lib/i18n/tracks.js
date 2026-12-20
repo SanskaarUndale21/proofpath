@@ -258,6 +258,22 @@ const R = [
   ['viz.g.fromTo', '{s}: {a} to {b}', '{s}: {a} से {b}', '{s}: {a} ಇಂದ {b}'],
   ['viz.g.top8', 'Show top 8', 'ऊपर के 8 दिखाएँ', 'ಮೊದಲ 8 ತೋರಿಸಿ'],
   ['viz.g.all', 'Show all {n} skills', 'सभी {n} कौशल दिखाएँ', 'ಎಲ್ಲಾ {n} ಕೌಶಲ ತೋರಿಸಿ'],
+  // focus skill: what the learner is learning right now inside the active track
+  ['trk.focus.label', 'Focus skill', 'फ़ोकस कौशल', 'ಗಮನದ ಕೌಶಲ'],
+  ['trk.focus.auto', 'Automatic', 'अपने आप', 'ಸ್ವಯಂಚಾಲಿತ'],
+  ['trk.focus.autoSub', 'We pick your next gap for {role}', 'हम {role} के लिए आपकी अगली कमी चुनते हैं', '{role} ಗೆ ನಿಮ್ಮ ಮುಂದಿನ ಕೊರತೆಯನ್ನು ನಾವು ಆರಿಸುತ್ತೇವೆ'],
+  ['trk.focus.change', 'Change skill', 'कौशल बदलें', 'ಕೌಶಲ ಬದಲಿಸಿ'],
+  ['trk.focus.title', 'What do you want to learn?', 'आप क्या सीखना चाहते हैं?', 'ನೀವು ಏನು ಕಲಿಯಲು ಬಯಸುತ್ತೀರಿ?'],
+  ['trk.focus.lede', 'Pick one skill in {track} to work on. Home and your pathway lead with it. You can change it anytime.', '{track} में एक कौशल चुनें। होम और आपका रास्ता उसी से शुरू होंगे। इसे कभी भी बदल सकते हैं।', '{track} ನಲ್ಲಿ ಒಂದು ಕೌಶಲ ಆರಿಸಿ. ಮುಖಪುಟ ಮತ್ತು ನಿಮ್ಮ ದಾರಿ ಅದರಿಂದಲೇ ಶುರುವಾಗುತ್ತವೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಬಹುದು.'],
+  ['trk.focus.set', 'Now learning {s}', 'अब {s} सीख रहे हैं', 'ಈಗ {s} ಕಲಿಯುತ್ತಿದ್ದೀರಿ'],
+  ['trk.focus.cleared', 'Back to automatic', 'फिर से अपने आप', 'ಮತ್ತೆ ಸ್ವಯಂಚಾಲಿತ'],
+  ['trk.focus.badge', 'Your focus', 'आपका फ़ोकस', 'ನಿಮ್ಮ ಗಮನ'],
+  ['trk.focus.make', 'Focus on this skill', 'इस कौशल पर ध्यान दें', 'ಈ ಕೌಶಲದ ಮೇಲೆ ಗಮನ ಕೊಡಿ'],
+  ['trk.focus.unset', 'Stop focusing, go automatic', 'फ़ोकस हटाएँ, अपने आप चुनें', 'ಗಮನ ತೆಗೆಯಿರಿ, ಸ್ವಯಂಚಾಲಿತ'],
+  ['trk.focus.lv', 'Level {a} of {b}', 'स्तर {b} में से {a}', '{b} ರಲ್ಲಿ ಮಟ್ಟ {a}'],
+  ['trk.focus.onlyMain', 'Make this your main track to choose a focus skill.', 'फ़ोकस कौशल चुनने के लिए इसे अपना मुख्य ट्रैक बनाएँ।', 'ಗಮನದ ಕೌಶಲ ಆರಿಸಲು ಇದನ್ನು ನಿಮ್ಮ ಮುಖ್ಯ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.'],
+  ['trk.switch', 'Switch track', 'ट्रैक बदलें', 'ಟ್ರ್ಯಾಕ್ ಬದಲಿಸಿ'],
+  ['trk.mainNow', 'Your main track', 'आपका मुख्य ट्रैक', 'ನಿಮ್ಮ ಮುಖ್ಯ ಟ್ರ್ಯಾಕ್'],
 ]
 
 const m = { en: {}, hi: {}, kn: {}, phrases: {

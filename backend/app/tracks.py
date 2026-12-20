@@ -60,11 +60,11 @@ def role_for(lid, tid, L=None, role_id=None):
     if role_id in f["role_ids"]:
         return role_id
     L = L or _learner(lid)
+    if L["target_role"] in f["role_ids"]:  # the active track always follows the current target job
+        return L["target_role"]
     j = _joined(lid).get(tid)
     if j and j["role_id"] in f["role_ids"]:
         return j["role_id"]
-    if L["target_role"] in f["role_ids"]:
-        return L["target_role"]
     return f["role_ids"][0]
 
 
@@ -81,6 +81,8 @@ def join(lid, tid, role_id=None, make_active=True):
                       (lid, tid, role, now, now))
         if make_active:
             c.execute("UPDATE learners SET target_role=? WHERE id=?", (role, lid))
+    if make_active:
+        reconcile_focus(lid)
     return {"ok": True, "track_id": tid, "role_id": role}
 
 
@@ -150,6 +152,8 @@ def pathway(lid, tid, role_id=None):
     L = _learner(lid)
     f = _field(tid)
     role = role_for(lid, tid, L, role_id)
+    is_active = active_id(lid, L) == tid and role == L["target_role"]
+    want = _stored_focus(lid) if is_active else None
     prof = profile.build(lid)
     levels = {s["skill_id"]: s["level"] for s in prof["skills"]}
     prov = {s["skill_id"]: s.get("provisional", False) for s in prof["skills"]}
@@ -161,7 +165,8 @@ def pathway(lid, tid, role_id=None):
     for r in g["rows"]:  # keep the required row when a skill is both prerequisite and required
         if r["skill_id"] not in rows or not r["prereq_of"]:
             rows[r["skill_id"]] = r
-    units, open_next, current_set = [], True, False
+    focus = want if want in rows else None  # a stale focus (skill not in this pathway) counts as automatic
+    units, open_next, current_set = [], True, bool(focus)
     for i, r in enumerate(rows.values()):
         sid = r["skill_id"]
         sims, canvas = sims_for(sid), CANVAS.get(tid, []) if i == 0 or not sims_for(sid) else []
@@ -177,7 +182,9 @@ def pathway(lid, tid, role_id=None):
         started = any(n["done"] for n in nodes) or r["status"] != "unassessed"
         unit = {"skill_id": sid, "skill": r["skill"], "have": r["have"], "need": r["need"], "status": r["status"],
                 "provisional": prov.get(sid, False), "prereq_of": r["prereq_of"], "nodes": nodes,
-                "open": open_next, "current": False, "canvas": canvas}
+                "open": open_next, "current": sid == focus, "focus": sid == focus, "canvas": canvas}
+        if sid == focus:
+            unit["open"] = True
         if not current_set and r["status"] != "met":
             unit["current"] = current_set = True
             unit["open"] = True
@@ -192,11 +199,23 @@ def pathway(lid, tid, role_id=None):
     return {"track": _card(f), "role_id": role, "role": roles[role]["title"],
             "roles": [{"role_id": r, "title": roles[r]["title"]} for r in f["role_ids"] if r in roles],
             "ready_pct": g["ready_pct"], "met": sum(u["status"] == "met" for u in req), "total": len(req),
-            "units": units, "xp": xp.track_xp(lid, set(rows)), "active": active_id(lid, L) == tid}
+            "units": units, "xp": xp.track_xp(lid, set(rows)), "active": active_id(lid, L) == tid,
+            "focus": focus, "focus_mode": "manual" if focus else "auto"}
 
 
 def _next_node(path):
-    """First unfinished node of the current unit (or the next interview)."""
+    """First unfinished node of the current unit (or the next interview). A chosen focus skill goes first."""
+    if path.get("focus"):
+        u = next((x for x in path["units"] if x.get("skill_id") == path["focus"]), None)
+        for n in (u or {}).get("nodes", []):
+            if not n["done"] and n.get("available", True):
+                return {"kind": n["kind"], "skill_id": u["skill_id"], "skill": u["skill"], "title": n["title"],
+                        "variant": n.get("variant"), "minutes": n["minutes"], "focus": True}
+        if u and u["status"] != "met":  # everything done but not yet proven: the checkpoint again
+            chk = next((n for n in u["nodes"] if n["kind"] == "check"), None)
+            if chk and chk.get("available", True):
+                return {"kind": "check", "skill_id": u["skill_id"], "skill": u["skill"], "title": chk["title"],
+                        "variant": None, "minutes": chk["minutes"], "focus": True}
     for u in path["units"]:
         if u.get("kind") == "interview":
             if not u["done"] and u["open"]:
@@ -209,6 +228,64 @@ def _next_node(path):
                 return {"kind": n["kind"], "skill_id": u["skill_id"], "skill": u["skill"], "title": n["title"],
                         "variant": n.get("variant"), "minutes": n["minutes"]}
     return None
+
+
+# ---------------------------------------------------------------- focus skill (what the learner is learning right now)
+def _stored_focus(lid):
+    with db.conn() as c:
+        r = c.execute("SELECT skill_id FROM learner_focus WHERE learner_id=?", (lid,)).fetchone()
+    return r["skill_id"] if r else None
+
+
+def _focus_skills(path):
+    return [{"skill_id": u["skill_id"], "skill": u["skill"], "have": u["have"], "need": u["need"], "status": u["status"],
+             "provisional": u["provisional"], "foundation": bool(u["prereq_of"]), "focus": u["focus"]}
+            for u in path["units"] if u.get("skill_id")]
+
+
+def focus(lid):
+    """The focus skill in the active track, and every skill of that track's pathway to choose from."""
+    L = _learner(lid)
+    _ensure_active_joined(lid, L)
+    tid = active_id(lid, L)
+    if not tid:
+        return {"track_id": None, "role_id": L["target_role"], "skill_id": None, "mode": "auto", "skills": [], "next": None}
+    path = pathway(lid, tid)
+    nxt = _next_node(path)
+    return {"track_id": tid, "role_id": path["role_id"], "skill_id": path["focus"], "mode": path["focus_mode"],
+            "skills": _focus_skills(path), "next": nxt}
+
+
+def set_focus(lid, skill_id):
+    """skill_id None = automatic (the next gap). Otherwise it must be a skill of the active track's pathway."""
+    L = _learner(lid)
+    if skill_id:
+        tid = active_id(lid, L)
+        if not tid:
+            raise ValueError("choose a track first")
+        if skill_id not in {u.get("skill_id") for u in pathway(lid, tid)["units"]}:
+            raise ValueError("that skill is not in your track")
+    with db.conn() as c:
+        c.execute("DELETE FROM learner_focus WHERE learner_id=?", (lid,))
+        if skill_id:
+            c.execute("INSERT INTO learner_focus(learner_id,skill_id,updated_at) VALUES(?,?,?)", (lid, skill_id, db.now()))
+    return focus(lid)
+
+
+def reconcile_focus(lid):
+    """After the target job or active track changes: keep the focus only if the new pathway still has it."""
+    sid = _stored_focus(lid)
+    if not sid:
+        return
+    L = _learner(lid)
+    tid = active_id(lid, L)
+    keep = False
+    if tid:
+        rows = gap.compute(profile.levels(lid), L["target_role"])["rows"]
+        keep = sid in {r["skill_id"] for r in rows}
+    if not keep:
+        with db.conn() as c:
+            c.execute("DELETE FROM learner_focus WHERE learner_id=?", (lid,))
 
 
 # ---------------------------------------------------------------- notes (the "PDF") and videos
@@ -309,7 +386,9 @@ def hub(lid):
     mine.sort(key=lambda t: not t["active"])  # stable: active first, then most recent
     return {"learner": h["learner"], "xp": xp.summary(lid), "streak": h["streak"],
             "continue": {"track": act, "next": nxt, "ready_pct": path["ready_pct"] if path else 0,
-                         "met": path["met"] if path else 0, "total": path["total"] if path else 0} if act else None,
+                         "met": path["met"] if path else 0, "total": path["total"] if path else 0,
+                         "focus": path["focus"] if path else None, "focus_mode": path["focus_mode"] if path else "auto",
+                         "skills": _focus_skills(path) if path else []} if act else None,
             "mine": mine, "recommended": recs, "explore": tracks_, "signals": h["signals"], "credential": h["credential"],
             "next": h["next"],
             # Home readiness card, recent proof and plan (same as /home, so Home needs one call)

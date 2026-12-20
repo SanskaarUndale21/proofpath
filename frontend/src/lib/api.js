@@ -109,6 +109,8 @@ export const api = {
   tracks: id => req('GET', id ? `/learners/${id}/tracks` : '/tracks'),
   track: (id, tid, role) => req('GET', `/learners/${id}/tracks/${tid}${role ? `?role=${role}` : ''}`),
   joinTrack: (id, tid, b = {}) => req('POST', `/learners/${id}/tracks/${tid}/join`, b),
+  focus: id => req('GET', `/learners/${id}/focus`),
+  setFocus: (id, skill_id) => req('PUT', `/learners/${id}/focus`, { skill_id: skill_id || null }),
   xp: id => req('GET', `/learners/${id}/xp`),
   notes: sid => req('GET', `/skills/${sid}/notes`),
   videos: (sid, lang) => req('GET', `/skills/${sid}/videos?lang=${lang || 'en'}`),
