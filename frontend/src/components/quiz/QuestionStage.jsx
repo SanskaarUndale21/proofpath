@@ -59,7 +59,8 @@ export default function QuestionStage({ item, lang, delivery = 'video', hearing 
   const t = useT()
   const { play, stop, cap, playing, sp } = useNarrator(lang, hearing)
   const [caps, setCaps] = useState(hearing)
-  const [replays, setReplays] = useState(1)
+  const REPLAYS = 5
+  const [replays, setReplays] = useState(REPLAYS)
   const [needTap, setNeedTap] = useState(false)
   const [done, setDone] = useState(false)
   const loggedCaps = useRef(false)
@@ -73,7 +74,7 @@ export default function QuestionStage({ item, lang, delivery = 'video', hearing 
   }, [item, t, play, onDelivered])
 
   useEffect(() => {
-    setReplays(1); loggedCaps.current = false; setCaps(hearing)
+    setReplays(REPLAYS); loggedCaps.current = false; setCaps(hearing)
     if (!spoken) { onDelivered?.(); return }
     let running = false
     try { running = audioCtx().state === 'running' } catch { /* no web audio: the device voice or captions carry it */ running = true }
