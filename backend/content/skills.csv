@@ -33,3 +33,13 @@ S63,Legal research and citation,Law,,legal research;case law;citation;case citat
 S64,Legal drafting,Law,S62,drafting;legal drafting;legal notice;legal notices;agreement drafting;conveyancing
 S65,Criminal law and procedure basics,Law,,criminal law;bns;bnss;ipc;crpc;bharatiya nyaya sanhita;criminal procedure
 S66,Compliance and data privacy,Law,,compliance;dpdp;dpdp act;data privacy;data protection;regulatory compliance;secretarial compliance
+S67,Network security basics,Cybersecurity,,firewall;ports;network security;vpn
+S68,Threat and phishing analysis,Cybersecurity,,phishing;social engineering;malware;threat analysis
+S69,Log analysis and monitoring,Cybersecurity,S67,siem;soc;log analysis;monitoring
+S70,Identity and access management,Cybersecurity,,iam;access control;mfa;least privilege;passwords
+S71,Incident response,Cybersecurity,S68,incident response;incident handling;cert-in
+S72,Medical terminology,Healthcare,,medical terms;medical abbreviations
+S73,Vitals and lab values,Healthcare,S72,vital signs;lab report;reference range
+S74,Dosage calculation,Healthcare,,drug calculation;dose;mg/kg;iv rate
+S75,Patient care and infection control,Healthcare,,infection control;ppe;hand hygiene;patient safety
+S76,Medical records and coding,Healthcare,S72,icd-10;medical coding;health records

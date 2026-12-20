@@ -64,7 +64,7 @@ class LearnerSummary(BaseModel):
 
 
 class Evidence(BaseModel):
-    source: Literal["items", "task", "seed", "interview", "interactive"]
+    source: Literal["items", "task", "seed", "interview", "interactive", "sandbox"]
     detail: str
     level: int
     quotes: list[str] = []
@@ -78,6 +78,7 @@ class SkillLevel(BaseModel):
     confidence: Literal["low", "medium", "high"] = "low"
     summary: str = ""
     why: list[Evidence] = []
+    provisional: bool = False  # thin evidence: few answers or wide error band
 
 
 class HistoryPoint(BaseModel):
@@ -101,14 +102,18 @@ class StartReq(BaseModel):
     role_id: str
     lang: Lang = "en"
     skills: list[str] | None = None  # re-prove mode: short check on these skills
+    sim: bool = False  # Sandbox: only job simulations for those skills
+    task: str | None = None  # Sandbox case question: just this open task
 
 
 class Item(BaseModel):
     """predict_output: code -> type output | mcq: options | parsons: lines[{id,text}] -> answer "id,id,.."
-    spot: columns + rows -> answer row index | bugline: lines[str] + expected/actual -> answer line index"""
+    spot: columns + rows -> answer row index | bugline: lines[str] + expected/actual -> answer line index
+    sort: buckets[str] + cards[{id,text}] -> answer "id:bucket,..." sorted by id
+    slider: given + label/unit/min/max/step (+look) -> answer the number"""
     item_id: str
     skill_id: str
-    kind: Literal["predict_output", "mcq", "parsons", "spot", "bugline"]
+    kind: Literal["predict_output", "mcq", "parsons", "spot", "bugline", "sort", "slider"]
     head: str
     code: Optional[str] = None
     options: Optional[list[str]] = None
@@ -117,6 +122,15 @@ class Item(BaseModel):
     rows: Optional[list[list[str]]] = None
     expected: Optional[str] = None
     actual: Optional[str] = None
+    buckets: Optional[list[str]] = None
+    cards: Optional[list[Any]] = None
+    given: Optional[str] = None
+    label: Optional[str] = None
+    unit: Optional[str] = None
+    min: Optional[float] = None
+    max: Optional[float] = None
+    step: Optional[float] = None
+    look: Optional[str] = None
 
 
 class SkillProgress(BaseModel):
@@ -167,6 +181,7 @@ class AnswerResp(BaseModel):
     progress: Progress
     done: bool
     explain: Optional[str] = None  # how to solve the item just answered (field items)
+    xp: int = 0  # effort points earned by this answer (never affects the level)
 
 
 class Task(BaseModel):

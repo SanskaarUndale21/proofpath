@@ -21,7 +21,7 @@ HIDDEN_FIELDS = ["name", "photo", "college", "gender", "city", "email", "phone",
 RUBRIC = "rubric v1"
 COMPONENTS = ["skills", "projects", "certificates", "interview"]
 BAND = {"high": 0, "medium": .5, "low": 1}
-KIND = {"challenge": "challenge", "challenge task": "challenge", "challenge history": "challenge", "AI interview": "interview",
+KIND = {"challenge": "challenge", "job simulation": "simulation", "challenge task": "challenge", "challenge history": "challenge", "AI interview": "interview",
         "project defense": "project", "certificate": "certificate"}
 PROCTOR_SEVERITY = {"multi_face": "high", "face_mismatch": "high", "devtools": "medium", "multi_screen": "medium", "split_screen": "medium",
                     "bulk_insert": "medium", "robotic_typing": "medium", "paste_blocked": "low", "tab_hidden": "low", "fs_exits": "low",

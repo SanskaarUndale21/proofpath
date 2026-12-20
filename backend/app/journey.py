@@ -229,7 +229,7 @@ def skill(lid, sid):
 
 
 def record(lid, kind, ref, skill_id, minutes):
-    if kind not in ("lesson", "lab", "reprove", "challenge", "interview"):
+    if kind not in ("lesson", "lab", "reprove", "challenge", "interview", "read", "video", "sandbox"):
         raise ValueError("bad kind")
     _learner(lid)
     with db.conn() as c:

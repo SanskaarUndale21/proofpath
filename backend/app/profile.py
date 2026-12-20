@@ -9,6 +9,8 @@ Rules (from skills/levels.md: a level needs observed work):
 from . import data, db, irt, items
 
 RECALL_CAP = 2
+MIN_ITEMS_STRONG = 3   # level 3+ from items needs at least this many answers (one lucky answer is not 'Strong')
+PROVISIONAL_SE = 0.65  # item-only levels with more uncertainty than this are shown as provisional
 
 
 def evidence_from_session(learner_id, state):
@@ -24,18 +26,25 @@ def evidence_from_session(learner_id, state):
         capped = kinds == {"mcq"} and lvl > RECALL_CAP
         if capped:
             lvl = RECALL_CAP
+        thin = not capped and len(v["resp"]) < MIN_ITEMS_STRONG and lvl > RECALL_CAP
+        if thin:
+            lvl = RECALL_CAP
         hardest = max((b for b, c in v["resp"] if c), default=None)
         detail = (f"{n_ok} of {len(v['resp'])} adaptive items correct, ability {v['theta']:+.2f} "
                   f"(+/- {v['se']:.2f})" + (f", hardest solved difficulty {hardest:+.2f}" if hardest is not None else "")
-                  + (". Recall questions only, capped at level 2 until a task shows more" if capped else ""))
+                  + (". Recall questions only, capped at level 2 until a task shows more" if capped else "")
+                  + (f". Level 3+ needs at least {MIN_ITEMS_STRONG} answers, capped at level 2 for now" if thin else ""))
         if state.get("mode") == "reprove" and s in state.get("before", {}):
             prev = state["before"][s]  # a 3 item check confirms or raises; drops at most 1, only if nothing correct
             lvl = max(lvl, prev - 1) if n_ok == 0 else max(lvl, prev)
             detail_extra = f" Re-prove check (was level {prev})."
         else:
             detail_extra = ""
-        rows.append({"skill_id": s, "source": "items", "level": lvl,
-                     "detail": {"text": detail + detail_extra, "theta": v["theta"], "se": v["se"], "n": len(v["resp"])}})
+        # Sandbox job simulations are performance evidence of their own (like the interactive challenge), not a quiz
+        sim = bool(state.get("sim"))
+        rows.append({"skill_id": s, "source": "sandbox" if sim else "items", "level": lvl,
+                     "detail": {"text": detail + (". Job simulations in the Sandbox" if sim else "") + detail_extra,
+                                "theta": v["theta"], "se": v["se"], "n": len(v["resp"])}})
     from .items import TASKS
     for tid, sc in state.get("task_scores", {}).items():
         for s in TASKS[tid]["skills"]:
@@ -68,6 +77,21 @@ def _combine(evs):
     return min(levels), "low"
 
 
+def _provisional(evs):
+    """True when the level rests on thin evidence: items only, with few answers or a wide error band.
+    Shown to the learner as 'provisional' with a nudge to add a task or more answers."""
+    latest = {}
+    for e in evs:
+        latest.setdefault(e["source"], e)
+    if set(latest) - {"items", "seed"}:
+        return False  # a task, interview or project backs it
+    d = (latest.get("items") or latest.get("seed"))["detail"]
+    n, se = d.get("n"), d.get("se")
+    if n is None or se is None:
+        return "seed" in latest and "items" not in latest
+    return n < MIN_ITEMS_STRONG or se > PROVISIONAL_SE
+
+
 def build(learner_id):
     with db.conn() as c:
         L = c.execute("SELECT * FROM learners WHERE id=?", (learner_id,)).fetchone()
@@ -85,7 +109,8 @@ def build(learner_id):
         why = [{"source": e["source"], "detail": e["detail"].get("text", ""), "level": e["level"],
                 "quotes": e["detail"].get("quotes", []), "at": e["created_at"]} for e in lst[:5]]
         skills.append({"skill_id": s, "skill": data.skills()[s]["name"], "level": lvl,
-                       "confidence": conf, "summary": why[0]["detail"] if why else "", "why": why})
+                       "confidence": conf, "summary": why[0]["detail"] if why else "", "why": why,
+                       "provisional": _provisional(lst)})
     from . import credential
     history = credential.history(learner_id)
     with db.conn() as c:

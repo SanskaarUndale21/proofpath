@@ -74,12 +74,13 @@ def test_reprove_short_and_delta():
     assert n <= 3
     out = client.post(f"/api/assess/{s['session_id']}/finish").json()
     d = out["delta"]
-    assert set(d) == {"changed", "ready_pct", "next"} and d["next"]["kind"]
+    assert {"changed", "ready_pct", "next"} <= set(d) and d["next"]["kind"]
     # all wrong in a re-prove drops at most one level
     for c in d["changed"]:
         assert c["to"] >= c["from"] - 1
-    # task-only skill gets one rubric task
-    t = client.post("/api/assess/start", json={"learner_id": lid, "role_id": "J06", "lang": "en", "skills": ["S24"]}).json()
+    # skill with nothing to serve gets one rubric task (S24 now has MCQs, but no job simulations)
+    t = client.post("/api/assess/start", json={"learner_id": lid, "role_id": "J06", "lang": "en", "skills": ["S24"],
+                                               "sim": True}).json()
     assert t["item"] is None
     assert client.get(f"/api/assess/{t['session_id']}/tasks").json()[0]["task_id"] == "P5"
 

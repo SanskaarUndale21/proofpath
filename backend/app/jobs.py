@@ -411,7 +411,7 @@ TRUST_MAX = {"claims": 25, "projects": 20, "certificates": 15, "integrity": 25, 
 AUTH_CHECKS = {"Owned by the candidate", "Original, not a fork", "Candidate wrote most of it", "Lines written by the candidate",
                "Not a one-shot upload", "Built over time", "Not a common tutorial project", "Account history",
                "Candidate named on it", "Shows hands-on work", "Red flag"}
-SRC = {"items": "challenge", "task": "challenge task", "interview": "AI interview", "project": "project defense", "seed": "challenge history"}
+SRC = {"items": "challenge", "sandbox": "job simulation", "task": "challenge task", "interview": "AI interview", "project": "project defense", "seed": "challenge history"}
 
 
 def _f(key, name, points, mx, reason, signals=()):

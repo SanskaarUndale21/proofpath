@@ -18,6 +18,9 @@ import {
 import { FIELDS, PARTS, SEL_LABELS, defaults, summary, fieldLabel, fieldShort, partLabel, paramLabel, optLabel } from './library'
 import { EXAMPLES, exampleById, exText, firstOfField } from './examples'
 import { LANGS, makeT, useT } from '@/lib/i18n'
+import { api } from '@/lib/api'
+import { useAuth } from '@/lib/auth'
+import { useUI } from '@/components/ui'
 import { fieldsIn, simulate } from './sim'
 import RunView from './Viz'
 
@@ -193,6 +196,16 @@ function LabInner() {
 
   const ex = exampleById(exId)
   const goal = tryOn && ex && ex.field === field && sim && !sim.error ? ex.goal.check(sim, t) : null
+  // P3: meeting a goal is Sandbox practice. XP once a day per experiment (server dedupes); ticks the pathway step.
+  const auth = useAuth(), ui = useUI(), paid = useRef({})
+  const goalOk = !!goal?.ok
+  useEffect(() => {
+    const lid = auth?.user?.learner_id
+    if (!goalOk || !lid || !ex || paid.current[ex.id]) return
+    paid.current[ex.id] = true
+    api.progress(lid, { kind: 'sandbox', ref: 'canvas:' + ex.id, skill_id: q.get('skill') || null, minutes: 5 })
+      .then(r => ui.toast(r.xp ? t('trk.goalMetXp', { n: r.xp }) : t('trk.goalMet'))).catch(() => {})
+  }, [goalOk, ex?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   async function runExplain() {
     if (!sim) return

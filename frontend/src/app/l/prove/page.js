@@ -25,6 +25,11 @@ export default function Prove() {
         <span style={{ flex: 1 }}><b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>{t('interview')}</b><div className="muted">{t('interviewD')}</div><div className="note">{t('prove.ivTime')}</div></span>
         <Icon n="arrow" />
       </Link>
+      <Link href="/l/sandbox" className="card" style={{ display: 'flex', gap: 14, alignItems: 'center', color: 'inherit', textDecoration: 'none' }}>
+        <span style={{ width: 56, height: 56, borderRadius: 16, display: 'grid', placeItems: 'center', background: 'var(--acbg)', color: 'var(--ac)', flex: 'none' }}><Icon n="sandbox" size={28} /></span>
+        <span style={{ flex: 1 }}><b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>{t('prove.sandbox')}</b><div className="muted">{t('prove.sandboxD')}</div><div className="note">{t('prove.sandboxTime')}</div></span>
+        <Icon n="arrow" />
+      </Link>
       <Link href="/l/canvas" className="card" style={{ display: 'flex', gap: 14, alignItems: 'center', color: 'inherit', textDecoration: 'none' }}>
         <span style={{ width: 56, height: 56, borderRadius: 16, display: 'grid', placeItems: 'center', background: 'var(--acbg)', color: 'var(--ac)', flex: 'none' }}><Icon n="lab" size={28} /></span>
         <span style={{ flex: 1 }}><b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>{t('prove.canvas')}</b><div className="muted">{t('prove.canvasD')}</div></span>

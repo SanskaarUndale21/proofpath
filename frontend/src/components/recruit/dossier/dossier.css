@@ -93,7 +93,7 @@
 .pd-small { font-size: 12.5px; color: var(--dim); }
 .pd-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .pd-src { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border: 1px solid var(--tx); border-radius: 2px; }
-.pd-src.interview { background: var(--s2); } .pd-src.project { background: var(--mkbg); } .pd-src.certificate { border-style: dashed; }
+.pd-src.interview { background: var(--s2); } .pd-src.project { background: var(--mkbg); } .pd-src.certificate { border-style: dashed; } .pd-src.simulation { background: var(--s2); border-style: dotted; }
 
 /* votes + adjust */
 .pd-judge { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; }

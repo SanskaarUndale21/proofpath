@@ -17,7 +17,7 @@ export function Redacted({ text }) {
     : p)
 }
 
-export const KIND_ICON = { challenge: 'bolt', interview: 'mic', project: 'share', certificate: 'shield' }
+export const KIND_ICON = { challenge: 'bolt', simulation: 'sandbox', interview: 'mic', project: 'share', certificate: 'shield' }
 
 export function SrcChip({ kind }) {
   const t = useT()

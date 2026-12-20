@@ -9,19 +9,22 @@ import NextStep from '@/components/NextStep'
 import { FeedbackSummary } from '@/components/feedback/Feedback'
 import { Ring } from '@/components/Viz'
 import { Empty, Icon, SkelCard, useUI } from '@/components/ui'
+import { Bar, TrackIcon, trackName } from '@/components/Tracks'
 import '@/components/path/path.css'
 
-const SRC = { items: 'bolt', task: 'book', interview: 'mic', project: 'brief' }
+const SRC = { items: 'bolt', sandbox: 'sandbox', task: 'book', interview: 'mic', project: 'brief' }
 
 export default function Home() {
   const t = useT()
   const { user } = useAuth()
   const { openSkill } = useUI()
-  const [h, setH] = useState(null), [err, setErr] = useState(false), [apps, setApps] = useState([])
+  const [h, setH] = useState(null), [err, setErr] = useState(false), [apps, setApps] = useState([]), [trk, setTrk] = useState(null), [xp, setXp] = useState(null)
   const load = () => {
     setErr(false)
     api.home(user.learner_id).then(setH).catch(() => setErr(true))
     api.myApplications().then(setApps).catch(() => setApps([]))
+    api.tracks(user.learner_id).then(ts => setTrk(ts.find(x => x.active) || null)).catch(() => {})
+    api.xp(user.learner_id).then(setXp).catch(() => {})
   }
   useEffect(load, [user.learner_id])
   if (err) return <Empty title={t('c.cantReach')} body={t('c.checkConn')} action={<button className="btn" onClick={load}>{t('c.retry')}</button>} />
@@ -63,6 +66,23 @@ export default function Home() {
         </span>
         <Icon n="arrow" size={18} />
       </Link>
+
+      {trk && <>
+        <div className="sec"><h3>{t('trk.homeH')}</h3><Link href="/l/track">{t('trk.allTracksLink')}</Link></div>
+        <div className="card hm-list">
+          <Link href={`/l/track?id=${trk.id}`}>
+            <TrackIcon icon={trk.icon} />
+            <span className="grow"><b>{trackName(t, trk)}</b><small>{t('trk.skillsReady', { a: trk.met ?? 0, b: trk.total ?? 0 })}</small>{trk.ready_pct != null && <Bar pct={trk.ready_pct} />}</span>
+            <Icon n="arrow" size={18} />
+          </Link>
+          <Link href={`/l/sandbox?track=${trk.id}`}>
+            <Icon n="sandbox" size={18} />
+            <span className="grow"><b>{t('m_sandbox')}</b><small>{t('trk.m.sandbox')}</small></span>
+            {xp && <span className="xpchip ghost" title={t('xp.note')}>{t('xp.n', { n: xp.total })}</span>}
+          </Link>
+        </div>
+        <div className="note">{t('xp.note')}</div>
+      </>}
 
       {/* slot: feedback summary (wired separately) */}
       <div id="home-feedback-slot"><FeedbackSummary lid={user.learner_id} /></div>

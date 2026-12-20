@@ -3,6 +3,7 @@
 import { useT } from '@/lib/i18n'
 import NextStep from './NextStep'
 import { Icon, useUI } from './ui'
+import { XpBurst } from './Tracks'
 
 export default function Delta({ d }) {
   const t = useT()
@@ -14,6 +15,7 @@ export default function Delta({ d }) {
       <div className="kicker">{t('whatChanged')}</div>
       <h1 style={{ marginBottom: 6 }}>{t('ready')} {t.pct(d.ready_pct.to)}
         {up !== 0 && <span className={up > 0 ? 'ok-t' : 'muted'} style={{ fontSize: 20, marginLeft: 8 }}>{up > 0 ? '+' : ''}{up}</span>}</h1>
+      <XpBurst n={d.xp} label={d.changed.some(c => c.to > c.from) ? 'xp.withLevelUp' : 'xp.thisSession'} />
       {d.changed.length === 0 && <p className="muted">{t('noChange')}</p>}
       {d.changed.map(c => (
         <button key={c.skill_id} className={'delta levelup' + (c.to < c.from ? ' down' : '')} onClick={() => openSkill(c.skill_id)}>

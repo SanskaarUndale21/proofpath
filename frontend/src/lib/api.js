@@ -104,6 +104,15 @@ export const api = {
   idCheck: b => req('POST', '/identity/check', b),
   idDelete: () => req('DELETE', '/identity/me'),
   idStatus: lid => req('GET', `/identity/status/${lid}`),
+  // tracks, pathway, notes, videos, sandbox, XP (P3)
+  hub: id => req('GET', `/learners/${id}/hub`),
+  tracks: id => req('GET', id ? `/learners/${id}/tracks` : '/tracks'),
+  track: (id, tid, role) => req('GET', `/learners/${id}/tracks/${tid}${role ? `?role=${role}` : ''}`),
+  joinTrack: (id, tid, b = {}) => req('POST', `/learners/${id}/tracks/${tid}/join`, b),
+  xp: id => req('GET', `/learners/${id}/xp`),
+  notes: sid => req('GET', `/skills/${sid}/notes`),
+  videos: (sid, lang) => req('GET', `/skills/${sid}/videos?lang=${lang || 'en'}`),
+  sandbox: tid => req('GET', `/tracks/${tid}/sandbox`),
 }
 
 // cached meta (skills, roles)

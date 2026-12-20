@@ -264,8 +264,16 @@ def test_mcq_only_when_chosen():
 
 
 def test_every_role_gets_an_interactive_session():
+    # roles whose skills have no interactive tasks yet (Cybersecurity, Healthcare) get a clear 400 and the
+    # page falls back to the adaptive engine, which serves Sandbox job simulations for those skills
     for rid in data.roles():
-        r = client.post("/api/assess/i/start", json={"learner_id": "L031", "role_id": rid}).json()
+        resp = client.post("/api/assess/i/start", json={"learner_id": "L031", "role_id": rid})
+        if resp.status_code == 400:
+            assert "no interactive tasks" in resp.json()["detail"], rid
+            q = client.post("/api/assess/start", json={"learner_id": "L031", "role_id": rid}).json()
+            assert q["item"] and q["item"]["kind"] != "mcq", rid
+            continue
+        r = resp.json()
         assert r.get("first"), rid
         assert r["project"]["brief"]
 

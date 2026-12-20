@@ -76,10 +76,10 @@ def test_each_field_has_roles_and_tasks():
         for r in f["role_ids"]:
             assert items.tasks_for_role(r), r
     out = client.get("/api/fields").json()
-    assert [f["id"] for f in out][:1] == ["software"] and len(out) == 8
+    assert [f["id"] for f in out][:1] == ["software"] and len(out) == 10  # + cyber, health (P3 tracks)
     assert all(f["roles"] and f["icon"] for f in out)
     m = client.get("/api/meta").json()
-    assert {"J17", "J09"} <= {r["role_id"] for r in m["roles"]} and len(m["fields"]) == 8
+    assert {"J17", "J09"} <= {r["role_id"] for r in m["roles"]} and len(m["fields"]) == 10
 
 
 def test_offline_scorer_reads_hindi_and_kannada_for_new_tasks():

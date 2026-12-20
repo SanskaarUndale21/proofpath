@@ -89,6 +89,7 @@ const R = [
 
   // shared parts
   ['rd.src.challenge', 'Challenge', 'चुनौती', 'ಸವಾಲು'],
+  ['rd.src.simulation', 'Job simulation', 'नौकरी जैसा काम', 'ಕೆಲಸದ ಅನುಕರಣೆ'],
   ['rd.src.interview', 'Interview answer', 'इंटरव्यू जवाब', 'ಸಂದರ್ಶನ ಉತ್ತರ'],
   ['rd.src.project', 'Project defense', 'प्रोजेक्ट सवाल-जवाब', 'ಪ್ರಾಜೆಕ್ಟ್ ಪ್ರಶ್ನೋತ್ತರ'],
   ['rd.src.certificate', 'Certificate', 'प्रमाणपत्र', 'ಪ್ರಮಾಣಪತ್ರ'],

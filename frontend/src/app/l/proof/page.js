@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import { Spark } from '@/components/Viz'
+import { GrowthChart } from '@/components/Viz'
 import { Icon, LevelDots, SkelCard, useUI } from '@/components/ui'
 
 export default function Proof() {
@@ -49,7 +49,6 @@ export default function Proof() {
     a.href = URL.createObjectURL(new Blob([JSON.stringify(cred, null, 2)], { type: 'application/json' }))
     a.download = 'proofpath-credential.json'; a.click()
   }
-  const totals = (list || []).map(c => c.credentialSubject.skills.reduce((a, s) => a + s.level, 0))
   if (!list) return <><SkelCard /><SkelCard /></>
 
   return (
@@ -91,7 +90,8 @@ export default function Proof() {
         <div className="note">{t.p(prof.integrity.note)}</div></div>}
 
       {list.length > 1 && <>
-        <div className="sec"><h3>{t('growth')}</h3><Spark points={totals} /></div>
+        <div className="sec"><h3>{t('growth')}</h3></div>
+        <GrowthChart creds={list} onPick={openSkill} />
         <div className="card" style={{ padding: '4px 16px' }}>
           {list.slice().reverse().map((c, i) => <button key={c.id} className="linkrow" onClick={() => show(c)}>
             <span>{t.date(c.validFrom)}{i === 0 && <span className="tag ok" style={{ marginLeft: 6 }}>{t('proof.latest')}</span>}</span>

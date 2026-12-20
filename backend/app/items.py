@@ -8,7 +8,7 @@ import re
 
 from functools import lru_cache
 
-from . import data, fielditems, labs
+from . import data, fielditems, labs, simitems  # simitems registers dose-maths items into fielditems
 
 LANGS = ["en", "hi", "kn"]
 
@@ -98,17 +98,20 @@ def make_variant(item, rng):
 @lru_cache
 def all_items():
     """Kit item bank + interactive performance items (parsons, spot, bugline)
-    + items for the extra career fields (numeric generators and fact MCQs)."""
-    return {**data.item_bank(), **labs.bank(), **fielditems.bank()}
+    + items for the extra career fields (numeric generators and fact MCQs)
+    + job simulations for the Sandbox (simitems)."""
+    return {**data.item_bank(), **labs.bank(), **fielditems.bank(), **simitems.bank()}
 
 
 # Applied (doing) items are preferred over recall MCQ when information is close.
-KIND_WEIGHT = {"mcq": 0.7, "predict_output": 1.0, "parsons": 1.1, "spot": 1.1, "bugline": 1.15}
+KIND_WEIGHT = {"mcq": 0.7, "predict_output": 1.0, "parsons": 1.1, "spot": 1.1, "bugline": 1.15, "sort": 1.1, "slider": 1.1}
 
 
 def present(item, lang, rng):
     """Returns (public payload, secret answer). Answer never leaves the server."""
     lang = lang if lang in LANGS else "en"
+    if simitems.is_own(item["id"]):
+        return simitems.present(item, lang, rng)
     if fielditems.is_field(item["id"]):
         return fielditems.present(item, lang, rng)
     if item["type"] in ("parsons", "spot", "bugline"):

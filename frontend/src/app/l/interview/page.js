@@ -36,15 +36,15 @@ function InterviewInner() {
   const [phase, setPhase] = useState('lobby')
   const [cfg, setCfg] = useState({ persona: 'meera', style: 'standard', length: 'standard', voice: true, cam: true })
   const [res, setRes] = useState(null)
-  const appId = useSearchParams().get('app')
+  const sp = useSearchParams(), appId = sp.get('app'), roleQ = sp.get('role') // ?role= from a track or the Sandbox: practise for that role
   const { user } = useAuth()
   const [job, setJob] = useState(null), [live, setLive] = useState(false), [role, setRole] = useState(null)
   useEffect(() => {
     api.avatarStatus().then(r => setLive(r.enabled)).catch(() => {})
     if (appId) api.myApplications().then(a => setJob(a.find(x => x.id === appId) || null)).catch(() => {})
     const lid = user?.learner_id
-    if (lid) Promise.all([api.profile(lid), getMeta()]).then(([p, m]) => setRole(m.roles.find(r => r.role_id === p.target_role) || null)).catch(() => {})
-  }, [appId, user?.learner_id])
+    if (lid) Promise.all([api.profile(lid), getMeta()]).then(([p, m]) => setRole(m.roles.find(r => r.role_id === (roleQ || p.target_role)) || null)).catch(() => {})
+  }, [appId, roleQ, user?.learner_id])
   const cfgx = { ...cfg, app: appId, job, role }
   if (phase === 'lobby') return <Lobby cfg={cfgx} setCfg={setCfg} live={live} onEnter={() => setPhase('room')} />
   if (phase === 'room') return <Room cfg={cfgx} onDone={r => { setRes(r); setPhase('debrief') }} onLeave={() => setPhase('lobby')} />
@@ -167,6 +167,7 @@ function DeviceCheck({ persona, cam }) {
 function Room({ cfg, onDone, onLeave }) {
   const { lang } = useLang(), t = useT()
   const { user } = useAuth()
+  const roleQ = useSearchParams().get('role')
   const P = PERSONAS[cfg.persona]
   const voice = useSpeaker(lang, cfg.persona)
   const [avatar, setAvatar] = useState('connecting')   // connecting | ready | failed
@@ -215,7 +216,8 @@ function Room({ cfg, onDone, onLeave }) {
     FILL[lang].forEach(f => voice.prefetch(f))
     ;(async () => {
       setCaption(t('iv.connecting', { name: P.first }))
-      const r = await api.ivStart({ learner_id: user.learner_id, lang, persona: cfg.persona, length: cfg.length, style: cfg.style, app_id: cfg.app || undefined })
+      const r = await api.ivStart({ learner_id: user.learner_id, lang, persona: cfg.persona, length: cfg.length, style: cfg.style, app_id: cfg.app || undefined,
+        role_id: !cfg.app && roleQ ? roleQ : undefined })
       setIv(r); setQ(r.question); setPlan(r.plan || []); setWhy({ cat: r.question.cat, text: r.question.why, kind: 'main' })
       voice.prefetch(r.say)
       await avatarP.current

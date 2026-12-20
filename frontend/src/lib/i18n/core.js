@@ -9,7 +9,7 @@ const core = {
     'c.of': '{a} of {b}', 'c.level': 'level {n}', 'c.minutes': '{n} min', 'c.hours': '{n} h', 'c.weeks': '{n} weeks', 'c.weeks_one': '{n} week', 'c.days': '{n} days', 'c.days_one': '{n} day',
     'c.skills': '{n} skills', 'c.skills_one': '{n} skill', 'c.none': 'None', 'c.unknown': 'Unknown', 'c.new': 'New', 'c.today': 'Today', 'c.optional': 'optional', 'c.language': 'Language',
     'c.stage.applied': 'Applied', 'c.stage.shortlisted': 'Shortlisted', 'c.stage.interview': 'Interview', 'c.stage.offer': 'Offer', 'c.stage.hired': 'Hired', 'c.stage.not_now': 'Not now',
-    'c.src.items': 'quick check', 'c.src.task': 'work task', 'c.src.interview': 'interview', 'c.src.project': 'project', 'c.src.mcq': 'quiz', 'c.src.interactive': 'challenge', 'c.src.resume': 'resume', 'c.src.certificate': 'certificate',
+    'c.src.items': 'quick check', 'c.src.task': 'work task', 'c.src.interview': 'interview', 'c.src.project': 'project', 'c.src.mcq': 'quiz', 'c.src.interactive': 'challenge', 'c.src.sandbox': 'job simulation', 'c.src.resume': 'resume', 'c.src.certificate': 'certificate',
     tHome: 'Home', tPath: 'Path', tProve: 'Prove', tProof: 'Proof', tJobs: 'Feed', tPosts: 'My jobs', tMe: 'Me', tSearch: 'Search', tPipeline: 'Pipeline', tVerify: 'Verify', tAccount: 'Account',
     or: 'or', min: 'min', close: 'Close', save: 'Save', saved: 'Saved', open: 'Open', done: 'Done', markDone: 'I finished this', back: 'Back',
     ns_challenge_k: 'Start here', ns_challenge_t: 'Prove your first skill', ns_challenge_b: 'Start challenge',
@@ -44,6 +44,7 @@ const core = {
     order: 'Tap lines in the right order', reset: 'Reset', check: 'Check', listening: 'Listening...', typeInstead: 'Type instead',
     useVoice: 'Use voice', doneAnswer: 'Done, send answer', begin: 'Begin interview', candidates: 'Candidates',
     shortlist: 'Shortlist', notNow: 'Not now', invite: 'Invite', growth: 'Growth', evidence: 'Evidence',
+    trk_tracks: 'Tracks', trk_continue: 'Continue learning', trk_yours: 'Your tracks', trk_rec: 'Recommended for you', trk_explore: 'Explore tracks', trk_join: 'Start this track', trk_open: 'Open track', trk_pathway: 'Pathway', trk_map: 'Skill map', trk_plan: 'Weekly plan', trk_ways: 'Ways to learn', m_read: 'Read', m_watch: 'Watch', m_sandbox: 'Sandbox', m_interview: 'AI interview', m_check: 'Checkpoint', xp_goal: 'Daily goal', xp_rank: 'Rank', xp_streak: 'Streak', xp_badges: 'Badges',
   },
   hi: {
     // common (c.*)
@@ -53,7 +54,7 @@ const core = {
     'c.of': '{b} में से {a}', 'c.level': 'स्तर {n}', 'c.minutes': '{n} मिनट', 'c.hours': '{n} घंटे', 'c.weeks': '{n} हफ़्ते', 'c.weeks_one': '{n} हफ़्ता', 'c.days': '{n} दिन', 'c.days_one': '{n} दिन',
     'c.skills': '{n} कौशल', 'c.skills_one': '{n} कौशल', 'c.none': 'कोई नहीं', 'c.unknown': 'पता नहीं', 'c.new': 'नया', 'c.today': 'आज', 'c.optional': 'ज़रूरी नहीं', 'c.language': 'भाषा',
     'c.stage.applied': 'आवेदन किया', 'c.stage.shortlisted': 'शॉर्टलिस्ट हुए', 'c.stage.interview': 'इंटरव्यू', 'c.stage.offer': 'ऑफ़र', 'c.stage.hired': 'नौकरी मिली', 'c.stage.not_now': 'अभी नहीं',
-    'c.src.items': 'छोटी जाँच', 'c.src.task': 'काम का टास्क', 'c.src.interview': 'इंटरव्यू', 'c.src.project': 'प्रोजेक्ट', 'c.src.mcq': 'क्विज़', 'c.src.interactive': 'चैलेंज', 'c.src.resume': 'रिज़्यूमे', 'c.src.certificate': 'सर्टिफ़िकेट',
+    'c.src.items': 'छोटी जाँच', 'c.src.task': 'काम का टास्क', 'c.src.interview': 'इंटरव्यू', 'c.src.project': 'प्रोजेक्ट', 'c.src.mcq': 'क्विज़', 'c.src.interactive': 'चैलेंज', 'c.src.sandbox': 'नौकरी जैसा काम', 'c.src.resume': 'रिज़्यूमे', 'c.src.certificate': 'सर्टिफ़िकेट',
     tHome: 'होम', tPath: 'रास्ता', tProve: 'साबित करें', tProof: 'सबूत', tJobs: 'अवसर', tPosts: 'मेरी नौकरियाँ', tMe: 'मैं', tSearch: 'खोजें', tPipeline: 'पाइपलाइन', tVerify: 'जाँचें', tAccount: 'खाता',
     or: 'या', min: 'मिनट', close: 'बंद करें', save: 'सेव करें', saved: 'सेव हो गया', open: 'खोलें', done: 'हो गया', markDone: 'मैंने यह पूरा किया', back: 'वापस',
     ns_challenge_k: 'यहाँ से शुरू करें', ns_challenge_t: 'अपना पहला कौशल साबित करें', ns_challenge_b: 'चैलेंज शुरू करें',
@@ -88,6 +89,7 @@ const core = {
     order: 'लाइनों को सही क्रम में टैप करें', reset: 'फिर से', check: 'जाँचें', listening: 'सुन रही हूँ...', typeInstead: 'लिखकर दें',
     useVoice: 'आवाज़ से', doneAnswer: 'हो गया, जवाब भेजें', begin: 'इंटरव्यू शुरू करें', candidates: 'उम्मीदवार',
     shortlist: 'शॉर्टलिस्ट', notNow: 'अभी नहीं', invite: 'बुलाएँ', growth: 'प्रगति', evidence: 'सबूत',
+    trk_tracks: 'ट्रैक', trk_continue: 'सीखना जारी रखें', trk_yours: 'आपके ट्रैक', trk_rec: 'आपके लिए सुझाव', trk_explore: 'ट्रैक देखें', trk_join: 'यह ट्रैक शुरू करें', trk_open: 'ट्रैक खोलें', trk_pathway: 'रास्ता', trk_map: 'कौशल नक्शा', trk_plan: 'हफ़्ते की योजना', trk_ways: 'सीखने के तरीके', m_read: 'पढ़ें', m_watch: 'देखें', m_sandbox: 'सैंडबॉक्स', m_interview: 'AI इंटरव्यू', m_check: 'चेकपॉइंट', xp_goal: 'आज का लक्ष्य', xp_rank: 'रैंक', xp_streak: 'लगातार', xp_badges: 'बैज',
   },
   kn: {
     // common (c.*)
@@ -97,7 +99,7 @@ const core = {
     'c.of': '{b} ರಲ್ಲಿ {a}', 'c.level': 'ಮಟ್ಟ {n}', 'c.minutes': '{n} ನಿಮಿಷ', 'c.hours': '{n} ಗಂಟೆ', 'c.weeks': '{n} ವಾರ', 'c.weeks_one': '{n} ವಾರ', 'c.days': '{n} ದಿನ', 'c.days_one': '{n} ದಿನ',
     'c.skills': '{n} ಕೌಶಲ್ಯ', 'c.skills_one': '{n} ಕೌಶಲ್ಯ', 'c.none': 'ಯಾವುದೂ ಇಲ್ಲ', 'c.unknown': 'ಗೊತ್ತಿಲ್ಲ', 'c.new': 'ಹೊಸದು', 'c.today': 'ಇಂದು', 'c.optional': 'ಐಚ್ಛಿಕ', 'c.language': 'ಭಾಷೆ',
     'c.stage.applied': 'ಅರ್ಜಿ ಹಾಕಿದೆ', 'c.stage.shortlisted': 'ಶಾರ್ಟ್‌ಲಿಸ್ಟ್ ಆಗಿದೆ', 'c.stage.interview': 'ಸಂದರ್ಶನ', 'c.stage.offer': 'ಆಫರ್', 'c.stage.hired': 'ಕೆಲಸ ಸಿಕ್ಕಿತು', 'c.stage.not_now': 'ಈಗ ಬೇಡ',
-    'c.src.items': 'ಚಿಕ್ಕ ಪರಿಶೀಲನೆ', 'c.src.task': 'ಕೆಲಸದ ಟಾಸ್ಕ್', 'c.src.interview': 'ಸಂದರ್ಶನ', 'c.src.project': 'ಪ್ರಾಜೆಕ್ಟ್', 'c.src.mcq': 'ಕ್ವಿಜ್', 'c.src.interactive': 'ಸವಾಲು', 'c.src.resume': 'ರೆಸ್ಯೂಮೆ', 'c.src.certificate': 'ಪ್ರಮಾಣಪತ್ರ',
+    'c.src.items': 'ಚಿಕ್ಕ ಪರಿಶೀಲನೆ', 'c.src.task': 'ಕೆಲಸದ ಟಾಸ್ಕ್', 'c.src.interview': 'ಸಂದರ್ಶನ', 'c.src.project': 'ಪ್ರಾಜೆಕ್ಟ್', 'c.src.mcq': 'ಕ್ವಿಜ್', 'c.src.interactive': 'ಸವಾಲು', 'c.src.sandbox': 'ಕೆಲಸದ ಅನುಕರಣೆ', 'c.src.resume': 'ರೆಸ್ಯೂಮೆ', 'c.src.certificate': 'ಪ್ರಮಾಣಪತ್ರ',
     tHome: 'ಮುಖಪುಟ', tPath: 'ದಾರಿ', tProve: 'ಸಾಬೀತು', tProof: 'ಪುರಾವೆ', tJobs: 'ಅವಕಾಶಗಳು', tPosts: 'ನನ್ನ ಉದ್ಯೋಗಗಳು', tMe: 'ನಾನು', tSearch: 'ಹುಡುಕಿ', tPipeline: 'ಪೈಪ್‌ಲೈನ್', tVerify: 'ಪರಿಶೀಲಿಸಿ', tAccount: 'ಖಾತೆ',
     or: 'ಅಥವಾ', min: 'ನಿಮಿಷ', close: 'ಮುಚ್ಚಿ', save: 'ಉಳಿಸಿ', saved: 'ಉಳಿಸಲಾಗಿದೆ', open: 'ತೆರೆಯಿರಿ', done: 'ಮುಗಿದಿದೆ', markDone: 'ನಾನು ಇದನ್ನು ಮುಗಿಸಿದೆ', back: 'ಹಿಂದೆ',
     ns_challenge_k: 'ಇಲ್ಲಿಂದ ಶುರು ಮಾಡಿ', ns_challenge_t: 'ನಿಮ್ಮ ಮೊದಲ ಕೌಶಲ್ಯ ಸಾಬೀತುಪಡಿಸಿ', ns_challenge_b: 'ಸವಾಲು ಶುರು ಮಾಡಿ',
@@ -132,6 +134,7 @@ const core = {
     order: 'ಸಾಲುಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ', reset: 'ಮರುಹೊಂದಿಸಿ', check: 'ಪರಿಶೀಲಿಸಿ', listening: 'ಕೇಳುತ್ತಿದ್ದೇನೆ...', typeInstead: 'ಬರೆದು ಕೊಡಿ',
     useVoice: 'ಧ್ವನಿಯಿಂದ', doneAnswer: 'ಮುಗಿಯಿತು, ಕಳುಹಿಸಿ', begin: 'ಸಂದರ್ಶನ ಪ್ರಾರಂಭಿಸಿ', candidates: 'ಅಭ್ಯರ್ಥಿಗಳು',
     shortlist: 'ಶಾರ್ಟ್‌ಲಿಸ್ಟ್', notNow: 'ಈಗ ಬೇಡ', invite: 'ಆಹ್ವಾನಿಸಿ', growth: 'ಬೆಳವಣಿಗೆ', evidence: 'ಪುರಾವೆ',
+    trk_tracks: 'ಟ್ರ್ಯಾಕ್‌ಗಳು', trk_continue: 'ಕಲಿಕೆ ಮುಂದುವರಿಸಿ', trk_yours: 'ನಿಮ್ಮ ಟ್ರ್ಯಾಕ್‌ಗಳು', trk_rec: 'ನಿಮಗಾಗಿ ಸಲಹೆಗಳು', trk_explore: 'ಟ್ರ್ಯಾಕ್‌ಗಳನ್ನು ನೋಡಿ', trk_join: 'ಈ ಟ್ರ್ಯಾಕ್ ಆರಂಭಿಸಿ', trk_open: 'ಟ್ರ್ಯಾಕ್ ತೆರೆಯಿರಿ', trk_pathway: 'ದಾರಿ', trk_map: 'ಕೌಶಲ ನಕ್ಷೆ', trk_plan: 'ವಾರದ ಯೋಜನೆ', trk_ways: 'ಕಲಿಯುವ ವಿಧಾನಗಳು', m_read: 'ಓದಿ', m_watch: 'ನೋಡಿ', m_sandbox: 'ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್', m_interview: 'AI ಸಂದರ್ಶನ', m_check: 'ಚೆಕ್‌ಪಾಯಿಂಟ್', xp_goal: 'ಇಂದಿನ ಗುರಿ', xp_rank: 'ರ್ಯಾಂಕ್', xp_streak: 'ಸತತ', xp_badges: 'ಬ್ಯಾಡ್ಜ್‌ಗಳು',
   },
 }
 

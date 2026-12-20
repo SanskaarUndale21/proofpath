@@ -1,6 +1,7 @@
 'use client'
 // Skill challenge (full screen). Default: the interactive challenge (build, connect, order, predict, fix, explain).
 // Multiple choice only when the learner picks "Quick quiz". Re-prove (?skill=S23) uses interactive tasks on that skill.
+// Sandbox (?skill=S69&sim=1): job simulations only. Case question (?task=P22): one open task. &track= returns to the track.
 // Both end on "What changed".
 import { Suspense, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -23,10 +24,11 @@ function Challenge() {
   const { user } = useAuth()
   const w = words(lang)
   const focus = q.get('skill') ? q.get('skill').split(',').filter(Boolean) : null
+  const sim = q.get('sim') === '1', task = q.get('task'), track = q.get('track')
   const [mode, setMode] = useState(q.get('mode') === 'quiz' ? 'quiz' : 'interactive')
   const [sess, setSess] = useState(null), [busy, setBusy] = useState(false), [err, setErr] = useState(''), [meta, setMeta] = useState(null), [quiz, setQuiz] = useState(false)
   useEffect(() => { getMeta().then(setMeta) }, [])
-  useEffect(() => { if (focus && user) begin() }, [user]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (focus && user && !sim && !task) begin() }, [user]) // eslint-disable-line react-hooks/exhaustive-deps
 
   async function begin() {
     if (mode === 'quiz') { setQuiz(true); return }
@@ -34,12 +36,18 @@ function Challenge() {
     try {
       // every task of the session comes down now, so a weak signal later does not stop the challenge
       setSess(await api.iStart({ learner_id: user.learner_id, role_id: user.learner.target_role, lang, ...(focus ? { skills: focus } : {}) }))
-    } catch (e) { setErr(e.message) } finally { setBusy(false) }
+    } catch (e) {
+      // skills with no interactive tasks yet (Cybersecurity, Healthcare): use the adaptive engine, which serves job simulations
+      if (/no interactive tasks/i.test(e.message || '')) setQuiz(true)
+      else setErr(e.message)
+    } finally { setBusy(false) }
   }
 
   const close = <div className="closebar"><Link href="/l" aria-label={w.close}><Icon n="x" /></Link>
     <span className="kicker">{focus ? `${w.reprove}, ${focus.map(s => skillName(meta, s)).join(', ')}` : w.challenge}</span></div>
 
+  // Sandbox simulations and case questions run on the adaptive item engine (sort, slider, open task)
+  if (sim || task) return user ? <Quiz focus={focus} sim={sim} task={task} track={track} autostart /> : <Skel h={120} />
   if (quiz) return <Quiz focus={focus} autostart />
   if (sess) return <>{close}<Interactive sess={sess} lang={lang} learnerId={user.learner_id} focus={focus} /></>
 
@@ -65,12 +73,13 @@ function Challenge() {
 }
 
 // The original multiple choice path, kept for people who choose it.
-function Quiz({ focus, autostart }) {
+function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
   const t = useT(), { lang } = useLang(), w = words(lang)
   const { user } = useAuth()
   const [sess, setSess] = useState(null), [item, setItem] = useState(null), [prog, setProg] = useState(null)
   const [last, setLast] = useState(null), [tasks, setTasks] = useState(null), [ti, setTi] = useState(0)
   const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [delta, setDelta] = useState(null), [meta, setMeta] = useState(null)
+  const [gain, setGain] = useState(0)
   const shown = useRef(0), pasted = useRef(false), tabs = useRef(0)
   const mic = useListener(lang)
 
@@ -85,7 +94,8 @@ function Quiz({ focus, autostart }) {
   async function begin() {
     setBusy(true); setErr('')
     try {
-      const s = await api.start({ learner_id: user.learner_id, role_id: user.learner.target_role, lang, ...(focus ? { skills: focus } : {}) })
+      const s = await api.start({ learner_id: user.learner_id, role_id: user.learner.target_role, lang,
+        ...(task ? { task } : focus ? { skills: focus, sim } : {}) })
       setSess(s); setItem(s.item); setProg(s.progress); shown.current = Date.now()
       if (!s.item) { const ts = await api.tasks(s.session_id); if (ts.length) setTasks(ts); else await end(s.session_id) }
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
@@ -93,14 +103,15 @@ function Quiz({ focus, autostart }) {
   const meta_ = () => ({ ms: Date.now() - shown.current, paste: pasted.current })
   async function end(sid) {
     const out = await api.finish(sid)
-    await api.progress(user.learner_id, { kind: focus ? 'reprove' : 'challenge', ref: sid, skill_id: focus?.[0] || null, minutes: focus ? 3 : 10 }).catch(() => {})
+    if (!sim && !task) // sandbox runs are recorded by the server when they finish
+      await api.progress(user.learner_id, { kind: focus ? 'reprove' : 'challenge', ref: sid, skill_id: focus?.[0] || null, minutes: focus ? 3 : 10 }).catch(() => {})
     setDelta(out.delta)
   }
   async function onAnswer(v) {
     setBusy(true)
     try {
       const r = await api.answer(sess.session_id, { item_id: item.item_id, answer: v, ...meta_(), tab_switches: tabs.current })
-      setLast(r.correct); setProg(r.progress); pasted.current = false
+      setLast(r.correct); setGain(r.xp || 0); setProg(r.progress); pasted.current = false
       setTimeout(() => setLast(null), 1100)
       setItem(r.item); shown.current = Date.now()
       if (!r.item) { const ts = await api.tasks(sess.session_id); if (ts.length) setTasks(ts); else await end(sess.session_id) }
@@ -116,10 +127,12 @@ function Quiz({ focus, autostart }) {
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
 
-  const close = <div className="closebar"><Link href="/l" aria-label={t('close')}><Icon n="x" /></Link>
-    <span className="kicker">{focus ? `${t('reprove')}, ${focus.map(s => skillName(meta, s)).join(', ')}` : t('challenge')}</span></div>
+  const close = <div className="closebar"><Link href={track ? `/l/track?id=${track}` : '/l'} aria-label={t('close')}><Icon n="x" /></Link>
+    <span className="kicker">{task ? `${t('m_sandbox')}, ${t('trk.case')}` : sim ? `${t('m_sandbox')}, ${focus.map(s => skillName(meta, s)).join(', ')}`
+      : focus ? `${t('reprove')}, ${focus.map(s => skillName(meta, s)).join(', ')}` : t('challenge')}</span></div>
 
-  if (delta) return <>{close}<Delta d={delta} /></>
+  if (delta) return <>{close}<Delta d={delta} />
+    {track && <Link className="btn ghost block" style={{ marginTop: 12 }} href={`/l/track?id=${track}`}><Icon n="path" size={18} /> {t('trk.backPath')}</Link>}</>
 
   if (!sess) return <>{close}<Skel h={30} w="60%" /><Skel h={120} style={{ marginTop: 14 }} />{err && <p className="bad-t">{err}</p>}</>
 
@@ -130,10 +143,11 @@ function Quiz({ focus, autostart }) {
       <div className="meter"><i style={{ width: (item ? pct : 100) + '%' }} /></div>
       <div className="spread" style={{ margin: '8px 0', minHeight: 24 }}>
         <span className="row" style={{ gap: 4 }}>{prog && Object.entries(prog.skills).map(([s, v]) => <span key={s} className="tag">{skillName(meta, s)}, {v.n}</span>)}</span>
-        {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? w.correctHarder : w.notQuite}</span>}
+        {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? w.correctHarder : w.notQuite}
+          {last && gain > 0 && <span className="xpchip xppop">{t('xp.plus', { n: gain })}</span>}</span>}
       </div>
       <div className="card">
-        {item ? <ItemView item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} />
+        {item ? <ItemView key={item.item_id} item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} />
           : tasks ? <>
             <div className="kicker">{w.showThinking.replace('{i}', ti + 1).replace('{n}', tasks.length)}</div>
             <h2>{tasks[ti].prompt}</h2>

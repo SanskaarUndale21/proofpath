@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from . import (assess, auth, claims, feed, jobs, config, credential, data, db, fairness, feedback, gap, interview, items, journey, labs,
-               llm, profile, recruiter, scorer)
+               llm, profile, recruiter, scorer, tracks, xp)
 from .schemas import (RoleReq, Answer, AnswerResp, Gap, LearnerSummary, Meta, NewLearner, Profile, Roadmap, Search,
                       SearchResp, StartReq, StartResp, Task, TaskAnswer, TaskScore, VerifyReq, VerifyResp)
 
@@ -252,13 +252,18 @@ def get_graph(lid: str, role: str | None = None, authorization: str = Header(def
 @app.post("/api/assess/start", response_model=StartResp)
 def assess_start(b: StartReq):
     _learner(b.learner_id)
-    before = profile.levels(b.learner_id) if b.skills else None
-    return _404(assess.start, b.learner_id, b.role_id, b.lang, b.skills, before)
+    before = profile.levels(b.learner_id) if b.skills or b.task else None
+    return _404(assess.start, b.learner_id, b.role_id, b.lang, b.skills, before, b.sim, b.task)
 
 
 @app.post("/api/assess/{sid}/answer", response_model=AnswerResp)
 def assess_answer(sid: str, b: Answer):
-    return _404(assess.answer, sid, b.model_dump())
+    row, state = _404(assess.session, sid)
+    cur = state.get("current") or {}
+    out = _404(assess.answer, sid, b.model_dump())
+    if cur.get("item_id") == b.item_id:
+        out["xp"] = xp.on_answer(row["learner_id"], sid, b.item_id, cur.get("b", 0), out["correct"], state.get("answered", 0))
+    return out
 
 
 @app.get("/api/assess/{sid}/tasks", response_model=list[Task])
@@ -273,6 +278,7 @@ def assess_task(sid: str, b: TaskAnswer):
         raise HTTPException(400, "task not in this session")
     s = scorer.score(b.task_id, b.text, b.lang)  # only task id, text, language. No identity.
     assess.record_task(sid, b.task_id, s)
+    xp.on_task(row["learner_id"], sid, b.task_id, s["score"])
     return s
 
 
@@ -315,6 +321,10 @@ def assess_finish(sid: str):
             profile.evidence_from_session(lid, state)
         state["current"] = None
         state["delta"] = journey.delta(lid, snap)
+        state["delta"]["xp"] = xp.session_xp(lid, sid) + xp.on_delta(lid, state["delta"]) + (
+            xp.award(lid, "sandbox", f"{state['focus'][0]}:{sid}", xp.DAILY["sandbox"], per="ever") if state.get("sim") else 0)
+        if state.get("sim"):  # a finished simulation also ticks the Sandbox node of the pathway
+            journey.record(lid, "sandbox", sid, state["focus"][0], 8)
         assess._save(sid, state, status="done")
     out = profile.build(lid)
     out["delta"] = state.get("delta")
@@ -363,6 +373,7 @@ def interview_finish(iid: str):
     out = _404(interview.transcript, iid)
     if snap:
         out["delta"] = journey.delta(row["learner_id"], snap)
+        out["xp"] = out["delta"]["xp"] = xp.on_interview(row["learner_id"], iid, out) + xp.on_delta(row["learner_id"], out["delta"])
     return out
 
 
@@ -614,7 +625,71 @@ def post_progress(lid: str, b: Progress, u=Depends(auth.current_user)):
     _owner(lid, u)
     if b.skill_id and b.skill_id not in data.skills():
         raise HTTPException(400, "unknown skill")
-    return _404(journey.record, lid, b.kind, b.ref, b.skill_id, b.minutes)
+    try:
+        out = journey.record(lid, b.kind, b.ref, b.skill_id, b.minutes)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except KeyError as e:
+        raise HTTPException(404, str(e))
+    out["xp"] = xp.on_progress(lid, b.kind, b.ref, b.skill_id)
+    return out
+
+
+# ---------- tracks, pathway, notes, videos, sandbox, XP (P3) ----------
+@app.get("/api/tracks")
+def tracks_list():
+    return tracks.list_tracks()
+
+
+@app.get("/api/tracks/{tid}/sandbox")
+def track_sandbox(tid: str):
+    return _404(tracks.sandbox, tid)
+
+
+@app.get("/api/learners/{lid}/hub")
+def learner_hub(lid: str, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    return _404(tracks.hub, lid)
+
+
+@app.get("/api/learners/{lid}/tracks")
+def learner_tracks(lid: str, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    return _404(tracks.list_tracks, lid)
+
+
+@app.get("/api/learners/{lid}/tracks/{tid}")
+def learner_track(lid: str, tid: str, role: str | None = None, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    return _404(tracks.pathway, lid, tid, role)
+
+
+class JoinTrack(BaseModel):
+    role_id: str | None = None
+    active: bool = True
+
+
+@app.post("/api/learners/{lid}/tracks/{tid}/join")
+def learner_track_join(lid: str, tid: str, b: JoinTrack, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    return _404(tracks.join, lid, tid, b.role_id, b.active)
+
+
+@app.get("/api/learners/{lid}/xp")
+def learner_xp(lid: str, u=Depends(auth.current_user)):
+    _owner(lid, u)
+    _learner(lid)
+    return xp.summary(lid)
+
+
+@app.get("/api/skills/{sid}/notes")
+def skill_notes(sid: str):
+    return _404(tracks.notes, sid)
+
+
+@app.get("/api/skills/{sid}/videos")
+def skill_videos(sid: str, lang: str = "en"):
+    return _404(tracks.videos, sid, lang)
 
 
 # ---------- credentials ----------

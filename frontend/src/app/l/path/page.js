@@ -16,9 +16,10 @@ export default function PathPage() {
   const { openSkill, toast } = useUI()
   const q = useSearchParams()
   const lid = user.learner_id
+  const [trk, setTrk] = useState(null)
   const [d, setD] = useState(null), [meta, setMeta] = useState(null), [err, setErr] = useState(false), [busy, setBusy] = useState(false)
   const load = () => { setErr(false); return getRoad(lid).then(setD).catch(() => setErr(true)) }
-  useEffect(() => { load(); getMeta().then(setMeta); if (q.get('skill')) openSkill(q.get('skill')) }, [lid])
+  useEffect(() => { load(); getMeta().then(setMeta); api.tracks(lid).then(ts => setTrk(ts.find(x => x.active) || null)).catch(() => {}); if (q.get('skill')) openSkill(q.get('skill')) }, [lid])
 
   async function changeRole(role_id) {
     setBusy(true)
@@ -48,6 +49,8 @@ export default function PathPage() {
           <Link className="btn" href="/l/challenge"><Icon n="bolt" size={18} /> {t('path.takeCheck')}</Link>
         </div>
       )}
+      {trk && <Link className="pp-banner" href={`/l/track?id=${trk.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+        <p><b>{t('trk.pathH', { name: t.p(trk.name) })}</b> {t('trk.pathB')}</p><Icon n="arrow" size={18} /></Link>}
       <RolePicker meta={meta} value={d.learner.role_id} onChange={changeRole} busy={busy} />
 
       <Step n="1" title={t('path.s1')} sub={t('path.s1d')} right={<Link className="note" href="/l/feedback">{t('path.seeFeedback')}</Link>} />

@@ -46,11 +46,15 @@ TABLES = [
     ("post_likes", """post_id TEXT, user_id TEXT, created_at TEXT"""),
     ("applications", """id TEXT PRIMARY KEY, job_id TEXT, learner_id TEXT, stage TEXT, report_json TEXT, note TEXT,
       created_at TEXT, updated_at TEXT"""),
+    # P3 gamification + tracks: XP ledger (effort only, never used for levels) and the tracks a learner joined
+    ("xp_events", """id {AUTO}, learner_id TEXT, kind TEXT, ref TEXT, xp INT, created_at TEXT"""),
+    ("learner_tracks", """learner_id TEXT, track_id TEXT, role_id TEXT, joined_at TEXT, last_at TEXT"""),
 ]
 INDEXES = ["CREATE INDEX IF NOT EXISTS ev_learner ON evidence(learner_id)",
            "CREATE INDEX IF NOT EXISTS cr_learner ON credentials(learner_id)",
            "CREATE INDEX IF NOT EXISTS fb_learner ON feedback(learner_id)",
-           "CREATE INDEX IF NOT EXISTS pr_learner ON progress(learner_id)"]
+           "CREATE INDEX IF NOT EXISTS pr_learner ON progress(learner_id)",
+           "CREATE INDEX IF NOT EXISTS xp_learner ON xp_events(learner_id)"]
 
 
 def is_pg():
