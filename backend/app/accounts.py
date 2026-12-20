@@ -283,7 +283,8 @@ LEARNER_TABLES = [("learners", "id"), ("sessions", "learner_id"), ("evidence", "
                   ("aliases", "learner_id"), ("learner_institution", "learner_id"), ("consents", "learner_id"),
                   ("messages", "learner_id"), ("invites", "learner_id"), ("pool_members", "learner_id"),
                   ("drive_students", "learner_id"), ("search_hits", "learner_id"), ("data_requests", "learner_id"),
-                  ("identity_templates", "learner_id"), ("identity_checks", "learner_id")]
+                  ("identity_templates", "learner_id"), ("identity_checks", "learner_id"),
+                  ("integrity_sessions", "learner_id"), ("integrity_events", "learner_id"), ("integrity_appeals", "learner_id")]
 # rows hanging off one application
 APP_TABLES = ["app_snapshots", "app_events", "reveals", "score_overrides", "score_votes", "flag_reviews", "proof_requests",
               "scorecards", "comments", "share_links", "schedules", "rejections", "offers", "app_interviews", "messages"]

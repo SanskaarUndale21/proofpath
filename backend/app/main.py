@@ -54,6 +54,10 @@ for _r in (legal.router, notify.router, ats.router, share.router, campus_overvie
 from . import canvas_lab  # noqa: E402
 app.include_router(canvas_lab.router)
 
+# integrity event log for every assessment: batched events, timelines, reviews and appeals (integrity.py)
+from . import integrity  # noqa: E402
+app.include_router(integrity.router)
+
 
 def _404(fn, *a, **kw):
     try:

@@ -172,7 +172,7 @@ def time_to_hire():
                 days.append((h - a).total_seconds() / 86400)
     if not days:
         return {"n": 0, "median": None, "p25": None, "p75": None}
-    q = statistics.quantiles(days, n=4) if len(days) > 1 else [days[0]] * 3
+    q = statistics.quantiles(days, n=4, method="inclusive") if len(days) > 1 else [days[0]] * 3   # inclusive: stays inside the data
     return {"n": len(days), "median": round(statistics.median(days), 1), "p25": round(q[0], 1), "p75": round(q[2], 1)}
 
 

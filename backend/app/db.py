@@ -58,6 +58,16 @@ TABLES = [
       expires_at TEXT, revoked INT DEFAULT 0, created_at TEXT"""),
     ("consent_records", """id {AUTO}, user_id TEXT, learner_id TEXT, purpose TEXT, version TEXT, granted INT, text_hash TEXT,
       meta_json TEXT, at TEXT"""),
+    # integrity event log for every assessment (backend/app/integrity.py): sessions, events, idempotent batches,
+    # recruiter reviews of single events (audited) and learner requests for review
+    ("integrity_sessions", """id TEXT PRIMARY KEY, kind TEXT, session_id TEXT, learner_id TEXT, mode TEXT, started_at TEXT,
+      created_at TEXT, last_at TEXT"""),
+    ("integrity_events", """id {AUTO}, sess_id TEXT, kind TEXT, session_id TEXT, learner_id TEXT, batch_id TEXT, eid TEXT,
+      type TEXT, t_ms INT, at TEXT, duration_s REAL, details_json TEXT, severity TEXT"""),
+    ("integrity_batches", """id TEXT PRIMARY KEY, sess_id TEXT, n INT, ip_hash TEXT, ua_hash TEXT, at TEXT"""),
+    ("integrity_reviews", """id {AUTO}, sess_id TEXT, event_ref TEXT, status TEXT, note TEXT, by_user TEXT, by_name TEXT,
+      org_id TEXT, app_id TEXT, at TEXT"""),
+    ("integrity_appeals", """id {AUTO}, sess_id TEXT, learner_id TEXT, note TEXT, status TEXT, at TEXT"""),
 ]
 INDEXES = ["CREATE INDEX IF NOT EXISTS ev_learner ON evidence(learner_id)",
            "CREATE INDEX IF NOT EXISTS cr_learner ON credentials(learner_id)",
@@ -65,7 +75,10 @@ INDEXES = ["CREATE INDEX IF NOT EXISTS ev_learner ON evidence(learner_id)",
            "CREATE INDEX IF NOT EXISTS pr_learner ON progress(learner_id)",
            "CREATE INDEX IF NOT EXISTS xp_learner ON xp_events(learner_id)",
            "CREATE INDEX IF NOT EXISTS ai_user ON auth_identities(user_id)",
-           "CREATE INDEX IF NOT EXISTS cons_user ON consent_records(user_id)"]
+           "CREATE INDEX IF NOT EXISTS cons_user ON consent_records(user_id)",
+           "CREATE INDEX IF NOT EXISTS ig_ev_sess ON integrity_events(sess_id)",
+           "CREATE INDEX IF NOT EXISTS ig_sess_learner ON integrity_sessions(learner_id)",
+           "CREATE INDEX IF NOT EXISTS ig_batch_sess ON integrity_batches(sess_id)"]
 
 
 def is_pg():
