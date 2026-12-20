@@ -117,7 +117,8 @@
 .pd-print { flex: none; align-self: flex-start; }
 @media (max-width: 899px) {
   .rs-sumgrid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .rs-pscore { grid-template-columns: auto auto; align-items: center; column-gap: 12px; }
+  .rs-pscore { grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; row-gap: 2px; }
+  .rs-pnum { grid-row: span 2; }
   .rs-pnum b { font-size: 44px; }
   .rs-oneline { font-size: 16px; }
   .rs-sumact { grid-template-columns: minmax(0, 1fr); }
