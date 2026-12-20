@@ -11,7 +11,7 @@ log = logging.getLogger("hire")
 
 # Foundation first, then the packages: A jobspec, pipeline; B dossier; C comms, schedule, outcome, my; D team, home;
 # E talent, campus; F insights
-MODULES = ["apps", "jobspec", "pipeline", "dossier", "comms", "schedule", "outcome", "my", "team", "home", "talent", "campus", "insights"]
+MODULES = ["apps", "jobspec", "pipeline", "dossier", "comms", "schedule", "outcome", "my", "team", "home", "talent", "campus", "insights", "techround"]
 SEED_ORDER = ["jobspec", "pipeline", "dossier", "comms", "schedule", "outcome", "team", "talent", "campus", "insights"]
 
 router = APIRouter()

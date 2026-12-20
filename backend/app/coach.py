@@ -17,7 +17,7 @@ import re
 
 from . import claims, config, data, db, gap, llm, profile
 
-SRC = {"items": "challenge quiz", "sandbox": "job simulation", "task": "challenge task", "interview": "interview", "project": "project defense",
+SRC = {"items": "challenge quiz", "sandbox": "job simulation", "task": "challenge task", "interview": "interview", "technical": "technical round", "project": "project defense",
        "seed": "practice check"}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 CRIT = {  # rubric criterion -> (missing phrase, present phrase, next time tip)
@@ -330,7 +330,7 @@ def _patterns(ivs, evs, chal, proj, hack, apps, decisions=()):
 
 def _strengths(ivs, evs, prof, need, proj, hack, cert):
     cands = []
-    w = {"interview": 3, "task": 3, "project": 3, "sandbox": 3, "items": 2, "seed": 1}
+    w = {"interview": 3, "technical": 3, "task": 3, "project": 3, "sandbox": 3, "items": 2, "seed": 1}
     latest = {}
     for e in evs:
         latest.setdefault((e["skill_id"], e["source"]), e)

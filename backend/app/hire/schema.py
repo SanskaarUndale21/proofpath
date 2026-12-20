@@ -52,6 +52,10 @@ TABLES = [
     ("audit_log", """id {AUTO}, org_id TEXT, actor_id TEXT, actor_name TEXT, action TEXT, job_id TEXT, app_id TEXT, subject TEXT,
       detail_json TEXT, at TEXT"""),
     ("data_requests", """id {AUTO}, learner_id TEXT, org_id TEXT, kind TEXT, status TEXT, at TEXT, done_at TEXT"""),
+    # technical round (hire/techround.py): one hands-on task + follow-ups; snapshots are low-res frames about every 20 s
+    ("tech_rounds", """id TEXT PRIMARY KEY, learner_id TEXT, app_id TEXT, job_id TEXT, org_id TEXT, task_id TEXT, kind TEXT, status TEXT,
+      lang TEXT, state_json TEXT, invited_by TEXT, note TEXT, overall INT, created_at TEXT, started_at TEXT, finished_at TEXT"""),
+    ("tech_snaps", """id {AUTO}, round_id TEXT, t INT, screen TEXT, cam TEXT, surface TEXT, counts_json TEXT, at TEXT"""),
 ]
 
 INDEXES = [
@@ -65,6 +69,9 @@ INDEXES = [
     "CREATE INDEX IF NOT EXISTS hx_rev_app ON reveals(app_id)",
     "CREATE UNIQUE INDEX IF NOT EXISTS hx_alias_ol ON aliases(org_id, learner_id)",
     "CREATE UNIQUE INDEX IF NOT EXISTS hx_alias_oa ON aliases(org_id, alias)",
+    "CREATE INDEX IF NOT EXISTS hx_tech_app ON tech_rounds(app_id)",
+    "CREATE INDEX IF NOT EXISTS hx_tech_learner ON tech_rounds(learner_id)",
+    "CREATE INDEX IF NOT EXISTS hx_tsnap_round ON tech_snaps(round_id)",
 ]
 # may fail on an old local DB that already holds duplicates; the seed never makes them and jobs.apply checks first
 SOFT_INDEXES = ["CREATE UNIQUE INDEX IF NOT EXISTS hx_app_job_learner ON applications(job_id, learner_id)"]

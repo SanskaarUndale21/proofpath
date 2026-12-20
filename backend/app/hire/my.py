@@ -70,7 +70,13 @@ def _iv(row):
             "practice_done": bool(iv.get("done")) and not done}
 
 
-def next_action(row, spec, iv, sch, off, reqs, reapply):
+def _tech(row):
+    from . import techround   # late import: techround imports core
+    p = techround.pending_for_app(row["id"])
+    return {"round_id": p["id"], "status": p["status"]} if p else None
+
+
+def next_action(row, spec, iv, sch, off, reqs, reapply, tech=None):
     """One thing to do now, or None. Order: answer an offer, pick a time, take the AI interview, a requested proof,
     read the feedback, re-apply, prove a missing skill."""
     st, aid = row["stage"], row["id"]
@@ -80,6 +86,8 @@ def next_action(row, spec, iv, sch, off, reqs, reapply):
         return {"type": "answer_offer", "ref": off["id"], "href": f"/l/applications?id={aid}#offer"}
     if st in ("shortlisted", "panel") and sch and sch["status"] == "offered":
         return {"type": "pick_slot", "ref": sch["id"], "href": f"/l/applications?id={aid}#schedule"}
+    if tech and st in core.ACTIVE:
+        return {"type": "start_technical", "ref": tech["round_id"], "href": f"/l/technical?round={tech['round_id']}"}
     if st == "interview" and not iv["done"]:
         return {"type": "start_interview", "ref": aid, "href": f"/l/interview?app={aid}"}
     p = next((r for r in reqs if r["status"] in (None, "", "open", "sent", "pending")), None)
@@ -128,6 +136,7 @@ def summary(row, unread=0):
     off = outcome.offer_view(outcome.offer_row(row["id"]))
     reqs = _requests(row["id"])
     rp = _reapply(row, spec)
+    tech = _tech(row)
     job = core._job_brief(row["job_id"])
     return {"id": row["id"], "job": {"id": job["id"], "title": job["title"], "org": _org_name(row), "location": job["location"],
                                      "kind": spec["kind"], "status": spec["status"]},
@@ -135,8 +144,8 @@ def summary(row, unread=0):
             "proof_score": (row.get("report") or {}).get("proof_score"), "revealed": core.is_revealed(row["id"]),
             "offer": {"status": off["status"], "expired": off["expired"]} if off else None,
             "schedule": {"status": sch["status"], "booked": sch["booked"]} if sch else None,
-            "interview": {"done": iv["done"]}, "unread": unread,
-            "next_action": next_action(row, spec, iv, sch, off, reqs, rp)}
+            "interview": {"done": iv["done"]}, "unread": unread, "technical": tech,
+            "next_action": next_action(row, spec, iv, sch, off, reqs, rp, tech)}
 
 
 def detail(row):
@@ -160,7 +169,7 @@ def detail(row):
                     "job": {"id": job["id"], "title": job["title"], "org": _org_name(row), "location": job["location"], "kind": spec["kind"],
                             "pay": spec["pay"], "deadline": spec["deadline"], "status": spec["status"],
                             "skills": [{"skill_id": x["skill_id"], "name": x["name"], "min_level": x["min_level"]} for x in job["skills"]]}},
-            "steps": steps(row, spec, evs), "next_action": next_action(row, spec, iv, sch, off, reqs, rp),
+            "steps": steps(row, spec, evs), "next_action": next_action(row, spec, iv, sch, off, reqs, rp, _tech(row)), "technical": _tech(row),
             "report": lv["report"], "interview": {**iv, "ai_on": bool(spec["proof"].get("ai_interview", True))},
             "schedule": sch, "offer": off, "feedback": fb, "requests": reqs, "reapply": rp,
             "messages": comms.thread(row["id"], "learner")["items"],
