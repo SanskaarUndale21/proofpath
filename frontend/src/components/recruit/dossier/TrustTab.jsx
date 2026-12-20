@@ -8,6 +8,7 @@ import { Icon, useUI } from '@/components/ui'
 import Trust from '@/components/recruit/Trust'
 import { dossier } from '@/lib/api_dossier'
 import { Card } from './parts'
+import { AppIntegrity } from '@/components/integrity/Timeline'
 
 const STATUS = { unreviewed: 'dash', asked: 'warn', cleared: 'ok', confirmed: 'bad' }
 
@@ -57,6 +58,7 @@ export default function TrustTab({ d, reload }) {
   const dev = tr.device || {}
   const weak = /basic|feature|low/i.test(dev.device || '') || /patchy|2g|slow|poor/i.test(dev.connectivity || '')
   return (
+    <>
     <div className="pd-cols">
       <div style={{ minWidth: 0 }}>
         {tr.score ? <div style={{ marginBottom: 16 }}><Trust t={tr.score} hot /></div> : <div className="pd-empty"><b>{t('rd.t.noTrust')}</b></div>}
@@ -101,5 +103,7 @@ export default function TrustTab({ d, reload }) {
         <Link href="/verify" className="pd-small" style={{ fontWeight: 700 }}>{t('rd.t.verifyLink')}</Link>
       </div>
     </div>
+    <div style={{ marginTop: 16 }}><Card title={t('ig.title')}><AppIntegrity aid={d.app.id} /></Card></div>
+    </>
   )
 }

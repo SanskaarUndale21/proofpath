@@ -8,6 +8,7 @@ import { CircleCheck, CircleX, CloudOff, Hammer, Workflow, ListOrdered, Gauge, W
 import { api } from '@/lib/api'
 import { useUI } from '@/components/ui'
 import Delta from '@/components/Delta'
+import { MyIntegrity } from '@/components/integrity/Timeline'
 import Build from './Build'
 import { Explain, Fix, Flow, Order, Predict, PredictReveal } from './Tasks'
 import { words } from './strings'
@@ -191,6 +192,7 @@ function Results({ end, know, sess, w, openSkill }) {
           <button className="btn ghost sm" onClick={() => openSkill(k.skill_id)}>{w.seeEvidence}</button>
         </div>))}
       <Delta d={end.delta} />
+      <div className="card"><MyIntegrity kind="challenge" sid={sess.session_id} /></div>
       {sess.project && <div className="card ic-project">
         <span className="kicker">{w.project}</span>
         <p>{w.projectD} {sess.project.brief}</p>

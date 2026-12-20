@@ -9,6 +9,7 @@ import { useLoad } from '@/components/recruit/kit'
 import { tech } from '@/lib/api_tech'
 import TechResult from '@/components/technical/TechResult'
 import { Redacted } from './parts'
+import { AppIntegrity } from '@/components/integrity/Timeline'
 import '@/components/technical/technical.css'
 
 const mmss = s => `${Math.floor((s || 0) / 60)}:${String((s || 0) % 60).padStart(2, '0')}`
@@ -144,6 +145,7 @@ export default function TechnicalTab({ d }) {
       {data.can_invite && <Invite d={data} appId={appId} onSent={reload} />}
       {data.rounds.length === 0 && !data.can_invite && <div className="pd-empty"><b>{t('tx.rt.none')}</b>{t('tx.rt.noneSub')}</div>}
       {data.rounds.map(r => <Round key={r.round_id} r={r} appId={appId} onChange={reload} />)}
+      {data.rounds.length > 0 && <section className="tx-card"><h3><Icon n="shield" size={16} /> {t('ig.title')}</h3><AppIntegrity aid={appId} kind="technical" /></section>}
     </div>
   )
 }

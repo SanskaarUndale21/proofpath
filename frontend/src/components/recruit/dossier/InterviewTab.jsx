@@ -8,6 +8,7 @@ import { Icon, useUI } from '@/components/ui'
 import { tps } from '@/components/feedback/Feedback'
 import ComposeSheet from '@/components/recruit/comms/ComposeSheet'
 import { AdjustedLine, Card, Judge, OverrideDialog, Redacted } from './parts'
+import { AppIntegrity } from '@/components/integrity/Timeline'
 
 const CRIT = ['example', 'reasoning', 'tradeoff or check', 'specific']
 
@@ -90,6 +91,7 @@ export default function InterviewTab({ d, go, reload }) {
             })}
           </>}
           <p className="pd-small">{t('rd.i.transcriptOnly')}</p>
+          <Card title={t('ig.title')}><AppIntegrity aid={d.app.id} kind="interview" /></Card>
         </div>
       </div>
       <OverrideDialog open={!!ov} onClose={() => setOv(null)} appId={d.app.id} {...(ov || {})} onDone={() => reload()} />

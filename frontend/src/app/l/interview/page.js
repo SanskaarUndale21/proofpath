@@ -16,6 +16,7 @@ import Delta from '@/components/Delta'
 import { Icon } from '@/components/ui'
 import { useProctor } from '@/components/proctor'
 import IntegrityGrid from '@/components/Integrity'
+import { IntegrityRules, MyIntegrity } from '@/components/integrity/Timeline'
 import '@/components/interview.css'
 
 const STAGES = [['warmup', 'Warm-up'], ['job', 'Job'], ['resume', 'Resume'], ['project', 'Project'], ['wrap', 'Wrap-up']]
@@ -117,6 +118,7 @@ function Lobby({ cfg, setCfg, live, onEnter }) {
           <li>{t('iv.rule4')}</li>
         </ul>
       </details>
+      <IntegrityRules mode="full" mic={!cfg.voice} />
 
       <button className="btn block iv-join" onClick={() => { unlockAudio(); recordInterviewConsent(cfg); document.documentElement.requestFullscreen?.().catch(() => {}); onEnter() }}>
         <Icon n="cam" size={20} /> {t('iv.join', { name: PERSONAS[cfg.persona].first })}
@@ -184,7 +186,18 @@ function Room({ cfg, onDone, onLeave }) {
   const log = useRef([]), qEndAt = useRef(0), typeAt = useRef(0), t0 = useRef(Date.now()), sayText = useRef(''), started = useRef(false)
   const videoRef = useRef(null)
   const useMic = !typing && mic.supported && !muted
-  const pr = useProctor({ active: true, videoRef, camera: !!stream, identityRef: iv?.interview_id || null })
+  // background voice check: only while the candidate types (the mic is not their answer) and the interviewer is quiet
+  const [audio, setAudio] = useState(null)
+  const quietRef = useRef(true)
+  quietRef.current = typing && !voice.speaking
+  const pr = useProctor({ kind: 'interview', sessionId: iv?.interview_id || null, active: true, videoRef,
+    camera: !!stream, audioStream: audio, quietRef, identityRef: iv?.interview_id || null })
+  useEffect(() => {
+    if (!typing || !navigator.mediaDevices) { setAudio(null); return }
+    let s
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: false }).then(x => { s = x; setAudio(x) }).catch(() => {})
+    return () => s?.getTracks().forEach(tr => tr.stop())
+  }, [typing])
 
   useEffect(() => {
     const h = setInterval(() => { setSecs(Math.round((Date.now() - t0.current) / 1000)); setNow(Date.now()) }, 500)
@@ -236,6 +249,7 @@ function Room({ cfg, onDone, onLeave }) {
     const fill = FILL[lang][log.current.length % FILL[lang].length]
     const filler = voice.say(fill)   // real-time feel: react at once while the next question is generated
     try {
+      pr.answered(text, sentAt - startAt, { voice: spoke, item: q?.task_id || '' })
       const r = await api.ivAnswer(iv.interview_id, { text, mode: spoke ? 'voice' : 'text', ms: sentAt - qEndAt.current, integrity: pr.report() })
       const words = text.split(/\s+/).filter(Boolean).length
       log.current.push({ q: q.text, kind: q.kind, cat: q.cat || r.last.cat, askedWhy: q.why, a: text, words, voice: spoke, thinkMs: Math.max(0, startAt - qEndAt.current),
@@ -249,7 +263,7 @@ function Room({ cfg, onDone, onLeave }) {
         api.progress(user.learner_id, { kind: 'interview', ref: iv.interview_id, minutes: Math.round((Date.now() - t0.current) / 60000) }).catch(() => {})
         setBusy(false)
         await speakThen(r.say)
-        return onDone({ log: log.current, elapsed: Math.round((Date.now() - t0.current) / 1000), fin })
+        return onDone({ log: log.current, elapsed: Math.round((Date.now() - t0.current) / 1000), fin, iid: iv.interview_id })
       }
       setBusy(false)
       await speakThen(r.say, r.question.text)
@@ -259,7 +273,7 @@ function Room({ cfg, onDone, onLeave }) {
   async function endEarly() {
     if (ending) return
     setEnding(true); voice.stop(); mic.stop()
-    if (log.current.length && iv) { const fin = await api.ivFinish(iv.interview_id).catch(() => ({})); onDone({ log: log.current, elapsed: secs, fin }) }
+    if (log.current.length && iv) { const fin = await api.ivFinish(iv.interview_id).catch(() => ({})); onDone({ log: log.current, elapsed: secs, fin, iid: iv.interview_id }) }
     else onLeave()
   }
 
@@ -547,6 +561,7 @@ function Debrief({ res, persona, onAgain, job }) {
 
       {fin.delta && <div className="card" style={{ marginTop: 12 }}><Delta d={fin.delta} /></div>}
       {fin.integrity && <div className="card"><h3>{t('iv.integrityNote')}</h3><IntegrityGrid g={fin.integrity} /></div>}
+      {res?.iid && <div className="card"><MyIntegrity kind="interview" sid={res.iid} /></div>}
 
       <h2>{t('iv.transcript')}</h2>
       <ol className="iv-transcript">

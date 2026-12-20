@@ -8,6 +8,7 @@ import { Guard } from '@/lib/auth'
 import { Bars, ReportFrame } from '@/components/report/Report'
 import { useT } from '@/lib/i18n'
 import { tps } from '@/components/feedback/Feedback'
+import { PrintIntegrity } from '@/components/integrity/Timeline'
 
 const tk = (t, pre, v) => (v != null && t.has(pre + v) ? t(pre + v) : v)
 
@@ -61,6 +62,8 @@ function Body() {
       {r.next_steps?.length > 0 && <><h2>{T('report.raise')}</h2><ul>{r.next_steps.map((x, i) => <li key={i}>{tps(T, x)}</li>)}</ul></>}
       <h2>{T('report.integrityHead')}</h2>
       <p>{T('report.a.integrity')}</p>
+      <h3>{T('ig.title')}</h3>
+      <PrintIntegrity aid={id} />
     </ReportFrame>
   )
 }

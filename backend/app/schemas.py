@@ -64,7 +64,7 @@ class LearnerSummary(BaseModel):
 
 
 class Evidence(BaseModel):
-    source: Literal["items", "task", "seed", "interview", "interactive", "sandbox"]
+    source: Literal["items", "task", "seed", "interview", "interactive", "sandbox", "technical"]
     detail: str
     level: int
     quotes: list[str] = []

@@ -16,6 +16,7 @@ import { Icon } from '@/components/ui'
 import Editor from '@/components/technical/Editor'
 import { CircuitBench, LogicPad, measure } from '@/components/technical/Workspaces'
 import TechResult, { Tests } from '@/components/technical/TechResult'
+import { IntegrityRules, MyIntegrity } from '@/components/integrity/Timeline'
 import { canon, createRunner } from '@/components/technical/runner'
 import { useCamera, useScreenShare, useSnapshots } from '@/components/technical/screen'
 import '@/components/technical/technical.css'
@@ -99,6 +100,7 @@ function Lobby({ q, cam, screen, onStart }) {
         <ul>
           <li>{t('tx.l.cap1')}</li><li>{t('tx.l.cap2')}</li><li>{t('tx.l.cap3')}</li><li>{t('tx.l.cap4')}</li><li>{t('tx.l.cap5')}</li>
         </ul>
+        <IntegrityRules mode="full" />
         <p className="tx-small">{t(job ? 'tx.l.capWhoJob' : 'tx.l.capWhoPractice')}</p>
         <label className="tx-check"><input type="checkbox" checked={ok} onChange={e => setOk(e.target.checked)} /> {t('tx.l.agree')}</label>
       </section>
@@ -147,8 +149,8 @@ function Room({ s, cam, screen, onDone }) {
   const avatarP = useRef(null)
   if (!avatarP.current) { let r; avatarP.current = new Promise(x => { r = x }); avatarP.current.resolve = r }
   const camVideo = useRef(null)
-  const pr = useProctor({ active: true, videoRef: camVideo, camera: !!cam.stream, identityContext: 'interview', identityRef: rid })
-  const runner = useRef(null)
+  const pr = useProctor({ kind: 'technical', sessionId: rid, active: true, videoRef: camVideo, camera: !!cam.stream, identityContext: 'interview', identityRef: rid })
+  const runner = useRef(null), qAt = useRef(0)
   if (!runner.current && typeof window !== 'undefined') runner.current = createRunner()
 
   const [stage, setStage] = useState(s.status === 'followup' ? 'followup' : 'solve')   // solve | checking | followup | finishing
@@ -267,7 +269,7 @@ function Room({ s, cam, screen, onDone }) {
       else body = { ...body, values, steps, measures }
       const res = await tech.submit(rid, body)
       setGrade(res.grade); setQuestion(res.question); setQi(res.qi); setNq(res.n_questions)
-      setStage('followup'); stageRef.current = 'followup'; setTaskOpen(false)
+      setStage('followup'); stageRef.current = 'followup'; setTaskOpen(false); qAt.current = Date.now()
       await say(res.say, 'listen')
     } catch (e) { setStage('solve'); stageRef.current = 'solve'; setCaption(t('tx.err') + ' ' + e.message) }
   }
@@ -277,7 +279,9 @@ function Room({ s, cam, screen, onDone }) {
     if ((!text && !skip) || busy) return
     mic.stop(); setBusy(true)
     try {
+      if (text && qAt.current) pr.answered(text, Date.now() - qAt.current, { voice: voiceUsed.current && !typing, item: 'followup' })
       const r = await tech.answer(rid, { text, mode: voiceUsed.current && !typing ? 'voice' : 'text', integrity: integ() })
+      qAt.current = Date.now()
       mic.reset(); voiceUsed.current = false
       if (r.done) { setStage('finishing'); stageRef.current = 'finishing'; setBusy(false); await say(r.say); onDone(r.result); return }
       setQuestion(r.question); setQi(r.qi); setBusy(false)
@@ -442,6 +446,7 @@ function Result({ r }) {
         <p className="muted">{t(r.job ? 'tx.done.sent' : 'tx.done.practice', { org: r.job?.org || '' })}</p>
       </header>
       <TechResult r={r} learner />
+      {r.round_id && <section className="tx-card"><MyIntegrity kind="technical" sid={r.round_id} /></section>}
       <p className="tx-small">{t('tx.done.evidence', { n: r.rubric?.level ?? 0 })}</p>
       <div className="row" style={{ marginTop: 12 }}>
         <Link className="btn" href="/l">{t('tHome')}</Link>

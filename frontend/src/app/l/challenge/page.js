@@ -16,8 +16,23 @@ import { Icon, Skel } from '@/components/ui'
 import Interactive, { KINDS } from '@/components/challenge/Interactive'
 import { words } from '@/components/challenge/strings'
 import '@/components/challenge/challenge.css'
+import { useIntegrity } from '@/components/integrity/useIntegrity'
+import { IntegrityGate, IntegrityRules, MyIntegrity } from '@/components/integrity/Timeline'
 
-export default function Page() { return <Suspense fallback={<Skel h={120} />}><Challenge /></Suspense> }
+export default function Page() { return <Suspense fallback={<Skel h={120} />}><Gated /></Suspense> }
+
+// Assessed checks that start on their own (3 minute re-prove, sandbox task, case question) show the rules first.
+// The normal challenge shows the same rules on its start screen. Light mode: no camera, works on any phone.
+function Gated() {
+  const q = useSearchParams()
+  return q.get('skill') || q.get('task') || q.get('sim') ? <IntegrityGate mode="light"><Challenge /></IntegrityGate> : <Challenge />
+}
+
+// Light integrity recorder for a session that runs inside another component (the interactive challenge)
+function Recorder({ kind, sid }) {
+  const t = useT(), ig = useIntegrity({ kind, sessionId: sid, mode: 'light' })
+  return ig.alert ? <div className="note" role="status" style={{ margin: '0 0 8px' }}>{t.p(ig.alert)}</div> : null
+}
 
 function Challenge() {
   const { lang } = useLang(), q = useSearchParams(), t = useT()
@@ -49,7 +64,7 @@ function Challenge() {
   // Sandbox simulations and case questions run on the adaptive item engine (sort, slider, open task)
   if (sim || task) return user ? <Quiz focus={focus} sim={sim} task={task} track={track} autostart /> : <Skel h={120} />
   if (quiz) return <Quiz focus={focus} autostart />
-  if (sess) return <>{close}<Interactive sess={sess} lang={lang} learnerId={user.learner_id} focus={focus} /></>
+  if (sess) return <>{close}<Recorder kind="challenge" sid={sess.session_id} /><Interactive sess={sess} lang={lang} learnerId={user.learner_id} focus={focus} /></>
 
   return (
     <>{close}
@@ -64,6 +79,7 @@ function Challenge() {
           {KINDS.map(k => <div key={k} className="ic-kind"><b>{w.kinds[k]}</b><span>{w.kindsD[k]}</span></div>)}
         </div>}
         <p className="note">{w.fair}</p>
+        <IntegrityRules mode="light" />
         {mode === 'interactive' && <p className="note">{w.offlineOk}</p>}
         <button className="btn block" style={{ minHeight: 54 }} disabled={busy || !user} onClick={begin}>{busy ? w.loading : w.start}</button>
       </>}
@@ -82,6 +98,7 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
   const [gain, setGain] = useState(0)
   const shown = useRef(0), pasted = useRef(false), tabs = useRef(0)
   const mic = useListener(lang)
+  const ig = useIntegrity({ kind: sim || task ? 'sandbox' : 'challenge', sessionId: sess?.session_id || null, mode: 'light', active: !delta })
 
   useEffect(() => {
     getMeta().then(setMeta)
@@ -120,6 +137,7 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
   async function submitTask() {
     setBusy(true)
     try {
+      ig.answered(mic.text, Date.now() - shown.current, { voice: !!mic.firstAt, item: tasks[ti].task_id })
       await api.task(sess.session_id, { task_id: tasks[ti].task_id, text: mic.text, lang, mode: mic.firstAt ? 'voice' : 'text', ...meta_() })
       mic.stop(); mic.reset(); pasted.current = false; shown.current = Date.now()
       if (ti + 1 < tasks.length) setTi(ti + 1)
@@ -132,6 +150,7 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
       : focus ? `${t('reprove')}, ${focus.map(s => skillName(meta, s)).join(', ')}` : t('challenge')}</span></div>
 
   if (delta) return <>{close}<Delta d={delta} />
+    {sess && <div className="card" style={{ marginTop: 12 }}><MyIntegrity kind={sim || task ? 'sandbox' : 'challenge'} sid={sess.session_id} /></div>}
     {track && <Link className="btn ghost block" style={{ marginTop: 12 }} href={`/l/track?id=${track}`}><Icon n="path" size={18} /> {t('trk.backPath')}</Link>}</>
 
   if (!sess) return <>{close}<Skel h={30} w="60%" /><Skel h={120} style={{ marginTop: 14 }} />{err && <p className="bad-t">{err}</p>}</>
@@ -158,6 +177,7 @@ function Quiz({ focus, autostart, sim = false, task = null, track = null }) {
             <button className="btn block" style={{ marginTop: 10 }} disabled={!mic.text.trim() || busy} onClick={submitTask}>{busy ? t('loading') : t('submit')}</button>
           </> : <Skel h={120} />}
       </div>
+      {ig.alert && <div className="note" role="status" style={{ marginTop: 8 }}>{t.p(ig.alert)}</div>}
       {err && <p className="bad-t">{err}</p>}
     </>
   )

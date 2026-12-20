@@ -519,7 +519,9 @@ def for_app(cx, aid):
     blind = not core.is_revealed(aid)
     sess = _app_sessions(row)
     return {"app_id": aid, "blind": blind, "who": core.alias(cx["org_id"], row["learner_id"]) if blind else None,
-            "sessions": [timeline(s, blind=blind, viewer="recruiter") for s in sess],
+            # sessions with nothing but start and end (an abandoned start, a dev double mount) are left out
+            "sessions": [tl for tl in (timeline(s, blind=blind, viewer="recruiter") for s in sess)
+                         if any(e["type"] not in ("session_start", "session_end") for e in tl["events"])],
             "can_review": True, "formula": FORMULA, "innocent": INNOCENT, "limits": LIMITS}
 
 

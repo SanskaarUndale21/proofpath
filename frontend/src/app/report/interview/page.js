@@ -7,6 +7,7 @@ import { Guard } from '@/lib/auth'
 import { useLang, useT } from '@/lib/i18n'
 import { tps } from '@/components/feedback/Feedback'
 import { Actions, Bars, Cite, ReportFrame } from '@/components/report/Report'
+import { PrintIntegrity } from '@/components/integrity/Timeline'
 
 const tk = (t, pre, v) => (v != null && t.has(pre + v) ? t(pre + v) : v)
 
@@ -67,6 +68,7 @@ function Body() {
 
       <h2>{t('report.integrityHead')}</h2>
       <p>{d.integrity ? <>{t('report.risk')} <b>{tk(t, 'report.risk.', d.integrity.risk)}</b> ({t('report.points', { n: d.integrity.points })}).{Object.keys(d.integrity.signals).length > 0 && ' ' + t('report.signals', { list: Object.entries(d.integrity.signals).map(([k, v]) => `${t.has('report.sig.' + k) ? t('report.sig.' + k) : k.replace(/_/g, ' ')} ${v}`).join(', ') })}</> : t('report.noProctor')} {tps(t, d.integrity_note)}</p>
+      {learner && <><h2>{t('ig.myTitle')}</h2><p className="rp-cite">{t('ig.mySub')}</p><PrintIntegrity kind="interview" sid={id} title={false} /></>}
     </ReportFrame>
   )
 }

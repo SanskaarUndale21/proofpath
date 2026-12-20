@@ -1,0 +1,61 @@
+/* Integrity timeline, rules and gate. Colours only from marker.css variables. */
+.ig-wrap { display: grid; gap: 12px; min-width: 0; }
+.ig-wrap h3 { margin: 4px 0 0; }
+.ig { border: 1px solid var(--line); border-radius: var(--r, 10px); background: var(--s1); padding: 14px; min-width: 0; }
+.ig-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.ig-head > div { display: grid; gap: 2px; min-width: 0; }
+.ig-meta, .ig-small { color: var(--mut); font-size: 13px; line-height: 1.45; }
+.ig-small { margin: 4px 0 0; }
+.ig-risk { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--line2); background: var(--s2); color: var(--tx); white-space: nowrap; }
+.ig-risk.clear { color: var(--ok); background: var(--okbg); border-color: transparent; }
+.ig-risk.review { color: var(--warn); background: var(--warnbg); border-color: transparent; }
+.ig-risk.high { color: var(--bad); background: var(--badbg); border-color: transparent; }
+.ig-sum { margin: 10px 0 6px; font-size: 14.5px; line-height: 1.5; }
+.ig-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.ig-ev { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; padding: 8px 6px 8px 8px; border-left: 3px solid var(--line2); border-radius: 4px; }
+.ig-ev:nth-child(odd) { background: var(--s2); }
+.ig-ev.low { border-left-color: var(--warn); }
+.ig-ev.medium { border-left-color: var(--ac); }
+.ig-ev.high { border-left-color: var(--bad); }
+.ig-ev.info { border-left-color: var(--line); }
+.ig-t { font-family: var(--mono); font-size: 13px; color: var(--mut); padding-top: 1px; }
+.ig-body { min-width: 0; }
+.ig-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ig-line b { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.ig-dur { font-family: var(--mono); font-size: 12.5px; color: var(--tx); }
+.ig-sev, .ig-src { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line2); color: var(--mut); white-space: nowrap; }
+.ig-sev.low { color: var(--warn); border-color: var(--warn); }
+.ig-sev.medium { color: var(--ac); border-color: var(--ac); }
+.ig-sev.high { color: var(--bad); border-color: var(--bad); }
+.ig-d { font-size: 12.5px; color: var(--mut); margin-top: 2px; overflow-wrap: anywhere; }
+.ig-rvd { font-size: 12.5px; margin-top: 4px; padding: 3px 8px; border-radius: 6px; background: var(--s2); }
+.ig-rvd.fine { color: var(--ok); }
+.ig-rvd.concern { color: var(--bad); }
+.ig-rv { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+.ig-rv input { flex: 1 1 180px; min-width: 0; min-height: 34px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line2); background: var(--bg); color: var(--tx); font: inherit; font-size: 13.5px; }
+.ig-rv .btn.sm { min-height: 32px; padding: 5px 10px; font-size: 13px; gap: 5px; }
+.ig-toggle { margin-top: 6px; font-size: 13px; }
+.ig-appeal { display: flex; gap: 6px; align-items: flex-start; font-size: 13px; margin: 8px 0 0; color: var(--tx); }
+.ig-explain { font-size: 13px; color: var(--mut); border: 1px dashed var(--line2); border-radius: 8px; padding: 8px 12px; }
+.ig-explain summary { cursor: pointer; color: var(--tx); font-weight: 600; }
+.ig-explain p { margin: 6px 0 0; line-height: 1.5; }
+.ig-ap { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--s1); }
+.ig-ap textarea { min-height: 64px; width: 100%; box-sizing: border-box; }
+.ig-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ig-rules { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--s1); text-align: left; }
+.ig-rules ul { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; gap: 5px; font-size: 14px; }
+.ig-rules li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+.ig-rules li svg { flex: none; margin-top: 3px; color: var(--ok); }
+.ig-gate { max-width: 640px; margin: 24px auto; display: grid; gap: 12px; }
+.ig-gate h2 { margin: 0; }
+.ig-print .ig-ev { break-inside: avoid; }
+@media (max-width: 480px) {
+  .ig { padding: 10px; }
+  .ig-ev { grid-template-columns: 44px minmax(0, 1fr); gap: 6px; }
+  .ig-risk { white-space: normal; }
+}
+@media print {
+  .ig { border-color: var(--line2); background: none; }
+  .ig-ev:nth-child(odd) { background: none; }
+}
