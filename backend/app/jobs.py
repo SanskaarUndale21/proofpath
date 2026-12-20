@@ -492,7 +492,9 @@ def redact(text, words=()):
     t = re.sub(r"(https?://|www\.)[^\s)>\]]+", "[link hidden]", t, flags=re.I)
     t = re.sub(r"\b(github|gitlab|linkedin|kaggle|behance|leetcode|hackerrank)\.(com|in)/[^\s)>\]]*", "[link hidden]", t, flags=re.I)
     t = re.sub(r"\+?\d[\d\s().-]{8,}\d", lambda m: "[phone hidden]" if len(re.sub(r"\D", "", m[0])) >= 10 else m[0], t)
-    t = re.sub(r"(?im)^(\s*(name|full name|father'?s name|address|dob|date of birth)\s*[:\-]).*$", r"\1 [hidden]", t)
+    t = re.sub(r"(?im)^(\s*(name|full name|father'?s name|address|dob|date of birth|email|e-mail|phone|mobile|contact|photo|college|university|school)\s*[:\-]).*$", r"\1 [hidden]", t)
+    t = re.sub(r"\b(?:[A-Z][\w.&'-]*\s+){0,5}(?:College|University|Institute|Polytechnic|Vidyalaya|Vidyapeeth|Mahavidyalaya)\b(?:\s+of(?:\s+[A-Z][\w.&'-]*){1,4}|\s+[A-Z][a-z]+)?",
+               "[college hidden]", t)
     for w in sorted({w for w in words if w and len(w) >= 3 and w.lower() not in _STOP}, key=len, reverse=True):
         t = re.sub(r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])", "[name hidden]", t, flags=re.I)
     return t
@@ -564,6 +566,45 @@ def _ats(job, rep):
             "proven_not_said": proof_not_words, "notes": notes}
 
 
+def _resume_view(res, cs, blind, scrub, pmap):
+    """The latest resume as a recruiter sees it: text (redacted while blind), claims tagged proven / below / unproven,
+    and the evidence behind each claim."""
+    cmap = {c["skill_id"]: c for c in cs}
+    text = scrub(res.get("text", ""))
+    return {"text": text, "at": res.get("at"), "redacted": blind, "marks": _marks(text, cmap),
+            "claims": [{"skill_id": c["skill_id"], "skill": c["skill"], "line": scrub(c.get("line", "")), "claimed_level": c["claimed_level"],
+                        "proven_level": c["proven_level"], "status": c["status"],
+                        "evidence": [{"source": SRC.get(e["source"], e["source"]), "level": e["level"], "detail": scrub(e["detail"])}
+                                     for e in (pmap.get(c["skill_id"]) or {}).get("why", [])[:3]]} for c in cs],
+            "links": [] if blind else res.get("links", []), "repos": [] if blind else res.get("repos", [])}
+
+
+def resume_for(lid, user):
+    """Resume for the candidate view: only for a recruiter who owns a job this learner applied to. Blind (redacted)
+    until that recruiter has shortlisted the learner on one of those jobs."""
+    if not user or user.get("role") != "recruiter":
+        return None
+    with db.conn() as c:
+        aids = [r["id"] for r in c.execute("SELECT a.id FROM applications a JOIN jobs j ON j.id=a.job_id WHERE a.learner_id=?", (lid,))
+                if job_owner_of_app(r["id"]) == user["id"]]
+    if not aids:
+        return None
+    res = claims.latest_resume(lid)
+    if not res:
+        return None
+    blind = not any(revealed(get_application(a)) for a in aids)
+    words = _identity_words(lid, claims.list_projects(lid)) if blind else set()
+    scrub = (lambda t: redact(t, words)) if blind else (lambda t: t)
+    pmap = {s["skill_id"]: s for s in profile.build(lid)["skills"]}
+    return {**_resume_view(res, claims.claims_status(lid), blind, scrub, pmap), "application_id": aids[0]}
+
+
+def job_owner_of_app(aid):
+    with db.conn() as c:
+        r = c.execute("SELECT job_id FROM applications WHERE id=?", (aid,)).fetchone()
+    return job_owner(r["job_id"]) if r else None
+
+
 def dossier(aid, user):
     """Everything a recruiter needs to decide on one application, explainable line by line. Blind until shortlisted."""
     check_access(aid, user)
@@ -578,18 +619,14 @@ def dossier(aid, user):
     name = _names([lid]).get(lid) if not blind else None
 
     # resume, with each claimed skill tagged
+    prof = profile.build(lid)
+    pmap = {s["skill_id"]: s for s in prof["skills"]}
     res = claims.latest_resume(lid) or {}
     cs = claims.claims_status(lid)
     cmap = {c["skill_id"]: c for c in cs}
-    text = scrub(res.get("text", ""))
-    resume = {"text": text, "at": res.get("at"), "redacted": blind, "marks": _marks(text, cmap),
-              "claims": [{"skill_id": c["skill_id"], "skill": c["skill"], "line": scrub(c.get("line", "")), "claimed_level": c["claimed_level"],
-                          "proven_level": c["proven_level"], "status": c["status"]} for c in cs],
-              "links": [] if blind else res.get("links", []), "repos": [] if blind else res.get("repos", [])}
+    resume = _resume_view(res, cs, blind, scrub, pmap)
 
     # skills with the evidence behind each level
-    prof = profile.build(lid)
-    pmap = {s["skill_id"]: s for s in prof["skills"]}
     skills = []
     for r in rep["skills"]["rows"]:
         p = pmap.get(r["skill_id"]) or {}

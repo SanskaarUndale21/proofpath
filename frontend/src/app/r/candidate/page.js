@@ -10,6 +10,8 @@ import IntegrityGrid from '@/components/Integrity'
 import { Icon, LevelDots, Sheet, SkelCard, useUI } from '@/components/ui'
 import Growth from '@/components/recruit/Growth'
 import IdentityBadge from '@/components/identity/IdentityBadge'
+import ResumeView from '@/components/recruit/ResumeView'
+import '@/components/recruit/recruit.css'
 
 const STAGES = [['shortlisted', 'shortlist'], ['interview', 'invite'], ['hired', 'Hired'], ['not_now', 'notNow']]
 
@@ -48,10 +50,14 @@ export default function Candidate() {
       {v && <details style={{ margin: '6px 0' }}><summary className="note" style={{ cursor: 'pointer' }}>{v.checks.length} checks</summary>
         {v.checks.map(x => <div key={x.name} className={'check ' + (x.ok ? 'ok' : 'bad')}><span className="dot"><Icon n={x.ok ? 'tick' : 'x'} size={14} /></span><div><b>{x.name}</b><div className="muted">{x.detail}</div></div></div>)}</details>}
 
+      {c.resume && <section id="resume" className="rx-sec"><div className="sec"><h3>Resume</h3>
+        {c.resume.application_id && <Link className="muted no-print" href={`/r/applicant?id=${c.resume.application_id}`}>Open full application</Link>}</div>
+        <ResumeView r={c.resume} evidenceHref={() => '#proven-skills'} /></section>}
+
       {c.growth ? <div style={{ marginTop: 12 }}><Growth g={c.growth} title={t('growth')} /></div>
         : totals.length > 1 && <div className="card spread"><div><div className="cap">{t('growth')}</div><b>{totals[0]} {totals[totals.length - 1]}</b> <span className="note">total level</span></div><Spark points={totals} /></div>}
 
-      <div className="sec"><h3>Proven skills</h3></div>
+      <div className="sec" id="proven-skills"><h3>Proven skills</h3></div>
       {c.skills.map(s => (
         <details key={s.skill_id} className="card" style={{ margin: '8px 0' }}>
           <summary className="spread" style={{ cursor: 'pointer', listStyle: 'none' }}><span>{s.skill} <span className="muted" style={{ fontSize: 12 }}> {s.confidence} confidence</span></span><LevelDots level={s.level} /></summary>
@@ -59,7 +65,7 @@ export default function Candidate() {
         </details>
       ))}
 
-      {c.claims?.length > 0 && <><div className="sec"><h3>Resume claims vs proof</h3><span className="muted">{c.claims.filter(x => x.status === 'proven').length} of {c.claims.length} proven</span></div>
+      {!c.resume && c.claims?.length > 0 && <><div className="sec"><h3>Resume claims vs proof</h3><span className="muted">{c.claims.filter(x => x.status === 'proven').length} of {c.claims.length} proven</span></div>
         <div className="card" style={{ padding: '4px 16px' }}>{c.claims.map(x => (
           <div key={x.skill} className="claim"><span style={{ flex: 1 }}>{x.skill}</span>
             <span className="muted" style={{ fontSize: 13 }}>claims {x.claimed_level}, proven {x.proven_level ?? 'none'}</span>

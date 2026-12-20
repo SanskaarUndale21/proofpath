@@ -210,3 +210,21 @@ a.rx-tr:hover { background: var(--mkbg); color: var(--tx); }
 .rx-codes a { font-size: 12.5px; font-weight: 700; padding: 2px 8px; border: 1.5px solid var(--tx); border-radius: 3px; color: var(--tx); text-decoration: none; background: var(--s1); }
 .rx-codes a.ready { background: var(--mk); color: var(--onmk); }
 .rx-codes a:hover { box-shadow: 2px 2px 0 var(--tx); }
+
+/* resume view */
+.rs-doc { white-space: normal; max-height: 520px; }
+.rs-doc .rs-name { font-size: 19px; font-weight: 800; margin-bottom: 2px; }
+.rs-doc .rs-line { white-space: pre-wrap; }
+.rs-doc .rs-h { margin: 6px 0 2px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1.5px solid var(--line2); padding-bottom: 2px; }
+.rs-doc .rs-gap { height: 8px; }
+.rs-top { gap: 8px; flex-wrap: wrap; }
+@media (max-width: 600px) { .rs-doc { max-height: none; } }
+.rs-ev { flex: 1 1 100%; font-size: 13px; display: grid; gap: 4px; padding: 2px 0 6px; }
+.rs-ev a { font-weight: 700; }
+@media print {
+  body.print-resume * { visibility: hidden !important; }
+  body.print-resume #resume, body.print-resume #resume * { visibility: visible !important; }
+  body.print-resume #resume { position: absolute; left: 0; top: 0; width: 100%; }
+  body.print-resume .rs-doc { max-height: none; overflow: visible; border: 0; }
+  body.print-resume .no-print { display: none !important; }
+}

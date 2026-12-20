@@ -9,35 +9,14 @@ import { Empty, Icon, LevelDots, SkelCard, useUI } from '@/components/ui'
 import { REC, Steps } from '@/components/Screening'
 import Trust, { BANDS, Meter, STAGE_NAMES } from '@/components/recruit/Trust'
 import Growth from '@/components/recruit/Growth'
+import ResumeView, { Hidden } from '@/components/recruit/ResumeView'
 import '@/components/recruit/recruit.css'
 
 const ACTIONS = [['shortlisted', 'Shortlist'], ['interview', 'Invite to AI interview'], ['offer', 'Offer'], ['hired', 'Hired'], ['not_now', 'Not now']]
-const CLAIM = { proven: ['ok', 'Proven'], below_claim: ['bad', 'Below claim'], unproven: ['', 'Unproven'] }
 const SK = { met: ['ok', 'Proven'], below: ['bad', 'Below need'], unproven: ['', 'Not proven'] }
 const fmt = at => at ? new Date(at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''
 const MOVES = { next: 'Moved to the next task', harder: 'Made it harder', easier: 'Made it easier' }
 const moveLabel = m => MOVES[m] || (m?.startsWith('probe:') ? `Asked a follow-up on ${m.split(':')[1].replace(/_/g, ' ')}` : m)
-
-function Hidden({ text }) {   // shows redaction markers as solid ink blocks
-  const parts = String(text || '').split(/(\[(?:email|phone|link|name) hidden\]|\[hidden\])/g)
-  return parts.map((p, i) => /^\[.*hidden\]$/.test(p) ? <span key={i} className="rx-hidden">{p.slice(1, -1)}</span> : p)
-}
-
-function Resume({ r }) {
-  if (!r.text) return <Empty title="No resume text" body="The candidate applied without resume text." />
-  const out = []; let at = 0
-  r.marks.forEach((m, i) => {
-    if (m.start > at) out.push(<Hidden key={'t' + i} text={r.text.slice(at, m.start)} />)
-    out.push(<mark key={'m' + i} className={'rx-mark ' + m.status} title={`${m.skill}: ${CLAIM[m.status]?.[1]}`}>{r.text.slice(m.start, m.end)}</mark>)
-    at = m.end
-  })
-  out.push(<Hidden key="end" text={r.text.slice(at)} />)
-  return <>
-    <div className="rx-legend"><span><mark className="rx-mark proven">proven</mark> claim backed by proof</span><span><mark className="rx-mark below_claim">below</mark> proven lower than claimed</span><span><mark className="rx-mark unproven">unproven</mark> not tested yet</span></div>
-    <div className="rx-resume">{out}</div>
-    {r.redacted && <p className="note"><Icon n="lock" size={13} /> Names, emails, phone numbers and links are hidden until you shortlist.</p>}
-  </>
-}
 
 function Checks({ groups }) {
   return groups.map(g => (
@@ -115,9 +94,13 @@ function Applicant() {
       {d.viewer === 'recruiter' && <p className="note" style={{ margin: '4px 0 0' }}>Every move is sent to the candidate with what to improve. Nothing is rejected automatically: you decide.</p>}
 
       <nav className="rx-nav" aria-label="Sections">
-        {[['trust', 'Trust'], ['resume', 'Resume'], ['ats', 'Keywords vs proof'], ['skills', 'Skills'], ['projects', 'Projects'], ['certs', 'Certificates'], ['interview', 'Interview'], ['growth', 'Growth'], ['timeline', 'Timeline']]
+        {[['resume', 'Resume'], ['trust', 'Proof and trust'], ['ats', 'Keywords vs proof'], ['skills', 'Skills'], ['projects', 'Projects'], ['certs', 'Certificates'], ['interview', 'Interview'], ['growth', 'Growth'], ['timeline', 'Timeline']]
           .map(([k, l]) => <a key={k} href={'#' + k}>{l}</a>)}
       </nav>
+
+      <Section id="resume" title="Resume" aside={d.resume.text ? `${d.resume.claims.filter(c => c.status === 'proven').length} of ${d.resume.claims.length} claims proven` : null}>
+        <ResumeView r={d.resume} evidenceHref={c => d.skills.some(s => s.skill_id === c.skill_id) ? '#skills' : '#projects'} />
+      </Section>
 
       <Section id="trust" title="Trust" aside="Is the evidence itself honest?">
         <div className="rx-cols">
@@ -130,16 +113,6 @@ function Applicant() {
               <p className="note">{d.challenge_integrity.note}</p></div>}
           </div>
         </div>
-      </Section>
-
-      <Section id="resume" title="Resume" aside={`${d.resume.claims.filter(c => c.status === 'proven').length} of ${d.resume.claims.length} claims proven`}>
-        <Resume r={d.resume} />
-        {d.resume.claims.length > 0 && <div className="card" style={{ padding: '4px 16px' }}>{d.resume.claims.map(c => (
-          <div key={c.skill_id} className="claim">
-            <span style={{ flex: '1 1 160px' }}><b>{c.skill}</b><div className="muted" style={{ fontSize: 13 }}>"<Hidden text={c.line} />"</div></span>
-            <span className="muted" style={{ fontSize: 13 }}>claims level {c.claimed_level}, proven {c.proven_level ?? 'none'}</span>
-            <span className={'tag ' + CLAIM[c.status][0]}>{CLAIM[c.status][1]}</span>
-          </div>))}</div>}
       </Section>
 
       <Section id="ats" title="Keywords vs proof" aside="Keyword match, not used for ranking">

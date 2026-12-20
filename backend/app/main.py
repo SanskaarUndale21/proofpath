@@ -671,9 +671,13 @@ def recruiter_search(b: Search):
 
 
 @app.get("/api/recruiter/candidate/{lid}")
-def recruiter_candidate(lid: str):
+def recruiter_candidate(lid: str, authorization: str = Header(default="")):
+    """Blind candidate view. The resume is added only for a recruiter who owns a job this learner applied to."""
     _learner(lid)
-    return recruiter.candidate(lid)
+    out = recruiter.candidate(lid)
+    tok = authorization.removeprefix("Bearer ").strip()
+    out["resume"] = jobs.resume_for(lid, auth.user_from_token(tok) if tok else None)
+    return out
 
 
 class Decision(BaseModel):

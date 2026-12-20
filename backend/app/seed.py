@@ -158,12 +158,13 @@ def seed_hiring():
         scored.append((sum(min(lv.get(k, 0), v) for k, v in need.items()), lid))
     scored.sort(reverse=True)
     strong, weak = [l for _, l in scored[:4]], [l for _, l in scored[-2:]]
-    for lid in strong:
-        claims.save_resume(lid, "Class 12 pass, self taught. Wrote small programs for my uncle's shop to track stock. "
-                                "Speak Kannada, Hindi and English.", use_ai=False)
+    with db.conn() as c:
+        nm = {r["id"]: r["display_name"] for r in c.execute("SELECT id, display_name FROM learners")}
+    for i, lid in enumerate(strong):
+        claims.save_resume(lid, _mock_resume(nm.get(lid) or lid, i, strong=True), use_ai=False)
         jobs.apply(made["J01"], lid)
-    for lid in weak:
-        claims.save_resume(lid, "Objective: customer support role. Skills: " + STUFFED, use_ai=False)
+    for i, lid in enumerate(weak):
+        claims.save_resume(lid, _mock_resume(nm.get(lid) or lid, i, strong=False), use_ai=False)
         jobs.apply(made["J01"], lid)
     for lid, role, text in [("F001", "J17", "B.Com. Skills: Tally, GST returns, bookkeeping, journal entries, Excel."),
                             ("F002", "J09", "Diploma in electronics. Built a temperature logger on an Arduino. Embedded C, circuits.")]:
@@ -174,6 +175,33 @@ def seed_hiring():
     if first:
         jobs.move(first["id"], "interview")   # priya sees an interview invite in her feed
     seed_hiring_proof(made["J01"], strong[:2], weak[:1])
+
+
+# mock resumes for the hiring demo (fake people, fake contact details)
+_TOWNS = ["Hubballi", "Dharwad", "Belagavi", "Gadag"]
+_COLLEGES = ["Government Polytechnic Hubballi", "KLE Institute of Technology", "Sri Siddeshwara College", "Karnatak University"]
+
+
+def _mock_resume(name, i, strong=True):
+    first = (name.split() or ["candidate"])[0].lower()
+    head = (f"{name}\nEmail: {first}{40 + i}@example.in\nPhone: +91 98450 {12000 + i * 1111}\n"
+            f"Address: {_TOWNS[i % 4]}, Karnataka\n\n")
+    if strong:
+        return head + (
+            "SUMMARY\nSelf taught developer. Class 12 pass, then a diploma. I like small tools that save shop owners time.\n\n"
+            f"EDUCATION\nDiploma in Computer Science, {_COLLEGES[i % 4]}, 2024\nClass 12 (PCMB), 2021\n\n"
+            "PROJECTS\nShop stock tracker: wrote small programs in Python for my uncle's shop to track stock and print a daily report. "
+            "Stores items in SQL tables, finds low stock with a query.\n"
+            "Billing helper: a small web page in HTML and JavaScript that adds GST and prints a bill.\n\n"
+            "EXPERIENCE\nPart time helper, family shop, 2021 to now: kept the stock sheet, fixed bugs in my own scripts, used Git to keep versions.\n\n"
+            "SKILLS\nPython, SQL, Git, debugging, Excel\n\n"
+            "LANGUAGES\nKannada, Hindi, English\n")
+    return head + (
+        "OBJECTIVE\nTo obtain a challenging position in a reputed organisation.\n\n"
+        f"EDUCATION\nB.Sc., {_COLLEGES[(i + 2) % 4]}, 2024\n\n"
+        "SKILLS\n" + STUFFED + "\n\n"
+        "PROJECTS\nStudent management system (college mini project).\n\n"
+        "HOBBIES\nCricket, music\n")
 
 
 # ---------- precomputed proof for the hiring demo (no network: rows look exactly like the live pipeline writes them) ----------
