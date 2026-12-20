@@ -29,23 +29,23 @@ export default function Me() {
       <div className="card">
         <label>{t('role')}</label>
         <select value={f.target_role} onChange={set('target_role')}>{meta?.roles.map(r => <option key={r.role_id} value={r.role_id}>{r.title}</option>)}</select>
-        <label>Language</label>
+        <label>{t('c.language')}</label>
         <select value={f.lang} onChange={set('lang')}><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select>
         <div className="row">
           <div style={{ flex: 1 }}><label>{t('hours')}</label><input type="number" min="1" max="60" value={f.weekly_hours} onChange={set('weekly_hours')} /></div>
           <div style={{ flex: 1 }}><label>{t('net')}</label><select value={f.connectivity} onChange={set('connectivity')}>
-            <option value="patchy">patchy</option><option value="daily data limit">daily data limit</option><option value="stable">stable</option></select></div>
+            <option value="patchy">{t('me.net.patchy')}</option><option value="daily data limit">{t('me.net.daily')}</option><option value="stable">{t('me.net.stable')}</option></select></div>
         </div>
         <button className="btn block" onClick={save}>{t('save')}</button>
-        <div className="note" style={{ marginTop: 8 }}>your plan, lessons and resources re-adjust to these</div>
+        <div className="note" style={{ marginTop: 8 }}>{t('me.note')}</div>
       </div>
       <div className="card" style={{ padding: '4px 16px' }}>
-        <Link href="/l/verify-me" className="linkrow" style={{ textDecoration: 'none' }}><span>Verify it&apos;s you</span><Icon n="arrow" size={16} /></Link>
+        <Link href="/l/verify-me" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('me.verifyYou')}</span><Icon n="arrow" size={16} /></Link>
         <Link href="/fairness" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('fairness')}</span><Icon n="arrow" size={16} /></Link>
         <Link href="/verify" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('verifyCred')}</span><Icon n="arrow" size={16} /></Link>
         <button className="linkrow" onClick={() => { signOut(); router.push('/') }}><span className="bad-t">{t('logout')}</span></button>
       </div>
-      <div className="note">we never ask for your college, marks or gender</div>
+      <div className="note">{t('me.never')}</div>
     </>
   )
 }

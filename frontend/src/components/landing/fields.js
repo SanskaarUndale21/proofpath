@@ -1,6 +1,7 @@
 import { CircuitBoard, Zap, FlaskConical, Sigma, BrainCircuit, IndianRupee, Scale, Code } from 'lucide-react'
 
 // The eight fields ProofPath can prove today, with one real task each.
+// English text here is a fallback; the UI shows land.f.<id>.name/short/task from lib/i18n/public.js.
 export const FIELDS = [
   { id: 'ece', name: 'Electronics and communication', short: 'Circuits', Icon: CircuitBoard, task: 'Find the faulty stage in an amplifier' },
   { id: 'ee', name: 'Electrical', short: 'Power', Icon: Zap, task: 'Size a cable for a 40 metre run' },

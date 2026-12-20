@@ -9,7 +9,7 @@
 .cv-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--bg); }
 .cv-title { font: 700 22px/1 var(--serif); margin: 0 6px 0 0; letter-spacing: -.01em; }
 .cv-select { width: auto; max-width: 230px; margin: 0; padding: 6px 8px; min-height: 36px; font-size: 14px; border-radius: 8px; }
-.cv-select.sm { max-width: 100px; }
+.cv-select.sm { max-width: 132px; }
 .cv-on { border-color: var(--ac) !important; background: var(--acbg) !important; color: var(--ac2) !important; }
 @media (max-width: 640px) { .cv-hide-sm { display: none; } .cv-select { max-width: 150px; } .cv-title { font-size: 19px; } }
 

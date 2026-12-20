@@ -3,17 +3,16 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { api } from '@/lib/api'
-import { useLang } from '@/lib/i18n'
+import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { Empty, Icon, SkelCard } from '@/components/ui'
-import { ActionCard, ActLink, Cites } from '@/components/feedback/Feedback'
+import { ActionCard, ActLink, Cites, headline, tps } from '@/components/feedback/Feedback'
 
-const TABS = [
-  ['interviews', 'Interviews'], ['challenges', 'Challenges'], ['projects', 'Projects and hackathons'],
-  ['certificates', 'Certificates'], ['applications', 'Applications'],
-]
-const BAND = { verified: 'verified', needs_defense: 'needs defense', unverified: 'unverified' }
-const STAGE = { applied: 'applied', shortlisted: 'shortlisted', interview: 'interview', offer: 'offer', hired: 'hired', not_now: 'not now' }
+const TABS = ['interviews', 'challenges', 'projects', 'certificates', 'applications']
+const tk = (t, pre, v) => (v != null && t.has(pre + v) ? t(pre + v) : v)
+const ivDate = (t, iv) => (iv.at ? t.date(iv.at, { year: undefined }) : iv.date)
+const band = (t, b) => tk(t, 'fb.band.', b)
+const stage = (t, s) => tk(t, 'c.stage.', s)
 
 function Score({ v, of = 4, label }) {
   if (v == null) return <span className="fb-score">-</span>
@@ -31,110 +30,116 @@ function Row({ score, title, sub, children, open }) {
 }
 
 function Interviews({ list }) {
-  if (!list.length) return <Empty title="No interview yet" body="Take the AI interview. Your answers turn into feedback here, answer by answer."
-    action={<Link className="btn" href="/l/interview">Start the interview</Link>} />
+  const t = useT()
+  if (!list.length) return <Empty title={t('fb.noIv.t')} body={t('fb.noIv.b')}
+    action={<Link className="btn" href="/l/interview">{t('fb.startIv')}</Link>} />
   return list.map((iv, i) => (
     <Row key={iv.id} open={i === 0} score={<Score v={iv.score} />}
-      title={`Interview ${iv.date}${iv.job ? `: ${iv.job.title}` : ''}`}
-      sub={`${iv.answers} answer${iv.answers === 1 ? '' : 's'}${iv.status !== 'done' ? ', not finished' : ''}${iv.integrity && iv.integrity !== 'clear' ? `, integrity ${iv.integrity}` : ''}`}>
+      title={iv.job ? t('fb.ivTitleJob', { date: ivDate(t, iv), job: iv.job.title }) : t('fb.ivTitle', { date: ivDate(t, iv) })}
+      sub={[t('fb.answers', { n: iv.answers }), iv.status !== 'done' && t('fb.notFinished'), iv.integrity && iv.integrity !== 'clear' && t('fb.integrity', { v: tk(t, 'fb.risk.', iv.integrity) })].filter(Boolean).join(', ')}>
       <div>
-        <h4>Best answer ({iv.best_answer.score}/4)</h4>
+        <h4>{t('fb.bestAnswer', { s: iv.best_answer.score })}</h4>
         <div className="muted">{iv.best_answer.question}</div>
         <blockquote className="quote">{iv.best_answer.quote}</blockquote>
         <Cites cite={iv.best_answer.cite} />
       </div>
-      {iv.weakest.text && <div><h4>Weakest habit</h4><div>In {iv.weakest.count} of {iv.weakest.of} answers you {iv.weakest.text}.</div></div>}
+      {iv.weakest.text && <div><h4>{t('fb.weakest')}</h4><div>{t('fb.weakestText', { count: iv.weakest.count, of: iv.weakest.of, text: t.p(iv.weakest.text) })}</div></div>}
       <div>
-        <h4>What to say next time</h4>
+        <h4>{t('fb.nextTime')}</h4>
         <div className="muted">{iv.next_time.question}</div>
-        {iv.next_time.missing.length > 0 && <div className="note">Missing: {iv.next_time.missing.join('; ')}</div>}
-        <ol className="fb-outline">{iv.next_time.outline.map((s, k) => <li key={k}>{s}</li>)}</ol>
+        {iv.next_time.missing.length > 0 && <div className="note">{t('fb.missing', { list: iv.next_time.missing.map(t.p).join('; ') })}</div>}
+        <ol className="fb-outline">{iv.next_time.outline.map((s, k) => <li key={k}>{tps(t, s)}</li>)}</ol>
         <Cites cite={iv.next_time.cite} />
       </div>
       <details>
-        <summary className="note" style={{ cursor: 'pointer' }}>All {iv.answers} answers</summary>
+        <summary className="note" style={{ cursor: 'pointer' }}>{t('fb.allAnswers', { n: iv.answers })}</summary>
         <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
           {iv.answers_list.map(a => (
             <div key={a.n} className="fb-ans">
               <div className="q">{a.n}. {a.question} <b>{a.score}/4</b></div>
-              <div className="a">{a.answer || <i className="note">no answer</i>}</div>
-              {a.missing.length > 0 && <div className="note fb-bad">{a.missing.join('; ')}</div>}
+              <div className="a">{a.answer || <i className="note">{t('fb.noAnswer')}</i>}</div>
+              {a.missing.length > 0 && <div className="note fb-bad">{a.missing.map(t.p).join('; ')}</div>}
             </div>))}
         </div>
       </details>
-      <Link className="btn ghost sm" href="/l/interview">Practice again</Link>
+      <Link className="btn ghost sm" href="/l/interview">{t('fb.practiceAgain')}</Link>
     </Row>
   ))
 }
 
 function Challenges({ list }) {
-  if (!list.length) return <Empty title="No challenge yet" body="Take a skill challenge. Each one shows what went right and what to fix."
-    action={<Link className="btn" href="/l/challenge">Take a challenge</Link>} />
+  const t = useT()
+  if (!list.length) return <Empty title={t('fb.noCh.t')} body={t('fb.noCh.b')}
+    action={<Link className="btn" href="/l/challenge">{t('fb.takeCh')}</Link>} />
   return list.map(c => (
-    <Row key={c.skill_id} score={<Score v={c.level} label={c.need != null ? `${c.level}/${c.need}` : `L${c.level}`} of={c.need || 4} />}
-      title={c.skill} sub={`${c.need != null ? `role needs level ${c.need}` : 'extra skill'}${c.practice_only ? ', practice checks only' : ''}`}>
-      {c.went_right.length > 0 && <div><h4>Went right</h4><ul>{c.went_right.map((x, k) => <li key={k} className="fb-good"><span style={{ color: 'var(--tx)' }}>{x}</span></li>)}</ul></div>}
-      {c.went_wrong.length > 0 && <div><h4>To fix</h4><ul>{c.went_wrong.map((x, k) => <li key={k}>{x}</li>)}</ul></div>}
-      <div><h4>Next</h4><div>{c.next}</div></div>
+    <Row key={c.skill_id} score={<Score v={c.level} label={c.need != null ? `${c.level}/${c.need}` : t('fb.lvlShort', { n: c.level })} of={c.need || 4} />}
+      title={c.skill} sub={[c.need != null ? t('fb.roleNeeds', { n: c.need }) : t('fb.extraSkill'), c.practice_only && t('fb.practiceOnly')].filter(Boolean).join(', ')}>
+      {c.went_right.length > 0 && <div><h4>{t('fb.wentRight')}</h4><ul>{c.went_right.map((x, k) => <li key={k} className="fb-good"><span style={{ color: 'var(--tx)' }}>{tps(t, x)}</span></li>)}</ul></div>}
+      {c.went_wrong.length > 0 && <div><h4>{t('fb.toFix')}</h4><ul>{c.went_wrong.map((x, k) => <li key={k}>{tps(t, x)}</li>)}</ul></div>}
+      <div><h4>{t('next2')}</h4><div>{tps(t, c.next)}</div></div>
       <Cites cite={c.cite} />
-      <Link className="btn ghost sm" href={`/l/challenge?skill=${c.skill_id}`}>Prove {c.skill}</Link>
+      <Link className="btn ghost sm" href={`/l/challenge?skill=${c.skill_id}`}>{t('fb.prove', { skill: c.skill })}</Link>
     </Row>
   ))
 }
 
 function ProofItem({ p, kind }) {
+  const t = useT()
   return (
     <Row score={<Score v={p.score} of={100} label={p.score ?? '-'} />} title={p.name}
-      sub={`${kind ? kind + ', ' : ''}${p.kind}, ${BAND[p.band] || p.band}${p.defense != null ? `, defended ${p.defense}/4` : ''}${p.issuer ? `, ${p.issuer}` : ''}`}>
-      {p.passed.length > 0 && <div><h4>Passed</h4><div className="muted">{p.passed.join(', ')}</div></div>}
-      {p.lowered_by.length > 0 && <div><h4>What lowered it</h4><ul>{p.lowered_by.map((x, k) => <li key={k}><b>{x.check}</b>{x.detail ? `: ${x.detail}` : ''}</li>)}</ul></div>}
-      {p.how_to_raise.length > 0 && <div><h4>How to raise it</h4><ol className="fb-outline">{p.how_to_raise.map((x, k) => <li key={k}>{x}</li>)}</ol></div>}
-      {'confirmed_at_issuer' in p && kind === 'Certificate' && <div className={p.confirmed_at_issuer ? 'fb-good' : 'fb-bad'}><b>{p.confirmed_at_issuer ? 'Confirmed at the issuer' : 'Not confirmed at the issuer yet'}</b></div>}
+      sub={[kind && t('fb.kind.' + kind), t.p(p.kind), band(t, p.band), p.defense != null && t('fb.defended', { n: p.defense }), p.issuer].filter(Boolean).join(', ')}>
+      {p.passed.length > 0 && <div><h4>{t('fb.passed')}</h4><div className="muted">{p.passed.map(t.p).join(', ')}</div></div>}
+      {p.lowered_by.length > 0 && <div><h4>{t('fb.lowered')}</h4><ul>{p.lowered_by.map((x, k) => <li key={k}><b>{t.p(x.check)}</b>{x.detail ? `: ${t.p(x.detail)}` : ''}</li>)}</ul></div>}
+      {p.how_to_raise.length > 0 && <div><h4>{t('fb.howRaise')}</h4><ol className="fb-outline">{p.how_to_raise.map((x, k) => <li key={k}>{tps(t, x)}</li>)}</ol></div>}
+      {'confirmed_at_issuer' in p && kind === 'Certificate' && <div className={p.confirmed_at_issuer ? 'fb-good' : 'fb-bad'}><b>{p.confirmed_at_issuer ? t('fb.confirmed') : t('fb.notConfirmed')}</b></div>}
       <Cites cite={p.cite} />
-      <Link className="btn ghost sm" href="/l/resume">{p.band === 'verified' ? 'View on resume' : kind === 'Certificate' ? 'Fix it' : 'Defend or update it'}</Link>
+      <Link className="btn ghost sm" href="/l/resume">{p.band === 'verified' ? t('fb.viewResume') : kind === 'Certificate' ? t('fb.fixIt') : t('fb.defendUpdate')}</Link>
     </Row>
   )
 }
 
 function Projects({ projects, hackathons }) {
-  if (!projects.length && !hackathons.length) return <Empty title="No projects or hackathons yet"
-    body="Add a GitHub repo, a live site, a Kaggle notebook, or a hackathon page (Devpost, Unstop). We check it and tell you how to raise it."
-    action={<Link className="btn" href="/l/resume">Add a project</Link>} />
+  const t = useT()
+  if (!projects.length && !hackathons.length) return <Empty title={t('fb.noProj.t')}
+    body={t('fb.noProj.b')}
+    action={<Link className="btn" href="/l/resume">{t('fb.addProject')}</Link>} />
   return <>
-    {hackathons.length > 0 && <h4 className="muted" style={{ margin: '4px 0 0' }}>Hackathons and competitions</h4>}
+    {hackathons.length > 0 && <h4 className="muted" style={{ margin: '4px 0 0' }}>{t('fb.hackHead')}</h4>}
     {hackathons.map(p => <ProofItem key={p.id} p={p} kind="Hackathon" />)}
-    {projects.length > 0 && hackathons.length > 0 && <h4 className="muted" style={{ margin: '8px 0 0' }}>Projects</h4>}
+    {projects.length > 0 && hackathons.length > 0 && <h4 className="muted" style={{ margin: '8px 0 0' }}>{t('fb.projHead')}</h4>}
     {projects.map(p => <ProofItem key={p.id} p={p} />)}
   </>
 }
 
 function Certificates({ list }) {
-  if (!list.length) return <Empty title="No certificates yet" body="Upload a certificate or paste its verify link. We confirm it at the issuer when we can."
-    action={<Link className="btn" href="/l/resume">Add a certificate</Link>} />
+  const t = useT()
+  if (!list.length) return <Empty title={t('fb.noCert.t')} body={t('fb.noCert.b')}
+    action={<Link className="btn" href="/l/resume">{t('fb.addCert')}</Link>} />
   return list.map(p => <ProofItem key={p.id} p={p} kind="Certificate" />)
 }
 
 function Applications({ list, decisions }) {
-  if (!list.length && !decisions.length) return <Empty title="No applications yet" body="Apply to a job. You will see where you stand and the one thing that moves you forward."
-    action={<Link className="btn" href="/l/jobs">See jobs</Link>} />
+  const t = useT()
+  if (!list.length && !decisions.length) return <Empty title={t('fb.noApp.t')} body={t('fb.noApp.b')}
+    action={<Link className="btn" href="/l/jobs">{t('fb.seeJobs')}</Link>} />
   return <>
     {list.map(a => (
       <Row key={a.id} score={<Score v={a.proof_score} of={100} label={a.proof_score ?? '-'} />} title={`${a.job.title}${a.job.org ? `, ${a.job.org}` : ''}`}
-        sub={`stage: ${STAGE[a.stage] || a.stage}${a.recommendation ? `, screening: ${a.recommendation.replace('_', ' ')}` : ''}`}>
-        <div><h4>One thing that moves it to shortlist</h4><div><b>{a.one_thing}</b></div></div>
-        {a.recruiter && <div><h4>Recruiter said</h4><div>{STAGE[a.recruiter.decision] || a.recruiter.decision}{a.recruiter.reasons.length > 0 && `, about ${a.recruiter.reasons.join(', ')}`}</div>
+        sub={[t('fb.stage', { s: stage(t, a.stage) }), a.recommendation && t('fb.screening', { r: tk(t, 'fb.rec.', a.recommendation) })].filter(Boolean).join(', ')}>
+        <div><h4>{t('fb.oneThing')}</h4><div><b>{tps(t, a.one_thing)}</b></div></div>
+        {a.recruiter && <div><h4>{t('fb.recruiterSaid')}</h4><div>{stage(t, a.recruiter.decision)}{a.recruiter.reasons.length > 0 && `, ${t('fb.about', { list: a.recruiter.reasons.join(', ') })}`}</div>
           {a.recruiter.note && <blockquote className="quote">{a.recruiter.note}</blockquote>}</div>}
-        {a.why.length > 0 && <div><h4>Why this score</h4><ul>{a.why.map((x, k) => <li key={k}>{x}</li>)}</ul></div>}
+        {a.why.length > 0 && <div><h4>{t('fb.whyScore')}</h4><ul>{a.why.map((x, k) => <li key={k}>{tps(t, x)}</li>)}</ul></div>}
         <Cites cite={a.cite} />
         <div className="row">
-          {a.gap_skill && <Link className="btn sm" href={`/l/challenge?skill=${a.gap_skill}`}>Prove it now</Link>}
-          <Link className="btn ghost sm" href="/l/jobs">Open application</Link>
+          {a.gap_skill && <Link className="btn sm" href={`/l/challenge?skill=${a.gap_skill}`}>{t('ns_reprove_b')}</Link>}
+          <Link className="btn ghost sm" href="/l/jobs">{t('fb.openApp')}</Link>
         </div>
       </Row>))}
     {decisions.map((d, i) => (
       <div key={i} className="card fb-item">
-        <div className="ttl">{d.org}: {STAGE[d.decision] || d.decision}</div>
-        {d.reasons.length > 0 && <div className="muted">About {d.reasons.join(', ')}</div>}
+        <div className="ttl">{d.org}: {stage(t, d.decision)}</div>
+        {d.reasons.length > 0 && <div className="muted">{t('fb.About', { list: d.reasons.join(', ') })}</div>}
         {d.note && <blockquote className="quote">{d.note}</blockquote>}
         <Cites cite={d.cite} />
       </div>))}
@@ -144,6 +149,7 @@ function Applications({ list, decisions }) {
 export default function FeedbackPage() {
   const { user } = useAuth()
   const { lang } = useLang()
+  const t = useT()
   const lid = user.learner_id
   const [d, setD] = useState(null), [err, setErr] = useState(''), [tab, setTab] = useState('interviews'), [busy, setBusy] = useState(false)
 
@@ -154,7 +160,7 @@ export default function FeedbackPage() {
   }
   useEffect(() => { load(false) }, [lid, lang])  // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (err && !d) return <Empty title="Could not load your feedback" body={err} action={<button className="btn" onClick={() => load(false)}>Try again</button>} />
+  if (err && !d) return <Empty title={t('fb.loadErr')} body={err} action={<button className="btn" onClick={() => load(false)}>{t('c.tryAgain')}</button>} />
   if (!d) return <div className="fb"><SkelCard /><SkelCard /><SkelCard /></div>
 
   const counts = { interviews: d.interviews.length, challenges: d.challenges.length, projects: d.projects.length + d.hackathons.length,
@@ -162,64 +168,64 @@ export default function FeedbackPage() {
   return (
     <div className="fb">
       <div>
-        <div className="kicker">Your feedback</div>
+        <div className="kicker">{t('fb.your')}</div>
         <h1 style={{ margin: '2px 0 0' }}>{d.role.title}</h1>
       </div>
 
       <div className="card hot fb-hero">
-        <div className="head">{d.headline}</div>
-        <div className="ready"><span>{d.ready_pct}% ready</span><div className="meter"><i style={{ width: `${d.ready_pct}%` }} /></div><span>{d.met}/{d.required} skills</span></div>
+        <div className="head">{headline(t, d)}</div>
+        <div className="ready"><span>{t('fb.ready', { n: d.ready_pct })}</span><div className="meter"><i style={{ width: `${d.ready_pct}%` }} /></div><span>{t('fb.skillsOf', { a: d.met, b: d.required })}</span></div>
         <div className="src">
-          <span className="tag">{d.ai.used ? 'written by AI from your evidence' : 'written from your evidence by rules'}</span>
-          <button className="btn ghost sm" onClick={() => load(true)} disabled={busy}><Icon n="again" size={16} />{busy ? 'Updating' : 'Refresh'}</button>
-          <Link className="btn ghost sm" href="/report/learner"><Icon n="download" size={16} />Download PDF</Link>
-          <Link className="btn ghost sm" href="/l/rank"><Icon n="up" size={16} />Leaderboard</Link>
+          <span className="tag">{d.ai.used ? t('fb.byAi') : t('fb.byRules')}</span>
+          <button className="btn ghost sm" onClick={() => load(true)} disabled={busy}><Icon n="again" size={16} />{busy ? t('fb.updating') : t('fb.refresh')}</button>
+          <Link className="btn ghost sm" href="/report/learner"><Icon n="download" size={16} />{t('fb.pdf')}</Link>
+          <Link className="btn ghost sm" href="/l/rank"><Icon n="up" size={16} />{t('fb.leaderboard')}</Link>
         </div>
-        <div className="note" style={{ marginTop: 8 }}>{d.ai.note}</div>
+        <div className="note" style={{ marginTop: 8 }}>{t.p(d.ai.note)}</div>
       </div>
 
       <section>
-        <h2>Do these next</h2>
-        <p className="muted sub">Ranked by how much they move you toward {d.role.title}.</p>
+        <h2>{t('fb.doNext')}</h2>
+        <p className="muted sub">{t('fb.rankedBy', { role: d.role.title })}</p>
         {d.actions.length
           ? <div className="fb-acts">{d.actions.map((a, i) => <ActionCard key={a.id} a={a} first={i === 0} />)}</div>
-          : <Empty title="Nothing urgent" body="You meet the role's skills. Apply to jobs and keep your proof fresh." action={<Link className="btn" href="/l/jobs">See jobs</Link>} />}
-        {d.more_actions?.length > 0 && <details style={{ marginTop: 10 }}><summary className="note" style={{ cursor: 'pointer' }}>More ideas ({d.more_actions.length})</summary>
+          : <Empty title={t('fb.nothing.t')} body={t('fb.nothing.b')} action={<Link className="btn" href="/l/jobs">{t('fb.seeJobs')}</Link>} />}
+        {d.more_actions?.length > 0 && <details style={{ marginTop: 10 }}><summary className="note" style={{ cursor: 'pointer' }}>{t('fb.moreIdeas', { n: d.more_actions.length })}</summary>
           <div className="fb-list" style={{ marginTop: 8 }}>{d.more_actions.map(a => (
-            <ActLink key={a.id} a={a} className="card fb-item linkrow" ><div><div className="ttl">{a.title}</div><div className="muted">{a.effect}</div><Cites cite={a.cite} /></div></ActLink>))}</div>
+            <ActLink key={a.id} a={a} className="card fb-item linkrow" ><div><div className="ttl">{tps(t, a.title)}</div><div className="muted">{tps(t, a.effect)}</div><Cites cite={a.cite} /></div></ActLink>))}</div>
         </details>}
       </section>
 
       <section>
-        <h2>Your strengths</h2>
+        <h2>{t('fb.strengths')}</h2>
         {d.strengths.length
           ? <div className="fb-list">{d.strengths.map((s, i) => (
             <div key={i} className="card fb-item">
-              <div className="ttl"><Icon n="star" size={16} /> {s.title}</div>
-              {s.detail && <div className="muted" style={{ marginTop: 4 }}>{s.detail}</div>}
+              <div className="ttl"><Icon n="star" size={16} /> {tps(t, s.title)}</div>
+              {s.detail && <div className="muted" style={{ marginTop: 4 }}>{tps(t, s.detail)}</div>}
               {s.quote && <blockquote className="quote">&ldquo;{s.quote}&rdquo;</blockquote>}
               <Cites cite={s.cite} />
             </div>))}</div>
-          : <Empty title="No strengths proven yet" body="Strengths appear once a challenge, interview or project shows level 2 or more." action={<Link className="btn" href="/l/challenge">Take a challenge</Link>} />}
+          : <Empty title={t('fb.noStr.t')} body={t('fb.noStr.b')} action={<Link className="btn" href="/l/challenge">{t('fb.takeCh')}</Link>} />}
       </section>
 
       <section>
-        <h2>Patterns we see</h2>
-        <p className="muted sub">Habits across your interviews, challenges, projects and applications.</p>
+        <h2>{t('fb.patterns')}</h2>
+        <p className="muted sub">{t('fb.patternsSub')}</p>
         {d.patterns.length
           ? <div className="fb-list">{d.patterns.map(p => (
             <div key={p.id} className={'card fb-item fb-pat ' + p.tone}>
-              <div className="ttl">{p.text}</div>
-              {p.tip && <div className="tip"><b>{p.tone === 'good' ? 'Keep it: ' : 'Try: '}</b>{p.tip}</div>}
+              <div className="ttl">{tps(t, p.text)}</div>
+              {p.tip && <div className="tip"><b>{p.tone === 'good' ? t('fb.keepIt') : t('fb.try')}</b>{tps(t, p.tip)}</div>}
               <Cites cite={p.cite} />
             </div>))}</div>
-          : <div className="note">Not enough answers yet to see a pattern. Two or more interview answers or tasks are needed.</div>}
+          : <div className="note">{t('fb.noPat')}</div>}
       </section>
 
       <section>
-        <h2>By source</h2>
+        <h2>{t('fb.bySource')}</h2>
         <div className="fb-tabs" role="tablist">
-          {TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{l} <i>{counts[k]}</i></button>)}
+          {TABS.map(k => <button key={k} role="tab" aria-selected={tab === k} className={'chip' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{t('fb.tab.' + k)} <i>{counts[k]}</i></button>)}
         </div>
         <div style={{ marginTop: 8 }}>
           {tab === 'interviews' && <Interviews list={d.interviews} />}

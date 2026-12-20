@@ -15,8 +15,8 @@ export const metadata = {
 }
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#EFEBE0' }, { media: '(prefers-color-scheme: dark)', color: '#0B0B0A' }] }
 
-// Set the theme before paint so there is no flash.
-const themeScript = `try{var t=localStorage.getItem('pp_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}`
+// Set the theme and language before paint so there is no flash.
+const themeScript = `try{var t=localStorage.getItem('pp_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;var l=localStorage.getItem('pp_lang');if(l)document.documentElement.lang=l}catch(e){}`
 
 export default function RootLayout({ children }) {
   return (

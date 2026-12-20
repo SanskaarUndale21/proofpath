@@ -42,6 +42,7 @@ export function useIdentityCheck({ active, videoRef, context = 'interview', sess
   return { status, last }
 }
 
+// English labels, kept for non-React callers; the UI uses id.status.<status> from lib/i18n/interview.js.
 export const ID_LABEL = {
   off: 'Identity check off', loading: 'Identity check starting', not_enrolled: 'Identity not verified yet',
   checking: 'Checking it is you', pass: 'Same person as verified', flag: 'Face did not match, noted for review',

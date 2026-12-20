@@ -10,7 +10,7 @@ export default function ItemView({ item, busy, onAnswer, onPaste }) {
   const [pick, setPick] = useState(null)
   useEffect(() => { setVal(''); setPlaced([]); setPick(null) }, [item.item_id, item.head])
 
-  const kindLabel = { predict_output: 'Predict the output', mcq: 'Choose', parsons: 'Build it', spot: 'Spot the error', bugline: 'Find the bug' }[item.kind]
+  const kindLabel = t.has('item.k.' + item.kind) ? t('item.k.' + item.kind) : item.kind
 
   return (
     <div>
@@ -30,7 +30,7 @@ export default function ItemView({ item, busy, onAnswer, onPaste }) {
       {item.kind === 'parsons' && <>
         <p className="muted">{t('order')}</p>
         <div className="slot">
-          {placed.length === 0 && <div className="note" style={{ padding: 10 }}>your program builds here</div>}
+          {placed.length === 0 && <div className="note" style={{ padding: 10 }}>{t('item.buildsHere')}</div>}
           {placed.map(id => {
             const l = item.lines.find(x => x.id === id)
             return <button key={id} className="pline placed" onClick={() => setPlaced(placed.filter(x => x !== id))}>{l.text}</button>
@@ -63,8 +63,8 @@ export default function ItemView({ item, busy, onAnswer, onPaste }) {
 
       {item.kind === 'bugline' && <>
         <div className="card" style={{ margin: '8px 0' }}>
-          <div className="ok-t">Expected: {item.expected}</div>
-          <div className="bad-t">Actual: {item.actual}</div>
+          <div className="ok-t">{t('item.expected', { x: String(item.expected ?? '') })}</div>
+          <div className="bad-t">{t('item.actual', { x: String(item.actual ?? '') })}</div>
         </div>
         <p className="muted">{t('tapLine')}</p>
         <div className="code" style={{ padding: 6 }}>

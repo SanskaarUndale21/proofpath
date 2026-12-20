@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { FIELDS } from './fields'
+import { useT } from '@/lib/i18n'
 
 const R = 2.7          // orbit radius
 const TILT = -1.18     // orbit plane tilt, seen as an ellipse
@@ -242,6 +243,7 @@ const tmp2 = new THREE.Vector3()
 const tmpC = new THREE.Color()
 
 export default function Hero3D({ onReady }) {
+  const t = useT()
   const wrap = useRef()
   const ctl = useRef({ rx: 0, ry: 0, vx: 0, vy: 0, px: 0, py: 0, spx: 0, spy: 0, dragging: false, lx: 0, ly: 0 }).current
   const [reduced, setReduced] = useState(false)
@@ -282,7 +284,7 @@ export default function Hero3D({ onReady }) {
 
   return (
     <div ref={wrap} className="lp-gl" tabIndex={0} role="img"
-      aria-label="A 3D proof seal. Eight skills from different fields link to it and turn proven. Drag or use arrow keys to turn it."
+      aria-label={t('land.sealAria')}
       onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={up} onKeyDown={key}>
       <Canvas dpr={[1, 1.5]} flat frameloop={active ? (reduced ? 'demand' : 'always') : 'never'}
         camera={{ fov: 35, position: [0, 0, 11.2], near: 0.1, far: 60 }}
@@ -292,7 +294,7 @@ export default function Hero3D({ onReady }) {
       </Canvas>
       {FIELDS.map((f, i) => (
         <div key={f.id} className="lp-node" ref={el => (labels.current[i] = el)} style={{ opacity: 0 }} aria-hidden="true">
-          <f.Icon size={14} strokeWidth={2} aria-hidden="true" /><span>{f.short}</span>
+          <f.Icon size={14} strokeWidth={2} aria-hidden="true" /><span>{t(`land.f.${f.id}.short`)}</span>
         </div>
       ))}
     </div>

@@ -1,5 +1,17 @@
 // Parts the learner can drop on the canvas. Pure data, no React.
 // Handle sides: l r t b. kind in/out is only a hint for the reader; on the canvas every handle can join any other.
+// English labels here are ids and search fallbacks; shown text comes from lab.* keys in lib/i18n/canvas.js.
+import { makeT } from '@/lib/i18n'
+
+const EN = makeT('en')
+export const fieldLabel = (t, id) => t('lab.field.' + id)
+export const fieldShort = (t, id) => t('lab.fieldS.' + id)
+export const partLabel = (t, type) => (t.has('lab.part.' + type) ? t('lab.part.' + type) : PARTS[type]?.label || type)
+export const paramLabel = (t, type, x) => (t.has(`lab.param.${type}.${x.k}`) ? t(`lab.param.${type}.${x.k}`) : x.label)
+export const claimLabel = (t, k) => (CLAIMS[k] ? t('lab.claim.' + k) : k)
+export const claimFrom = (t, k) => (CLAIMS[k] ? t('lab.claimFrom.' + k) : '')
+export const optLabel = (t, o) => (t.has('lab.opt.' + o) ? t('lab.opt.' + o) : o)
+export const colourName = (t, c) => (t.has('lab.col.' + c) ? t('lab.col.' + c) : c)
 
 export const FIELDS = [
   { id: 'electronics', label: 'Electronics and communication', short: 'Electronics', icon: 'Zap' },
@@ -113,7 +125,7 @@ export const PARTS = {
   notice: { field: 'law', label: 'Legal notice', icon: 'Mail', handles: sink, params: [date('sentOn', 'Sent on', '2026-01-15'), bool('parties', 'Names and addresses of both sides', true), bool('facts', 'Facts with dates', true), bool('basis', 'Legal basis of the claim', false), bool('demand', 'Clear demand (amount or action)', true), bool('time', 'Time given to comply', false), bool('signed', 'Date and signature', true)] },
 }
 
-export const SEL_LABELS = { claim: k => CLAIMS[k]?.label || k, perYear: k => ({ 1: 'Yearly', 2: 'Half yearly', 4: 'Quarterly', 12: 'Monthly' })[k] || k }
+export const SEL_LABELS = { claim: (k, t = EN) => claimLabel(t, k), perYear: (k, t = EN) => (t.has('lab.per.' + k) ? t('lab.per.' + k) : k) }
 
 export function defaults(type) {
   const p = {}
@@ -122,47 +134,47 @@ export function defaults(type) {
 }
 
 // one line summary shown on the node
-export function summary(type, p = {}) {
+export function summary(type, p = {}, t = EN) {
   const f = n => fmt(n)
   switch (type) {
     case 'battery': return `${f(p.volts)} V`
     case 'resistor': return `${ohm(p.ohms)}`
-    case 'led': return `${p.color}, ${f(p.vf)} V`
+    case 'led': return `${optLabel(t, p.color)}, ${f(p.vf)} V`
     case 'capacitor': return `${f(p.uF)} uF`
-    case 'switch': return p.closed ? 'On' : 'Off'
+    case 'switch': return p.closed ? t('lab.on') : t('lab.off')
     case 'ac': return `${f(p.vrms)} V, ${f(p.hz)} Hz`
     case 'transformer': return `${p.np} : ${p.ns}`
-    case 'motor': return `${f(p.ratedV)} V rated`
+    case 'motor': return t('lab.sum.ratedV', { v: f(p.ratedV) })
     case 'fuse': return `${f(p.amps)} A`
     case 'acid': case 'base': return `${p.kind}, ${f(p.molar)} M, ${f(p.ml)} mL`
     case 'water': return `${f(p.ml)} mL`
-    case 'indicator': return p.kind
-    case 'heat': return `Starts at ${f(p.startC)} C`
+    case 'indicator': return optLabel(t, p.kind)
+    case 'heat': return t('lab.sum.heat', { v: f(p.startC) })
     case 'mass': return `${f(p.kg)} kg`
     case 'spring': return `k = ${f(p.k)} N/m`
     case 'gravity': return `g = ${f(p.g)}`
     case 'var': return `${p.name} = ${p.value}`
-    case 'loop': return `${p.name} from ${p.from} to ${p.to}`
+    case 'loop': return t('lab.sum.loop', { n: p.name, a: String(p.from), b: String(p.to) })
     case 'if': return p.cond
     case 'add': return `${p.name} += ${p.expr}`
     case 'print': return `print(${p.expr})`
     case 'slider': return `${p.name} = ${f(p.value)}`
     case 'fx': return p.expr
-    case 'plot': return `x from ${f(p.xmin)} to ${f(p.xmax)}`
-    case 'dataset': return `${p.rows} rows, ${p.posPct}% positive`
-    case 'split': return `${p.testPct}% for testing`
-    case 'model': return `${p.kind}, cut ${f(p.threshold)}`
-    case 'metric': return `Watch ${p.focus}`
+    case 'plot': return t('lab.sum.plot', { a: f(p.xmin), b: f(p.xmax) })
+    case 'dataset': return t('lab.sum.dataset', { r: String(p.rows), p: String(p.posPct) })
+    case 'split': return t('lab.sum.split', { p: String(p.testPct) })
+    case 'model': return t('lab.sum.model', { k: optLabel(t, p.kind), v: f(p.threshold) })
+    case 'metric': return t('lab.sum.metric', { f: optLabel(t, p.focus) })
     case 'principal': return rs(p.amount)
-    case 'rate': return `${f(p.pct)}% a year`
-    case 'time': return `${p.years} years`
-    case 'compound': return SEL_LABELS.perYear(p.perYear)
+    case 'rate': return t('lab.sum.rate', { v: f(p.pct) })
+    case 'time': return t('lab.sum.time', { n: String(p.years) })
+    case 'compound': return SEL_LABELS.perYear(p.perYear, t)
     case 'cashflow': return p.flows
-    case 'npv': return `at ${f(p.pct)}%`
-    case 'facts': return `${p.on}: ${p.what}`
-    case 'clause': return CLAIMS[p.claim]?.label || ''
-    case 'deadline': return `File on ${p.fileOn}`
-    case 'notice': return `Sent ${p.sentOn}`
+    case 'npv': return t('lab.sum.npv', { v: f(p.pct) })
+    case 'facts': return `${t.date(p.on)}: ${p.what}`
+    case 'clause': return CLAIMS[p.claim] ? claimLabel(t, p.claim) : ''
+    case 'deadline': return t('lab.sum.deadline', { d: t.date(p.fileOn) })
+    case 'notice': return t('lab.sum.notice', { d: t.date(p.sentOn) })
     default: return ''
   }
 }

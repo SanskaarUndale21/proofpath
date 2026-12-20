@@ -1,11 +1,13 @@
 'use client'
 // Small visual pieces: level badge, need meter, growth sparkline, readiness ring, skill graph.
+import { useT } from '@/lib/i18n'
 
 export const Lvl = ({ v }) => <span className={'lvl l' + (v ?? 0)}>{v ?? 0}</span>
 
 export function NeedMeter({ have = 0, need }) {
+  const t = useT()
   return (
-    <div className="meter" title={`have ${have} / need ${need ?? '-'}`}>
+    <div className="meter" title={t('viz.have', { h: have, n: need ?? '-' })}>
       <i style={{ width: `${(have / 4) * 100}%` }} />
       {need != null && <b style={{ left: `calc(${(need / 4) * 100}% - 1px)` }} />}
     </div>
@@ -26,7 +28,8 @@ export function Ring({ pct = 0, size = 120, label }) {
 }
 
 export function Spark({ points = [], w = 160, h = 40 }) {
-  if (points.length < 2) return <span className="muted">one snapshot</span>
+  const t = useT()
+  if (points.length < 2) return <span className="muted">{t('viz.oneSnap')}</span>
   const max = Math.max(...points, 1), min = Math.min(...points, 0)
   const xy = points.map((p, i) => [i * (w - 8) / (points.length - 1) + 4, h - 4 - ((p - min) / (max - min || 1)) * (h - 8)])
   return (
@@ -79,11 +82,12 @@ export function SkillGraph({ graph, showAll, onPick, picked }) {
 }
 
 export function GraphLegend() {
+  const t = useT()
   return (
     <div className="legend">
-      <span><i style={{ background: COL.met }} />met</span><span><i style={{ background: COL.gap }} />gap</span>
-      <span><i style={{ background: COL.unassessed }} />not shown yet</span><span><i style={{ background: COL.other }} />not needed</span>
-      <span><i style={{ background: 'var(--ac)' }} />numbers = learning order</span>
+      <span><i style={{ background: COL.met }} />{t('viz.met')}</span><span><i style={{ background: COL.gap }} />{t('viz.gap')}</span>
+      <span><i style={{ background: COL.unassessed }} />{t('viz.notShown')}</span><span><i style={{ background: COL.other }} />{t('viz.notNeeded')}</span>
+      <span><i style={{ background: 'var(--ac)' }} />{t('viz.order')}</span>
     </div>
   )
 }

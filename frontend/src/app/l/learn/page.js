@@ -8,11 +8,12 @@ import { Icon, Sheet, useUI } from '@/components/ui'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 
+// names are i18n keys: learn.lab.<id>
 const LABS = [
-  ['loop_sum', 'Loops, step by step', 'S01'], ['odd_sum', 'Conditions inside loops', 'S01'],
-  ['find_max', 'Finding the biggest', 'S06'], ['count_words', 'Dictionaries', 'S06'],
-  ['index', 'Why indexes make SQL fast', 'S05'], ['dns', 'What happens when you open a site', 'S20'],
-  ['git', 'Git branches, visually', 'S04'],
+  ['loop_sum', 'learn.lab.loop_sum', 'S01'], ['odd_sum', 'learn.lab.odd_sum', 'S01'],
+  ['find_max', 'learn.lab.find_max', 'S06'], ['count_words', 'learn.lab.count_words', 'S06'],
+  ['index', 'learn.lab.index', 'S05'], ['dns', 'learn.lab.dns', 'S20'],
+  ['git', 'learn.lab.git', 'S04'],
 ]
 
 export default function Learn() {
@@ -25,15 +26,15 @@ export default function Learn() {
   const [offer, setOffer] = useState(false)
   async function finish() {
     await api.progress(user.learner_id, { kind: 'lab', ref: lab, skill_id: skill, minutes: 10 })
-    toast('Lab marked done'); setOffer(true)
+    toast(t('learn.done')); setOffer(true)
   }
   return (
     <>
-      <div className="closebar"><Link href={skill ? `/l/path?skill=${skill}` : '/l'} aria-label="Close"><Icon n="x" /></Link><span className="kicker">The playground</span></div>
-      <h1>See it run. Change it. Watch what moves.</h1>
-      <p className="muted">Each lab is tiny and works on slow data. Drag the sliders and step through the code line by line.</p>
+      <div className="closebar"><Link href={skill ? `/l/path?skill=${skill}` : '/l'} aria-label={t('close')}><Icon n="x" /></Link><span className="kicker">{t('learn.kicker')}</span></div>
+      <h1>{t('learn.title')}</h1>
+      <p className="muted">{t('learn.lede')}</p>
       <div style={{ margin: '10px 0' }}>
-        {LABS.map(([id, name, s]) => <button key={id} className={'chip' + (lab === id ? ' on' : '')} onClick={() => setLab(id)}>{name}</button>)}
+        {LABS.map(([id, name, s]) => <button key={id} className={'chip' + (lab === id ? ' on' : '')} onClick={() => setLab(id)}>{t(name)}</button>)}
       </div>
       <div className="card hot">
         {['loop_sum', 'odd_sum', 'find_max', 'count_words'].includes(lab) && <Tracer id={lab} key={lab} />}
@@ -41,13 +42,13 @@ export default function Learn() {
         {lab === 'dns' && <DnsTrip />}
         {lab === 'git' && <GitGraph />}
       </div>
-      <button className="btn block" style={{ minHeight: 52 }} onClick={finish}><Icon n="check" size={20} /> I finished this lab</button>
-      <Sheet open={offer} onClose={() => setOffer(false)} title="Prove it now?">
-        <h2 style={{ marginTop: 0 }}>Prove it now?</h2>
-        <p className="muted">A 3 minute check can raise your level while it is fresh.</p>
+      <button className="btn block" style={{ minHeight: 52 }} onClick={finish}><Icon n="check" size={20} /> {t('learn.finished')}</button>
+      <Sheet open={offer} onClose={() => setOffer(false)} title={t('reproveOffer')}>
+        <h2 style={{ marginTop: 0 }}>{t('reproveOffer')}</h2>
+        <p className="muted">{t('reproveOfferD')}</p>
         <div className="sheet-actions">
-          <Link className="btn" href={`/l/challenge?skill=${skill || ({ loop_sum: 'S01', odd_sum: 'S01', find_max: 'S06', count_words: 'S06', index: 'S05', dns: 'S20', git: 'S04' })[lab]}`}><Icon n="bolt" size={18} /> Prove it now</Link>
-          <Link className="btn ghost" href="/l">Later</Link>
+          <Link className="btn" href={`/l/challenge?skill=${skill || ({ loop_sum: 'S01', odd_sum: 'S01', find_max: 'S06', count_words: 'S06', index: 'S05', dns: 'S20', git: 'S04' })[lab]}`}><Icon n="bolt" size={18} /> {t('lesson.proveNow')}</Link>
+          <Link className="btn ghost" href="/l">{t('later')}</Link>
         </div>
       </Sheet>
     </>
@@ -55,6 +56,7 @@ export default function Learn() {
 }
 
 function Tracer({ id }) {
+  const t = useT()
   const [params, setParams] = useState({}), [tr, setTr] = useState(null), [i, setI] = useState(0), [play, setPlay] = useState(false)
   const [guess, setGuess] = useState(''), [checked, setChecked] = useState(null)
   useEffect(() => { api.trace(id, params).then(r => { setTr(r); setI(0); setChecked(null); setGuess('') }) }, [id, JSON.stringify(params)])
@@ -63,12 +65,12 @@ function Tracer({ id }) {
     if (i >= tr.steps.length - 1) { setPlay(false); return }
     const h = setTimeout(() => setI(i + 1), 650); return () => clearTimeout(h)
   }, [play, i, tr])
-  if (!tr) return <p className="muted">Loading...</p>
+  if (!tr) return <p className="muted">{t('loading')}</p>
   const st = tr.steps[i], lines = tr.code.split('\n'), last = tr.steps[tr.steps.length - 1]
   const prev = i > 0 ? tr.steps[i - 1].vars : {}
   return (
     <>
-      <h2 style={{ marginTop: 0 }}>{tr.title}</h2>
+      <h2 style={{ marginTop: 0 }}>{t.p(tr.title)}</h2>
       {Object.entries(tr.params).map(([k, p]) => (
         <div key={k} className="row"><label style={{ width: 24, fontFamily: 'var(--mono)' }}>{k}</label>
           <input type="range" min={p.min} max={p.max} value={params[k] ?? p.value} onChange={e => setParams({ ...params, [k]: +e.target.value })} style={{ flex: 1, margin: 0 }} />
@@ -79,32 +81,33 @@ function Tracer({ id }) {
           {lines.map((l, n) => <div key={n} className={'codeline' + (st.line === n + 1 ? ' cur' : '')}><span className="n">{n + 1}</span><span>{l}</span></div>)}
         </div>
         <div>
-          <div className="kicker">Memory</div>
+          <div className="kicker">{t('learn.memory')}</div>
           <table><tbody>
             {Object.entries(st.vars).map(([k, v]) => <tr key={k}><td style={{ fontFamily: 'var(--mono)' }}>{k}</td>
               <td style={{ fontFamily: 'var(--mono)', color: prev[k] !== v ? 'var(--ac)' : undefined, transition: 'color .3s' }}>{v}</td></tr>)}
           </tbody></table>
-          <div className="kicker" style={{ marginTop: 10 }}>Output</div>
+          <div className="kicker" style={{ marginTop: 10 }}>{t('learn.output')}</div>
           <pre style={{ minHeight: 40 }}>{st.out.join('\n')}</pre>
         </div>
       </div>
       <input type="range" min="0" max={tr.steps.length - 1} value={i} onChange={e => { setPlay(false); setI(+e.target.value) }} />
       <div className="row">
-        <button className="btn ghost sm" onClick={() => setI(Math.max(0, i - 1))}>Back</button>
-        <button className="btn sm" onClick={() => { if (i >= tr.steps.length - 1) setI(0); setPlay(!play) }}><Icon n={play ? 'x' : 'play'} size={16} /> {play ? 'Pause' : 'Run'}</button>
-        <button className="btn ghost sm" onClick={() => setI(Math.min(tr.steps.length - 1, i + 1))}>Step</button>
-        <span className="note">step {i + 1} / {tr.steps.length}</span>
+        <button className="btn ghost sm" onClick={() => setI(Math.max(0, i - 1))}>{t('back')}</button>
+        <button className="btn sm" onClick={() => { if (i >= tr.steps.length - 1) setI(0); setPlay(!play) }}><Icon n={play ? 'x' : 'play'} size={16} /> {play ? t('learn.pause') : t('learn.run')}</button>
+        <button className="btn ghost sm" onClick={() => setI(Math.min(tr.steps.length - 1, i + 1))}>{t('learn.step')}</button>
+        <span className="note">{t('learn.stepOf', { a: i + 1, b: tr.steps.length })}</span>
       </div>
       <hr />
-      <div className="kicker">Try it: predict before you run</div>
-      <div className="row"><input value={guess} onChange={e => setGuess(e.target.value)} placeholder="What will it print?" style={{ flex: 1, margin: 0 }} />
-        <button className="btn sm" onClick={() => { setChecked(guess.trim() === last.out.join('\n').trim()); setI(tr.steps.length - 1) }}>check</button></div>
-      {checked !== null && <p className={checked ? 'ok-t' : 'bad-t'}>{checked ? 'Exactly right.' : `It prints ${last.out.join(' ')}. Step back through to see why.`}</p>}
+      <div className="kicker">{t('learn.predict')}</div>
+      <div className="row"><input value={guess} onChange={e => setGuess(e.target.value)} placeholder={t('learn.whatPrint')} style={{ flex: 1, margin: 0 }} />
+        <button className="btn sm" onClick={() => { setChecked(guess.trim() === last.out.join('\n').trim()); setI(tr.steps.length - 1) }}>{t('check')}</button></div>
+      {checked !== null && <p className={checked ? 'ok-t' : 'bad-t'}>{checked ? t('learn.right') : t('learn.itPrints', { x: last.out.join(' ') })}</p>}
     </>
   )
 }
 
 function IndexRace() {
+  const t = useT()
   const N = 64
   const [target, setTarget] = useState(41), [scan, setScan] = useState(-1), [bin, setBin] = useState([]), [run, setRun] = useState(false)
   const timer = useRef()
@@ -119,45 +122,47 @@ function IndexRace() {
   }
   useEffect(() => () => clearInterval(timer.current), [])
   const Row = ({ hit, label, steps }) => (
-    <><div className="spread"><b>{label}</b><span className="tag ac">{steps} looks</span></div>
+    <><div className="spread"><b>{label}</b><span className="tag ac">{t('learn.looks', { n: steps })}</span></div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(32, 1fr)', gap: 2, margin: '6px 0 14px' }}>
         {Array.from({ length: N }, (_, k) => <div key={k} style={{ height: 14, borderRadius: 3, background: k === target && hit(k) ? 'var(--ok)' : hit(k) ? 'var(--ac)' : 'var(--s2)', transition: 'background .2s' }} />)}
       </div></>)
   return (
     <>
-      <h2 style={{ marginTop: 0 }}>Finding customer #{target + 1} of {N}</h2>
-      <p className="muted">Without an index the database checks rows one by one. With an index it jumps to the middle, throws away half, and repeats.</p>
+      <h2 style={{ marginTop: 0 }}>{t('learn.findCust', { a: String(target + 1), b: N })}</h2>
+      <p className="muted">{t('learn.idxLede')}</p>
       <input type="range" min="0" max={N - 1} value={target} onChange={e => setTarget(+e.target.value)} />
-      <Row label="No index: full scan" hit={k => k <= scan} steps={Math.max(0, scan + 1)} />
-      <Row label="With index: halve each time" hit={k => bin.includes(k)} steps={bin.length} />
-      <button className="btn sm" disabled={run} onClick={go}><Icon n="play" size={16} /> Race</button>
-      <div className="note" style={{ marginTop: 8 }}>with 1 million rows: scan up to 1,000,000 looks, index about 20</div>
+      <Row label={t('learn.noIndex')} hit={k => k <= scan} steps={Math.max(0, scan + 1)} />
+      <Row label={t('learn.withIndex')} hit={k => bin.includes(k)} steps={bin.length} />
+      <button className="btn sm" disabled={run} onClick={go}><Icon n="play" size={16} /> {t('learn.race')}</button>
+      <div className="note" style={{ marginTop: 8 }}>{t('learn.million')}</div>
     </>
   )
 }
 
 function DnsTrip() {
-  const HOPS = [['user', 'Your phone', 'asks: where is shop.in?'], ['home', 'Wi-Fi router', 'checks its cache'], ['search', 'DNS resolver', 'asks the root servers'],
-    ['path', '.in servers', 'point to shop.in\'s name server'], ['book', 'Name server', 'answers: 103.21.4.8'], ['screen', 'Web server', 'sends the page back']]
+  const t = useT()
+  const HOPS = [['user', t('learn.dns.n1'), t('learn.dns.d1')], ['home', t('learn.dns.n2'), t('learn.dns.d2')], ['search', t('learn.dns.n3'), t('learn.dns.d3')],
+    ['path', t('learn.dns.n4'), t('learn.dns.d4')], ['book', t('learn.dns.n5'), t('learn.dns.d5')], ['screen', t('learn.dns.n6'), t('learn.dns.d6')]]
   const [k, setK] = useState(0)
   return (
     <>
-      <h2 style={{ marginTop: 0 }}>Typing shop.in and pressing enter</h2>
+      <h2 style={{ marginTop: 0 }}>{t('learn.dnsTitle')}</h2>
       <div style={{ display: 'flex', gap: 6, overflowX: 'auto', padding: '10px 0' }}>
         {HOPS.map(([e, n, d], i) => (
-          <div key={n} onClick={() => setK(i)} style={{ minWidth: 110, textAlign: 'center', padding: 10, borderRadius: 12, cursor: 'pointer', border: '1px solid ' + (i === k ? 'var(--ac)' : 'var(--line)'), background: i <= k ? 'var(--acbg)' : 'var(--s2)', transition: 'all .3s' }}>
+          <div key={e} onClick={() => setK(i)} style={{ minWidth: 110, textAlign: 'center', padding: 10, borderRadius: 12, cursor: 'pointer', border: '1px solid ' + (i === k ? 'var(--ac)' : 'var(--line)'), background: i <= k ? 'var(--acbg)' : 'var(--s2)', transition: 'all .3s' }}>
             <div style={{ color: 'var(--ac)', display: 'grid', placeItems: 'center', marginBottom: 4 }}><Icon n={e} size={26} /></div><b style={{ fontSize: 13 }}>{n}</b></div>
         ))}
       </div>
       <div className="caption">{HOPS[k][2]}</div>
-      <div className="row"><button className="btn ghost sm" onClick={() => setK(Math.max(0, k - 1))}><Icon n="back" size={16} /></button>
-        <button className="btn sm" onClick={() => setK((k + 1) % HOPS.length)}>Next hop</button></div>
-      <div className="note" style={{ marginTop: 8 }}>IT support tip: if steps 1 to 4 fail, the site "doesn't open" even though the internet works</div>
+      <div className="row"><button className="btn ghost sm" onClick={() => setK(Math.max(0, k - 1))} aria-label={t('learn.prevHop')}><Icon n="back" size={16} /></button>
+        <button className="btn sm" onClick={() => setK((k + 1) % HOPS.length)}>{t('learn.nextHop')}</button></div>
+      <div className="note" style={{ marginTop: 8 }}>{t('learn.dnsTip')}</div>
     </>
   )
 }
 
 function GitGraph() {
+  const t = useT()
   const [commits, setCommits] = useState([{ id: 'a1', br: 'main', msg: 'first page' }])
   const [branch, setBranch] = useState('main'), [branches, setBranches] = useState(['main'])
   const add = () => setCommits([...commits, { id: Math.random().toString(16).slice(2, 6), br: branch, msg: branch === 'main' ? 'fix on main' : 'work on ' + branch }])
@@ -166,7 +171,7 @@ function GitGraph() {
   const lane = b => branches.indexOf(b)
   return (
     <>
-      <h2 style={{ marginTop: 0 }}>Branches are parallel timelines</h2>
+      <h2 style={{ marginTop: 0 }}>{t('learn.gitTitle')}</h2>
       <svg viewBox={`0 0 ${Math.max(300, commits.length * 56 + 40)} ${branches.length * 44 + 20}`} className="graph">
         {branches.map((b, i) => <text key={b} x="4" y={i * 44 + 30} fontSize="10" style={{ fill: 'var(--dim)' }}>{b}</text>)}
         {commits.map((c, i) => {
@@ -182,7 +187,7 @@ function GitGraph() {
         })}
       </svg>
       <div className="row">
-        <span className="tag ac">on: {branch}</span>
+        <span className="tag ac">{t('learn.on', { b: branch })}</span>
         <button className="btn sm" onClick={add}>git commit</button>
         <button className="btn ghost sm" onClick={newBranch}>git switch -c</button>
         <button className="btn ghost sm" disabled={branch === 'main'} onClick={merge}>git merge into main</button>

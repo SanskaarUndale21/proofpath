@@ -1,6 +1,7 @@
 'use client'
 // Shared app UI: icons, bottom sheet, toast, skill chip, level dots, skeleton, empty state, UI context.
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { useT } from '@/lib/i18n'
 
 import { BriefcaseBusiness, ListChecks, Scale, House, Route, Zap, ShieldCheck, UserRound, Search, Columns3, CircleCheck, X, ArrowRight, Flame, Play, Mic, MicOff, BookOpen, FlaskConical,
   Share2, Sun, Moon, Eye, ScanFace, MonitorX, ClipboardX, Users, Maximize, CircleAlert, Star, TrendingUp, Check, ChevronLeft, CircleHelp, Download, RotateCcw, Keyboard, Send, SkipForward, PhoneOff, Captions, Video, VideoOff, Volume2, VolumeX, Lock } from 'lucide-react'
@@ -30,12 +31,14 @@ export function useTheme() {
 }
 export function ThemeToggle() {
   const [theme, toggle] = useTheme()
-  return <button className="iconbtn" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title="Theme"><Icon n={theme === 'dark' ? 'sun' : 'moon'} size={18} /></button>
+  const t = useT()
+  return <button className="iconbtn" onClick={toggle} aria-label={theme === 'dark' ? t('ui.toLight') : t('ui.toDark')} title={t('ui.theme')}><Icon n={theme === 'dark' ? 'sun' : 'moon'} size={18} /></button>
 }
 
 export function LevelDots({ level = 0, need }) {
+  const t = useT()
   return (
-    <span className="dots" aria-label={`level ${level} of 4${need ? `, needs ${need}` : ''}`}>
+    <span className="dots" aria-label={need ? t('ui.lvlNeedAria', { l: level, n: need }) : t('ui.lvlAria', { l: level })}>
       {[1, 2, 3, 4].map(i => <i key={i} className={(i <= level ? 'on' : '') + (need && i === need ? ' need' : '')} />)}
     </span>
   )
@@ -59,6 +62,7 @@ export function Empty({ title, body, action }) {
 }
 
 export function Sheet({ open, onClose, children, title }) {
+  const t = useT()
   useEffect(() => {
     if (!open) return
     const k = e => e.key === 'Escape' && onClose()
@@ -71,7 +75,7 @@ export function Sheet({ open, onClose, children, title }) {
       <div className="sheet-bg" onClick={onClose} />
       <div className="sheet" role="dialog" aria-modal="true" aria-label={title}>
         <div className="sheet-grip" />
-        <button className="sheet-x" onClick={onClose} aria-label="Close"><Icon n="x" size={20} /></button>
+        <button className="sheet-x" onClick={onClose} aria-label={t('close')}><Icon n="x" size={20} /></button>
         {open && children}
       </div>
     </div>
@@ -82,6 +86,7 @@ const UICtx = createContext({ toast: () => {}, openSkill: () => {}, closeSkill: 
 export const useUI = () => useContext(UICtx)
 
 export function UIProvider({ children, renderSkill }) {
+  const t = useT()
   const [msg, setMsg] = useState(null)
   const [skill, setSkill] = useState(null)
   const toast = useCallback((m) => { setMsg(m); setTimeout(() => setMsg(x => (x === m ? null : x)), 2600) }, [])
@@ -90,7 +95,7 @@ export function UIProvider({ children, renderSkill }) {
   return (
     <UICtx.Provider value={{ toast, openSkill, closeSkill }}>
       {children}
-      <Sheet open={!!skill} onClose={closeSkill} title="Skill">{skill && renderSkill?.(skill, closeSkill)}</Sheet>
+      <Sheet open={!!skill} onClose={closeSkill} title={t('ui.skill')}>{skill && renderSkill?.(skill, closeSkill)}</Sheet>
       {msg && <div className="toast" role="status">{msg}</div>}
     </UICtx.Provider>
   )

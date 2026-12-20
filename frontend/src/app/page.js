@@ -22,15 +22,12 @@ export default function Landing() {
     <div className="lp">
       <section className="lp-hero">
         <h1 className="lp-h">
-          <span>Stop reading</span>
-          <span className="m">keywords.</span>
-          <span className="a">Read proof.</span>
+          <span>{t('land.h1a')}</span>
+          <span className="m">{t('land.h1b')}</span>
+          <span className="a">{t('land.h1c')}</span>
         </h1>
         <div className="lp-rule" aria-hidden="true" />
-        <p className="lp-sub">
-          ProofPath replaces keyword screening. Every application is checked for proven skills, verified GitHub and project work,
-          and genuine certificates. The shortlist is ranked by proof.
-        </p>
+        <p className="lp-sub">{t('land.sub')}</p>
         <div className="lp-cta">
           <Link className="lp-pill fill" href={hireHref}>{t('imRecruiter')}</Link>
           <Link className="lp-pill" href={learnHref}>{t('imLearner')}</Link>
@@ -46,20 +43,17 @@ export default function Landing() {
       <section className="deckwrap"><CardDeck /></section>
 
       <section className="lp-sec">
-        <h2 className="lp-h2">How a hire happens</h2>
-        <p className="lp-intro">A keyword match tells you someone wrote a word. ProofPath checks whether they can do the work.</p>
+        <h2 className="lp-h2">{t('land.hireH')}</h2>
+        <p className="lp-intro">{t('land.hireIntro')}</p>
         <HireSequence />
-        {s && <p className="lp-note">The demo holds {s.learners} candidates, {s.credentials} signed credentials and {s.items} adaptive tasks.</p>}
+        {s && <p className="lp-note">{t('land.demoNote', { a: s.learners, b: s.credentials, c: s.items })}</p>}
       </section>
 
       <section className="lp-sec">
-        <h2 className="lp-h2">For the talent a degree does not show</h2>
-        <p className="lp-intro">
-          Prove one skill in 10 minutes, in English, Hindi or Kannada, on a basic phone. You get a gap map, a week by week path,
-          and a signed credential any employer can check offline with a QR code. Not only software:
-        </p>
+        <h2 className="lp-h2">{t('land.talentH')}</h2>
+        <p className="lp-intro">{t('land.talentIntro')}</p>
         <FieldList />
-        <div className="lp-cta left"><Link className="lp-pill fill" href={learnHref}>Prove a skill</Link></div>
+        <div className="lp-cta left"><Link className="lp-pill fill" href={learnHref}>{t('land.proveSkill')}</Link></div>
       </section>
 
       <section className="lp-sec">
@@ -68,43 +62,42 @@ export default function Landing() {
 
       <section className="grid2 lp-sec">
         <div className="card hot">
-          <div className="kicker">For learners</div>
-          <h2>Built for a ₹7,000 phone</h2>
-          <p className="muted">Under 100 KB to start. Works on patchy data. Every screen in English, हिन्दी, ಕನ್ನಡ.</p>
+          <div className="kicker">{t('land.forLearners')}</div>
+          <h2>{t('land.phoneH')}</h2>
+          <p className="muted">{t('land.phoneP')}</p>
           <Link className="btn block" href={learnHref}>{t('imLearner')}</Link>
         </div>
         <div className="card">
-          <div className="kicker">For recruiters</div>
-          <h2>Search by what people can do</h2>
-          <p className="muted">Blind by default: no names, no colleges, no marks. Every level opens to the evidence behind it.</p>
+          <div className="kicker">{t('land.forRecruiters')}</div>
+          <h2>{t('land.searchH')}</h2>
+          <p className="muted">{t('land.searchP')}</p>
           <Link className="btn ghost block" href={hireHref}>{t('imRecruiter')}</Link>
         </div>
       </section>
 
       <section className="lp-sec lp-two">
         <div>
-          <h2 className="lp-h2 sm">An interviewer that listens</h2>
-          <p className="lp-intro">Anna talks with you face to face, reads your resume and asks about the work you claim. Each follow-up comes from what you just said.</p>
+          <h2 className="lp-h2 sm">{t('land.ivH')}</h2>
+          <p className="lp-intro">{t('land.ivP')}</p>
           <InterviewDemo />
-          <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/feed">See open jobs and internships</Link></p>
+          <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/feed">{t('land.seeJobs')}</Link></p>
         </div>
         <div>
-          <h2 className="lp-h2 sm">Do the experiment, not the quiz</h2>
-          <p className="lp-intro">Circuits, titrations, loans and code run on a live canvas. You see it happen, and every step you take becomes evidence. Try it.</p>
+          <h2 className="lp-h2 sm">{t('land.labH')}</h2>
+          <p className="lp-intro">{t('land.labP')}</p>
           <TitrationDemo />
-          <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/l/canvas">Open the full canvas</Link></p>
+          <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/l/canvas">{t('land.openCanvas')}</Link></p>
         </div>
       </section>
 
       <section className="lp-sec lp-fair">
         <p>
-          Fresh numbers on every attempt, so answers cannot be shared. Names, colleges and marks stay hidden from recruiters.
-          Proctoring flags, a person decides. <Link href="/fairness">How we keep it fair</Link>
+          {t('land.fairP')} <Link href="/fairness">{t('land.fairLink')}</Link>
         </p>
       </section>
 
       <section className="lp-end">
-        <h2 className="lp-h lp-h-end"><span>Rank by proof.</span></h2>
+        <h2 className="lp-h lp-h-end"><span>{t('land.endH')}</span></h2>
         <div className="lp-cta">
           <Link className="lp-pill fill" href={hireHref}>{t('imRecruiter')}</Link>
           <Link className="lp-pill" href={learnHref}>{t('imLearner')}</Link>
@@ -112,8 +105,8 @@ export default function Landing() {
       </section>
 
       <footer className="lp-foot">
-        <span>ProofPath, fictional data only</span>
-        <span className="lp-foot-links"><Link href="/how">How it works</Link><Link href="/fairness">{t('fairness')}</Link><Link href="/verify">{t('verifyCred')}</Link></span>
+        <span>{t('land.foot')}</span>
+        <span className="lp-foot-links"><Link href="/how">{t('land.howLink')}</Link><Link href="/fairness">{t('fairness')}</Link><Link href="/verify">{t('verifyCred')}</Link></span>
       </footer>
     </div>
   )

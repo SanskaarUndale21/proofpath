@@ -16,8 +16,9 @@ const IMMERSIVE = ['/l/challenge', '/l/interview', '/l/lesson', '/l/learn']
 
 function LangPick() {
   const { lang, setLang } = useContext(LangCtx)
+  const t = useT()
   return (
-    <select className="langpick" value={lang} onChange={e => setLang(e.target.value)} aria-label="Language">
+    <select className="langpick" value={lang} onChange={e => setLang(e.target.value)} aria-label={t('c.language')} title={t('c.language')}>
       <option value="en">EN</option><option value="hi">हि</option><option value="kn">ಕ</option>
     </select>
   )
@@ -30,8 +31,8 @@ function PublicNav() {
   const L = (href, label) => <Link href={href} className={path === href ? 'on' : ''}>{label}</Link>
   return (
     <nav className="nav">
-      <Link href="/" aria-label="ProofPath home"><Logo /></Link>
-      <div className="links">
+      <Link href="/" aria-label={t('shell.home')}><Logo /></Link>
+      <div className="links" style={{ flexWrap: 'nowrap', gap: 4 }}>
         <span className="hide-sm">{L('/verify', t('verifyCred'))}</span><span className="hide-sm">{L('/fairness', t('fairness'))}</span>
         {user ? <Link className="btn sm" href={user.role === 'recruiter' ? '/r' : '/l'}>{t('dashboard')}</Link> : L('/login', t('login'))}
         <LangPick /><ThemeToggle />
@@ -45,7 +46,7 @@ function TabBar({ tabs }) {
   const path = usePathname()
   const active = href => href === '/l' || href === '/r' ? path === href : (path === href || path.startsWith(href + '/'))
   return (
-    <nav className="tabbar" aria-label="Main">
+    <nav className="tabbar" aria-label={t('shell.main')}>
       <Link href="/" className="rail-logo" aria-label="ProofPath"><Mark size={30} /></Link>
       {tabs.map(([href, icon, key]) => (
         <Link key={href} href={href} className={'tab' + (active(href) ? ' on' : '')} aria-current={active(href) ? 'page' : undefined}>
@@ -57,6 +58,7 @@ function TabBar({ tabs }) {
 }
 
 function AppFrame({ children }) {
+  const t = useT()
   const { user, ready } = useAuth()
   const path = usePathname()
   const app = path.startsWith('/l/') || path === '/l' || path.startsWith('/r/') || path === '/r' ||
@@ -70,7 +72,7 @@ function AppFrame({ children }) {
       {ready && user && <TabBar tabs={tabs} />}
       <div className="app-main">
         <header className="appbar">
-          <Link href={user?.role === 'recruiter' ? '/r' : '/l'} className="appbar-logo"><Logo small /></Link>
+          <Link href={user?.role === 'recruiter' ? '/r' : '/l'} className="appbar-logo" aria-label={t('shell.home')}><Logo small /></Link>
           {user?.org && <span className="muted hide-sm">{user.org}</span>}
           <span style={{ marginLeft: 'auto' }} />
           {user && <Guide role={user.role} />}

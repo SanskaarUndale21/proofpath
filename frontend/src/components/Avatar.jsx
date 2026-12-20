@@ -2,6 +2,8 @@
 // Interviewer avatars: original SVG characters in an office scene.
 // Idle life (breathing, head sway, gaze, blinks, nods) is pure CSS so it stays cheap on low-end phones.
 // Mouth is driven by live audio level `open` (0..1) and `wide` (0..1, brighter sounds = wider).
+// role and blurb below are English fallbacks; the UI shows avatar.role.<id> / avatar.blurb.<id> from lib/i18n/interview.js.
+import { useT } from '@/lib/i18n'
 
 export const PERSONAS = {
   meera: { id: 'meera', name: 'Anna Brooks', first: 'Anna', role: 'HR lead', photo: '/avatars/anna.jpg', blurb: 'Warm and patient. Starts with your story, then your resume.',
@@ -13,13 +15,14 @@ export const PERSONAS = {
 }
 
 export default function Avatar({ persona = 'meera', open = 0, wide = .5, state = 'idle', scene = true, size, fit = 'slice' }) {
+  const t = useT()
   const P = PERSONAS[persona] || PERSONAS.meera
   const m = Math.max(0, Math.min(1, open))
   const w = Math.max(0, Math.min(1, wide))
   const ry = 1.4 + m * 11, rx = 13 + (w - .5) * 6 - m * 2
   const id = 'av_' + P.id
   return (
-    <svg viewBox="0 0 400 400" width={size} height={size} className={'avatar ' + state} role="img" aria-label={`${P.name}, interviewer`}
+    <svg viewBox="0 0 400 400" width={size} height={size} className={'avatar ' + state} role="img" aria-label={t('avatar.alt', { name: P.name })}
       style={{ width: size ? undefined : '100%', height: size ? undefined : '100%', display: 'block' }} preserveAspectRatio={`xMidYMax ${fit}`}>
       <defs>
         <radialGradient id={id + 'sk'} cx="45%" cy="38%" r="70%"><stop offset="0" stopColor={P.skin} /><stop offset="1" stopColor={P.skin2} /></radialGradient>

@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '@/lib/api'
 import { setAvatarSink, voiceLog } from '@/components/voice'
+import { useT } from '@/lib/i18n'
 
 async function toPcm16(buf) {
   const len = Math.ceil(buf.duration * 16000)
@@ -31,6 +32,7 @@ async function audible(el) {
 }
 
 export default function RealAvatar({ persona, photo, name, onState, onFail, onReady }) {
+  const t = useT()
   const video = useRef(null), audio = useRef(null)
   const [ready, setReady] = useState(false)
   useEffect(() => {
@@ -77,10 +79,10 @@ export default function RealAvatar({ persona, photo, name, onState, onFail, onRe
   }, [persona])
   return (
     <div className={'real-avatar' + (ready ? ' on' : '')}>
-      {photo && <img className="real-avatar-poster" src={photo} alt={name ? `${name}, interviewer` : ''} />}
+      {photo && <img className="real-avatar-poster" src={photo} alt={name ? t('avatar.alt', { name }) : ''} />}
       <video ref={video} autoPlay playsInline muted />
       <audio ref={audio} autoPlay />
-      {!ready && <div className="real-avatar-wait">Connecting {name ? name.split(' ')[0] : 'the interviewer'}</div>}
+      {!ready && <div className="real-avatar-wait">{t('avatar.connecting', { name: name ? name.split(' ')[0] : t('avatar.theInterviewer') })}</div>}
     </div>
   )
 }

@@ -8,8 +8,8 @@ export async function getRoad(lid) {
   return res.json()
 }
 
-// "600" -> "10 h", "45" -> "45 min"
-export const fmtTime = m => (m < 60 ? `${m} min` : `${Math.round(m / 30) / 2} h`)
+// "600" -> "10 h", "45" -> "45 min". Pass t (from useT) to get it in the learner's language.
+export const fmtTime = (m, t) => (m < 60 ? (t ? t('c.minutes', { n: m }) : `${m} min`) : (t ? t('c.hours', { n: Math.round(m / 30) / 2 }) : `${Math.round(m / 30) / 2} h`))
 
 // Skills that have a matching experiment on the canvas lab.
 const CANVAS = {
@@ -22,11 +22,12 @@ const CANVAS = {
 }
 export const canvasHref = sid => (CANVAS[sid] ? `/l/canvas?example=${CANVAS[sid][0]}&field=${CANVAS[sid][1]}` : null)
 
+// label is an i18n key
 export const STATUS = {
-  ready: { label: 'Ready', cls: 'ok' },
-  almost: { label: 'Almost', cls: 'warn' },
-  gap: { label: 'Gap', cls: 'bad' },
-  untested: { label: 'Not tested yet', cls: '' },
+  ready: { label: 'path.st.ready', cls: 'ok' },
+  almost: { label: 'path.st.almost', cls: 'warn' },
+  gap: { label: 'path.st.gap', cls: 'bad' },
+  untested: { label: 'path.st.untested', cls: '' },
 }
 
 export const KIND_ICON = { video: 'play', course: 'book', article: 'book', practice: 'bolt', interactive: 'lab' }

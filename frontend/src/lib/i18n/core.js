@@ -1,9 +1,15 @@
-'use client'
-// UI strings: English, Hindi, Kannada. Add every key to all three.
-import { createContext, useContext } from 'react'
-
-export const STRINGS = {
+// Core UI strings shared across the app: nav tabs, common buttons, home next step, hero.
+// Every key must exist in en, hi and kn.
+const core = {
   en: {
+    // common (c.*)
+    'c.retry': 'Retry', 'c.tryAgain': 'Try again', 'c.cantReach': "Can't reach ProofPath", 'c.checkConn': 'Check your connection.', 'c.error': 'Something went wrong',
+    'c.cancel': 'Cancel', 'c.continue': 'Continue', 'c.edit': 'Edit', 'c.delete': 'Delete', 'c.remove': 'Remove', 'c.add': 'Add', 'c.send': 'Send', 'c.copy': 'Copy', 'c.copied': 'Copied',
+    'c.share': 'Share', 'c.download': 'Download', 'c.print': 'Print', 'c.view': 'View', 'c.seeAll': 'See all', 'c.showMore': 'Show more', 'c.showLess': 'Show less', 'c.yes': 'Yes', 'c.no': 'No',
+    'c.of': '{a} of {b}', 'c.level': 'level {n}', 'c.minutes': '{n} min', 'c.hours': '{n} h', 'c.weeks': '{n} weeks', 'c.weeks_one': '{n} week', 'c.days': '{n} days', 'c.days_one': '{n} day',
+    'c.skills': '{n} skills', 'c.skills_one': '{n} skill', 'c.none': 'None', 'c.unknown': 'Unknown', 'c.new': 'New', 'c.today': 'Today', 'c.optional': 'optional', 'c.language': 'Language',
+    'c.stage.applied': 'Applied', 'c.stage.shortlisted': 'Shortlisted', 'c.stage.interview': 'Interview', 'c.stage.offer': 'Offer', 'c.stage.hired': 'Hired', 'c.stage.not_now': 'Not now',
+    'c.src.items': 'quick check', 'c.src.task': 'work task', 'c.src.interview': 'interview', 'c.src.project': 'project', 'c.src.mcq': 'quiz', 'c.src.interactive': 'challenge', 'c.src.resume': 'resume', 'c.src.certificate': 'certificate',
     tHome: 'Home', tPath: 'Path', tProve: 'Prove', tProof: 'Proof', tJobs: 'Feed', tPosts: 'My jobs', tMe: 'Me', tSearch: 'Search', tPipeline: 'Pipeline', tVerify: 'Verify', tAccount: 'Account',
     or: 'or', min: 'min', close: 'Close', save: 'Save', saved: 'Saved', open: 'Open', done: 'Done', markDone: 'I finished this', back: 'Back',
     ns_challenge_k: 'Start here', ns_challenge_t: 'Prove your first skill', ns_challenge_b: 'Start challenge',
@@ -40,6 +46,14 @@ export const STRINGS = {
     shortlist: 'Shortlist', notNow: 'Not now', invite: 'Invite', growth: 'Growth', evidence: 'Evidence',
   },
   hi: {
+    // common (c.*)
+    'c.retry': 'फिर से कोशिश करें', 'c.tryAgain': 'फिर से कोशिश करें', 'c.cantReach': 'ProofPath से जुड़ नहीं पा रहे', 'c.checkConn': 'अपना इंटरनेट देखें।', 'c.error': 'कुछ गड़बड़ हो गई',
+    'c.cancel': 'रद्द करें', 'c.continue': 'आगे बढ़ें', 'c.edit': 'बदलें', 'c.delete': 'हटाएँ', 'c.remove': 'हटाएँ', 'c.add': 'जोड़ें', 'c.send': 'भेजें', 'c.copy': 'कॉपी करें', 'c.copied': 'कॉपी हो गया',
+    'c.share': 'साझा करें', 'c.download': 'डाउनलोड करें', 'c.print': 'प्रिंट करें', 'c.view': 'देखें', 'c.seeAll': 'सब देखें', 'c.showMore': 'और देखें', 'c.showLess': 'कम देखें', 'c.yes': 'हाँ', 'c.no': 'नहीं',
+    'c.of': '{b} में से {a}', 'c.level': 'स्तर {n}', 'c.minutes': '{n} मिनट', 'c.hours': '{n} घंटे', 'c.weeks': '{n} हफ़्ते', 'c.weeks_one': '{n} हफ़्ता', 'c.days': '{n} दिन', 'c.days_one': '{n} दिन',
+    'c.skills': '{n} कौशल', 'c.skills_one': '{n} कौशल', 'c.none': 'कोई नहीं', 'c.unknown': 'पता नहीं', 'c.new': 'नया', 'c.today': 'आज', 'c.optional': 'ज़रूरी नहीं', 'c.language': 'भाषा',
+    'c.stage.applied': 'आवेदन किया', 'c.stage.shortlisted': 'शॉर्टलिस्ट हुए', 'c.stage.interview': 'इंटरव्यू', 'c.stage.offer': 'ऑफ़र', 'c.stage.hired': 'नौकरी मिली', 'c.stage.not_now': 'अभी नहीं',
+    'c.src.items': 'छोटी जाँच', 'c.src.task': 'काम का टास्क', 'c.src.interview': 'इंटरव्यू', 'c.src.project': 'प्रोजेक्ट', 'c.src.mcq': 'क्विज़', 'c.src.interactive': 'चैलेंज', 'c.src.resume': 'रिज़्यूमे', 'c.src.certificate': 'सर्टिफ़िकेट',
     tHome: 'होम', tPath: 'रास्ता', tProve: 'साबित करें', tProof: 'सबूत', tJobs: 'अवसर', tPosts: 'मेरी नौकरियाँ', tMe: 'मैं', tSearch: 'खोजें', tPipeline: 'पाइपलाइन', tVerify: 'जाँचें', tAccount: 'खाता',
     or: 'या', min: 'मिनट', close: 'बंद करें', save: 'सेव करें', saved: 'सेव हो गया', open: 'खोलें', done: 'हो गया', markDone: 'मैंने यह पूरा किया', back: 'वापस',
     ns_challenge_k: 'यहाँ से शुरू करें', ns_challenge_t: 'अपना पहला कौशल साबित करें', ns_challenge_b: 'चैलेंज शुरू करें',
@@ -76,6 +90,14 @@ export const STRINGS = {
     shortlist: 'शॉर्टलिस्ट', notNow: 'अभी नहीं', invite: 'बुलाएँ', growth: 'प्रगति', evidence: 'सबूत',
   },
   kn: {
+    // common (c.*)
+    'c.retry': 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'c.tryAgain': 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'c.cantReach': 'ProofPath ಸಂಪರ್ಕ ಸಿಗುತ್ತಿಲ್ಲ', 'c.checkConn': 'ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ನೋಡಿ.', 'c.error': 'ಏನೋ ತಪ್ಪಾಗಿದೆ',
+    'c.cancel': 'ರದ್ದು', 'c.continue': 'ಮುಂದುವರಿಸಿ', 'c.edit': 'ಬದಲಿಸಿ', 'c.delete': 'ಅಳಿಸಿ', 'c.remove': 'ತೆಗೆಯಿರಿ', 'c.add': 'ಸೇರಿಸಿ', 'c.send': 'ಕಳುಹಿಸಿ', 'c.copy': 'ಕಾಪಿ ಮಾಡಿ', 'c.copied': 'ಕಾಪಿ ಆಯಿತು',
+    'c.share': 'ಹಂಚಿಕೊಳ್ಳಿ', 'c.download': 'ಡೌನ್‌ಲೋಡ್', 'c.print': 'ಪ್ರಿಂಟ್', 'c.view': 'ನೋಡಿ', 'c.seeAll': 'ಎಲ್ಲಾ ನೋಡಿ', 'c.showMore': 'ಇನ್ನಷ್ಟು', 'c.showLess': 'ಕಡಿಮೆ', 'c.yes': 'ಹೌದು', 'c.no': 'ಇಲ್ಲ',
+    'c.of': '{b} ರಲ್ಲಿ {a}', 'c.level': 'ಮಟ್ಟ {n}', 'c.minutes': '{n} ನಿಮಿಷ', 'c.hours': '{n} ಗಂಟೆ', 'c.weeks': '{n} ವಾರ', 'c.weeks_one': '{n} ವಾರ', 'c.days': '{n} ದಿನ', 'c.days_one': '{n} ದಿನ',
+    'c.skills': '{n} ಕೌಶಲ್ಯ', 'c.skills_one': '{n} ಕೌಶಲ್ಯ', 'c.none': 'ಯಾವುದೂ ಇಲ್ಲ', 'c.unknown': 'ಗೊತ್ತಿಲ್ಲ', 'c.new': 'ಹೊಸದು', 'c.today': 'ಇಂದು', 'c.optional': 'ಐಚ್ಛಿಕ', 'c.language': 'ಭಾಷೆ',
+    'c.stage.applied': 'ಅರ್ಜಿ ಹಾಕಿದೆ', 'c.stage.shortlisted': 'ಶಾರ್ಟ್‌ಲಿಸ್ಟ್ ಆಗಿದೆ', 'c.stage.interview': 'ಸಂದರ್ಶನ', 'c.stage.offer': 'ಆಫರ್', 'c.stage.hired': 'ಕೆಲಸ ಸಿಕ್ಕಿತು', 'c.stage.not_now': 'ಈಗ ಬೇಡ',
+    'c.src.items': 'ಚಿಕ್ಕ ಪರಿಶೀಲನೆ', 'c.src.task': 'ಕೆಲಸದ ಟಾಸ್ಕ್', 'c.src.interview': 'ಸಂದರ್ಶನ', 'c.src.project': 'ಪ್ರಾಜೆಕ್ಟ್', 'c.src.mcq': 'ಕ್ವಿಜ್', 'c.src.interactive': 'ಸವಾಲು', 'c.src.resume': 'ರೆಸ್ಯೂಮೆ', 'c.src.certificate': 'ಪ್ರಮಾಣಪತ್ರ',
     tHome: 'ಮುಖಪುಟ', tPath: 'ದಾರಿ', tProve: 'ಸಾಬೀತು', tProof: 'ಪುರಾವೆ', tJobs: 'ಅವಕಾಶಗಳು', tPosts: 'ನನ್ನ ಉದ್ಯೋಗಗಳು', tMe: 'ನಾನು', tSearch: 'ಹುಡುಕಿ', tPipeline: 'ಪೈಪ್‌ಲೈನ್', tVerify: 'ಪರಿಶೀಲಿಸಿ', tAccount: 'ಖಾತೆ',
     or: 'ಅಥವಾ', min: 'ನಿಮಿಷ', close: 'ಮುಚ್ಚಿ', save: 'ಉಳಿಸಿ', saved: 'ಉಳಿಸಲಾಗಿದೆ', open: 'ತೆರೆಯಿರಿ', done: 'ಮುಗಿದಿದೆ', markDone: 'ನಾನು ಇದನ್ನು ಮುಗಿಸಿದೆ', back: 'ಹಿಂದೆ',
     ns_challenge_k: 'ಇಲ್ಲಿಂದ ಶುರು ಮಾಡಿ', ns_challenge_t: 'ನಿಮ್ಮ ಮೊದಲ ಕೌಶಲ್ಯ ಸಾಬೀತುಪಡಿಸಿ', ns_challenge_b: 'ಸವಾಲು ಶುರು ಮಾಡಿ',
@@ -113,14 +135,4 @@ export const STRINGS = {
   },
 }
 
-export const SPEECH_LANG = { en: 'en-IN', hi: 'hi-IN', kn: 'kn-IN' }
-export const LangCtx = createContext({ lang: 'en', setLang: () => {} })
-export function useLang() { return useContext(LangCtx) }
-export function useT() {
-  const { lang } = useContext(LangCtx)
-  return (k, p) => {
-    let s = STRINGS[lang]?.[k] ?? STRINGS.en[k] ?? k
-    if (p) for (const [a, b] of Object.entries(p)) s = s.replaceAll('{' + a + '}', b ?? '')
-    return s
-  }
-}
+export default core

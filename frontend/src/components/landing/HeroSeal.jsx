@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import SealFallback from './SealFallback'
+import { useT } from '@/lib/i18n'
 import './landing.css'
 
 const Hero3D = dynamic(() => import('./Hero3D'), { ssr: false })
@@ -16,6 +17,7 @@ function canWebGL() {
 }
 
 export default function HeroSeal() {
+  const t = useT()
   const [use3d, set3d] = useState(false)
   const [ready, setReady] = useState(false)
   useEffect(() => {
@@ -28,7 +30,7 @@ export default function HeroSeal() {
     <div className={'lp-stage' + (ready ? ' live' : '')}>
       <SealFallback hidden={ready} />
       {use3d && <Hero3D onReady={() => setReady(true)} />}
-      <p className="lp-stage-cap">{ready ? 'Drag to turn the seal. ' : ''}Every skill linked to it was proven, not claimed.</p>
+      <p className="lp-stage-cap">{ready ? t('land.sealDrag') + ' ' : ''}{t('land.sealCap')}</p>
     </div>
   )
 }

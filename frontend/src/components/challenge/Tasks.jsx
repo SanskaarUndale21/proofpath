@@ -70,8 +70,8 @@ export function Order({ task, w, busy, onSubmit }) {
           <li key={s.id} className={pick === i ? 'picked' : pick != null ? 'target' : ''}>
             <button type="button" className="ic-step" onClick={() => tap(i)}><b>{i + 1}</b><span>{s.text}</span>{pick != null && pick !== i && <em>{w.moveHere}</em>}</button>
             <span className="ic-ud">
-              <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, i - 1)}><ArrowUp size={16} /></button>
-              <button type="button" aria-label="Move down" disabled={i === list.length - 1} onClick={() => move(i, i + 1)}><ArrowDown size={16} /></button>
+              <button type="button" aria-label={w.moveUp} disabled={i === 0} onClick={() => move(i, i - 1)}><ArrowUp size={16} /></button>
+              <button type="button" aria-label={w.moveDown} disabled={i === list.length - 1} onClick={() => move(i, i + 1)}><ArrowDown size={16} /></button>
             </span>
           </li>))}
       </ol>
@@ -121,17 +121,17 @@ export function PredictReveal({ rev, w }) {
       <div className="ic-gauge"><i style={{ left: pct(rev.you) }} className="you" /><b style={{ width: pct(n) }} /></div>
       <div className="ic-reveal"><span>{w.yourGuess}: <b>{fmt(rev.you, 3)} {rev.unit}</b></span><span>{w.reveal}: <b>{fmt(n, 3)} {rev.unit}</b></span></div>
       {sim && !sim.error && <RunView sim={sim} step={sim.steps.length - 1} nodes={rev.viz.graph.nodes} onParam={() => {}} />}
-      {rev.viz?.kind === 'tangent' && <Tangent {...rev.viz} />}
+      {rev.viz?.kind === 'tangent' && <Tangent {...rev.viz} label={w.curveTangent} />}
     </div>
   )
 }
 
-function Tangent({ a, b, x0 }) {
+function Tangent({ a, b, x0, label }) {
   const f = x => a * x * x + b * x, m = 2 * a * x0 + b
   const pts = [], tan = []
   for (let k = 0; k <= 60; k++) { const x = -4 + (8 * k) / 60; pts.push([x, f(x)]); tan.push([x, f(x0) + m * (x - x0)]) }
   const ys = pts.map(p => p[1])
-  return <Chart label="Curve and tangent" h={180} x={[-4, 4]} y={[Math.min(...ys) - 2, Math.max(...ys) + 2]} xLabel="x" yLabel="f(x)" series={[{ pts }, { pts: tan, color: 'var(--info)', dash: '4 3' }]} cursor={{ x: x0, y: f(x0) }} />
+  return <Chart label={label} h={180} x={[-4, 4]} y={[Math.min(...ys) - 2, Math.max(...ys) + 2]} xLabel="x" yLabel="f(x)" series={[{ pts }, { pts: tan, color: 'var(--info)', dash: '4 3' }]} cursor={{ x: x0, y: f(x0) }} />
 }
 
 // ---------------- fix it ----------------

@@ -7,7 +7,6 @@ import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { Icon, LevelDots, Skel, useUI } from './ui'
 
-const SRC = { items: 'Adaptive tasks', task: 'Written answer', interview: 'AI interview', seed: 'Earlier attempts' }
 
 export default function SkillSheet({ sid, onClose }) {
   const t = useT(), router = useRouter()
@@ -22,21 +21,21 @@ export default function SkillSheet({ sid, onClose }) {
   const lesson = s.lessons.find(l => !l.done) || s.lessons[0]
   return (
     <div>
-      <div className="kicker">{s.category}{s.asked_by ? ', ' + t('askedBy', { org: s.asked_by }) : ''}</div>
+      <div className="kicker">{t.p(s.category)}{s.asked_by ? ', ' + t('askedBy', { org: s.asked_by }) : ''}</div>
       <h2 style={{ margin: '4px 0 10px' }}>{s.skill}</h2>
       <div className="lvlrow">
         <div><div className="cap">{t('level')}</div><div className="big2">{s.level}<span className="muted">/4</span></div></div>
         <div><div className="cap">{t('need')}</div><div className="big2">{s.need ?? ''}</div></div>
         <div style={{ flex: 1, alignSelf: 'center' }}><LevelDots level={s.level} need={s.need} />
-          <div className="note" style={{ marginTop: 4 }}>{s.status === 'met' ? t('metTag') : s.status === 'unassessed' ? t('notShown') : t('gapTag')}{s.confidence ? `, ${s.confidence}` : ''}</div></div>
+          <div className="note" style={{ marginTop: 4 }}>{s.status === 'met' ? t('metTag') : s.status === 'unassessed' ? t('notShown') : t('gapTag')}{s.confidence ? `, ${t.has('sheet.conf.' + s.confidence) ? t('sheet.conf.' + s.confidence) : s.confidence}` : ''}</div></div>
       </div>
 
       {top && <div className="block">
         <div className="cap">{t('whyLevel')}</div>
-        <p style={{ margin: '4px 0' }}><span className="tag ac">{SRC[top.source] || top.source}</span> {top.detail}</p>
+        <p style={{ margin: '4px 0' }}><span className="tag ac">{t.has('sheet.src.' + top.source) ? t('sheet.src.' + top.source) : t.has('c.src.' + top.source) ? t('c.src.' + top.source) : top.source}</span> {t.p(top.detail)}</p>
         {quote && <div className="quote">"{quote}"</div>}
       </div>}
-      {s.tips.length > 0 && <div className="block"><div className="cap">{t('feedback')}</div>{s.tips.map(x => <p key={x} style={{ margin: '4px 0' }}>{x}</p>)}</div>}
+      {s.tips.length > 0 && <div className="block"><div className="cap">{t('feedback')}</div>{s.tips.map(x => <p key={x} style={{ margin: '4px 0' }}>{t.p(x)}</p>)}</div>}
 
       {s.prereqs.length > 0 && <div className="block"><div className="cap">{t('prereq')}</div>
         {s.prereqs.map(p => <button key={p.skill_id} className="linkrow" onClick={() => openSkill(p.skill_id)}><span>{p.skill}</span><LevelDots level={p.level} /></button>)}</div>}
@@ -44,7 +43,7 @@ export default function SkillSheet({ sid, onClose }) {
       {lesson && <div className="block"><div className="cap">{t('learnIt')}{s.week ? ', ' + t('inWeek', { w: s.week }) : ''}</div>
         {s.lessons.slice(0, 3).map(l => (
           <button key={l.ref} className="linkrow" onClick={() => go(`/l/lesson?ref=${l.ref}&skill=${s.skill_id}`)}>
-            <span><Icon n="book" size={16} /> {l.title}<span className="meta">{l.language}, {l.minutes} {t('min')}, {l.data_use} data</span></span>
+            <span><Icon n="book" size={16} /> {l.title}<span className="meta">{t('sheet.meta', { lang: t.p(l.language), min: t('c.minutes', { n: l.minutes }), data: t.has('path.data.' + l.data_use) ? t('path.data.' + l.data_use) : `${l.data_use} data` })}</span></span>
             {l.done ? <span className="ok-t"><Icon n="tick" size={16} /></span> : <Icon n="arrow" size={16} />}
           </button>))}
       </div>}

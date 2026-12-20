@@ -25,10 +25,10 @@ export default function Login() {
         : await api.login({ handle, pin })
       const u = await signIn(r.token, r.user)
       router.push(u.role === 'recruiter' ? '/r' : mode === 'register' ? '/l/verify-me?next=/l' : '/l')
-    } catch (e) { setErr(e.message) } finally { setBusy(false) }
+    } catch (e) { setErr(t.p(e.message)) } finally { setBusy(false) }
   }
-  const demo = as === 'learner' ? [['asha', 'Asha, Tier 3, Kannada, basic phone'], ['imran', 'Imran, self-taught, English']]
-    : [['rao', 'Mr Rao, 40-person software firm'], ['menon', 'Dr Menon, college placement cell']]
+  const demo = as === 'learner' ? [['asha', t('login.demo.asha')], ['imran', t('login.demo.imran')]]
+    : [['rao', t('login.demo.rao')], ['menon', t('login.demo.menon')]]
 
   return (
     <div className="narrow">
@@ -50,10 +50,10 @@ export default function Login() {
             <div style={{ flex: 1 }}><label>{t('hours')}</label><input type="number" min="1" max="60" value={f.weekly_hours} onChange={set('weekly_hours')} /></div>
             <div style={{ flex: 1 }}><label>{t('net')}</label>
               <select value={f.connectivity} onChange={set('connectivity')}>
-                <option value="patchy">patchy</option><option value="daily data limit">daily data limit</option><option value="stable">stable</option>
+                <option value="patchy">{t('me.net.patchy')}</option><option value="daily data limit">{t('me.net.daily')}</option><option value="stable">{t('me.net.stable')}</option>
               </select></div>
           </div>
-          <div className="note">No email, no college, no marks asked. Ever.</div>
+          <div className="note">{t('login.noEmail')}</div>
         </>}
         {mode === 'register' && as === 'recruiter' && <><label>{t('org')}</label><input value={f.org} onChange={set('org')} /></>}
         {err && <p className="bad-t">{err}</p>}
@@ -67,7 +67,7 @@ export default function Login() {
         <div className="kicker">{t('tryDemo')}</div>
         {demo.map(([h, d]) => <button key={h} className="opt" disabled={busy} onClick={() => go(h, '1234')}>
           <b>{h}</b> <span className="muted"> {d}</span></button>)}
-        <div className="note">Demo accounts use mock data from the organiser kit.</div>
+        <div className="note">{t('login.demoNote')}</div>
       </div>
     </div>
   )

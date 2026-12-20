@@ -85,7 +85,7 @@ function Board({ task, w, busy, onSubmit, onRun }) {
   }
   const knobs = body.knobs || []
   const val = k => nodes.find(n => n.id === k.node)?.data.params[k.param]
-  const metric = sim && !sim.error ? readMetric(sim, body.goal) : null
+  const metric = sim && !sim.error ? readMetric(sim, body.goal, w) : null
 
   return (
     <div>
@@ -107,7 +107,7 @@ function Board({ task, w, busy, onSubmit, onRun }) {
       <div className="ic-runbar">
         <button type="button" className="btn ghost" onClick={run}><Play size={16} /> {w.run}</button>
         <span className="note">{runs} {w.runs}{dirty && sim ? `. ${w.changed}` : ''}</span>
-        {body.goal?.label && <span className="tag">{w.goal}: {body.goal.label}{body.goal.lo != null ? ` ${fmt(body.goal.lo)} to ${fmt(body.goal.hi)} ${body.goal.unit || ''}` : body.goal.hi != null ? ` ${fmt(body.goal.hi)}` : ''}</span>}
+        {body.goal?.label && <span className="tag">{w.goal}: {body.goal.label}{body.goal.lo != null ? ` ${fmt(body.goal.lo)} ${w.to} ${fmt(body.goal.hi)} ${body.goal.unit || ''}` : body.goal.hi != null ? ` ${fmt(body.goal.hi)}` : ''}</span>}
       </div>
       <div className={'ic-run' + (dirty && sim ? ' stale' : '')}>
         {!sim ? <p className="muted">{w.runFirst}</p> : sim.error ? <p className="muted">{sim.error}</p> : <>
@@ -121,10 +121,10 @@ function Board({ task, w, busy, onSubmit, onRun }) {
 }
 
 const c = x => x
-function readMetric(sim, goal) {
+function readMetric(sim, goal, w) {
   const m = sim.metrics || {}
   if (sim.kind === 'dc' && m.ledmA != null) return `LED ${fmt(m.ledmA, 1)} mA`
-  if (sim.kind === 'ac') return `${fmt(m.Vs, 1)} V, ${fmt(m.Is, 2)} A${m.blows ? ', fuse blows' : ''}`
+  if (sim.kind === 'ac') return `${fmt(m.Vs, 1)} V, ${fmt(m.Is, 2)} A${m.blows ? `, ${w?.fuseBlows || 'fuse blows'}` : ''}`
   if (sim.kind === 'titration') return `pH ${fmt(m.pH, 2)}`
   if (sim.kind === 'spring' && sim.T) return `${fmt(1 / sim.T, 3)} Hz`
   if (sim.kind === 'finance' && m.emi) return `EMI Rs ${Math.round(m.emi).toLocaleString('en-IN')}`
@@ -146,14 +146,14 @@ function Knobs({ task, w, busy, onSubmit, onRun }) {
         <span className="note">{runs} {w.runs}{dirty ? `. ${w.changed}` : ''}</span>
       </div>
       <div className={'ic-run' + (dirty ? ' stale' : '')}>
-        {!shownV ? <p className="muted">{w.runFirst}</p> : body.canvas === 'plot' ? <Curve body={body} p={shownV} /> : <Threshold body={body} t={shownV.threshold} />}
+        {!shownV ? <p className="muted">{w.runFirst}</p> : body.canvas === 'plot' ? <Curve body={body} p={shownV} w={w} /> : <Threshold body={body} t={shownV.threshold} w={w} />}
       </div>
       <button className="btn block" disabled={busy} onClick={() => onSubmit({ nodes: [{ id: body.nodes[0].id, params: { ...body.nodes[0].params, ...v } }] }, runs)}>{w.submit}</button>
     </div>
   )
 }
 
-function Curve({ body, p }) {
+function Curve({ body, p, w }) {
   const c0 = body.nodes[0].params.c
   const f = x => p.a * x * x + p.b * x + c0
   const pts = []
@@ -164,29 +164,29 @@ function Curve({ body, p }) {
   const targets = body.points.map(q => ({ pts: [[q[0] - 0.12, q[1]], [q[0] + 0.12, q[1]]], w: 7, color: 'var(--bad)' }))
   return (
     <>
-      <Chart label="Your curve and the two target points" h={210} x={[-4, 4]} y={[lo - pad, hi + pad]} xLabel="x" yLabel="f(x)" series={[{ pts }, ...targets]} marks={marks} />
-      <p className="note">{body.points.map((q, i) => `f(${q[0]}) = ${fmt(f(q[0]), 2)}, target ${q[1]}${i ? '' : '. '}`).join('')}</p>
+      <Chart label={w.curveTargets} h={210} x={[-4, 4]} y={[lo - pad, hi + pad]} xLabel="x" yLabel="f(x)" series={[{ pts }, ...targets]} marks={marks} />
+      <p className="note">{body.points.map((q, i) => `f(${q[0]}) = ${fmt(f(q[0]), 2)}, ${w.target} ${q[1]}${i ? '' : '. '}`).join('')}</p>
     </>
   )
 }
 
-function Threshold({ body, t }) {
+function Threshold({ body, t, w }) {
   const rows = body.rows
   const cm = { tp: 0, fp: 0, tn: 0, fn: 0 }
   for (const [s, y] of rows) { const p = s >= t; if (p && y) cm.tp++; else if (p) cm.fp++; else if (y) cm.fn++; else cm.tn++ }
   const cell = (k, label, tone) => <div className={'cv-cell ' + tone}><b>{cm[k]}</b><span>{label}</span></div>
   return (
     <>
-      <svg viewBox="0 0 320 58" className="cv-chart" aria-label="Scores of payments">
+      <svg viewBox="0 0 320 58" className="cv-chart" aria-label={w.scoresAria}>
         <line x1="10" x2="310" y1="44" y2="44" className="cv-axis" />
         <line x1={10 + t * 300} x2={10 + t * 300} y1="2" y2="54" className="cv-mark" />
         {rows.map(([s, y], i) => <circle key={i} cx={10 + s * 300} cy={y ? 14 + (i % 5) * 2 : 28 + (i % 6) * 2} r="2.4" style={{ fill: y ? 'var(--bad)' : 'var(--ok)', opacity: 0.6 }} />)}
       </svg>
-      <p className="note" style={{ marginTop: 0 }}>Upper dots: real positives. Lower dots: real negatives. Everything right of the line is flagged.</p>
-      <div className="cv-cm"><span /><em>Flagged</em><em>Not flagged</em>
-        <em>Really positive</em>{cell('tp', 'caught', 'ok')}{cell('fn', 'missed', 'bad')}
-        <em>Really negative</em>{cell('fp', 'false alarm', 'warn')}{cell('tn', 'left alone', 'ok')}</div>
-      <p className="ic-metric">Precision {fmt(metricOf(cm, 'precision'), 2)}, recall {fmt(metricOf(cm, 'recall'), 2)}</p>
+      <p className="note" style={{ marginTop: 0 }}>{w.dotsNote}</p>
+      <div className="cv-cm"><span /><em>{w.flagged}</em><em>{w.notFlagged}</em>
+        <em>{w.reallyPos}</em>{cell('tp', w.caught, 'ok')}{cell('fn', w.missed, 'bad')}
+        <em>{w.reallyNeg}</em>{cell('fp', w.falseAlarm, 'warn')}{cell('tn', w.leftAlone, 'ok')}</div>
+      <p className="ic-metric">{w.precision} {fmt(metricOf(cm, 'precision'), 2)}, {w.recall} {fmt(metricOf(cm, 'recall'), 2)}</p>
     </>
   )
 }

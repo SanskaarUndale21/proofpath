@@ -15,8 +15,9 @@ import {
   SlidersHorizontal, Sparkles, Spline, Split, SquareFunction, StepBack, StepForward, Target, ToggleLeft, ToggleRight, Trash2, TrendingUp,
   Trophy, Variable, Waves, Weight, X, Zap, ShieldAlert,
 } from 'lucide-react'
-import { FIELDS, PARTS, SEL_LABELS, defaults, summary } from './library'
-import { EXAMPLES, exampleById, firstOfField } from './examples'
+import { FIELDS, PARTS, SEL_LABELS, defaults, summary, fieldLabel, fieldShort, partLabel, paramLabel, optLabel } from './library'
+import { EXAMPLES, exampleById, exText, firstOfField } from './examples'
+import { LANGS, makeT, useT } from '@/lib/i18n'
 import { fieldsIn, simulate } from './sim'
 import RunView from './Viz'
 
@@ -30,6 +31,7 @@ const FIT = { padding: 36, maxZoom: 1.25 }
 const POS = { l: Position.Left, r: Position.Right, t: Position.Top, b: Position.Bottom }
 
 const PartNode = memo(function PartNode({ data, selected }) {
+  const t = useT()
   const def = PARTS[data.type]
   if (!def) return null
   const v = data.view || {}
@@ -45,7 +47,7 @@ const PartNode = memo(function PartNode({ data, selected }) {
         </Handle>
       ))}
       <span className={'cv-nic' + (data.type === 'led' ? ' led' : '') + (data.type === 'motor' && v.spin ? ' spin' : '')} style={{ '--lv': lv + '%' }}><Ic size={18} /></span>
-      <span className="cv-nt"><b>{def.label}</b><small>{summary(data.type, data.params)}</small></span>
+      <span className="cv-nt"><b>{partLabel(t, data.type)}</b><small>{summary(data.type, data.params, t)}</small></span>
       {v.badge && <span className="cv-badge">{v.badge}</span>}
     </div>
   )
@@ -65,8 +67,19 @@ function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targ
 const nodeTypes = { part: PartNode }
 const edgeTypes = { flow: FlowEdge }
 
-const toFlow = ex => ({
-  nodes: ex.nodes.map(n => ({ id: n.id, type: 'part', position: { x: n.x, y: n.y }, data: { type: n.type, params: { ...defaults(n.type), ...n.params } } })),
+// built-in example text values (not code or names) follow the learner's language; text the learner typed is left alone
+const DEF_KEYS = ['lab.def.loan', 'lab.def.repay', 'lab.def.cards']
+const localParams = (p, t) => {
+  if (!t) return p
+  let o = p
+  for (const k of ['what', 'name']) {
+    const key = typeof p[k] === 'string' && DEF_KEYS.find(dk => LANGS.some(l => makeT(l)(dk) === p[k]))
+    if (key && t(key) !== p[k]) o = { ...o, [k]: t(key) }
+  }
+  return o
+}
+const toFlow = (ex, t) => ({
+  nodes: ex.nodes.map(n => ({ id: n.id, type: 'part', position: { x: n.x, y: n.y }, data: { type: n.type, params: localParams({ ...defaults(n.type), ...n.params }, t) } })),
   edges: ex.edges.map((e, k) => ({ id: `e${k}`, ...e })),
 })
 
@@ -87,9 +100,10 @@ function useReducedMotion() {
 }
 
 function LabInner() {
+  const t = useT()
   const q = useSearchParams()
   const startEx = exampleById(q.get('example')) || firstOfField(q.get('field')) || EXAMPLES[0]
-  const init = useMemo(() => toFlow(startEx), []) // eslint-disable-line react-hooks/exhaustive-deps
+  const init = useMemo(() => toFlow(startEx, t), []) // eslint-disable-line react-hooks/exhaustive-deps
   const [nodes, setNodes, onNodesChange] = useNodesState(init.nodes)
   const [edges, setEdges, onEdgesChange] = useEdgesState(init.edges)
   const [exId, setExId] = useState(startEx.id)
@@ -116,15 +130,15 @@ function LabInner() {
   const fields = useMemo(() => fieldsIn(graph.nodes), [graph])
   useEffect(() => { setExplain(e => (e && !e.loading ? null : e)) }, [sig])
   const field = fields.includes(fieldSel) ? fieldSel : fields[0]
-  const sim = useMemo(() => (field ? simulate(graph, field) : null), [graph, field])
+  const sim = useMemo(() => (field ? simulate(graph, field, t) : null), [graph, field, t])
   const total = sim?.steps.length || 0
   const step = Math.min(i, Math.max(0, total - 1))
   const cur = sim?.steps[step]
 
   useEffect(() => {
     if (!playing) return
-    const t = setInterval(() => setI(x => { if (x >= total - 1) { setPlaying(false); return x } return x + 1 }), 700 / speed)
-    return () => clearInterval(t)
+    const timer = setInterval(() => setI(x => { if (x >= total - 1) { setPlaying(false); return x } return x + 1 }), 700 / speed)
+    return () => clearInterval(timer)
   }, [playing, total, speed])
 
   const shownNodes = useMemo(() => nodes.map(n => {
@@ -134,10 +148,10 @@ function LabInner() {
   const shownEdges = useMemo(() => edges.map(e => ({ ...e, type: 'flow', data: { speed: cur?.ev?.[e.id] || 0 } })), [edges, cur])
 
   const load = useCallback(ex => {
-    const f = toFlow(ex)
+    const f = toFlow(ex, t)
     setNodes(f.nodes); setEdges(f.edges); setExId(ex.id); setFieldSel(ex.field); setPalField(ex.field)
     setI(0); setExplain(null); setPlaying(!reduced)
-  }, [rf, reduced, setNodes, setEdges])
+  }, [rf, reduced, setNodes, setEdges, t])
 
   useEffect(() => {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true)
@@ -147,6 +161,8 @@ function LabInner() {
     if (el) ro.observe(el)
     return () => ro.disconnect()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  // language switch: re-label built-in example text on the canvas
+  useEffect(() => { setNodes(ns => { let ch = false; const out = ns.map(n => { const p = localParams(n.data.params, t); if (p === n.data.params) return n; ch = true; return { ...n, data: { ...n.data, params: p } } }); return ch ? out : ns }) }, [t, setNodes])
   const inited = useNodesInitialized()
   useEffect(() => { if (inited) rf.fitView({ ...FIT, duration: reduced ? 0 : 250 }) }, [inited]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -157,10 +173,10 @@ function LabInner() {
       pos = r ? rf.screenToFlowPosition({ x: r.left + r.width / 2, y: r.top + r.height / 2 }) : { x: 0, y: 0 }
       pos = { x: pos.x - 70 + (count.current % 5) * 14, y: pos.y - 24 + (count.current % 5) * 14 }
     }
-    setNodes(ns => [...ns.map(n => (n.selected ? { ...n, selected: false } : n)), { id, type: 'part', position: pos, selected: true, data: { type, params: defaults(type) } }])
+    setNodes(ns => [...ns.map(n => (n.selected ? { ...n, selected: false } : n)), { id, type: 'part', position: pos, selected: true, data: { type, params: localParams(defaults(type), t) } }])
     setFieldSel(PARTS[type].field)
     setPalOpen(false)
-  }, [rf, setNodes])
+  }, [rf, setNodes, t])
 
   const onDrop = e => {
     e.preventDefault()
@@ -176,7 +192,7 @@ function LabInner() {
   const selected = nodes.find(n => n.selected)
 
   const ex = exampleById(exId)
-  const goal = tryOn && ex && ex.field === field && sim && !sim.error ? ex.goal.check(sim) : null
+  const goal = tryOn && ex && ex.field === field && sim && !sim.error ? ex.goal.check(sim, t) : null
 
   async function runExplain() {
     if (!sim) return
@@ -188,51 +204,51 @@ function LabInner() {
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText)
       setExplain({ data: await r.json() })
     } catch (err) {
-      setExplain({ error: typeof err.message === 'string' ? err.message : 'Could not reach the server.' })
+      setExplain({ error: typeof err.message === 'string' ? err.message : t('lab.noServer') })
     }
   }
 
   const term = search.trim().toLowerCase()
-  const palette = FIELDS.map(f => ({ ...f, parts: Object.entries(PARTS).filter(([k, p]) => p.field === f.id && (!term || p.label.toLowerCase().includes(term) || f.label.toLowerCase().includes(term) || k.includes(term))) }))
+  const palette = FIELDS.map(f => ({ ...f, parts: Object.entries(PARTS).filter(([k, p]) => p.field === f.id && (!term || p.label.toLowerCase().includes(term) || f.label.toLowerCase().includes(term) || k.includes(term) || partLabel(t, k).toLowerCase().includes(term) || fieldLabel(t, f.id).toLowerCase().includes(term))) }))
     .filter(f => f.parts.length && (term || palField === 'all' || f.id === palField))
 
   return (
     <div className="cv-root">
       <div className="cv-bar">
-        <h1 className="cv-title">Lab</h1>
-        <select className="cv-select" value={exId || ''} onChange={e => { const x = exampleById(e.target.value); if (x) load(x) }} aria-label="Load an example">
-          {!exId && <option value="">Your own setup</option>}
-          {FIELDS.map(f => { const xs = EXAMPLES.filter(x => x.field === f.id); return xs.length ? <optgroup key={f.id} label={f.short}>{xs.map(x => <option key={x.id} value={x.id}>{x.title}</option>)}</optgroup> : null })}
+        <h1 className="cv-title">{t('lab.title')}</h1>
+        <select className="cv-select" value={exId || ''} onChange={e => { const x = exampleById(e.target.value); if (x) load(x) }} aria-label={t('lab.loadEx')}>
+          {!exId && <option value="">{t('lab.ownSetup')}</option>}
+          {FIELDS.map(f => { const xs = EXAMPLES.filter(x => x.field === f.id); return xs.length ? <optgroup key={f.id} label={fieldShort(t, f.id)}>{xs.map(x => <option key={x.id} value={x.id}>{exText(t, x, 't')}</option>)}</optgroup> : null })}
         </select>
-        <button className="btn ghost sm cv-addbtn" onClick={() => setPalOpen(o => !o)} aria-expanded={palOpen}><Plus size={16} /> Add part</button>
-        <button className={'btn ghost sm' + (tryOn ? ' cv-on' : '')} onClick={() => setTryOn(t => !t)} aria-pressed={tryOn} disabled={!ex}><Trophy size={16} /> Try</button>
-        <button className="btn sm" onClick={runExplain} disabled={!sim || sim.error || explain?.loading}><Sparkles size={16} /> Explain</button>
-        <button className="btn ghost sm" onClick={clear} aria-label="Clear the canvas"><Trash2 size={16} /><span className="cv-hide-sm"> Clear</span></button>
+        <button className="btn ghost sm cv-addbtn" onClick={() => setPalOpen(o => !o)} aria-expanded={palOpen}><Plus size={16} /> {t('lab.addPart')}</button>
+        <button className={'btn ghost sm' + (tryOn ? ' cv-on' : '')} onClick={() => setTryOn(v => !v)} aria-pressed={tryOn} disabled={!ex}><Trophy size={16} /> {t('lab.try')}</button>
+        <button className="btn sm" onClick={runExplain} disabled={!sim || sim.error || explain?.loading}><Sparkles size={16} /> {t('lab.explain')}</button>
+        <button className="btn ghost sm" onClick={clear} aria-label={t('lab.clearAria')}><Trash2 size={16} /><span className="cv-hide-sm"> {t('lab.clear')}</span></button>
       </div>
 
       <div className="cv-main">
-        <aside className={'cv-pal' + (palOpen ? ' open' : '')} aria-label="Parts">
+        <aside className={'cv-pal' + (palOpen ? ' open' : '')} aria-label={t('lab.parts')}>
           <div className="cv-palhead">
-            <label className="cv-search"><Search size={16} /><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search parts" aria-label="Search parts" /></label>
-            <button className="cv-x" onClick={() => setPalOpen(false)} aria-label="Close parts"><X size={18} /></button>
+            <label className="cv-search"><Search size={16} /><input value={search} onChange={e => setSearch(e.target.value)} placeholder={t('lab.searchParts')} aria-label={t('lab.searchParts')} /></label>
+            <button className="cv-x" onClick={() => setPalOpen(false)} aria-label={t('lab.closeParts')}><X size={18} /></button>
           </div>
           <div className="cv-fields">
-            <button className={'chip' + (palField === 'all' ? ' on' : '')} onClick={() => setPalField('all')}>All</button>
-            {FIELDS.map(f => <button key={f.id} className={'chip' + (palField === f.id ? ' on' : '')} onClick={() => setPalField(f.id)}>{f.short}</button>)}
+            <button className={'chip' + (palField === 'all' ? ' on' : '')} onClick={() => setPalField('all')}>{t('lab.all')}</button>
+            {FIELDS.map(f => <button key={f.id} className={'chip' + (palField === f.id ? ' on' : '')} onClick={() => setPalField(f.id)}>{fieldShort(t, f.id)}</button>)}
           </div>
           {palette.map(f => (
             <div key={f.id} className="cv-group">
-              <p className="cv-glabel">{f.label}</p>
+              <p className="cv-glabel">{fieldLabel(t, f.id)}</p>
               <div className="cv-parts">
                 {f.parts.map(([k, p]) => { const Ic = ICONS[p.icon] || Layers; return (
-                  <button key={k} className="cv-part" draggable onDragStart={e => { e.dataTransfer.setData('application/x-cv-part', k); e.dataTransfer.effectAllowed = 'move' }} onClick={() => addPart(k)} title={`Add ${p.label}`}>
-                    <Ic size={16} /><span>{p.label}</span>
+                  <button key={k} className="cv-part" draggable onDragStart={e => { e.dataTransfer.setData('application/x-cv-part', k); e.dataTransfer.effectAllowed = 'move' }} onClick={() => addPart(k)} title={t('lab.addX', { x: partLabel(t, k) })}>
+                    <Ic size={16} /><span>{partLabel(t, k)}</span>
                   </button>) })}
               </div>
             </div>
           ))}
-          {!palette.length && <p className="note">No part matches.</p>}
-          <p className="note cv-tip">Drag a part onto the canvas or tap it. Join dots to wire parts together. Select a wire or part and press Delete to remove it.</p>
+          {!palette.length && <p className="note">{t('lab.noMatch')}</p>}
+          <p className="note cv-tip">{t('lab.tip')}</p>
         </aside>
 
         <div className="cv-canvas" ref={wrap} onDrop={onDrop} onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move' }}>
@@ -244,18 +260,18 @@ function LabInner() {
             <Background gap={20} size={1} />
             <Controls showInteractive={false} position="bottom-left" />
           </ReactFlow>
-          {!nodes.length && <div className="cv-empty"><b>Empty canvas</b><span className="muted">Add parts from the list, or pick an example above.</span></div>}
+          {!nodes.length && <div className="cv-empty"><b>{t('lab.emptyT')}</b><span className="muted">{t('lab.emptyB')}</span></div>}
         </div>
 
-        <section className="cv-run" aria-label="Live run">
+        <section className="cv-run" aria-label={t('lab.liveRun')}>
           {fields.length > 1 && (
-            <div className="cv-fields">{fields.map(f => <button key={f} className={'chip' + (f === field ? ' on' : '')} onClick={() => { setFieldSel(f); setI(0) }}>{FIELDS.find(x => x.id === f)?.short}</button>)}</div>
+            <div className="cv-fields">{fields.map(f => <button key={f} className={'chip' + (f === field ? ' on' : '')} onClick={() => { setFieldSel(f); setI(0) }}>{fieldShort(t, f)}</button>)}</div>
           )}
 
           {tryOn && ex && (
             <div className={'cv-goal' + (goal?.ok ? ' ok' : '')}>
               {goal?.ok ? <CircleCheck size={20} /> : <Target size={20} />}
-              <div><b>{goal?.ok ? 'Goal met' : 'Try this'}</b><p>{ex.goal.text}</p>{goal && <p className="note">Now: {goal.now}</p>}</div>
+              <div><b>{goal?.ok ? t('lab.goalMet') : t('lab.tryThis')}</b><p>{exText(t, ex, 'g')}</p>{goal && <p className="note">{t('lab.now', { v: goal.now })}</p>}</div>
             </div>
           )}
 
@@ -264,15 +280,15 @@ function LabInner() {
           {sim && (
             <>
               <div className="cv-player">
-                <button className="btn ghost sm" onClick={() => { setI(0); setPlaying(false) }} aria-label="Reset"><RotateCcw size={16} /></button>
-                <button className="btn ghost sm" onClick={() => { setPlaying(false); setI(Math.max(0, step - 1)) }} aria-label="Step back" disabled={step === 0}><StepBack size={16} /></button>
-                <button className="btn sm" onClick={() => { if (step >= total - 1) setI(0); setPlaying(p => !p) }} aria-label={playing ? 'Pause' : 'Play'}>{playing ? <Pause size={16} /> : <Play size={16} />}{playing ? 'Pause' : 'Run'}</button>
-                <button className="btn ghost sm" onClick={() => { setPlaying(false); setI(Math.min(total - 1, step + 1)) }} aria-label="Step forward" disabled={step >= total - 1}><StepForward size={16} /></button>
-                <select className="cv-select sm" value={speed} onChange={e => setSpeed(+e.target.value)} aria-label="Speed"><option value={0.5}>Slow</option><option value={1}>Normal</option><option value={2.5}>Fast</option></select>
+                <button className="btn ghost sm" onClick={() => { setI(0); setPlaying(false) }} aria-label={t('lab.reset')}><RotateCcw size={16} /></button>
+                <button className="btn ghost sm" onClick={() => { setPlaying(false); setI(Math.max(0, step - 1)) }} aria-label={t('lab.stepBack')} disabled={step === 0}><StepBack size={16} /></button>
+                <button className="btn sm" onClick={() => { if (step >= total - 1) setI(0); setPlaying(p => !p) }} aria-label={playing ? t('lab.pause') : t('lab.play')}>{playing ? <Pause size={16} /> : <Play size={16} />}{playing ? t('lab.pause') : t('lab.run')}</button>
+                <button className="btn ghost sm" onClick={() => { setPlaying(false); setI(Math.min(total - 1, step + 1)) }} aria-label={t('lab.stepFwd')} disabled={step >= total - 1}><StepForward size={16} /></button>
+                <select className="cv-select sm" value={speed} onChange={e => setSpeed(+e.target.value)} aria-label={t('lab.speed')}><option value={0.5}>{t('lab.slow')}</option><option value={1}>{t('lab.normal')}</option><option value={2.5}>{t('lab.fast')}</option></select>
               </div>
               <div className="cv-scrub">
-                <input type="range" min={0} max={Math.max(0, total - 1)} value={step} onChange={e => { setPlaying(false); setI(+e.target.value) }} aria-label="Step" />
-                <span className="note">Step {step + 1} of {total}</span>
+                <input type="range" min={0} max={Math.max(0, total - 1)} value={step} onChange={e => { setPlaying(false); setI(+e.target.value) }} aria-label={t('lab.step')} />
+                <span className="note">{t('lab.stepOf', { a: step + 1, b: total })}</span>
               </div>
               <p className="cv-now" aria-live="polite">{cur?.label}</p>
               <RunView sim={sim} step={step} nodes={graph.nodes.filter(n => PARTS[n.type].field === field)} onParam={setParam} />
@@ -280,12 +296,12 @@ function LabInner() {
               {sim.notes?.map((w, k) => <p key={k} className="note cv-noteline"><Info size={14} /> {w}</p>)}
             </>
           )}
-          {!sim && <p className="muted">Add parts to see them run here.</p>}
+          {!sim && <p className="muted">{t('lab.addToRun')}</p>}
 
           {explain && (
             <div className="card cv-explain">
-              {explain.loading && <p className="muted">Working it out...</p>}
-              {explain.error && <p className="muted">Could not get an explanation: {explain.error}. The live run above still works offline.</p>}
+              {explain.loading && <p className="muted">{t('lab.working')}</p>}
+              {explain.error && <p className="muted">{t('lab.explainErr', { e: explain.error })}</p>}
               {explain.data && <Explanation d={explain.data} />}
             </div>
           )}
@@ -296,42 +312,45 @@ function LabInner() {
 }
 
 function Explanation({ d }) {
+  const t = useT()
   return (
     <>
-      <p className="kicker" style={{ marginTop: 0 }}>Explanation</p>
+      <p className="kicker" style={{ marginTop: 0 }}>{t('lab.explanation')}</p>
+      {t.lang !== 'en' && <p className="note">{t('lab.explainEn')}</p>}
       {d.summary && <p>{d.summary}</p>}
       {d.numbers && Object.keys(d.numbers).length > 0 && (
         <table className="cv-table"><tbody>{Object.entries(d.numbers).map(([k, v]) => <tr key={k}><td>{k}</td><td><b>{String(v)}</b></td></tr>)}</tbody></table>
       )}
       {d.steps?.length > 0 && <ol className="cv-steps">{d.steps.map((s, k) => <li key={k}>{s}</li>)}</ol>}
-      {d.what_if?.length > 0 && (<><p className="kicker">What if</p><ul className="cv-steps">{d.what_if.map((s, k) => <li key={k}>{s}</li>)}</ul></>)}
+      {d.what_if?.length > 0 && (<><p className="kicker">{t('lab.whatIf')}</p><ul className="cv-steps">{d.what_if.map((s, k) => <li key={k}>{s}</li>)}</ul></>)}
       {d.warnings?.length > 0 && d.warnings.map((w, k) => <p key={k} className="cv-warn"><CircleAlert size={16} /> {w}</p>)}
-      <p className="note">{d.source === 'llm' ? 'Numbers come from the simulator. The wording was written by the language model from those numbers.' : 'Numbers and wording come from the built-in simulator.'}</p>
+      <p className="note">{d.source === 'llm' ? t('lab.srcLlm') : t('lab.srcSim')}</p>
     </>
   )
 }
 
 function Inspector({ node, onParam, onRemove }) {
+  const t = useT()
   const def = PARTS[node.data.type], p = node.data.params
   return (
     <div className="cv-insp">
-      <div className="cv-insphead"><b>{def.label}</b><button className="btn ghost sm" onClick={() => onRemove(node.id)}><Trash2 size={15} /> Remove</button></div>
-      {!def.params.length && <p className="note">No settings for this part.</p>}
+      <div className="cv-insphead"><b>{partLabel(t, node.data.type)}</b><button className="btn ghost sm" onClick={() => onRemove(node.id)}><Trash2 size={15} /> {t('lab.remove')}</button></div>
+      {!def.params.length && <p className="note">{t('lab.noSettings')}</p>}
       <div className="cv-form">
         {def.params.map(x => (
           <label key={x.k} className={x.type === 'bool' ? 'cv-bool' : ''}>
             {x.type === 'bool' ? (
-              <><input type="checkbox" checked={!!p[x.k]} onChange={e => onParam(node.id, x.k, e.target.checked)} /> <span>{x.label}</span></>
+              <><input type="checkbox" checked={!!p[x.k]} onChange={e => onParam(node.id, x.k, e.target.checked)} /> <span>{paramLabel(t, node.data.type, x)}</span></>
             ) : (
               <>
-                <span>{x.label}{x.unit ? ` (${x.unit})` : ''}</span>
+                <span>{paramLabel(t, node.data.type, x)}{x.unit ? ` (${x.unit})` : ''}</span>
                 {x.type === 'num' && (
                   <span className="cv-numrow">
-                    {x.max - x.min <= 1000 && <input type="range" min={x.min} max={x.max} step={x.step} value={p[x.k]} onChange={e => onParam(node.id, x.k, +e.target.value)} aria-label={x.label} />}
+                    {x.max - x.min <= 1000 && <input type="range" min={x.min} max={x.max} step={x.step} value={p[x.k]} onChange={e => onParam(node.id, x.k, +e.target.value)} aria-label={paramLabel(t, node.data.type, x)} />}
                     <input type="number" min={x.min} max={x.max} step={x.step} value={p[x.k]} onChange={e => onParam(node.id, x.k, e.target.value === '' ? '' : +e.target.value)} />
                   </span>
                 )}
-                {x.type === 'sel' && <select value={p[x.k]} onChange={e => onParam(node.id, x.k, e.target.value)}>{x.options.map(o => <option key={o} value={o}>{SEL_LABELS[x.k] ? SEL_LABELS[x.k](o) : o}</option>)}</select>}
+                {x.type === 'sel' && <select value={p[x.k]} onChange={e => onParam(node.id, x.k, e.target.value)}>{x.options.map(o => <option key={o} value={o}>{SEL_LABELS[x.k] ? SEL_LABELS[x.k](o, t) : optLabel(t, o)}</option>)}</select>}
                 {x.type === 'txt' && <input value={p[x.k]} onChange={e => onParam(node.id, x.k, e.target.value)} spellCheck={false} />}
                 {x.type === 'date' && <input type="date" value={p[x.k]} onChange={e => onParam(node.id, x.k, e.target.value)} />}
               </>

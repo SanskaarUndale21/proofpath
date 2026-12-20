@@ -4,6 +4,7 @@
 // The "cheat" button changes one level and the seal flips to INVALID: the core promise, live in the hero.
 import { useRef, useState } from 'react'
 import { LazyMotion, m, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react'
+import { useT } from '@/lib/i18n'
 
 const loadFeatures = () => import('./motionFeatures').then(r => r.default)
 
@@ -11,12 +12,13 @@ const loadFeatures = () => import('./motionFeatures').then(r => r.default)
 const QR = Array.from({ length: 81 }, (_, i) => { const x = i % 9, y = (i / 9) | 0; const eye = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5); return eye || ((x * 7 + y * 13 + x * y) % 3 === 0) })
 
 function Credential({ cheat }) {
+  const t = useT()
   const rows = [['Python', 3], ['Bug reports', 3], ['Debugging', 2]]
   return (
     <>
-      <div className="dh"><b>Credential</b><span>signed</span></div>
-      <div className="who">Asha</div>
-      <div className="muted">Junior QA Tester · Hubballi</div>
+      <div className="dh"><b>{t('deck.credential')}</b><span>{t('deck.signed')}</span></div>
+      <div className="who">{t('deck.who')}</div>
+      <div className="muted">{t('deck.where')}</div>
       <div className="rows">
         {rows.map(([n, v], i) => {
           const bumped = cheat && i === 0, lv = bumped ? 4 : v
@@ -30,44 +32,45 @@ function Credential({ cheat }) {
     </>
   )
 }
-const Interview = () => (
+const Interview = () => { const t = useT(); return (
   <>
-    <div className="dh"><b>AI interview</b><span>Kannada · voice</span></div>
-    <div className="bub them">Why did you add a retry there?</div>
-    <div className="bub me">Network drops on 2G, so the first call can fail.</div>
-    <div className="bub them">What if the server never answers?</div>
+    <div className="dh"><b>{t('interview')}</b><span>{t('deck.ivMeta')}</span></div>
+    <div className="bub them">{t('hiw.q1')}</div>
+    <div className="bub me">{t('hiw.a1')}</div>
+    <div className="bub them">{t('deck.q2')}</div>
     <div className="wave" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 7) * 90}ms` }} />)}</div>
   </>
-)
-const Evidence = () => (
+) }
+const Evidence = () => { const t = useT(); return (
   <>
-    <div className="dh"><b>Evidence</b><span>Bug reports · L3</span></div>
-    <div className="muted" style={{ fontSize: 13 }}>Lines from her answer that earned the level</div>
-    <div className="quote">Steps 1 to 4 reproduce it on Android 9 with the 2G profile.</div>
-    <div className="quote">Expected: order saved. Actual: spinner never stops.</div>
-    <div className="tags"><span className="tag">task 4 · hard</span><span className="tag ok">2 scorers agree</span></div>
+    <div className="dh"><b>{t('evidence')}</b><span>Bug reports · L3</span></div>
+    <div className="muted" style={{ fontSize: 13 }}>{t('deck.evLines')}</div>
+    <div className="quote">{t('hiw.quote1')}</div>
+    <div className="quote">{t('hiw.quote2')}</div>
+    <div className="tags"><span className="tag">{t('hiw.taskHard', { n: 4 })}</span><span className="tag ok">{t('hiw.agree', { n: 2 })}</span></div>
   </>
-)
-const Growth = () => (
+) }
+const Growth = () => { const t = useT(); return (
   <>
-    <div className="dh"><b>Growth</b><span>chained</span></div>
+    <div className="dh"><b>{t('growth')}</b><span>{t('deck.chained')}</span></div>
     <svg viewBox="0 0 220 96" className="spark" aria-hidden="true">
       <polyline points="8,80 52,70 96,56 140,40 184,20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" pathLength="1" />
       {[[8, 80], [52, 70], [96, 56], [140, 40], [184, 20]].map(([x, y], i) => <rect key={i} x={x - 5} y={y - 5} width="10" height="10" className={i === 4 ? 'now' : ''} />)}
     </svg>
-    <div className="muted" style={{ fontSize: 13 }}>Level 1 to 3 in 6 weeks. Each credential links to the last, so history can't be edited.</div>
+    <div className="muted" style={{ fontSize: 13 }}>{t('deck.growthNote')}</div>
   </>
-)
-const Verify = () => (
+) }
+const Verify = () => { const t = useT(); return (
   <>
-    <div className="dh"><b>Employer check</b><span>2 seconds</span></div>
+    <div className="dh"><b>{t('deck.employerCheck')}</b><span>{t('deck.twoSec')}</span></div>
     <div className="qr" aria-hidden="true">{QR.map((on, i) => <i key={i} className={on ? 'on' : ''} />)}</div>
-    <div className="vok">Signature valid</div>
+    <div className="vok">{t('deck.sigValid')}</div>
   </>
-)
+) }
 const CARDS = [[-2, Interview], [-1, Evidence], [0, Credential], [1, Growth], [2, Verify]]
 
 export default function CardDeck() {
+  const t = useT()
   const reduce = useReducedMotion()
   const [hover, setHover] = useState(false), [pinned, setPinned] = useState(false), [cheat, setCheat] = useState(false)
   const open = hover || pinned
@@ -94,7 +97,7 @@ export default function CardDeck() {
                   <m.div key={cheat ? 'bad' : 'ok'} className={'seal3' + (cheat ? ' bad' : '')}
                     initial={reduce ? false : { scale: 2.8, rotate: -34, opacity: 0 }} animate={{ scale: 1, rotate: -10, opacity: 1 }}
                     transition={{ type: 'spring', stiffness: 380, damping: 17, delay: cheat ? 0 : .6 }}>
-                    <span>{cheat ? 'INVALID' : 'VERIFIED'}</span><small>{cheat ? 'signature broken' : 'Ed25519 ✓'}</small>
+                    <span>{cheat ? t('deck.invalid') : t('hiw.verified')}</span><small>{cheat ? t('deck.sigBroken') : 'Ed25519 ✓'}</small>
                   </m.div>
                 )}
               </div>
@@ -102,11 +105,11 @@ export default function CardDeck() {
           </div>
         </m.div>
         <div className="row deckctl" style={{ justifyContent: 'center' }}>
-          <button className="btn ghost sm" aria-expanded={open} onClick={() => setPinned(p => !p)}>{open ? 'Stack them again' : 'See what is behind it'}</button>
-          <button className="btn ghost sm" onClick={() => setCheat(c => !c)} aria-pressed={cheat}>{cheat ? 'Restore the original' : 'Try to cheat: change one level'}</button>
+          <button className="btn ghost sm" aria-expanded={open} onClick={() => setPinned(p => !p)}>{open ? t('deck.stack') : t('deck.behind')}</button>
+          <button className="btn ghost sm" onClick={() => setCheat(c => !c)} aria-pressed={cheat}>{cheat ? t('deck.restore') : t('deck.cheat')}</button>
         </div>
         <p className="note" aria-live="polite" style={{ textAlign: 'center', margin: 0 }}>
-          {cheat ? 'Python 3 became 4. The signature no longer matches, so any employer sees red.' : 'Hover or tap the card. Every level is backed by what you said, wrote and did.'}
+          {cheat ? t('deck.cheatNote') : t('deck.hoverNote')}
         </p>
       </div>
     </LazyMotion>

@@ -1,9 +1,12 @@
+'use client'
 // Static picture of the proof seal. Shown first, while the 3D chunk loads, and kept when WebGL is not available.
 import { FIELDS } from './fields'
+import { useT } from '@/lib/i18n'
 
 const CX = 300, CY = 175, RX = 205, RY = 78, SEAL = 86
 
 export default function SealFallback({ hidden }) {
+  const t = useT()
   const nodes = FIELDS.map((f, i) => {
     const a = (i / FIELDS.length) * Math.PI * 2 + 0.3
     const x = CX + Math.cos(a) * RX, y = CY - Math.sin(a) * RY
@@ -22,7 +25,7 @@ export default function SealFallback({ hidden }) {
       {nodes.map(n => (
         <g key={n.id + 'n'}>
           <circle cx={n.x} cy={n.y} r="6" fill="var(--ok)" />
-          <text x={n.x + (n.x - CX) * 0.09} y={n.y + (n.y > CY ? 26 : -14)} textAnchor="middle" fontSize="13" fill="var(--mut)" fontFamily="var(--sans)">{n.short}</text>
+          <text x={n.x + (n.x - CX) * 0.09} y={n.y + (n.y > CY ? 26 : -14)} textAnchor="middle" fontSize="13" fill="var(--mut)" fontFamily="var(--sans)">{t(`land.f.${n.id}.short`)}</text>
         </g>
       ))}
     </svg>

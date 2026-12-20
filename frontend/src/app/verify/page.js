@@ -33,14 +33,14 @@ export default function Verify() {
     const push = async x => { out.push(x); setChecks([...out]); await sleep(260) }
     const issuer = await api.issuer().catch(() => null)
     const local = await verifyLocal(c, issuer?.public_key_b64)
-    await push({ name: 'Shape, issuer and signature (this device)', ok: local.ok !== false, detail: local.detail })
+    await push({ k: 'local', name: 'Shape, issuer and signature (this device)', ok: local.ok !== false, detail: local.detail })
     let server = null
-    try { server = await api.verify(c) } catch { await push({ name: 'Server', ok: null, detail: 'Offline: only on-device checks ran' }) }
-    if (server) for (const x of server.checks) await push({ name: x.name[0].toUpperCase() + x.name.slice(1), ok: x.ok, detail: x.detail })
+    try { server = await api.verify(c) } catch { await push({ k: 'server', name: 'Server', ok: null, detail: 'Offline: only on-device checks ran' }) }
+    if (server) for (const x of server.checks) await push({ k: x.name, name: x.name[0].toUpperCase() + x.name.slice(1), ok: x.ok, detail: x.detail })
     try {
       const ev = await api.evidence(c.id)
       const e = await checkEvidence(c, ev)
-      await push({ name: 'Evidence (this device)', ok: e.ok, detail: e.detail })
+      await push({ k: 'evLocal', name: 'Evidence (this device)', ok: e.ok, detail: e.detail })
       setChain(await api.chain(c.id))
     } catch { /* not in registry */ }
     setValid(out.every(x => x.ok !== false)); setBusy(false)
@@ -53,40 +53,40 @@ export default function Verify() {
   async function runCode() {
     setErr('')
     const k = code.replace(/\D/g, '')
-    if (k.length !== 9) { setErr('The code has 9 digits.'); return }
+    if (k.length !== 9) { setErr(t('verify.need9')); return }
     try { const c = await api.byCode(k); setCred(c); setText(JSON.stringify(c, null, 2)); run(c) }
-    catch { setErr('No credential has this code. Check the digits.'); setCred(null); setChecks([]); setValid(null) }
+    catch { setErr(t('verify.noCode')); setCred(null); setChecks([]); setValid(null) }
   }
-  function runText() { try { const c = JSON.parse(text); setCred(c); run(c) } catch { setChecks([{ name: 'Format', ok: false, detail: 'Not valid JSON' }]); setValid(false) } }
+  function runText() { try { const c = JSON.parse(text); setCred(c); run(c) } catch { setChecks([{ k: 'format', name: 'Format', ok: false, detail: 'Not valid JSON' }]); setValid(false) } }
 
   return (
     <div className="narrow">
       <div className="kicker">{t('verifyCred')}</div>
-      <h1>Is this proof real?</h1>
-      <p className="muted">Scan the candidate's QR, or type the 9 digit code from their proof page. No login. Most checks run right here on your device.</p>
+      <h1>{t('verify.title')}</h1>
+      <p className="muted">{t('verify.lede')}</p>
       <form className="codebox" onSubmit={e => { e.preventDefault(); runCode() }}>
-        <input inputMode="numeric" autoComplete="off" aria-label="9 digit verify code" placeholder="123 456 789" maxLength={11}
+        <input inputMode="numeric" autoComplete="off" aria-label={t('verify.codeAria')} placeholder="123 456 789" maxLength={11}
           value={code} onChange={e => setCode(e.target.value.replace(/[^\d ]/g, ''))} />
         <button className="btn" disabled={busy}>{t('check')}</button>
       </form>
       {err && <p className="bad-t">{err}</p>}
       {valid !== null && <div className={'banner ' + (valid ? 'ok' : 'bad')}><Icon n={valid ? 'check' : 'alert'} size={24} /> {valid ? t('valid') : t('invalid')}</div>}
       {cred && <div className="card">
-        <div className="spread"><h2 style={{ margin: 0 }}>{cred.credentialSubject?.displayName}</h2><span className="note">{cred.validFrom?.slice(0, 10)}</span></div>
+        <div className="spread"><h2 style={{ margin: 0 }}>{cred.credentialSubject?.displayName}</h2><span className="note">{t.date(cred.validFrom)}</span></div>
         {cred.credentialSubject?.skills?.map(s => <div key={s.skill_id} className="spread" style={{ padding: '5px 0', borderBottom: '1px solid var(--line)' }}><span>{s.skill}</span><Lvl v={s.level} /></div>)}
       </div>}
       {checks.length > 0 && <div className="card">{checks.map((x, i) => (
         <div key={i} className={'check ' + (x.ok === false ? 'bad' : 'ok')}><span className="dot"><Icon n={x.ok === false ? 'x' : x.ok === null ? 'help' : 'tick'} size={14} /></span>
-          <div><b>{x.name}</b><div className="muted">{x.detail}</div></div></div>))}
-        {busy && <div className="note">checking...</div>}</div>}
+          <div><b>{x.k && t.has('verify.ck.' + x.k) ? t('verify.ck.' + x.k) : x.name}</b><div className="muted">{t.p(x.detail)}</div></div></div>))}
+        {busy && <div className="note">{t('verify.checking')}</div>}</div>}
       {chain?.length > 0 && <div className="card">
-        <div className="kicker">History chain</div>
-        {chain.map((h, i) => <div key={h.id} className="spread" style={{ padding: '4px 0' }}><span className="note">{h.at?.slice(0, 10)}</span>
-          <span>total level {Object.values(h.levels).reduce((a, b) => a + b, 0)} {i > 0 && <span className="ok-t">, linked to the previous one</span>}</span></div>)}
+        <div className="kicker">{t('verify.chain')}</div>
+        {chain.map((h, i) => <div key={h.id} className="spread" style={{ padding: '4px 0' }}><span className="note" style={{ whiteSpace: 'nowrap' }}>{t.date(h.at)}</span>
+          <span>{t('verify.totalLevel', { n: Object.values(h.levels).reduce((a, b) => a + b, 0) })} {i > 0 && <span className="ok-t">{t('verify.linkedPrev')}</span>}</span></div>)}
       </div>}
-      {cred && <div className="row"><button className="btn ghost" disabled={busy} onClick={tamper}>Try faking it: raise a level by 2</button></div>}
-      <details className="card" style={{ marginTop: 12 }}><summary className="muted" style={{ cursor: 'pointer' }}>Advanced: check the raw signed record</summary>
-        <textarea style={{ fontFamily: 'var(--mono)', fontSize: 12, minHeight: 160, marginTop: 10 }} value={text} onChange={e => setText(e.target.value)} placeholder="Signed record" />
+      {cred && <div className="row"><button className="btn ghost" disabled={busy} onClick={tamper}>{t('verify.fake')}</button></div>}
+      <details className="card" style={{ marginTop: 12 }}><summary className="muted" style={{ cursor: 'pointer' }}>{t('verify.advanced')}</summary>
+        <textarea style={{ fontFamily: 'var(--mono)', fontSize: 12, minHeight: 160, marginTop: 10 }} value={text} onChange={e => setText(e.target.value)} placeholder={t('verify.rawPh')} />
         <button className="btn ghost sm" disabled={!text || busy} onClick={runText}>{t('check')}</button></details>
     </div>
   )

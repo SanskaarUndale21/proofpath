@@ -29,7 +29,7 @@ export default function NextStep({ n, compact, alt }) {
       <div className="kicker">{kicker}</div>
       <h2>{t(`ns_${n.kind}_t`, p)}</h2>
       {n.kind === 'lesson' && n.title && <div className="muted">{n.title}</div>}
-      <div className="note" style={{ marginTop: 6 }}>{n.minutes ? `${n.minutes} ${t('min')}` : ''}</div>
+      <div className="note" style={{ marginTop: 6 }}>{n.minutes ? t('c.minutes', { n: n.minutes }) : ''}</div>
       <Link className="btn block" href={stepHref(n)}><Icon n={icon} size={20} /> {t(`ns_${n.kind}_b`, p)}</Link>
       {!compact && alt}
     </section>

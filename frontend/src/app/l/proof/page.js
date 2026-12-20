@@ -37,8 +37,8 @@ export default function Proof() {
     setBusy(false); toast(t('valid'))
   }
   async function share() {
-    if (navigator.share) { try { await navigator.share({ title: 'ProofPath credential', url: link }) } catch { /* cancelled */ } }
-    else { navigator.clipboard?.writeText(link); toast('Link copied') }
+    if (navigator.share) { try { await navigator.share({ title: t('proof.shareTitle'), url: link }) } catch { /* cancelled */ } }
+    else { navigator.clipboard?.writeText(link); toast(t('proof.linkCopied')) }
   }
   useEffect(() => {
     load().then(l => { if (q.get('issue')) issue() })
@@ -60,17 +60,17 @@ export default function Proof() {
         {diff.length ? diff.map(s => <div key={s.skill_id} className="spread" style={{ padding: '4px 0' }}><span>{s.skill}</span><span><span className="muted">{s.from}</span> <b className="ok-t">{s.level}</b></span></div>)
           : <p className="muted" style={{ margin: 0 }}>{t('noChange')}</p>}
       </div>}
-      {!cred ? <div className="empty"><b>{t('credNone')}</b><p className="muted">Sign your current levels into a credential any employer can check in seconds.</p>
+      {!cred ? <div className="empty"><b>{t('credNone')}</b><p className="muted">{t('proof.signBody')}</p>
         <button className="btn" disabled={busy} onClick={issue}><Icon n="shield" size={18} /> {t('ns_credential_b')}</button></div>
         : <div className="card hot" style={{ textAlign: 'center' }}>
-          <div className="spread" style={{ textAlign: 'left' }}><div><div className="kicker">{t('credSigned', { date: cred.validFrom.slice(0, 10) })}</div>
+          <div className="spread" style={{ textAlign: 'left' }}><div><div className="kicker">{t('credSigned', { date: t.date(cred.validFrom) })}</div>
             <h2 style={{ margin: '2px 0' }}>{cred.credentialSubject.displayName}</h2></div><span className="tag ok">Ed25519</span></div>
-          {qr && <img src={qr} alt="QR code to verify this credential" width="220" height="220" style={{ borderRadius: 12, margin: '10px auto', display: 'block' }} />}
-          {code && <div className="vcode" aria-label="Verify code">{code.slice(0, 3)} {code.slice(3, 6)} {code.slice(6)}</div>}
-          <div className="note">An employer scans the QR, or types this 9 digit code at {typeof location !== 'undefined' ? location.host : ''}/verify. The code only finds your signed credential; the signature and evidence checks still run every time.</div>
+          {qr && <img src={qr} alt={t('proof.qrAlt')} width="220" height="220" style={{ borderRadius: 12, margin: '10px auto', display: 'block' }} />}
+          {code && <div className="vcode" aria-label={t('proof.codeAria')}>{code.slice(0, 3)} {code.slice(3, 6)} {code.slice(6)}</div>}
+          <div className="note">{t('proof.codeNote', { host: typeof location !== 'undefined' ? location.host : '' })}</div>
           <div className="row" style={{ justifyContent: 'center', marginTop: 10 }}>
             <button className="btn" onClick={share}><Icon n="share" size={18} /> {t('ns_share_b')}</button>
-            {code && <button className="btn ghost" onClick={() => { navigator.clipboard?.writeText(code); toast('Code copied') }}>Copy code</button>}
+            {code && <button className="btn ghost" onClick={() => { navigator.clipboard?.writeText(code); toast(t('proof.codeCopied')) }}>{t('proof.copyCode')}</button>}
             <a className="btn ghost" href={link} target="_blank">{t('tVerify')}</a>
             <button className="btn ghost" disabled={busy} onClick={issue}>{busy ? '…' : t('ns_credential_b')}</button>
           </div>
@@ -79,29 +79,29 @@ export default function Proof() {
       <div className="sec"><h3>{t('evidence')}</h3><span className="note">{t('why')}</span></div>
       {!prof ? <SkelCard /> : <div className="card" style={{ padding: '4px 16px' }}>
         {prof.skills.map(s => <button key={s.skill_id} className="linkrow" onClick={() => openSkill(s.skill_id)}>
-          <span style={{ flex: 1 }}>{s.skill}<span className="meta">{({ seed: 'earlier attempts', items: 'adaptive tasks', task: 'written answer', interview: 'AI interview' })[s.why[0]?.source] || s.why[0]?.source}, {s.confidence} confidence</span></span>
+          <span style={{ flex: 1 }}>{s.skill}<span className="meta">{t.has('proof.src.' + s.why[0]?.source) ? t('proof.src.' + s.why[0]?.source) : t.has('c.src.' + s.why[0]?.source) ? t('c.src.' + s.why[0]?.source) : s.why[0]?.source}, {t('proof.conf', { c: t.has('proof.confv.' + s.confidence) ? t('proof.confv.' + s.confidence) : s.confidence })}</span></span>
           <LevelDots level={s.level} /><Icon n="arrow" size={16} /></button>)}
       </div>}
       {prof?.integrity?.answers > 0 && <div className="card">
-        <div className="cap">Integrity</div>
-        <div className="row" style={{ marginTop: 6 }}><span className="tag">{prof.integrity.answers} answers</span>
-          <span className={'tag ' + (prof.integrity.fast_correct ? 'bad' : 'ok')}>{prof.integrity.fast_correct} very fast</span>
-          <span className={'tag ' + (prof.integrity.pasted ? 'bad' : 'ok')}>{prof.integrity.pasted} pasted</span>
-          <span className={'tag ' + (prof.integrity.tab_switches ? 'bad' : 'ok')}>{prof.integrity.tab_switches} tab switches</span></div>
-        <div className="note">{prof.integrity.note}</div></div>}
+        <div className="cap">{t('proof.integrity')}</div>
+        <div className="row" style={{ marginTop: 6 }}><span className="tag">{t('fb.answers', { n: prof.integrity.answers })}</span>
+          <span className={'tag ' + (prof.integrity.fast_correct ? 'bad' : 'ok')}>{t('proof.fast', { n: prof.integrity.fast_correct })}</span>
+          <span className={'tag ' + (prof.integrity.pasted ? 'bad' : 'ok')}>{t('proof.pasted', { n: prof.integrity.pasted })}</span>
+          <span className={'tag ' + (prof.integrity.tab_switches ? 'bad' : 'ok')}>{t('proof.tabs', { n: prof.integrity.tab_switches })}</span></div>
+        <div className="note">{t.p(prof.integrity.note)}</div></div>}
 
       {list.length > 1 && <>
         <div className="sec"><h3>{t('growth')}</h3><Spark points={totals} /></div>
         <div className="card" style={{ padding: '4px 16px' }}>
           {list.slice().reverse().map((c, i) => <button key={c.id} className="linkrow" onClick={() => show(c)}>
-            <span>{c.validFrom.slice(0, 10)}{i === 0 && <span className="tag ok" style={{ marginLeft: 6 }}>latest</span>}</span>
-            <span className="note">total {c.credentialSubject.skills.reduce((a, s) => a + s.level, 0)}, linked</span></button>)}
+            <span>{t.date(c.validFrom)}{i === 0 && <span className="tag ok" style={{ marginLeft: 6 }}>{t('proof.latest')}</span>}</span>
+            <span className="note">{t('proof.totalLinked', { n: c.credentialSubject.skills.reduce((a, s) => a + s.level, 0) })}</span></button>)}
         </div>
-        <div className="note">each credential carries the fingerprint of the one before it, so history can't be rewritten quietly</div>
+        <div className="note">{t('proof.chainNote')}</div>
       </>}
-      {cred && <details className="card"><summary className="muted" style={{ cursor: 'pointer' }}>More</summary>
+      {cred && <details className="card"><summary className="muted" style={{ cursor: 'pointer' }}>{t('proof.more')}</summary>
         <div className="row" style={{ marginTop: 10 }}>
-          <button className="btn ghost sm" onClick={async () => { await api.revoke(cred.id); toast('Revoked') }}>Revoke this credential</button></div></details>}
+          <button className="btn ghost sm" onClick={async () => { await api.revoke(cred.id); toast(t('proof.revoked')) }}>{t('proof.revoke')}</button></div></details>}
     </>
   )
 }

@@ -5,11 +5,13 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { api, getMeta } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
+import { useT } from '@/lib/i18n'
 import { Empty, Icon, SkelCard, useUI } from '@/components/ui'
 import { getRoad } from '@/components/path/road'
 import { GapList, NextUp, RolePicker, Step, Summary, WeekPlan } from '@/components/path/PathViews'
 
 export default function PathPage() {
+  const t = useT()
   const { user } = useAuth()
   const { openSkill, toast } = useUI()
   const q = useSearchParams()
@@ -20,45 +22,45 @@ export default function PathPage() {
 
   async function changeRole(role_id) {
     setBusy(true)
-    try { await api.patchLearner(lid, { target_role: role_id }); await load(); toast('Plan updated for the new job') }
-    catch { toast('Could not change the job, try again') }
+    try { await api.patchLearner(lid, { target_role: role_id }); await load(); toast(t('path.updated')) }
+    catch { toast(t('path.roleFail')) }
     setBusy(false)
   }
   async function markDone(i) {
     setBusy(true)
-    try { await api.progress(lid, { kind: 'lesson', ref: i.resource_id, skill_id: i.skill_id, minutes: Math.min(i.minutes, 240) }); await load(); toast('Marked done') }
-    catch { toast('Could not save, try again') }
+    try { await api.progress(lid, { kind: 'lesson', ref: i.resource_id, skill_id: i.skill_id, minutes: Math.min(i.minutes, 240) }); await load(); toast(t('path.marked')) }
+    catch { toast(t('path.saveFail')) }
     setBusy(false)
   }
 
-  if (err) return <Empty title="Can't load your plan" body="Check your connection." action={<button className="btn" onClick={load}>Retry</button>} />
+  if (err) return <Empty title={t('path.loadFail')} body={t('c.checkConn')} action={<button className="btn" onClick={load}>{t('c.retry')}</button>} />
   if (!d) return <><SkelCard /><SkelCard /><SkelCard /></>
   const s = d.summary, allUntested = s.total > 0 && s.untested === s.total
   return (
     <>
-      <div className="kicker">Your road to</div>
+      <div className="kicker">{t('path.roadTo')}</div>
       <div className="pp-head"><h1>{d.learner.role}</h1></div>
-      <p className="pp-explain">This page compares what you have proved with what this job needs. It shows your gaps, the one thing to learn next, and a week by week plan that ends in a proof step.</p>
+      <p className="pp-explain">{t('path.explain')}</p>
       <Summary s={s} skills={d.skills} />
       {allUntested && (
         <div className="pp-banner">
-          <p><b>You have not proved any skill for this job yet.</b> Take a 10 minute check first. Skills you already know drop out of the plan.</p>
-          <Link className="btn" href="/l/challenge"><Icon n="bolt" size={18} /> Take the check</Link>
+          <p><b>{t('path.noneProved')}</b> {t('path.noneProvedB')}</p>
+          <Link className="btn" href="/l/challenge"><Icon n="bolt" size={18} /> {t('path.takeCheck')}</Link>
         </div>
       )}
       <RolePicker meta={meta} value={d.learner.role_id} onChange={changeRole} busy={busy} />
 
-      <Step n="1" title="Where you stand" sub="Each skill the job needs, your proven level and why. Foundations first." right={<Link className="note" href="/l/feedback">See your feedback</Link>} />
+      <Step n="1" title={t('path.s1')} sub={t('path.s1d')} right={<Link className="note" href="/l/feedback">{t('path.seeFeedback')}</Link>} />
       <GapList skills={d.skills} onOpen={openSkill} />
 
-      <Step n="2" title="Learn this next" sub="One skill, one free resource, then prove it." />
+      <Step n="2" title={t('path.s2')} sub={t('path.s2d')} />
       {d.next ? <NextUp n={d.next} onDone={markDone} busy={busy} />
-        : <div className="pp-banner"><p><b>Nothing left to learn for this job.</b> Sign your proof and start applying.</p>
-          <Link className="btn" href="/l/proof?issue=1"><Icon n="shield" size={18} /> Sign my proof</Link>
-          <Link className="btn ghost" href="/l/feed"><Icon n="brief" size={18} /> See jobs</Link></div>}
+        : <div className="pp-banner"><p><b>{t('path.nothingLeft')}</b> {t('path.nothingLeftB')}</p>
+          <Link className="btn" href="/l/proof?issue=1"><Icon n="shield" size={18} /> {t('path.signProof')}</Link>
+          <Link className="btn ghost" href="/l/feed"><Icon n="brief" size={18} /> {t('path.seeJobs')}</Link></div>}
 
       {d.weeks.length > 0 && <>
-        <Step n="3" title="Week by week plan" sub={`${d.weeks.length} ${d.weeks.length === 1 ? 'week' : 'weeks'} at ${s.hours} hours a week. Tick each one when you finish it.`} />
+        <Step n="3" title={t('path.s3')} sub={t('path.s3d', { weeks: t('c.weeks', { n: d.weeks.length }), h: s.hours })} />
         <WeekPlan weeks={d.weeks} onDone={markDone} busy={busy} />
       </>}
     </>

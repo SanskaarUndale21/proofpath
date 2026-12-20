@@ -12,8 +12,6 @@ import { Empty, Icon, SkelCard, useUI } from '@/components/ui'
 import '@/components/path/path.css'
 
 const SRC = { items: 'bolt', task: 'book', interview: 'mic', project: 'brief' }
-const SRC_NAME = { items: 'quick check', task: 'work task', interview: 'interview', project: 'project' }
-const STAGE = { applied: 'Applied', shortlisted: 'Shortlisted', interview: 'Interview', offer: 'Offer', hired: 'Hired', not_now: 'Not now' }
 
 export default function Home() {
   const t = useT()
@@ -26,7 +24,7 @@ export default function Home() {
     api.myApplications().then(setApps).catch(() => setApps([]))
   }
   useEffect(load, [user.learner_id])
-  if (err) return <Empty title="Can't reach ProofPath" body="Check your connection." action={<button className="btn" onClick={load}>Retry</button>} />
+  if (err) return <Empty title={t('c.cantReach')} body={t('c.checkConn')} action={<button className="btn" onClick={load}>{t('c.retry')}</button>} />
   if (!h) return <><SkelCard /><SkelCard /><SkelCard /></>
   const s = h.streak, p = h.plan || {}
   const invites = apps.filter(a => a.stage === 'interview')
@@ -34,33 +32,33 @@ export default function Home() {
   return (
     <>
       <div className="hello">
-        <div style={{ flex: 1 }}><div className="kicker">{h.learner.role}</div><h1>Hi {h.learner.name}</h1></div>
+        <div style={{ flex: 1 }}><div className="kicker">{h.learner.role}</div><h1>{t('home.hi', { name: h.learner.name })}</h1></div>
         {s.days > 0 && <span className="streakpill"><Icon n="flame" size={16} />{t('streak', { n: s.days })}</span>}
       </div>
 
       {invites.map(a => (
         <div key={a.id} className="hm-invite">
-          <b>{a.job.org} invited you to interview for {a.job.title}</b>
-          <span style={{ fontSize: 14 }}>Your proof score: {a.report?.proof_score ?? '-'}. The interview uses your own projects and resume.</span>
-          <Link className="btn" href={`/l/interview?app=${a.id}`}><Icon n="mic" size={18} /> Start the interview</Link>
+          <b>{t('home.invited', { org: a.job.org, title: a.job.title })}</b>
+          <span style={{ fontSize: 14 }}>{t('home.inviteNote', { s: a.report?.proof_score ?? '-' })}</span>
+          <Link className="btn" href={`/l/interview?app=${a.id}`}><Icon n="mic" size={18} /> {t('home.startInterview')}</Link>
         </div>
       ))}
 
       <NextStep n={h.next} alt={h.next.kind !== 'challenge' && <Link className="alt" href="/l/prove">{t('or')} {t('proveTitle').toLowerCase()}</Link>} />
 
-      <div className="sec"><h3>Ready for the job</h3><span className="row" style={{ gap: 12 }}><Link href="/l/rank">Leaderboard</Link><Link href="/l/path">See your road</Link></span></div>
+      <div className="sec"><h3>{t('home.readyJob')}</h3><span className="row" style={{ gap: 12 }}><Link href="/l/rank">{t('home.leaderboard')}</Link><Link href="/l/path">{t('home.seeRoad')}</Link></span></div>
       <Link href="/l/path" className="card hm-ready">
         <Ring pct={h.ready_pct} size={84} />
         <span className="b">
-          <b>{h.met} of {h.total} skills ready</b>
+          <b>{t('home.skillsReady', { met: h.met, total: h.total })}</b>
           <span className="muted">
-            {h.total - h.met === 0 ? 'You meet every skill this job asks for.'
-              : `${h.total - h.met} to go${p.weeks ? `, about ${p.weeks} ${p.weeks === 1 ? 'week' : 'weeks'} at ${p.hours} h a week` : ''}.`}
+            {h.total - h.met === 0 ? t('home.allMet')
+              : p.weeks ? t('home.toGoWeeks', { n: h.total - h.met, w: t('c.weeks', { n: p.weeks }), h: p.hours }) : t('home.toGo', { n: h.total - h.met })}
           </span>
-          {p.gaps?.length > 0 && <span className="hm-gaps"><span className="note">Next to learn:</span>{p.gaps.map(g => <span key={g} className="tag">{g}</span>)}</span>}
+          {p.gaps?.length > 0 && <span className="hm-gaps"><span className="note">{t('home.nextLearn')}</span>{p.gaps.map(g => <span key={g} className="tag">{g}</span>)}</span>}
           <span className="hm-week">
             <span className="wdots">{s.active_days.map((d, i) => <i key={i} className={d ? 'on' : ''} />)}</span>
-            {s.week_minutes} of {s.goal_minutes} {t('min')} this week
+            {t('home.weekMin', { a: s.week_minutes, b: s.goal_minutes })}
           </span>
         </span>
         <Icon n="arrow" size={18} />
@@ -70,13 +68,13 @@ export default function Home() {
       <div id="home-feedback-slot"><FeedbackSummary lid={user.learner_id} /></div>
 
       {others.length > 0 && <>
-        <div className="sec"><h3>Your applications</h3><Link href="/l/jobs">All jobs</Link></div>
+        <div className="sec"><h3>{t('home.apps')}</h3><Link href="/l/jobs">{t('home.allJobs')}</Link></div>
         <div className="card hm-list">
           {others.map(a => (
             <Link key={a.id} href="/l/jobs">
               <Icon n="brief" size={18} />
-              <span className="grow"><b>{a.job.title}</b><small>{a.job.org}, proof score {a.report?.proof_score ?? '-'}</small></span>
-              <span className={'tag ' + (a.stage === 'not_now' ? 'bad' : ['shortlisted', 'offer', 'hired'].includes(a.stage) ? 'ac' : '')}>{STAGE[a.stage] || a.stage}</span>
+              <span className="grow"><b>{a.job.title}</b><small>{t('home.appSub', { org: a.job.org, s: a.report?.proof_score ?? '-' })}</small></span>
+              <span className={'tag ' + (a.stage === 'not_now' ? 'bad' : ['shortlisted', 'offer', 'hired'].includes(a.stage) ? 'ac' : '')}>{t.has('c.stage.' + a.stage) ? t('c.stage.' + a.stage) : a.stage}</span>
             </Link>
           ))}
         </div>
@@ -87,8 +85,8 @@ export default function Home() {
         <div className="card hm-list">
           {h.signals.map((g, i) => (
             <div key={i}>
-              <span className="grow"><b>{g.org}</b><small>{g.note || (g.reasons.length ? `Asked you to improve ${g.reasons.map(r => r.skill).join(', ')}` : '')}</small></span>
-              <span className={'tag ' + (g.decision === 'not_now' ? 'bad' : 'ok')}>{g.decision.replace('_', ' ')}</span>
+              <span className="grow"><b>{g.org}</b><small>{g.note || (g.reasons.length ? t('home.askedImprove', { skills: t.list(g.reasons.map(r => r.skill)) }) : '')}</small></span>
+              <span className={'tag ' + (g.decision === 'not_now' ? 'bad' : 'ok')}>{t.has('c.stage.' + g.decision) ? t('c.stage.' + g.decision) : t.has('home.dec.' + g.decision) ? t('home.dec.' + g.decision) : g.decision.replace('_', ' ')}</span>
             </div>
           ))}
         </div>
@@ -100,7 +98,7 @@ export default function Home() {
           {h.recent.slice(0, 3).map((e, i) => (
             <button key={i} className="linkrow" style={{ padding: '12px 14px' }} onClick={() => openSkill(e.skill_id)}>
               <Icon n={SRC[e.source] || 'check'} size={18} />
-              <span className="grow" style={{ textAlign: 'left' }}><b>{e.skill}, level {e.level}</b><small>{SRC_NAME[e.source] || e.source}, {e.at.slice(0, 10)}</small></span>
+              <span className="grow" style={{ textAlign: 'left' }}><b>{t('home.recentItem', { skill: e.skill, level: e.level })}</b><small>{t('home.recentSub', { src: t.has('c.src.' + e.source) ? t('c.src.' + e.source) : e.source, date: t.date(e.at) })}</small></span>
               <Icon n="arrow" size={16} />
             </button>
           ))}
@@ -111,7 +109,7 @@ export default function Home() {
         <div>
           <span style={{ color: h.credential ? 'var(--ok)' : 'var(--dim)', display: 'inline-flex' }}><Icon n="shield" size={22} /></span>
           <span className="grow">
-            <b>{h.credential ? t('credSigned', { date: h.credential.issued_at.slice(0, 10) }) : t('credNone')}</b>
+            <b>{h.credential ? t('credSigned', { date: t.date(h.credential.issued_at) }) : t('credNone')}</b>
             {h.credential?.stale && <small>{t('improvedSince', { n: h.credential.improved.length })}</small>}
           </span>
           <Icon n="arrow" size={18} />

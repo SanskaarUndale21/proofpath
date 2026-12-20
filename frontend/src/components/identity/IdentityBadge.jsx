@@ -4,20 +4,21 @@
 import { useEffect, useState } from 'react'
 import { api } from '@/lib/api'
 import { Icon } from '@/components/ui'
+import { useT } from '@/lib/i18n'
 import './identity.css'
 
-const day = s => s ? new Date(s).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : ''
-
 export default function IdentityBadge({ lid, status, detail = false }) {
+  const t = useT()
+  const day = d => (d ? t.date(d) : '')
   const [s, setS] = useState(status || null)
   useEffect(() => { if (!status && lid) api.idStatus(lid).then(setS).catch(() => {}) }, [lid, status])
   if (!s?.identity_checked) return null
   return (
-    <span className="idbadge" title={s.note || 'Face checked on the learner\'s device. Signal only.'}>
-      <Icon n="face" size={14} /> Identity checked on device
+    <span className="idbadge" title={s.note ? t.p(s.note) : t('id.badgeNote')}>
+      <Icon n="face" size={14} /> {t('id.checked')}
       {detail && <span className="idbadge-sub">
-        {s.last_check_at ? `last check ${day(s.last_check_at)}` : ''}{s.checks ? `, ${s.checks} session ${s.checks === 1 ? 'check' : 'checks'}` : ''}
-        {s.flags ? <b>, {s.flags} {s.flags === 1 ? 'flag' : 'flags'} to review</b> : ''}
+        {s.last_check_at ? t('id.lastCheck', { date: day(s.last_check_at) }) : ''}{s.checks ? ', ' + t('id.checks', { n: s.checks }) : ''}
+        {s.flags ? <b>{t('id.toReview', { n: s.flags })}</b> : ''}
       </span>}
     </span>
   )

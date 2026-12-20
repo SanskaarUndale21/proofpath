@@ -1,7 +1,12 @@
 // Deterministic simulators. Run in the browser, no network, cheap enough for low end phones.
-// simulate(graph, field) -> { field, error?, steps: [{ label, focus?, nv?, ev? , ...}], metrics, warnings, notes }
+// simulate(graph, field, t) -> { field, error?, steps: [{ label, focus?, nv?, ev? , ...}], metrics, warnings, notes }
+// t is the translator from useT(); every line shown to the learner goes through it (lab.s.* keys). Default English.
 // nv: per node view { badge, level 0..1, tone: ok|warn|bad|on|off }; ev: per edge flow speed 0..1
-import { ACIDS, BASES, CLAIMS, PARTS, amp, fmt, ohm, rs } from './library'
+import { ACIDS, BASES, CLAIMS, PARTS, amp, fmt, ohm, rs, partLabel, optLabel, colourName, claimLabel, claimFrom } from './library'
+import { makeT } from '@/lib/i18n'
+
+const EN = makeT('en')
+let L = EN // current translator, set by simulate() for the duration of one synchronous run
 
 export function fieldsIn(nodes) {
   const c = {}
@@ -9,18 +14,19 @@ export function fieldsIn(nodes) {
   return Object.keys(c).sort((a, b) => c[b] - c[a])
 }
 
-export function simulate(graph, field) {
+export function simulate(graph, field, t) {
+  L = t || EN
   const nodes = graph.nodes.filter(n => PARTS[n.type]?.field === field)
   const ids = new Set(nodes.map(n => n.id))
   const edges = graph.edges.filter(e => ids.has(e.source) && ids.has(e.target))
   const g = { nodes, edges, byId: Object.fromEntries(nodes.map(n => [n.id, n])) }
   const fn = SIMS[field]
-  if (!fn || !nodes.length) return { field, error: 'Add some parts to run.', steps: [], metrics: {}, warnings: [], notes: [] }
+  if (!fn || !nodes.length) return { field, error: L('lab.s.noParts'), steps: [], metrics: {}, warnings: [], notes: [] }
   try {
     const r = fn(g)
-    return { field, warnings: [], notes: [], metrics: {}, ...r, steps: r.steps?.length ? r.steps : [{ label: r.error || 'Nothing to run yet.' }] }
+    return { field, warnings: [], notes: [], metrics: {}, ...r, steps: r.steps?.length ? r.steps : [{ label: r.error || L('lab.s.nothing') }] }
   } catch (err) {
-    return { field, error: 'Could not run this setup: ' + err.message, steps: [{ label: 'Could not run.' }], metrics: {}, warnings: [], notes: [] }
+    return { field, error: L('lab.s.cantRun', { e: err.message }), steps: [{ label: L('lab.s.cantRunShort') }], metrics: {}, warnings: [], notes: [] }
   }
 }
 
@@ -83,14 +89,14 @@ function netlist(g) {
       const t = term(n.id, 'b')
       if (t in parent && !wired.has(t) && wired.has(term(n.id, 'a'))) { union(t, neg); auto++ }
     }
-    if (auto) notes.push('An open end was joined back to the battery minus side so the loop is closed.')
+    if (auto) notes.push(L('lab.s.autoClose'))
   }
   return { find, term, bat, notes }
 }
 
 export function solveCircuit(g, opts = {}) {
   const { find, term, bat, notes } = netlist(g)
-  if (!bat) return { error: 'Add a battery to power the circuit.' }
+  if (!bat) return { error: L('lab.s.needBattery') }
   const ref = find(term(bat.id, 'n'))
   const idx = {}
   let N = 0
@@ -169,7 +175,7 @@ function circuitSteps(g) {
       else if (t === 'battery') nv[n.id] = { badge: amp(s.i) }
       else if (t === 'resistor') nv[n.id] = { badge: `${fmt(s.v)} V` }
       else if (t === 'capacitor') nv[n.id] = { badge: `${fmt(s.v)} V`, level: clamp(s.v / (+one(g, 'battery')?.params.volts || 1), 0, 1) }
-      else if (t === 'switch') nv[n.id] = { badge: n.params.closed ? 'On' : 'Off', tone: n.params.closed ? 'on' : 'off' }
+      else if (t === 'switch') nv[n.id] = { badge: n.params.closed ? L('lab.on') : L('lab.off'), tone: n.params.closed ? 'on' : 'off' }
     }
     const cur = id => Math.abs(sol.parts[id]?.i || 0)
     for (const e of g.edges) {
@@ -192,10 +198,10 @@ function circuitSteps(g) {
       if (k > 0) { capV = Object.fromEntries(caps.map(c => [c.id, sol.parts[c.id].v])); ledOn = sol.ledOn; if (sol.notes) notes.push(...sol.notes) }
       const c0 = caps[0], vc = sol.parts[c0.id].v, ic = sol.parts[c0.id].i
       series.push({ t: k * dt, v: vc, i: ic })
-      steps.push({ ...view(sol), parts: sol.parts, focus: c0.id, t: k * dt, series: series.slice(), label: k === 0 ? 'Switch on. The capacitor starts empty, so current is at its highest.' : `t = ${fmt(k * dt * 1000, 1)} ms. Capacitor at ${fmt(vc)} V, current ${amp(ic)}.` })
+      steps.push({ ...view(sol), parts: sol.parts, focus: c0.id, t: k * dt, series: series.slice(), label: k === 0 ? L('lab.s.rcStart') : L('lab.s.rcStep', { t: fmt(k * dt * 1000, 1), v: fmt(vc), i: amp(ic) }) })
     }
     const last = steps[steps.length - 1]
-    return { kind: 'rc', steps, notes: [...new Set(notes), `Time constant RC = ${ohm(R)} x ${fmt(C * 1e6)} uF = ${fmt(tau * 1000, 1)} ms. After 5 RC the capacitor is about 99% full.`], warnings, metrics: { tau, capV: last.parts[caps[0].id].v } }
+    return { kind: 'rc', steps, notes: [...new Set(notes), L('lab.s.rcNote', { r: ohm(R), c: fmt(C * 1e6), tau: fmt(tau * 1000, 1) })], warnings, metrics: { tau, capV: last.parts[caps[0].id].v } }
   }
   const sol = solveCircuit(g)
   if (sol.error) return { error: sol.error }
@@ -203,24 +209,24 @@ function circuitSteps(g) {
   const { nv, ev } = view(sol)
   const bat = one(g, 'battery'), I = sol.parts[bat.id].i
   const order = loopOrder(g)
-  const steps = [{ label: `Switch on. The ${fmt(+bat.params.volts)} V battery pushes ${amp(I)} around the loop.`, focus: bat.id, nv, ev, parts: sol.parts }]
+  const steps = [{ label: L('lab.s.dcStart', { v: fmt(+bat.params.volts), i: amp(I) }), focus: bat.id, nv, ev, parts: sol.parts }]
   for (const id of order) {
     const n = g.byId[id], s = sol.parts[id]
-    const L = PARTS[n.type].label
-    let label = `${L}: ${fmt(s.v)} V across it, ${amp(s.i)} through it.`
-    if (n.type === 'resistor') label = `${L} ${ohm(+n.params.ohms)}: drops ${fmt(s.v)} V. Ohm's law I = V / R = ${fmt(s.v)} / ${fmt(+n.params.ohms)} = ${amp(s.i)}. It turns ${fmt(s.p * 1000, 1)} mW into heat.`
-    if (n.type === 'led') label = s.i > 1e-4 ? `LED: takes about ${fmt(+n.params.vf)} V to light, carries ${amp(s.i)}, so it glows at ${Math.round(clamp(s.i * 1000 / (+n.params.maxmA || 20), 0, 1) * 100)}% of its safe brightness.` : 'LED: not enough voltage across it, so no current and no light.'
-    if (n.type === 'switch') label = n.params.closed ? 'Switch is on, current passes.' : 'Switch is off. The loop is broken, so nothing flows.'
-    if (n.type === 'ammeter') label = `Ammeter reads ${amp(s.i)}. It sits in series so the same current passes through it.`
-    if (n.type === 'voltmeter') label = `Voltmeter reads ${fmt(s.v)} V. It sits in parallel and takes almost no current.`
+    const pl = partLabel(L, n.type)
+    let label = L('lab.s.dcPart', { p: pl, v: fmt(s.v), i: amp(s.i) })
+    if (n.type === 'resistor') label = L('lab.s.dcRes', { p: pl, r: ohm(+n.params.ohms), v: fmt(s.v), ohms: fmt(+n.params.ohms), i: amp(s.i), mw: fmt(s.p * 1000, 1) })
+    if (n.type === 'led') label = s.i > 1e-4 ? L('lab.s.dcLedOn', { vf: fmt(+n.params.vf), i: amp(s.i), pct: String(Math.round(clamp(s.i * 1000 / (+n.params.maxmA || 20), 0, 1) * 100)) }) : L('lab.s.dcLedOff')
+    if (n.type === 'switch') label = n.params.closed ? L('lab.s.swOn') : L('lab.s.swOff')
+    if (n.type === 'ammeter') label = L('lab.s.amm', { i: amp(s.i) })
+    if (n.type === 'voltmeter') label = L('lab.s.volt', { v: fmt(s.v) })
     steps.push({ label, focus: id, nv, ev, parts: sol.parts })
   }
   for (const n of of(g, 'led')) {
     const mA = sol.parts[n.id].i * 1000
-    if (mA > (+n.params.maxmA || 20)) warnings.push(`LED current is ${fmt(mA, 1)} mA, above the safe ${n.params.maxmA || 20} mA. It will overheat and can burn out. Use a bigger resistor.`)
+    if (mA > (+n.params.maxmA || 20)) warnings.push(L('lab.s.ledHot', { ma: fmt(mA, 1), max: String(n.params.maxmA || 20) }))
   }
-  if (Math.abs(I) > 2) warnings.push(`The battery is delivering ${amp(I)}. That is close to a short circuit.`)
-  steps.push({ label: `Done. Total current ${amp(I)}, battery power ${fmt(+bat.params.volts * I, 3)} W.`, nv, ev, parts: sol.parts })
+  if (Math.abs(I) > 2) warnings.push(L('lab.s.short', { i: amp(I) }))
+  steps.push({ label: L('lab.s.dcDone', { i: amp(I), w: fmt(+bat.params.volts * I, 3) }), nv, ev, parts: sol.parts })
   const ledN = one(g, 'led')
   return { kind: 'dc', steps, notes, warnings, metrics: { current: I, ledmA: ledN ? sol.parts[ledN.id].i * 1000 : null } }
 }
@@ -280,18 +286,18 @@ function logicSteps(g) {
   const steps = rows.map((r, i) => {
     const nv = {}, ev = {}
     for (const n of g.nodes) {
-      if (n.type === 'led') nv[n.id] = { badge: r.val[n.id] ? 'On' : 'Off', level: r.val[n.id] ? 0.8 : 0, tone: r.val[n.id] ? 'on' : 'off' }
+      if (n.type === 'led') nv[n.id] = { badge: r.val[n.id] ? L('lab.on') : L('lab.off'), level: r.val[n.id] ? 0.8 : 0, tone: r.val[n.id] ? 'on' : 'off' }
       else if (['switch', 'and', 'or', 'not'].includes(n.type)) nv[n.id] = { badge: String(r.val[n.id]), tone: r.val[n.id] ? 'on' : 'off' }
     }
     for (const e of g.edges) ev[e.id] = r.val[e.source] ? 0.7 : 0
     const ins = sw.slice(0, k).map(s => `${s.params.label || 'switch'} ${r.st[s.id] ? 1 : 0}`).join(', ')
-    return { label: `Row ${i + 1}: inputs ${sw.slice(0, k).map(s => (r.st[s.id] ? 1 : 0)).join(' ')}. ${gates.map(gt => `${PARTS[gt.type].label} gives ${r.val[gt.id]}`).join('. ')}.${leds.length ? ` LED ${r.val[leds[0].id] ? 'on' : 'off'}.` : ''}`, nv, ev, row: i, ins }
+    return { label: [L('lab.s.row', { n: String(i + 1), ins: sw.slice(0, k).map(s => (r.st[s.id] ? 1 : 0)).join(' ') }), gates.length ? gates.map(gt => L('lab.s.gives', { g: partLabel(L, gt.type), v: String(r.val[gt.id]) })).join('. ') + '.' : '', leds.length ? L('lab.s.ledState', { s: r.val[leds[0].id] ? L('lab.onL') : L('lab.offL') }) : ''].filter(Boolean).join(' '), nv, ev, row: i, ins }
   })
   return {
     kind: 'logic', steps,
-    table: { inputs: sw.slice(0, k).map((s, i) => `In ${String.fromCharCode(65 + i)}`), outputs: [...gates.map(x => PARTS[x.type].label), ...leds.map(() => 'LED')], rows: rows.map(r => ({ ins: sw.slice(0, k).map(s => (r.st[s.id] ? 1 : 0)), outs: [...gates.map(x => r.val[x.id]), ...leds.map(l => r.val[l.id])], now: sw.slice(0, k).map(s => (r.st[s.id] ? 1 : 0)).join('') === now.slice(0, k) })) },
+    table: { inputs: sw.slice(0, k).map((s, i) => L('lab.s.inN', { x: String.fromCharCode(65 + i) })), outputs: [...gates.map(x => partLabel(L, x.type)), ...leds.map(() => 'LED')], rows: rows.map(r => ({ ins: sw.slice(0, k).map(s => (r.st[s.id] ? 1 : 0)), outs: [...gates.map(x => r.val[x.id]), ...leds.map(l => r.val[l.id])], now: sw.slice(0, k).map(s => (r.st[s.id] ? 1 : 0)).join('') === now.slice(0, k) })) },
     metrics: { ledOn: leds[0] ? evalAll(Object.fromEntries(sw.map(s => [s.id, !!s.params.closed])))[leds[0].id] : null },
-    notes: ['Each switch is an input: on is 1, off is 0. Step through every row of the truth table.'],
+    notes: [L('lab.s.logicNote')],
   }
 }
 
@@ -303,7 +309,7 @@ function electronics(g) {
 // ---------- electrical: AC chain ----------
 function electrical(g) {
   const src = one(g, 'ac')
-  if (!src) return { error: 'Add an AC source.' }
+  if (!src) return { error: L('lab.s.needAc') }
   // order parts by walking wires from the source
   const order = [], seen = new Set([src.id])
   let q = [src.id]
@@ -335,18 +341,18 @@ function electrical(g) {
     const on = !blown
     const vp = Vp * Math.SQRT2 * s, vs = on ? Vs * Math.SQRT2 * s : 0, i = on ? Is * Math.SQRT2 * s : 0
     const nv = {}, ev = {}
-    if (motor) nv[motor.id] = { badge: on ? `${fmt(Is)} A` : 'Stopped', level: on ? clamp(Vs / (+motor.params.ratedV || 1), 0, 1.5) : 0, tone: on ? (Vs > 1.1 * (+motor.params.ratedV || 1) ? 'warn' : 'on') : 'off', spin: on ? clamp(Vs / (+motor.params.ratedV || 1), 0, 2) : 0 }
-    if (fuse) nv[fuse.id] = { badge: blown ? 'Blown' : 'OK', tone: blown ? 'bad' : 'ok' }
-    if (tr) nv[tr.id] = { badge: `${fmt(Vs, 1)} V out` }
-    nv[src.id] = { badge: `${fmt(vp, 0)} V now` }
+    if (motor) nv[motor.id] = { badge: on ? `${fmt(Is)} A` : L('lab.s.stopped'), level: on ? clamp(Vs / (+motor.params.ratedV || 1), 0, 1.5) : 0, tone: on ? (Vs > 1.1 * (+motor.params.ratedV || 1) ? 'warn' : 'on') : 'off', spin: on ? clamp(Vs / (+motor.params.ratedV || 1), 0, 2) : 0 }
+    if (fuse) nv[fuse.id] = { badge: blown ? L('lab.s.blown') : L('lab.s.ok'), tone: blown ? 'bad' : 'ok' }
+    if (tr) nv[tr.id] = { badge: L('lab.s.vOut', { v: fmt(Vs, 1) }) }
+    nv[src.id] = { badge: L('lab.s.vNow', { v: fmt(vp, 0) }) }
     for (const e of g.edges) ev[e.id] = on && motor ? 0.3 + 0.7 * Math.abs(s) : 0
-    steps.push({ t, vp, vs, i, blown, nv, ev, label: blown && k > 0 && steps[k - 1] && !steps[k - 1].blown ? `The fuse melts: ${fmt(If)} A is more than its ${fmt(+fuse.params.amps)} A rating. Everything after it stops.` : `t = ${fmt(t * 1000, 1)} ms. Supply ${fmt(vp, 0)} V, ${tr ? `secondary ${fmt(vs, 1)} V, ` : ''}motor current ${fmt(i, 2)} A.` })
+    steps.push({ t, vp, vs, i, blown, nv, ev, label: blown && k > 0 && steps[k - 1] && !steps[k - 1].blown ? L('lab.s.fuseMelts', { a: fmt(If), r: fmt(+fuse.params.amps) }) : L('lab.s.acStep', { t: fmt(t * 1000, 1), v: fmt(vp, 0), sec: tr ? L('lab.s.secondary', { v: fmt(vs, 1) }) : '', i: fmt(i, 2) }) })
   }
-  if (tr) notes.push(`Transformer: Vs = Vp x Ns / Np = ${fmt(Vp)} x ${tr.params.ns} / ${tr.params.np} = ${fmt(Vs)} V. Current steps up by the same ratio the voltage steps down.`)
-  if (motor) notes.push(`Motor current I = V / R = ${fmt(Vs)} / ${fmt(R)} = ${fmt(Is)} A RMS. Power about ${fmt(Vs * Is, 1)} W.`)
-  if (motor && Vs > 1.1 * (+motor.params.ratedV || 1)) warnings.push(`The motor gets ${fmt(Vs, 1)} V but is rated for ${motor.params.ratedV} V. It will overheat.`)
-  if (blows) warnings.push(`Fuse blows: ${fmt(If)} A through a ${fmt(+fuse.params.amps)} A fuse.`)
-  if (fuse && !blows && If > 0 && +fuse.params.amps > 3 * If) notes.push('The fuse rating is much higher than the normal current, so it may not protect the motor from a fault.')
+  if (tr) notes.push(L('lab.s.trNote', { vp: fmt(Vp), ns: String(tr.params.ns), np: String(tr.params.np), vs: fmt(Vs) }))
+  if (motor) notes.push(L('lab.s.motorNote', { v: fmt(Vs), r: fmt(R), i: fmt(Is), w: fmt(Vs * Is, 1) }))
+  if (motor && Vs > 1.1 * (+motor.params.ratedV || 1)) warnings.push(L('lab.s.motorHot', { v: fmt(Vs, 1), r: String(motor.params.ratedV) }))
+  if (blows) warnings.push(L('lab.s.fuseBlows', { a: fmt(If), r: fmt(+fuse.params.amps) }))
+  if (fuse && !blows && If > 0 && +fuse.params.amps > 3 * If) notes.push(L('lab.s.fuseHigh'))
   return { kind: 'ac', steps, notes, warnings, metrics: { Vs, Is, Ip, fuseA: If, blows, fuseAmps: fuse ? +fuse.params.amps : null } }
 }
 
@@ -391,7 +397,7 @@ export function indicatorColor(kind, pH) {
 
 function chemistry(g) {
   const acidN = one(g, 'acid'), baseN = one(g, 'base')
-  if (!acidN || !baseN) return { error: 'Add an acid and a base. Wire both into a beaker.' }
+  if (!acidN || !baseN) return { error: L('lab.s.needAcidBase') }
   const acid = acidN.params, base = baseN.params
   const water = of(g, 'water').reduce((s, n) => s + (+n.params.ml || 0), 0)
   const ind = one(g, 'indicator')?.params.kind || null
@@ -418,14 +424,14 @@ function chemistry(g) {
     const q = reacted * dH * 1000 // J
     const T = T0 + q / (totalMl * 4.18)
     const col = ind ? indicatorColor(ind, pH) : null
-    let label = `Added ${fmt(v, 1)} mL of ${base.kind}. pH ${fmt(pH, 2)}.`
-    if (v === 0) label = `Start: ${fmt(acid.ml)} mL of ${fmt(acid.molar)} M ${acid.kind} holds ${fmt(nA * 1000, 3)} mmol of H+. pH ${fmt(pH, 2)}.`
-    else if (Math.abs(v - vEq) < 1e-9) label = `Equivalence point at ${fmt(v, 2)} mL: every H+ has met an OH-. pH ${fmt(pH, 2)}.`
-    else if (nB < nA) label += ` ${fmt((nA - nB) * 1000, 3)} mmol of acid is still left.`
-    else label += ` ${fmt((nB - nA) * 1000, 3)} mmol of extra base now.`
-    if (col && lastColor && col.name !== lastColor) label += ` The ${ind.toLowerCase()} turns ${col.name}.`
+    let label = L('lab.s.titAdded', { v: fmt(v, 1), b: base.kind, ph: fmt(pH, 2) })
+    if (v === 0) label = L('lab.s.titStart', { ml: fmt(acid.ml), m: fmt(acid.molar), a: acid.kind, mmol: fmt(nA * 1000, 3), ph: fmt(pH, 2) })
+    else if (Math.abs(v - vEq) < 1e-9) label = L('lab.s.titEq', { v: fmt(v, 2), ph: fmt(pH, 2) })
+    else if (nB < nA) label += ' ' + L('lab.s.titLeft', { mmol: fmt((nA - nB) * 1000, 3) })
+    else label += ' ' + L('lab.s.titExtra', { mmol: fmt((nB - nA) * 1000, 3) })
+    if (col && lastColor && col.name !== lastColor) label += ' ' + L('lab.s.titTurns', { ind: L.lang === 'en' ? ind.toLowerCase() : optLabel(L, ind), c: colourName(L, col.name) })
     lastColor = col?.name
-    const nv = { [acidN.id]: { badge: nB < nA ? `${fmt((nA - nB) * 1000, 2)} mmol left` : 'Used up' }, [baseN.id]: { badge: `${fmt(v, 1)} mL in` } }
+    const nv = { [acidN.id]: { badge: nB < nA ? L('lab.s.mmolLeft', { v: fmt((nA - nB) * 1000, 2) }) : L('lab.s.usedUp') }, [baseN.id]: { badge: L('lab.s.mlIn', { v: fmt(v, 1) }) } }
     if (beaker) nv[beaker.id] = { badge: `pH ${fmt(pH, 1)}`, tone: pH < 6.5 ? 'warn' : pH > 7.5 ? 'on' : 'ok' }
     if (heatN) nv[heatN.id] = { badge: `${fmt(T, 1)} C` }
     const ev = {}
@@ -434,32 +440,32 @@ function chemistry(g) {
   }
   const last = steps[steps.length - 1]
   const notes = [
-    `Reaction: ${eqn(acid.kind, base.kind)}.`,
-    `Moles of acid H+ = ${fmt(acid.molar)} M x ${fmt(acid.ml / 1000, 4)} L${A.h > 1 ? ` x ${A.h}` : ''} = ${fmt(nA * 1000, 3)} mmol. Base needed: ${Number.isFinite(vEq) ? fmt(vEq, 2) : '-'} mL.`,
-    `Neutralisation gives out about ${dH} kJ per mole of water formed, so the mix warms up.`,
+    L('lab.s.reaction', { e: eqn(acid.kind, base.kind) }),
+    L('lab.s.molesNote', { m: fmt(acid.molar), l: fmt(acid.ml / 1000, 4), h: A.h > 1 ? ` x ${A.h}` : '', mmol: fmt(nA * 1000, 3), v: Number.isFinite(vEq) ? fmt(vEq, 2) : '-' }),
+    L('lab.s.heatNote', { dh: String(dH) }),
   ]
-  if (!A.strong || !B.strong) notes.push('With a weak acid or weak base the pH at the equivalence point is not 7. Values here use standard textbook approximations.')
+  if (!A.strong || !B.strong) notes.push(L('lab.s.weakNote'))
   const warnings = []
-  if (vEq > vMax) warnings.push(`Not enough base: you need ${fmt(vEq, 1)} mL to neutralise, but only ${fmt(vMax)} mL is added.`)
+  if (vEq > vMax) warnings.push(L('lab.s.notEnoughBase', { need: fmt(vEq, 1), have: fmt(vMax) }))
   return { kind: 'titration', dH, steps, curve, vEq, vMax, ind, notes, warnings, metrics: { pH: last.pH, vEq, nA, T: last.T, dT: last.T - T0 } }
 }
 function eqn(a, b) {
   const salt = { HCl: 'Cl', HNO3: 'NO3', H2SO4: 'SO4', CH3COOH: 'CH3COO' }[a] || 'X'
   const cat = { NaOH: 'Na', KOH: 'K', 'Ca(OH)2': 'Ca', NH3: 'NH4' }[b] || 'M'
-  if (b === 'NH3') return `${a} + NH3 gives an ammonium salt (NH4${salt === 'SO4' ? ')2SO4' : salt})`
-  return `${a} + ${b} gives salt (${cat}${salt === 'CH3COO' ? '(CH3COO)' : salt}) + water`
+  if (b === 'NH3') return L('lab.s.eqnNh3', { a, s: `NH4${salt === 'SO4' ? ')2SO4' : salt}` })
+  return L('lab.s.eqn', { a, b, s: `${cat}${salt === 'CH3COO' ? '(CH3COO)' : salt}` })
 }
 
 // ---------- physics: spring and mass ----------
 function physics(g) {
   const m = one(g, 'mass'), sp = one(g, 'spring')
-  if (!m) return { error: 'Add a mass.' }
+  if (!m) return { error: L('lab.s.needMass') }
   const gN = one(g, 'gravity'), gv = gN ? +gN.params.g : 9.81
   if (!sp) {
     const h = 2, tFall = Math.sqrt((2 * h) / Math.max(gv, 0.01))
     const steps = []
-    for (let k = 0; k <= 30; k++) { const t = (tFall * k) / 30, y = 0.5 * gv * t * t; steps.push({ t, x: y, v: gv * t, label: `t = ${fmt(t, 2)} s. Fallen ${fmt(y, 2)} m, speed ${fmt(gv * t, 2)} m/s.`, focus: m.id }) }
-    return { kind: 'fall', steps, notes: ['No spring, so the mass falls freely from 2 m: y = 1/2 g t squared.', 'Add a spring above the mass to see it bounce.'], metrics: { tFall } }
+    for (let k = 0; k <= 30; k++) { const t = (tFall * k) / 30, y = 0.5 * gv * t * t; steps.push({ t, x: y, v: gv * t, label: L('lab.s.fallStep', { t: fmt(t, 2), y: fmt(y, 2), v: fmt(gv * t, 2) }), focus: m.id }) }
+    return { kind: 'fall', steps, notes: [L('lab.s.fallNote1'), L('lab.s.fallNote2')], metrics: { tFall } }
   }
   const M = Math.max(+m.params.kg, 0.001), k = Math.max(+sp.params.k, 0.001)
   const w = Math.sqrt(k / M), T = (2 * Math.PI) / w
@@ -473,11 +479,11 @@ function physics(g) {
     const x = A * env * Math.cos(wd * t)
     const v = -A * env * (z * w * Math.cos(wd * t) + wd * Math.sin(wd * t))
     const KE = 0.5 * M * v * v, PE = 0.5 * k * x * x
-    steps.push({ t, x, v, KE, PE, label: `t = ${fmt(t, 2)} s. Mass is ${fmt(Math.abs(x * 100), 1)} cm ${x >= 0 ? 'below' : 'above'} rest, moving at ${fmt(Math.abs(v), 2)} m/s.`, focus: m.id, nv: { [m.id]: { badge: `${x >= 0 ? '+' : ''}${fmt(x * 100, 1)} cm` }, [sp.id]: { badge: `${fmt(k * (stretch + x), 2)} N` } }, ev: Object.fromEntries(g.edges.map(e => [e.id, Math.abs(v) / Math.max(A * w, 1e-6) * 0.8])) })
+    steps.push({ t, x, v, KE, PE, label: L(x >= 0 ? 'lab.s.springBelow' : 'lab.s.springAbove', { t: fmt(t, 2), d: fmt(Math.abs(x * 100), 1), v: fmt(Math.abs(v), 2) }), focus: m.id, nv: { [m.id]: { badge: `${x >= 0 ? '+' : ''}${fmt(x * 100, 1)} cm` }, [sp.id]: { badge: `${fmt(k * (stretch + x), 2)} N` } }, ev: Object.fromEntries(g.edges.map(e => [e.id, Math.abs(v) / Math.max(A * w, 1e-6) * 0.8])) })
   }
   return {
     kind: 'spring', steps, A, stretch, T,
-    notes: [`Period T = 2 pi sqrt(m / k) = 2 x 3.1416 x sqrt(${fmt(M)} / ${fmt(k)}) = ${fmt(T, 3)} s.`, `Gravity only sets where it rests: it stretches the spring by m g / k = ${fmt(stretch * 100, 1)} cm. It does not change the period.`],
+    notes: [L('lab.s.periodNote', { m: fmt(M), k: fmt(k), t: fmt(T, 3) }), L('lab.s.gravNote', { cm: fmt(stretch * 100, 1) })],
     metrics: { T, f: 1 / T, stretch },
   }
 }
@@ -492,29 +498,29 @@ export function parseExpr(src) {
   while (pos < src.length) {
     re.lastIndex = pos
     m = re.exec(src)
-    if (!m) { if (/^\s*$/.test(src.slice(pos))) break; throw new Error(`cannot read "${src.slice(pos).trim()}"`) }
+    if (!m) { if (/^\s*$/.test(src.slice(pos))) break; throw new Error(L('lab.s.cannotRead', { s: src.slice(pos).trim() })) }
     toks.push(m[1]); pos = re.lastIndex
   }
   let i = 0
   const peek = () => toks[i], next = () => toks[i++]
-  const expect = t => { if (next() !== t) throw new Error(`expected ${t}`) }
-  const or = () => { let l = and(); while (peek() === 'or') { next(); const r = and(), L = l; l = s => (L(s) || r(s)) ? 1 : 0 } return l }
-  const and = () => { let l = not(); while (peek() === 'and') { next(); const r = not(), L = l; l = s => (L(s) && r(s)) ? 1 : 0 } return l }
+  const expect = t => { if (next() !== t) throw new Error(L('lab.s.expected', { t })) }
+  const or = () => { let l = and(); while (peek() === 'or') { next(); const r = and(), Lf = l; l = s => (Lf(s) || r(s)) ? 1 : 0 } return l }
+  const and = () => { let l = not(); while (peek() === 'and') { next(); const r = not(), Lf = l; l = s => (Lf(s) && r(s)) ? 1 : 0 } return l }
   const not = () => { if (peek() === 'not' || peek() === '!') { next(); const e = not(); return s => (e(s) ? 0 : 1) } return cmp() }
   const cmp = () => {
     let l = sum()
     while (['==', '!=', '<', '>', '<=', '>='].includes(peek())) {
-      const op = next(), r = sum(), L = l
-      l = s => { const a = L(s), b = r(s); return +({ '==': a === b, '!=': a !== b, '<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b })[op] }
+      const op = next(), r = sum(), Lf = l
+      l = s => { const a = Lf(s), b = r(s); return +({ '==': a === b, '!=': a !== b, '<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b })[op] }
     }
     return l
   }
-  const sum = () => { let l = prod(); while (peek() === '+' || peek() === '-') { const op = next(), r = prod(), L = l; l = op === '+' ? s => L(s) + r(s) : s => L(s) - r(s) } return l }
+  const sum = () => { let l = prod(); while (peek() === '+' || peek() === '-') { const op = next(), r = prod(), Lf = l; l = op === '+' ? s => Lf(s) + r(s) : s => Lf(s) - r(s) } return l }
   const prod = () => {
     let l = unary()
     while (['*', '/', '%'].includes(peek())) {
-      const op = next(), r = unary(), L = l
-      l = op === '*' ? s => L(s) * r(s) : op === '/' ? s => L(s) / r(s) : s => { const a = L(s), b = r(s); return ((a % b) + b) % b }
+      const op = next(), r = unary(), Lf = l
+      l = op === '*' ? s => Lf(s) * r(s) : op === '/' ? s => Lf(s) / r(s) : s => { const a = Lf(s), b = r(s); return ((a % b) + b) % b }
     }
     return l
   }
@@ -522,7 +528,7 @@ export function parseExpr(src) {
   const power = () => { const b = atom(); if (peek() === '^' || peek() === '**') { next(); const e = unary(); return s => Math.pow(b(s), e(s)) } return b }
   const atom = () => {
     const t = next()
-    if (t == null) throw new Error('expression ends too soon')
+    if (t == null) throw new Error(L('lab.s.endsSoon'))
     if (t === '(') { const e = or(); expect(')'); return e }
     if (/^[\d.]/.test(t)) { const v = parseFloat(t); return () => v }
     if (/^["']/.test(t)) { const v = t.slice(1, -1); return () => v }
@@ -531,19 +537,19 @@ export function parseExpr(src) {
         next(); const args = []
         if (peek() !== ')') { args.push(or()); while (peek() === ',') { next(); args.push(or()) } }
         expect(')')
-        const f = FUNCS[t]; if (!f) throw new Error(`unknown function ${t}`)
+        const f = FUNCS[t]; if (!f) throw new Error(L('lab.s.unknownFn', { f: t }))
         return s => f(...args.map(a => a(s)))
       }
       if (t === 'pi') return () => Math.PI
       if (t === 'e' ) return s => ('e' in s ? s.e : Math.E)
       if (t === 'True' || t === 'true') return () => 1
       if (t === 'False' || t === 'false') return () => 0
-      return s => { if (!(t in s)) throw new Error(`${t} is not set yet`); return s[t] }
+      return s => { if (!(t in s)) throw new Error(L('lab.s.notSet', { v: t })); return s[t] }
     }
-    throw new Error(`unexpected ${t}`)
+    throw new Error(L('lab.s.unexpected', { t }))
   }
   const fn = or()
-  if (i < toks.length) throw new Error(`unexpected ${toks[i]}`)
+  if (i < toks.length) throw new Error(L('lab.s.unexpected', { t: toks[i] }))
   return fn
 }
 export function evalExpr(src, scope) { return parseExpr(src)(scope) }
@@ -580,20 +586,20 @@ function coding(g) {
   }
   const run = (id, guard = 0) => {
     while (id) {
-      if (--budget < 0) throw new Error('Stopped after 400 steps. Is there an endless loop?')
+      if (--budget < 0) throw new Error(L('lab.s.budget'))
       const n = g.byId[id], p = n.params
-      if (n.type === 'var') { vars[p.name] = evalExpr(p.value, vars); snap(id, `Set ${p.name} to ${show(vars[p.name])}.`, p.name) }
+      if (n.type === 'var') { vars[p.name] = evalExpr(p.value, vars); snap(id, L('lab.s.setVar', { n: p.name, v: show(vars[p.name]) }), p.name) }
       else if (n.type === 'add') { const add = evalExpr(p.expr, vars); const before = vars[p.name] ?? 0; vars[p.name] = before + add; snap(id, `${p.name} = ${show(before)} + ${show(add)} = ${show(vars[p.name])}.`, p.name) }
-      else if (n.type === 'print') { const v = evalExpr(p.expr, vars); out.push(show(v)); snap(id, `Print ${p.expr}: shows ${show(v)}.`) }
+      else if (n.type === 'print') { const v = evalExpr(p.expr, vars); out.push(show(v)); snap(id, L('lab.s.printStep', { e: p.expr, v: show(v) })) }
       else if (n.type === 'loop') {
         const a = Math.round(evalExpr(String(p.from), vars)), b = Math.round(evalExpr(String(p.to), vars))
         const body = nextOf(id, 'body')
-        if (b - a > 200) throw new Error('Loop is too long for the canvas. Keep it under 200 rounds.')
-        for (let k = a; k <= b; k++) { vars[p.name] = k; snap(id, `Loop round: ${p.name} = ${k}.`, p.name); if (body) run(body, guard + 1) }
-        snap(id, `Loop ends after ${p.name} reached ${b}.`)
+        if (b - a > 200) throw new Error(L('lab.s.loopLong'))
+        for (let k = a; k <= b; k++) { vars[p.name] = k; snap(id, L('lab.s.loopRound', { n: p.name, k: String(k) }), p.name); if (body) run(body, guard + 1) }
+        snap(id, L('lab.s.loopEnds', { n: p.name, b: String(b) }))
       } else if (n.type === 'if') {
         const c = evalExpr(p.cond, vars)
-        snap(id, `Check ${p.cond}: ${c ? 'true, run the yes branch' : 'false, skip it'}.`)
+        snap(id, L(c ? 'lab.s.checkTrue' : 'lab.s.checkFalse', { c: p.cond }))
         const t = nextOf(id, 'then')
         if (c && t) run(t, guard + 1)
       }
@@ -601,23 +607,23 @@ function coding(g) {
     }
   }
   try { run(start.id) } catch (err) { error = err.message }
-  if (error) steps.push({ label: `Error: ${error}`, vars: { ...vars }, out: out.slice(), error: true })
-  else steps.push({ label: `Program finished. ${out.length ? `It printed ${out.length} line${out.length > 1 ? 's' : ''}.` : 'Nothing printed. Add a Print block.'}`, vars: { ...vars }, out: out.slice() })
-  return { kind: 'code', steps, lines, warnings: error ? [error] : [], notes: ['Blocks run along the right side wires. A loop runs its "do" wire each round. An if runs its "yes" wire only when the condition is true.'], metrics: { vars: { ...vars }, out } }
+  if (error) steps.push({ label: L('lab.s.err', { e: error }), vars: { ...vars }, out: out.slice(), error: true })
+  else steps.push({ label: out.length ? L('lab.s.finished', { n: out.length }) : L('lab.s.finishedNone'), vars: { ...vars }, out: out.slice() })
+  return { kind: 'code', steps, lines, warnings: error ? [error] : [], notes: [L('lab.s.codeNote')], metrics: { vars: { ...vars }, out } }
 }
 const show = v => (typeof v === 'number' ? fmt(v, 4) : JSON.stringify(v))
 
 // ---------- maths: plot ----------
 function maths(g) {
   const fx = one(g, 'fx')
-  if (!fx) return { error: 'Add a Function f(x) block.' }
+  if (!fx) return { error: L('lab.s.needFx') }
   const plot = one(g, 'plot')
   const xmin = plot ? +plot.params.xmin : -6.28, xmax0 = plot ? +plot.params.xmax : 6.28
   const xmax = xmax0 > xmin ? xmax0 : xmin + 1
   const scope = {}
   for (const s of of(g, 'slider')) scope[s.params.name] = +s.params.value
   let f
-  try { f = parseExpr(fx.params.expr) } catch (err) { return { error: `f(x) has a problem: ${err.message}` } }
+  try { f = parseExpr(fx.params.expr) } catch (err) { return { error: L('lab.s.fxProblem', { e: err.message }) } }
   const pts = []
   for (let k = 0; k <= 200; k++) {
     const x = xmin + ((xmax - xmin) * k) / 200
@@ -629,8 +635,8 @@ function maths(g) {
   const ymax = Math.max(...ys), ymin = Math.min(...ys)
   let roots = 0
   for (let k = 1; k < pts.length; k++) if (Number.isFinite(pts[k][1]) && Number.isFinite(pts[k - 1][1]) && Math.sign(pts[k][1]) !== Math.sign(pts[k - 1][1])) roots++
-  const steps = sampleN(201, 41).map(k => ({ upto: k, x: pts[k][0], y: pts[k][1], label: `x = ${fmt(pts[k][0], 2)}: f(x) = ${fmt(pts[k][1], 3)}.`, focus: fx.id, nv: { [fx.id]: { badge: `f = ${fmt(pts[k][1], 2)}` } }, ev: Object.fromEntries(g.edges.map(e => [e.id, 0.5])) }))
-  return { kind: 'plot', steps, pts, scope, notes: [`f(x) = ${fx.params.expr}${Object.keys(scope).length ? ` with ${Object.entries(scope).map(([k, v]) => `${k} = ${fmt(v)}`).join(', ')}` : ''}.`, `Highest ${fmt(ymax, 3)}, lowest ${fmt(ymin, 3)}, crosses zero about ${roots} time${roots === 1 ? '' : 's'} here.`], metrics: { ymax, ymin, roots } }
+  const steps = sampleN(201, 41).map(k => ({ upto: k, x: pts[k][0], y: pts[k][1], label: L('lab.s.plotStep', { x: fmt(pts[k][0], 2), y: fmt(pts[k][1], 3) }), focus: fx.id, nv: { [fx.id]: { badge: `f = ${fmt(pts[k][1], 2)}` } }, ev: Object.fromEntries(g.edges.map(e => [e.id, 0.5])) }))
+  return { kind: 'plot', steps, pts, scope, notes: [Object.keys(scope).length ? L('lab.s.fxNoteWith', { e: fx.params.expr, v: Object.entries(scope).map(([k, v]) => `${k} = ${fmt(v)}`).join(', ') }) : L('lab.s.fxNote', { e: fx.params.expr }), L('lab.s.fxStats', { hi: fmt(ymax, 3), lo: fmt(ymin, 3), n: roots })], metrics: { ymax, ymin, roots } }
 }
 
 // ---------- AI: toy classifier ----------
@@ -638,7 +644,7 @@ function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; l
 function gauss(r) { return Math.sqrt(-2 * Math.log(r() || 1e-9)) * Math.cos(2 * Math.PI * r()) }
 function ai(g) {
   const ds = one(g, 'dataset')
-  if (!ds) return { error: 'Add a dataset.' }
+  if (!ds) return { error: L('lab.s.needData') }
   const sp = one(g, 'split'), md = one(g, 'model'), mt = one(g, 'metric')
   const rows = clamp(Math.round(+ds.params.rows || 200), 20, 2000), pos = clamp(+ds.params.posPct || 10, 1, 90) / 100
   const testPct = sp ? +sp.params.testPct : 25
@@ -659,8 +665,8 @@ function ai(g) {
   const steps = []
   const idx = sampleN(test.length, 40)
   let done = 0
-  const label = ds.params.name || 'rows'
-  steps.push({ cm: { ...cm }, seen: 0, label: `${rows} rows of ${label.toLowerCase()}: ${rows - nTest} to train, ${nTest} kept aside to test. The model never sees test answers while learning.`, nv: md ? { [md.id]: { badge: 'Learning' } } : {}, ev: Object.fromEntries(g.edges.map(e => [e.id, 0.5])) })
+  const label = ds.params.name || L('lab.s.rowsWord')
+  steps.push({ cm: { ...cm }, seen: 0, label: L('lab.s.aiStart', { rows: String(rows), name: label.toLowerCase(), train: String(rows - nTest), test: String(nTest) }), nv: md ? { [md.id]: { badge: L('lab.s.learning') } } : {}, ev: Object.fromEntries(g.edges.map(e => [e.id, 0.5])) })
   for (const k of idx) {
     while (done <= k) {
       const t = test[done], p = t.s >= thr ? 1 : 0
@@ -668,16 +674,16 @@ function ai(g) {
       done++
     }
     const t = test[k], p = t.s >= thr ? 1 : 0
-    const kind = p && t.y ? 'true positive' : p ? 'false alarm' : t.y ? 'missed case' : 'true negative'
+    const kind = L(p && t.y ? 'lab.s.kTp' : p ? 'lab.s.kFp' : t.y ? 'lab.s.kFn' : 'lab.s.kTn')
     const nv = {}
-    if (mt) nv[mt.id] = { badge: `${fmt(metricOf(cm, mt.params.focus), 2)} ${mt.params.focus}` }
-    if (md) nv[md.id] = { badge: `score ${fmt(t.s, 2)}` }
-    steps.push({ cm: { ...cm }, seen: done, cur: t, label: `Test row ${done}: score ${fmt(t.s, 2)} ${p ? 'is above' : 'is below'} the ${fmt(thr)} cut, so it says ${p ? 'positive' : 'negative'}. Truth: ${t.y ? 'positive' : 'negative'}. That is a ${kind}.`, nv, ev: flowTo(g, mt?.id || md?.id || ds.id) })
+    if (mt) nv[mt.id] = { badge: `${fmt(metricOf(cm, mt.params.focus), 2)} ${optLabel(L, mt.params.focus)}` }
+    if (md) nv[md.id] = { badge: L('lab.s.score', { v: fmt(t.s, 2) }) }
+    steps.push({ cm: { ...cm }, seen: done, cur: t, label: L(p ? 'lab.s.rowAbove' : 'lab.s.rowBelow', { n: String(done), s: fmt(t.s, 2), thr: fmt(thr), truth: L(t.y ? 'lab.s.positive' : 'lab.s.negative'), kind }), nv, ev: flowTo(g, mt?.id || md?.id || ds.id) })
   }
   const acc = metricOf(cm, 'accuracy'), prec = metricOf(cm, 'precision'), rec = metricOf(cm, 'recall')
-  const notes = ['Precision: of everything flagged, how much was right. Recall: of all real positives, how many were caught.', 'Lower the threshold to catch more positives (recall goes up) at the cost of more false alarms (precision goes down).']
+  const notes = [L('lab.s.aiNote1'), L('lab.s.aiNote2')]
   const warnings = []
-  if (pos < 0.2 && acc > 0.8 && rec < 0.5) warnings.push(`Accuracy looks high (${fmt(acc * 100, 0)}%) only because most rows are negative. Recall is ${fmt(rec * 100, 0)}%.`)
+  if (pos < 0.2 && acc > 0.8 && rec < 0.5) warnings.push(L('lab.s.accWarn', { a: fmt(acc * 100, 0), r: fmt(rec * 100, 0) }))
   return { kind: 'cm', steps, test, thr, notes, warnings, metrics: { accuracy: acc, precision: prec, recall: rec, ...cm } }
 }
 export function metricOf(cm, k) {
@@ -698,7 +704,7 @@ export function emiOf(P, annualPct, months) {
 }
 function finance(g) {
   const emiN = one(g, 'emi'), cmpN = one(g, 'compound'), npvN = one(g, 'npv')
-  if (!emiN && !cmpN && !npvN) return { error: 'Add an EMI, Compound interest or NPV block and wire inputs into it.' }
+  if (!emiN && !cmpN && !npvN) return { error: L('lab.s.needFin') }
   const tgt = emiN || cmpN
   const P = +(feed(g, tgt?.id, 'principal')?.params.amount ?? 100000)
   const R = +(feed(g, tgt?.id, 'rate')?.params.pct ?? 10)
@@ -716,7 +722,7 @@ function finance(g) {
     }
     out.emi = { P, R, n, r, emi, sched, total: emi * n }
     out.metrics.emi = emi; out.metrics.totalInterest = emi * n - P
-    out.notes.push(`EMI = P x r x (1 + r)^n / ((1 + r)^n - 1), with r = ${fmt(R)}% / 12 = ${fmt(r, 5)} per month and n = ${n} months.`)
+    out.notes.push(L('lab.s.emiNote', { R: fmt(R), r: fmt(r, 5), n: String(n) }))
     years = Math.max(years, Y)
   }
   if (cmpN) {
@@ -724,7 +730,7 @@ function finance(g) {
     const series = [...Array(Y + 1).keys()].map(y => ({ year: y, amt: P * Math.pow(1 + R / 100 / m, m * y) }))
     out.cmp = { P, R, m, series }
     out.metrics.amount = series[Y].amt
-    out.notes.push(`A = P (1 + r / m)^(m t) = ${rs(P)} x (1 + ${fmt(R / 100, 4)} / ${m})^(${m} x ${Y}) = ${rs(series[Y].amt)}.`)
+    out.notes.push(L('lab.s.cmpNote', { p: rs(P), r: fmt(R / 100, 4), m: String(m), y: String(Y), a: rs(series[Y].amt) }))
     years = Math.max(years, Y)
   }
   if (npvN) {
@@ -734,15 +740,15 @@ function finance(g) {
     const rows = cf.map((c, t) => { const pv = c / Math.pow(1 + d, t); run += pv; return { t, c, pv, run } })
     out.npv = { d, rows, npv: run }
     out.metrics.npv = run
-    out.notes.push(`NPV = sum of CF_t / (1 + ${fmt(d, 3)})^t = ${rs(run)}. ${run >= 0 ? 'Positive, so the project earns more than the discount rate.' : 'Negative, so it earns less than the discount rate.'}`)
+    out.notes.push(L('lab.s.npvNote', { d: fmt(d, 3), v: rs(run) }) + ' ' + L(run >= 0 ? 'lab.s.npvPos' : 'lab.s.npvNeg'))
     years = Math.max(years, cf.length - 1)
   }
   out.steps = [...Array(years + 1).keys()].map(y => {
     const parts = []
     const nv = {}
-    if (out.emi) { const s = out.emi.sched[Math.min(y, out.emi.sched.length - 1)]; parts.push(y === 0 ? `Loan of ${rs(P)} starts. EMI ${rs(out.emi.emi)} a month.` : `Year ${y}: paid ${rs(s.interest)} interest and ${rs(s.principal)} principal, ${rs(s.bal)} still owed.`); nv[emiN.id] = { badge: `${rs(s.bal)} left` } }
-    if (out.cmp) { const s = out.cmp.series[Math.min(y, out.cmp.series.length - 1)]; parts.push(`Savings grow to ${rs(s.amt)}.`); nv[cmpN.id] = { badge: rs(s.amt) } }
-    if (out.npv && out.npv.rows[y]) { const s = out.npv.rows[y]; parts.push(`Cash flow ${rs(s.c)} is worth ${rs(s.pv)} today. Running NPV ${rs(s.run)}.`); nv[npvN.id] = { badge: rs(s.run) } }
+    if (out.emi) { const s = out.emi.sched[Math.min(y, out.emi.sched.length - 1)]; parts.push(y === 0 ? L('lab.s.loanStart', { p: rs(P), e: rs(out.emi.emi) }) : L('lab.s.yearPaid', { y: String(y), i: rs(s.interest), p: rs(s.principal), b: rs(s.bal) })); nv[emiN.id] = { badge: L('lab.s.left', { v: rs(s.bal) }) } }
+    if (out.cmp) { const s = out.cmp.series[Math.min(y, out.cmp.series.length - 1)]; parts.push(L('lab.s.savings', { v: rs(s.amt) })); nv[cmpN.id] = { badge: rs(s.amt) } }
+    if (out.npv && out.npv.rows[y]) { const s = out.npv.rows[y]; parts.push(L('lab.s.cfStep', { c: rs(s.c), pv: rs(s.pv), r: rs(s.run) })); nv[npvN.id] = { badge: rs(s.run) } }
     return { year: y, label: parts.join(' '), nv, ev: Object.fromEntries(g.edges.map(e => [e.id, 0.5])), focus: (emiN || cmpN || npvN).id }
   })
   return out
@@ -752,55 +758,56 @@ function finance(g) {
 const D = s => { const d = new Date(s + 'T00:00:00Z'); return Number.isNaN(+d) ? null : d }
 const iso = d => d.toISOString().slice(0, 10)
 function addTime(d, { years = 0, months = 0, days = 0 }) { const x = new Date(d); x.setUTCFullYear(x.getUTCFullYear() + years); x.setUTCMonth(x.getUTCMonth() + months); x.setUTCDate(x.getUTCDate() + days); return x }
-const human = d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+const human = d => L.date(d, { timeZone: 'UTC' })
 export const NOTICE_PARTS = [['parties', 'Names and addresses of both sides'], ['facts', 'Facts with dates'], ['basis', 'Legal basis of the claim'], ['demand', 'Clear demand (amount or action)'], ['time', 'Time given to comply'], ['signed', 'Date and signature']]
 function law(g) {
   const cl = one(g, 'clause'), dl = one(g, 'deadline'), nt = one(g, 'notice')
-  const claim = CLAIMS[cl?.params.claim || 'money_lent']
+  const claimKey = CLAIMS[cl?.params.claim] ? cl.params.claim : 'money_lent'
+  const claim = CLAIMS[claimKey]
   const facts = of(g, 'facts').map(f => ({ id: f.id, d: D(f.params.on), what: f.params.what })).filter(f => f.d)
   const start = D(dl?.params.start) || facts[0]?.d
-  if (!start) return { error: 'Add Facts with a date, or a Limitation deadline with a start date.' }
+  if (!start) return { error: L('lab.s.needStart') }
   const events = facts.map(f => ({ d: f.d, label: f.what, id: f.id, kind: 'fact' }))
   const warnings = [], notes = []
   const metrics = {}
   let deadline
   if (claim.days) {
     deadline = addTime(start, { days: claim.days })
-    events.push({ d: start, label: 'Bank return memo received. The 30 day clock starts.', id: dl?.id, kind: 'start' })
-    events.push({ d: deadline, label: 'Last day to send the demand notice (30 days).', id: dl?.id, kind: 'deadline' })
-    notes.push('Under section 138 of the Negotiable Instruments Act the payee must send a written demand within 30 days of learning of the dishonour. The drawer then has 15 days from receiving the notice to pay. A complaint can be filed within one month after those 15 days end.')
+    events.push({ d: start, label: L('lab.s.chqStart'), id: dl?.id, kind: 'start' })
+    events.push({ d: deadline, label: L('lab.s.chqLast'), id: dl?.id, kind: 'deadline' })
+    notes.push(L('lab.s.chqNote'))
     if (nt) {
       const sent = D(nt.params.sentOn)
       if (sent) {
         const pay = addTime(sent, { days: 15 }), file = addTime(pay, { months: 1 })
-        events.push({ d: sent, label: 'Notice sent.', id: nt.id, kind: 'notice' })
-        events.push({ d: pay, label: '15 days to pay end (counted from receipt, taken here as the send date).', kind: 'info' })
-        events.push({ d: file, label: 'Last day to file the complaint, if not paid.', kind: 'info' })
+        events.push({ d: sent, label: L('lab.s.noticeSent'), id: nt.id, kind: 'notice' })
+        events.push({ d: pay, label: L('lab.s.pay15'), kind: 'info' })
+        events.push({ d: file, label: L('lab.s.fileLast'), kind: 'info' })
         metrics.inTime = sent <= deadline
       }
     }
   } else {
     deadline = addTime(start, { years: claim.years })
-    events.push({ d: start, label: `Time starts: ${claim.from}.`, id: dl?.id, kind: 'start' })
-    events.push({ d: deadline, label: `Limitation ends: ${claim.years} years.`, id: dl?.id, kind: 'deadline' })
-    notes.push(`${claim.label}: ${claim.years} years from ${claim.from}.`)
-    notes.push('A written acknowledgment of the debt (section 18) or a part payment (section 19) made before time runs out starts a fresh period. Section 5 delay condonation does not apply to suits.')
-    if (nt) { const sent = D(nt.params.sentOn); if (sent) events.push({ d: sent, label: 'Legal notice sent. A notice alone does not stop the limitation clock.', id: nt.id, kind: 'notice' }) }
+    events.push({ d: start, label: L('lab.s.timeStarts', { f: claimFrom(L, claimKey) }), id: dl?.id, kind: 'start' })
+    events.push({ d: deadline, label: L('lab.s.limEnds', { n: String(claim.years) }), id: dl?.id, kind: 'deadline' })
+    notes.push(L('lab.s.claimNote', { c: claimLabel(L, claimKey), n: String(claim.years), f: claimFrom(L, claimKey) }))
+    notes.push(L('lab.s.ackNote'))
+    if (nt) { const sent = D(nt.params.sentOn); if (sent) events.push({ d: sent, label: L('lab.s.legalSent'), id: nt.id, kind: 'notice' }) }
   }
   const fileOn = D(dl?.params.fileOn)
-  if (fileOn && !claim.days) { events.push({ d: fileOn, label: 'You plan to file.', id: dl?.id, kind: 'file' }); metrics.inTime = fileOn <= deadline }
+  if (fileOn && !claim.days) { events.push({ d: fileOn, label: L('lab.s.planFile'), id: dl?.id, kind: 'file' }); metrics.inTime = fileOn <= deadline }
   events.sort((a, b) => a.d - b.d)
-  const missing = nt ? NOTICE_PARTS.filter(([k]) => !nt.params[k]).map(([, l]) => l) : []
-  if (nt && missing.length) warnings.push(`The notice is missing: ${missing.join(', ')}.`)
-  if (metrics.inTime === false) warnings.push(claim.days ? 'The notice was sent after the 30 day window. The cheque complaint route is likely lost for this dishonour.' : `Filing on ${human(fileOn)} is after the deadline of ${human(deadline)}. The claim looks time-barred unless an acknowledgment or part payment restarted the clock.`)
+  const missing = nt ? NOTICE_PARTS.filter(([k]) => !nt.params[k]).map(([k]) => L('lab.param.notice.' + k)) : []
+  if (nt && missing.length) warnings.push(L('lab.s.missingWarn', { m: missing.join(', ') }))
+  if (metrics.inTime === false) warnings.push(claim.days ? L('lab.s.lateChq') : L('lab.s.lateFile', { a: human(fileOn), b: human(deadline) }))
   const steps = events.map((ev, k) => {
     const past = events.slice(0, k + 1)
     const nv = {}
-    if (dl) nv[dl.id] = { badge: ev.d <= deadline ? `${Math.round((deadline - ev.d) / 864e5)} days left` : 'Time over', tone: ev.d <= deadline ? 'ok' : 'bad' }
-    if (nt) nv[nt.id] = { badge: missing.length ? `${missing.length} missing` : 'Complete', tone: missing.length ? 'warn' : 'ok' }
+    if (dl) nv[dl.id] = { badge: ev.d <= deadline ? L('lab.s.daysLeft', { n: Math.round((deadline - ev.d) / 864e5) }) : L('lab.s.timeOver'), tone: ev.d <= deadline ? 'ok' : 'bad' }
+    if (nt) nv[nt.id] = { badge: missing.length ? L('lab.s.nMissing', { n: missing.length }) : L('lab.s.complete'), tone: missing.length ? 'warn' : 'ok' }
     return { at: ev.d, label: `${human(ev.d)}: ${ev.label}`, focus: ev.id, idx: k, nv, ev: ev.id ? flowTo(g, ev.id) : {}, past: past.length }
   })
-  notes.push('General information only, not legal advice. Check the exact facts with a lawyer.')
+  notes.push(L('lab.s.notAdvice'))
   metrics.missing = missing.length
   metrics.hasNotice = !!nt
   return { kind: 'law', steps, events: events.map(e => ({ ...e, d: iso(e.d) })), deadline: iso(deadline), start: iso(start), missing, notice: nt?.params, claim, notes, warnings, metrics }

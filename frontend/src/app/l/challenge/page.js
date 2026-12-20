@@ -48,7 +48,7 @@ function Challenge() {
       {focus ? <><Skel h={30} w="60%" /><Skel h={120} style={{ marginTop: 14 }} /></> : <>
         <h1>{w.title}</h1>
         <p className="lede">{w.lede}</p>
-        <div className="ic-modes" role="radiogroup" aria-label="Challenge type">
+        <div className="ic-modes" role="radiogroup" aria-label={w.challengeType}>
           {[['interactive', w.modeInteractive, w.modeInteractiveD], ['quiz', w.modeQuiz, w.modeQuizD]].map(([k, a, b]) => (
             <button key={k} type="button" role="radio" aria-checked={mode === k} className={'ic-mode' + (mode === k ? ' on' : '')} onClick={() => setMode(k)}><b>{a}</b><small>{b}</small></button>))}
         </div>
@@ -66,7 +66,7 @@ function Challenge() {
 
 // The original multiple choice path, kept for people who choose it.
 function Quiz({ focus, autostart }) {
-  const t = useT(), { lang } = useLang()
+  const t = useT(), { lang } = useLang(), w = words(lang)
   const { user } = useAuth()
   const [sess, setSess] = useState(null), [item, setItem] = useState(null), [prog, setProg] = useState(null)
   const [last, setLast] = useState(null), [tasks, setTasks] = useState(null), [ti, setTi] = useState(0)
@@ -130,17 +130,17 @@ function Quiz({ focus, autostart }) {
       <div className="meter"><i style={{ width: (item ? pct : 100) + '%' }} /></div>
       <div className="spread" style={{ margin: '8px 0', minHeight: 24 }}>
         <span className="row" style={{ gap: 4 }}>{prog && Object.entries(prog.skills).map(([s, v]) => <span key={s} className="tag">{skillName(meta, s)}, {v.n}</span>)}</span>
-        {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? 'Correct, next one is harder' : 'Not quite, adjusting'}</span>}
+        {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? w.correctHarder : w.notQuite}</span>}
       </div>
       <div className="card">
         {item ? <ItemView item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} />
           : tasks ? <>
-            <div className="kicker">Show your thinking, {ti + 1}/{tasks.length}</div>
+            <div className="kicker">{w.showThinking.replace('{i}', ti + 1).replace('{n}', tasks.length)}</div>
             <h2>{tasks[ti].prompt}</h2>
             {tasks[ti].code && <pre>{tasks[ti].code}</pre>}
             <textarea value={mic.text} onChange={e => mic.setText(e.target.value)} onPaste={() => (pasted.current = true)} placeholder={t('answer')} />
             {mic.supported && <button className="btn ghost block" onClick={mic.on ? mic.stop : mic.start}><Icon n="mic" size={18} /> {mic.on ? t('stop') : t('speak')}</button>}
-            <div className="note">any language. thinking is scored, not grammar, accent or length</div>
+            <div className="note">{w.anyLang}</div>
             <button className="btn block" style={{ marginTop: 10 }} disabled={!mic.text.trim() || busy} onClick={submitTask}>{busy ? t('loading') : t('submit')}</button>
           </> : <Skel h={120} />}
       </div>
