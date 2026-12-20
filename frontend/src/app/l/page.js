@@ -14,6 +14,7 @@ import { Empty, Icon, SkelCard, useUI } from '@/components/ui'
 import { Bar, ExploreTile, FocusSheet, Ledger, MODE, RecCard, TrackCard, TrackIcon, modeHref, trackName } from '@/components/Tracks'
 import '@/components/path/path.css'
 import TechInvites from '@/components/technical/TechInvites'
+import JourneyStepper from '@/components/journey/Journey'
 
 export default function Home() {
   const t = useT()
@@ -63,6 +64,8 @@ export default function Home() {
       <div className="hello">
         <div style={{ flex: 1 }}><h1>{h.learner.name}</h1><p className="hello-sub">{t('home.target', { role: t.p(h.learner.role) })}</p></div>
       </div>
+
+      <JourneyStepper compact />
 
       <div className="xp-top"><Ledger xp={h.xp} /></div>
 

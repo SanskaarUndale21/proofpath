@@ -45,8 +45,8 @@ from . import ops  # noqa: E402
 ops.install(app)
 
 # trust and integrations: legal pages and retention, notifications outbox, ATS webhooks and CSV, public profile, campus overview
-from . import ats, campus_overview, legal, notify, share  # noqa: E402
-for _r in (legal.router, notify.router, ats.router, share.router, campus_overview.router):
+from . import ats, campus_overview, compete_api, legal, notify, share  # noqa: E402
+for _r in (legal.router, notify.router, ats.router, share.router, campus_overview.router, compete_api.router):
     app.include_router(_r)
 
 # experiment lab: saved experiments and the grounded AI lab assistant (canvas_lab.py)

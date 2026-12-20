@@ -12,6 +12,7 @@ import InviteSheet from './InviteSheet'
 import AddToPoolSheet from './AddToPoolSheet'
 import SaveSearchSheet from './SaveSearchSheet'
 import { TalentCard, useMeta } from './parts'
+import Spotlight from './Spotlight'
 import './talent.css'
 
 function CompareSheet({ open, onClose, cards }) {
@@ -117,6 +118,7 @@ export default function DiscoverView() {
               {(opts?.templates || []).slice(0, 4).map(x => x.q && <button key={x.id} className="ptl-chip" onClick={() => { setText(x.q); setQ({ ...q, need_text: x.q }) }}>{x.q.length > 48 ? x.q.slice(0, 46) + '..' : x.q}</button>)}
             </div>
           </div>}
+          {!hasNeed && !q.top_skill && <Spotlight field={q.field} onSkill={sid => setQ({ ...q, top_skill: sid })} />}
           {err && <ErrorState err={err} onRetry={() => setTick(x => x + 1)} />}
           {!res && !err && <div className="ptl-grid"><SkelCard /><SkelCard /><SkelCard /></div>}
           {res && res.items.length === 0 && <Empty title={t('rtl.d.none')} body={t('rtl.d.noneBody')} action={<button className="btn ghost" onClick={reset}>{t('rtl.f.reset')}</button>} />}

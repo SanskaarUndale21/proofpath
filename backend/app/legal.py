@@ -147,8 +147,8 @@ def retention_run(dry_run: bool = True, x_admin_key: str = Header(default=""), a
 
 @router.api_route("/cron", methods=["GET", "POST"])
 def cron(x_admin_key: str = Header(default=""), authorization: str = Header(default="")):
-    """Background work in one call: notification retries, webhook retries, retention purge."""
+    """Background work in one call: notification retries, webhook retries, retention purge, weekly league reset."""
     _admin(x_admin_key, authorization)
-    from . import ats, notify
+    from . import ats, compete, notify
     return {"notify": len(notify.process_due()), "webhooks": len(ats.process_due()),
-            "retention": [r for r in retention.purge() if r["changed"]]}
+            "retention": [r for r in retention.purge() if r["changed"]], "leagues": compete.weekly_reset()}

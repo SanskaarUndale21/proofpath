@@ -264,10 +264,16 @@ def run_search(cx, q, limit=None):
     recent = q.get("proved_within_days")
     cut = _before(int(recent)) if recent else None
     loc = (q.get("location") or "").strip()
+    top = None
+    if q.get("top_skill"):   # top 10% proven in one skill this month, opt-in learners only (compete.py)
+        from .. import compete
+        top = {t["lid"] for t in compete.top_proven(q["top_skill"])}
     seen = set()
     res = []
     for lid, e in idx.items():
         if not discoverable(e):
+            continue
+        if top is not None and lid not in top:
             continue
         if reqs:
             seen |= {s for s in ids if s in e["skills"]}
@@ -362,6 +368,7 @@ class SearchIn(BaseModel):
     proved_within_days: int | None = Field(default=None, ge=1, le=365)
     location: str | None = None
     open_to: str | None = None
+    top_skill: str | None = None
     sort: str = "match"
     limit: int = Field(default=30, ge=1, le=100)
 

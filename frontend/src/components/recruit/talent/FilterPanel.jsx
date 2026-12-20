@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { useT } from '@/lib/i18n'
 import { Icon } from '@/components/ui'
 import { LevelPick } from './parts'
+import { TopProvenFilter } from './Spotlight'
 import './talent.css'
 
 export default function FilterPanel({ q, onChange, opts, meta, onReset }) {
@@ -64,6 +65,8 @@ export default function FilterPanel({ q, onChange, opts, meta, onReset }) {
         <label className="ptl-toggle"><input type="checkbox" checked={!!q.identity_checked} onChange={e => set('identity_checked', e.target.checked || undefined)} /> {t('rtl.f.identity')}</label>
         <label className="ptl-toggle"><input type="checkbox" checked={!!q.has_project} onChange={e => set('has_project', e.target.checked || undefined)} /> {t('rtl.f.project')}</label>
       </div>
+
+      <TopProvenFilter value={q.top_skill} onChange={v => set('top_skill', v)} skills={meta?.skills || []} />
 
       <div className="ptl-f">
         <span className="ptl-fl">{t('rtl.f.conf')}</span>

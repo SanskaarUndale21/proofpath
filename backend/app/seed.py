@@ -97,6 +97,8 @@ def _run(reset=True):
     for a in accounts:
         auth.create_user(a["role"], a["handle"], a["pin"], a.get("learner_id"), a.get("org"))
     seed_hiring()
+    from . import compete
+    compete.seed_demo()   # leagues and boards look alive (mock learners only)
     from . import social_seed
     social_seed.seed_demo()   # social feed demo posts, comments, reactions, follows (mock people only)
     return len(by_l)

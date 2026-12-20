@@ -25,6 +25,7 @@ export const talent = {
   runSearch: id => req('POST', `/hire/searches/${id}/run`),
   hits: id => req('GET', `/hire/searches/${id}/hits`),
   seen: id => req('POST', `/hire/searches/${id}/seen`),
+  spotlight: (o = {}) => req('GET', '/hire/talent/spotlight?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v))),   // opt-in top proven this month
 }
 
 export const campus = {
@@ -56,7 +57,7 @@ export function queryToParams(q) {
   if (q.job_id) p.set('job', q.job_id)
   if (q.skills?.length) p.set('sk', q.skills.map(s => `${s.skill_id}:${s.min_level}`).join(','))
   if (q.languages?.length) p.set('lang', q.languages.join(','))
-  for (const k of ['field', 'location', 'open_to', 'min_confidence', 'sort']) if (q[k]) p.set(k, q[k])
+  for (const k of ['field', 'location', 'open_to', 'min_confidence', 'sort', 'top_skill']) if (q[k]) p.set(k, q[k])
   if (q.min_growth != null && q.min_growth !== '') p.set('grow', q.min_growth)
   if (q.proved_within_days) p.set('days', q.proved_within_days)
   for (const k of ['verified_only', 'identity_checked', 'has_project']) if (q[k]) p.set(k, '1')
@@ -69,7 +70,7 @@ export function paramsToQuery(p) {
   if (p.get('job')) q.job_id = p.get('job')
   if (p.get('sk')) q.skills = p.get('sk').split(',').map(x => x.split(':')).filter(x => x[0]).map(([skill_id, l]) => ({ skill_id, min_level: +l || 2 }))
   if (p.get('lang')) q.languages = p.get('lang').split(',').filter(Boolean)
-  for (const k of ['field', 'location', 'open_to', 'min_confidence', 'sort']) if (p.get(k)) q[k] = p.get(k)
+  for (const k of ['field', 'location', 'open_to', 'min_confidence', 'sort', 'top_skill']) if (p.get(k)) q[k] = p.get(k)
   if (p.get('grow') != null) q.min_growth = +p.get('grow')
   if (p.get('days')) q.proved_within_days = +p.get('days')
   for (const k of ['verified_only', 'identity_checked', 'has_project']) if (p.get(k) === '1') q[k] = true
@@ -80,7 +81,7 @@ export function paramsToQuery(p) {
 export function activeFilters(q) {
   let n = 0
   if (q.languages?.length) n++
-  for (const k of ['field', 'location', 'open_to', 'min_confidence', 'proved_within_days', 'verified_only', 'identity_checked', 'has_project']) if (q[k]) n++
+  for (const k of ['field', 'location', 'open_to', 'min_confidence', 'proved_within_days', 'verified_only', 'identity_checked', 'has_project', 'top_skill']) if (q[k]) n++
   if (q.min_growth != null && q.min_growth !== '' && !isNaN(q.min_growth)) n++
   return n
 }

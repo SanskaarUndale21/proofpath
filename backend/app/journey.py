@@ -253,6 +253,12 @@ def delta(lid, before):
                for s, v in after["levels"].items() if v != before["levels"].get(s, 0)]
     changed.sort(key=lambda x: x["from"] - x["to"])
     h = home(lid)
+    if changed:   # a newly proven skill can make a matched job ready: tell the learner once ("You are ready for X")
+        try:
+            from . import stages
+            stages.check_ready(lid)
+        except Exception:
+            pass
     return {"changed": changed, "ready_pct": {"from": before["ready"], "to": after["ready"]}, "next": h["next"]}
 
 

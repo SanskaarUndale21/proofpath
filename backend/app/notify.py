@@ -65,6 +65,16 @@ TEXT = {
         "hi": ("{job_title} के लिए तकनीकी राउंड", "{org} आपको {job_title} के लिए एक छोटे तकनीकी राउंड में बुला रहा है। यहाँ खोलें: {link}"),
         "kn": ("{job_title} ಗಾಗಿ ತಾಂತ್ರಿಕ ಸುತ್ತು", "{job_title} ಗಾಗಿ ಒಂದು ಸಣ್ಣ ತಾಂತ್ರಿಕ ಸುತ್ತಿಗೆ {org} ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸುತ್ತಿದೆ. ಇಲ್ಲಿ ತೆರೆಯಿರಿ: {link}"),
     },
+    "ready_for_job": {
+        "en": ("You are ready for {job_title}", "You have proven every skill {job_title} at {org} asks for. Apply now: {link}"),
+        "hi": ("आप {job_title} के लिए तैयार हैं", "आपने {org} की {job_title} नौकरी के सभी ज़रूरी कौशल साबित कर दिए हैं। अभी आवेदन करें: {link}"),
+        "kn": ("ನೀವು {job_title} ಗೆ ಸಿದ್ಧರಿದ್ದೀರಿ", "{org} ನ {job_title} ಕೆಲಸಕ್ಕೆ ಬೇಕಾದ ಎಲ್ಲಾ ಕೌಶಲ್ಯಗಳನ್ನು ನೀವು ಸಾಬೀತುಪಡಿಸಿದ್ದೀರಿ. ಈಗ ಅರ್ಜಿ ಹಾಕಿ: {link}"),
+    },
+    "league_result": {
+        "en": ("Your weekly league has finished", "Last week's league is over and your new division is ready. See where you landed: {link}"),
+        "hi": ("आपकी साप्ताहिक लीग खत्म हुई", "पिछले हफ्ते की लीग खत्म हो गई है और आपका नया डिवीजन तैयार है। देखें आप कहाँ पहुँचे: {link}"),
+        "kn": ("ನಿಮ್ಮ ವಾರದ ಲೀಗ್ ಮುಗಿದಿದೆ", "ಕಳೆದ ವಾರದ ಲೀಗ್ ಮುಗಿದಿದೆ, ನಿಮ್ಮ ಹೊಸ ವಿಭಾಗ ಸಿದ್ಧವಾಗಿದೆ. ನೀವು ಎಲ್ಲಿ ತಲುಪಿದ್ದೀರಿ ನೋಡಿ: {link}"),
+    },
     "_default": {
         "en": ("Update from ProofPath", "You have a new update. Open it here: {link}"),
         "hi": ("ProofPath से नई सूचना", "आपके लिए एक नई सूचना है। यहाँ खोलें: {link}"),

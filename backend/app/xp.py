@@ -6,8 +6,9 @@ Design rules (anti-cheat and fairness):
 - Every award is written to an append-only ledger (xp_events) by the server, never by the client.
 - Duplicates are refused: lessons, notes and videos pay once ever; sandbox runs once per day;
   item XP has a daily cap; level-up XP pays once per skill level, so dropping and regaining pays nothing.
-- No public leaderboard: ranking learners against each other on effort would reward free time and
-  good internet, which is exactly the bias ProofPath removes. Progress is shown against your own goal.
+- Anti-gaming: a daily XP cap per activity type (DAILY_CAP), repeated easy items and the same item again on one day
+  pay less and less (diminishing XP), and a rate limit refuses awards beyond RATE_PER_MIN in one minute.
+- XP feeds the separate Effort ranking and weekly leagues (compete.py). It never enters the Proven skill ranking.
 """
 from datetime import datetime, timedelta, timezone
 
@@ -20,6 +21,11 @@ ITEM_DAILY_CAP = 300
 LEVEL_UP = 50
 ONCE = {"lesson": 10, "read": 10, "video": 5, "lab": 15}     # once per ref, ever
 DAILY = {"sandbox": 25, "challenge": 20, "reprove": 10}       # once per ref per day
+DAILY_CAP = {"item": ITEM_DAILY_CAP, "task": 150, "interview": 150, "levelup": 400, "lesson": 150, "read": 80, "video": 50,
+             "lab": 90, "sandbox": 100, "challenge": 100, "reprove": 60}
+EASY_XP = 10          # an item worth 10 XP is an easy item
+EASY_FREE = 15        # easy items per day at full XP; after that each 10 more halves the XP again
+RATE_PER_MIN = 60     # awards per learner per minute
 RANKS = ["Starter", "Explorer", "Builder", "Practitioner", "Specialist", "Expert", "Mentor"]
 
 
@@ -52,6 +58,20 @@ def _exists(c, lid, kind, ref, day=None):
     return c.execute(sql, args).fetchone() is not None
 
 
+def diminish(c, lid, ref, amount, today):
+    """Less XP for grinding: the same item again today halves each time, and easy items past EASY_FREE a day halve
+    again for every 10 more. Never below 1 while the daily cap has room."""
+    item = ref.split(":", 1)[-1].split("#", 1)[0]
+    rows = [dict(r) for r in c.execute("SELECT ref, xp FROM xp_events WHERE learner_id=? AND kind='item' AND created_at >= ?", (lid, today))]
+    same = sum(1 for r in rows if (r["ref"] or "").split(":", 1)[-1].split("#", 1)[0] == item)
+    shift = same
+    if amount <= EASY_XP:
+        easy = sum(1 for r in rows if (r["xp"] or 0) <= EASY_XP)
+        if easy >= EASY_FREE:
+            shift += 1 + (easy - EASY_FREE) // 10
+    return max(1, amount >> min(shift, 6)) if shift else amount
+
+
 def award(lid, kind, ref, amount, per="ever"):
     """Write one award if allowed. per: 'ever' | 'day' | None. Returns XP actually given (incl. goal bonus)."""
     amount = int(amount or 0)
@@ -63,13 +83,19 @@ def award(lid, kind, ref, amount, per="ever"):
     with db.conn() as c:
         if per and _exists(c, lid, kind, ref, today if per == "day" else None):
             return 0
+        minute_ago = (datetime.now(timezone.utc) - timedelta(seconds=60)).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
+        if c.execute("SELECT COUNT(*) AS n FROM xp_events WHERE learner_id=? AND created_at >= ?",
+                     (lid, minute_ago)).fetchone()["n"] >= RATE_PER_MIN:
+            return 0
         if kind == "item":
-            left = ITEM_DAILY_CAP - int(c.execute(
-                "SELECT COALESCE(SUM(xp), 0) AS t FROM xp_events WHERE learner_id=? AND kind='item' AND created_at >= ?",
-                (lid, today)).fetchone()["t"] or 0)
+            amount = diminish(c, lid, ref, amount, today)
+        if kind in DAILY_CAP:
+            left = DAILY_CAP[kind] - int(c.execute(
+                "SELECT COALESCE(SUM(xp), 0) AS t FROM xp_events WHERE learner_id=? AND kind=? AND created_at >= ?",
+                (lid, kind, today)).fetchone()["t"] or 0)
             amount = max(0, min(amount, left))
-            if not amount:
-                return 0
+        if not amount:
+            return 0
         c.execute("INSERT INTO xp_events(learner_id,kind,ref,xp,created_at) VALUES(?,?,?,?,?)",
                   (lid, kind, ref, amount, db.now()))
         bonus = 0

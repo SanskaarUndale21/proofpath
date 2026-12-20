@@ -12,6 +12,7 @@ import { GraphLegend, SkillGraph } from '@/components/Viz'
 import { Bar, Pathway, TrackIcon, trackName } from '@/components/Tracks'
 import { getRoad } from '@/components/path/road'
 import { GapList, NextUp, RolePicker, Step, Summary, WeekPlan } from '@/components/path/PathViews'
+import JourneyStepper from '@/components/journey/Journey'
 
 export default function PathPage() {
   const t = useT()
@@ -55,6 +56,7 @@ export default function PathPage() {
     <>
       <div className="kicker">{t('path.roadTo')}</div>
       <div className="pp-head"><h1>{t.p(d.learner.role)}</h1></div>
+      <JourneyStepper />
       <div className="tabs" role="tablist" aria-label={t('path.viewsAria')} style={{ display: 'flex', margin: '6px 0 14px' }}>
         {tabs.map(([k, l]) =>
           <button key={k} role="tab" aria-selected={view === k} className={view === k ? 'on' : ''} style={{ flex: 1 }} onClick={() => setView(k)}>{l}</button>)}

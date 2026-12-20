@@ -200,3 +200,11 @@ a.nm:hover { background: none; text-decoration: underline; color: var(--tx); }
 .ptl-form-grid label, .ptl-sheet label.l { display: block; font-size: 13px; font-weight: 600; color: var(--mut); }
 .ptl-warn { border: 2px solid var(--warn); background: var(--warnbg); border-radius: var(--r); padding: 10px 12px; font-size: 13.5px; margin: 8px 0; }
 .ptl-warn b { display: block; margin-bottom: 2px; }
+
+/* Top proven spotlight (opt-in, blind) */
+.ptl-spot { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+.ptl-spot-card { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: start; padding: 10px; border: 1px solid var(--line2); border-radius: var(--r); background: var(--s2); }
+.ptl-spot-card small { display: block; color: var(--dim); font-size: 12px; margin: 2px 0 6px; }
+.ptl-spot-n { font: 600 18px/1 var(--display); color: var(--ac); text-align: center; padding-top: 2px; }
+.ptl-spot-sk { display: flex; flex-wrap: wrap; gap: 4px; }
+.ptl-spot-sk .ptl-tag { cursor: pointer; background: transparent; font: inherit; font-size: 12px; font-weight: 600; }

@@ -45,11 +45,12 @@ import account from './account'
 import legal from './legal'
 import trust from './trust'
 import technical from './technical'
+import compete from './compete'
 import integrity from './integrity'
 import feed from './feed'
 
 export const LANGS = ['en', 'hi', 'kn']
-const MODULES = [core, learner, proof, interview, jobs, pub, canvas, recruit, rJobs, rDossier, rComms, rTeam, rTalent, rInsights, tracks, technical, legal, trust, account, feed, integrity]
+const MODULES = [core, learner, proof, interview, jobs, pub, canvas, recruit, rJobs, rDossier, rComms, rTeam, rTalent, rInsights, tracks, technical, legal, trust, account, feed, integrity, compete]
 
 export const STRINGS = { en: {}, hi: {}, kn: {} }
 const PHRASES = { hi: {}, kn: {} }
