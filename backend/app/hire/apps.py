@@ -10,10 +10,11 @@ router = APIRouter(prefix="/api/hire")
 TABS = {
     "employer": [{"key": "home", "href": "/r", "icon": "home"}, {"key": "jobs", "href": "/r/jobs", "icon": "brief"},
                  {"key": "talent", "href": "/r/talent", "icon": "search"}, {"key": "insights", "href": "/r/insights", "icon": "cols"},
+                 {"key": "feed", "href": "/r/feed", "icon": "people"},
                  {"key": "account", "href": "/r/me", "icon": "user"}],
     "institution": [{"key": "home", "href": "/r", "icon": "home"}, {"key": "students", "href": "/r/campus", "icon": "people"},
                     {"key": "drives", "href": "/r/campus/drives", "icon": "list"}, {"key": "jobs", "href": "/r/jobs", "icon": "brief"},
-                    {"key": "account", "href": "/r/me", "icon": "user"}],
+                    {"key": "feed", "href": "/r/feed", "icon": "people"}, {"key": "account", "href": "/r/me", "icon": "user"}],
 }
 
 

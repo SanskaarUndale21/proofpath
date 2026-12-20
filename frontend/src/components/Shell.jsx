@@ -15,9 +15,9 @@ import SkillSheet from './SkillSheet'
 import NotifBell from './recruit/team/NotifBell'
 import { useHireMe } from '@/lib/api_hire'
 
-const LEARNER_TABS = [['/l', 'home', 'tHome'], ['/l/path', 'path', 'tPath'], ['/l/prove', 'bolt', 'tProve'], ['/l/feed', 'brief', 'tJobs'], ['/l/proof', 'shield', 'tProof'], ['/l/me', 'user', 'tMe']]
+const LEARNER_TABS = [['/l', 'home', 'tHome'], ['/l/path', 'path', 'tPath'], ['/l/prove', 'bolt', 'tProve'], ['/l/feed', 'people', 'sf.navFeed'], ['/l/proof', 'shield', 'tProof'], ['/l/me', 'user', 'tMe']]
 // Recruiter tabs come from /api/hire/me (by org kind: employer or institution). Fallback until it answers: employer tabs.
-const RECRUITER_TABS = [['/r', 'home', 'r.tab.home'], ['/r/jobs', 'brief', 'r.tab.jobs'], ['/r/talent', 'search', 'r.tab.talent'], ['/r/insights', 'cols', 'r.tab.insights'], ['/r/me', 'user', 'r.tab.account']]
+const RECRUITER_TABS = [['/r', 'home', 'r.tab.home'], ['/r/jobs', 'brief', 'r.tab.jobs'], ['/r/talent', 'search', 'r.tab.talent'], ['/r/insights', 'cols', 'r.tab.insights'], ['/r/feed', 'people', 'r.tab.feed'], ['/r/me', 'user', 'r.tab.account']]
 const hireTabs = me => me?.tabs?.length ? me.tabs.map(x => [x.href, x.icon, 'r.tab.' + x.key]) : null
 const IMMERSIVE = ['/l/challenge', '/l/interview', '/l/lesson', '/l/learn', '/l/read', '/l/watch']
 

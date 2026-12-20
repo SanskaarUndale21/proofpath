@@ -391,3 +391,10 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 .codebox { align-items: stretch; }
 .codebox input { margin: 0; min-height: 56px; }
 .codebox .btn { min-height: 56px; height: auto; padding: 0 24px; }
+/* phones and tablets: the next step comes first, the progress ledger follows it */
+@media (max-width: 1199px) {
+  .homewide > .homemain { display: flex; flex-direction: column; }
+  .homewide > .homemain > .xp-top { order: 1; }
+  .homewide > .homemain > .nexthero ~ *:not(.xp-top) { order: 2; }
+}
+@media (max-width: 640px) { html .homewide .nexthero .cont > .ticon { display: none; } html .homewide .nexthero .cont h2 { font-size: 30px; } }

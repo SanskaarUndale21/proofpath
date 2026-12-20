@@ -62,7 +62,7 @@ export default function AppList({ data, onChange }) {
           <p className="note" style={{ padding: '0 14px 12px', margin: 0 }}>{t('ma.inv.note')}</p>
         </article>)}
       </>}
-      {items.length === 0 && invites.length === 0 && <Empty title={t('ma.empty')} body={t('ma.emptyBody')} action={<Link className="btn" href="/l/feed">{t('ma.seeJobs')}</Link>} />}
+      {items.length === 0 && invites.length === 0 && <Empty title={t('ma.empty')} body={t('ma.emptyBody')} action={<Link className="btn" href="/l/jobs">{t('ma.seeJobs')}</Link>} />}
       {active.length > 0 && <><div className="sec"><h3>{t('ma.active')}</h3><span className="muted">{active.length}</span></div>{active.map(a => <Row key={a.id} a={a} />)}</>}
       {past.length > 0 && <><div className="sec"><h3>{t('ma.past')}</h3><span className="muted">{past.length}</span></div>{past.map(a => <Row key={a.id} a={a} />)}</>}
     </div>

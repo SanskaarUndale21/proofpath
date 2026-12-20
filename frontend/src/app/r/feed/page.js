@@ -1,4 +1,4 @@
 'use client'
-// Old route: the recruiter feed moved into Jobs.
-import { Moved } from '@/components/recruit/kit'
-export default function Page() { return <Moved to="/r/jobs" /> }
+// Recruiter and placement cell feed: post updates as the organisation, follow learners who share proof.
+import SocialFeed from '@/components/feed/SocialFeed'
+export default function Page() { return <SocialFeed /> }
