@@ -995,7 +995,12 @@ def leaderboard(u, n=5):
     try:
         from . import compete
         b = compete.board(lid, "global", "week", "proof", limit=n)
-        rows = [{"label": r["label"], "rank": r["rank"], "score": r["score"], "you": r["you"]} for r in b["rows"][:n]]
+        ini = {}
+        for p in compete.people().values():   # the board's private initials code -> a readable initial and city
+            if p["name_mode"] != "handle" or not p["handle"]:
+                ini[compete.initials(p)] = (p["name"][:1].upper() + ".") + (", " + p["city"] if p["city"] else "")
+        rows = [{"label": ini.get(r["label"], r["label"]) if not r["you"] else r["label"], "rank": r["rank"], "score": r["score"],
+                 "you": r["you"]} for r in b["rows"][:n]]
         you = b.get("you") or {}
         return {"rows": rows, "you": {"rank": you.get("rank"), "score": you.get("score")}, "total": b.get("total"), "source": "week",
                 "too_small": bool(b.get("too_small"))}

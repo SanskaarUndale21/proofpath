@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 import { signIn } from './helpers.mjs'
 
 test('recruiter creates a job in the builder', async ({ page }) => {
-  await signIn(page, 'rao')
+  const { auth } = await signIn(page, 'rao')
   await page.goto('/r/jobs/new')
   await page.locator('#pj-role').selectOption('J01')
   await page.locator('#pj-title').fill('E2E support trainee')
@@ -17,6 +17,10 @@ test('recruiter creates a job in the builder', async ({ page }) => {
   await page.getByRole('button', { name: /^publish/i }).first().click()
   await expect(page).toHaveURL(/\/r\/job\?id=/, { timeout: 30_000 })
   await expect(page.getByText('E2E support trainee').first()).toBeVisible()
+  // clean up: cancel the test job so it never shows in the demo feed or job lists
+  const jid = new URL(page.url()).searchParams.get('id')
+  const r = await page.request.post(`/api/hire/jobs/${jid}/close`, { headers: auth, data: { reason: 'cancelled' } })
+  expect(r.ok(), `close test job: ${r.status()}`).toBeTruthy()
 })
 
 test('recruiter sees applicants, opens one and moves a stage', async ({ page }) => {
