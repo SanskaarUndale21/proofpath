@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { api, getMeta, skillName, roleTitle } from '@/lib/api'
 import { useT } from '@/lib/i18n'
-import { Spark } from '@/components/Viz'
+import { GrowthChart } from '@/components/Viz'
 import IntegrityGrid from '@/components/Integrity'
 import { Icon, LevelDots, Sheet, SkelCard, useUI } from '@/components/ui'
 
@@ -32,7 +32,6 @@ export default function Candidate() {
     toast('Sent. The learner sees the decision and the skills you picked.')
   }
   if (!c) return <><SkelCard /><SkelCard /></>
-  const totals = c.history.map(h => Object.values(h.levels).reduce((a, b) => a + b, 0))
   return (
     <div style={{ paddingBottom: 90 }}>
       <Link href="/r" className="muted" style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}><Icon n="back" size={18} /> {t('candidates')}</Link>
@@ -45,15 +44,15 @@ export default function Candidate() {
       {v && <details style={{ margin: '6px 0' }}><summary className="note" style={{ cursor: 'pointer' }}>{v.checks.length} checks</summary>
         {v.checks.map(x => <div key={x.name} className={'check ' + (x.ok ? 'ok' : 'bad')}><span className="dot"><Icon n={x.ok ? 'tick' : 'x'} size={14} /></span><div><b>{x.name}</b><div className="muted">{x.detail}</div></div></div>)}</details>}
 
-      {totals.length > 1 && <div className="card spread"><div><div className="cap">{t('growth')}</div><b>{totals[0]} {totals[totals.length - 1]}</b> <span className="note">total level</span></div><Spark points={totals} /></div>}
+      {c.history.length > 1 && <GrowthChart their creds={c.history.map(h => ({ validFrom: h.at, credentialSubject: { skills: Object.entries(h.levels).map(([id, level]) => ({ skill_id: id, skill: skillName(meta, id), level })) } }))} />}
 
       <div className="sec"><h3>Proven skills</h3></div>
-      {c.skills.map(s => (
+      <div className="wlist">{c.skills.map(s => (
         <details key={s.skill_id} className="card" style={{ margin: '8px 0' }}>
           <summary className="spread" style={{ cursor: 'pointer', listStyle: 'none' }}><span>{s.skill} <span className="muted" style={{ fontSize: 12 }}> {s.confidence} confidence</span></span><LevelDots level={s.level} /></summary>
           {s.why.map((e, i) => <div key={i} className="block"><span className="tag ac">{e.source}</span> {e.detail}{e.quotes.map(x => <div key={x} className="quote">"{x}"</div>)}</div>)}
         </details>
-      ))}
+      ))}</div>
 
       {c.claims?.length > 0 && <><div className="sec"><h3>Resume claims vs proof</h3><span className="muted">{c.claims.filter(x => x.status === 'proven').length} of {c.claims.length} proven</span></div>
         <div className="card" style={{ padding: '4px 16px' }}>{c.claims.map(x => (
@@ -63,19 +62,19 @@ export default function Candidate() {
         </div></>}
 
       {c.projects?.length > 0 && <><div className="sec"><h3>Verified projects</h3><span className="muted">names hidden while blind</span></div>
-        {c.projects.map((p, k) => (
+        <div className="wlist">{c.projects.map((p, k) => (
           <div key={k} className="card">
             <div className="spread"><b>{p.kind || `Project ${k + 1}`}</b><span className={'tag ' + (p.band === 'verified' ? 'ok' : p.band === 'unverified' ? 'bad' : 'ac')}>{p.band?.replace('_', ' ')} {p.score}/100</span></div>
             <div className="muted" style={{ fontSize: 14, margin: '4px 0' }}>{p.languages.join(', ')}. {p.commits} commits by the candidate over {p.days} days.{p.defense != null ? ` Defended ${p.defense}/4.` : ' Not defended yet.'}</div>
             <div className="row">{p.checks.map(ch => <span key={ch.name} className={'tag ' + (ch.ok ? 'ok' : ch.ok === null ? '' : 'bad')}><Icon n={ch.ok ? 'tick' : 'x'} size={12} /> {ch.name}</span>)}</div>
-          </div>))}</>}
+          </div>))}</div></>}
 
       {c.interview && <><div className="sec"><h3>AI interview</h3></div>
         {c.proctor ? <div className="card"><h3>Interview integrity</h3><IntegrityGrid g={c.proctor} /></div>
           : <div className="note">This interview ran before proctoring, so it has no integrity record.</div>}
-        {c.interview.map((x, i) => <div className="card" key={i} style={{ margin: '8px 0' }}>
+        <div className="wlist">{c.interview.map((x, i) => <div className="card" key={i} style={{ margin: '8px 0' }}>
           <div className="muted">Q. {x.question}</div><div style={{ margin: '6px 0' }}>{x.answer}</div>
-          <div className="row"><span className="lvl">{x.score}</span><span className="tag">{x.move}</span></div></div>)}</>}
+          <div className="row"><span className="lvl">{x.score}</span><span className="tag">{x.move}</span></div></div>)}</div></>}
 
       {c.integrity?.answers > 0 && <div className="card"><div className="cap">Integrity signals</div>
         <div className="row" style={{ marginTop: 6 }}><span className="tag">{c.integrity.answers} answers</span><span className="tag">{c.integrity.fast_correct} very fast</span>

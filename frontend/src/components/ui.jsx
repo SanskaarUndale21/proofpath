@@ -3,13 +3,18 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
 import { BriefcaseBusiness, ListChecks, Scale, House, Route, Zap, ShieldCheck, UserRound, Search, Columns3, CircleCheck, X, ArrowRight, Flame, Play, Mic, MicOff, BookOpen, FlaskConical,
-  Share2, Sun, Moon, Eye, ScanFace, MonitorX, ClipboardX, Users, Maximize, CircleAlert, Star, TrendingUp, Check, ChevronLeft, CircleHelp, Download, RotateCcw, Keyboard, Send, SkipForward, PhoneOff, Captions, Video, VideoOff, Volume2, VolumeX, Lock } from 'lucide-react'
+  Share2, Sun, Moon, Eye, ScanFace, MonitorX, ClipboardX, Users, Maximize, CircleAlert, Star, TrendingUp, Check, ChevronLeft, CircleHelp, Download, RotateCcw, Keyboard, Send, SkipForward, PhoneOff, Captions, Video, VideoOff, Volume2, VolumeX, Lock,
+  CodeXml, Cpu, Sigma, Brain, Landmark, HeartPulse, Trophy, Target, Sparkles, FileText, MonitorPlay, Boxes, Printer, ChevronRight, Award, Compass, Clock, Gem, Layers } from 'lucide-react'
 
 const ICONS = { home: House, path: Route, bolt: Zap, shield: ShieldCheck, user: UserRound, search: Search, cols: Columns3, check: CircleCheck, tick: Check,
   x: X, arrow: ArrowRight, back: ChevronLeft, flame: Flame, play: Play, mic: Mic, micoff: MicOff, book: BookOpen, lab: FlaskConical, share: Share2, sun: Sun, moon: Moon,
   eye: Eye, face: ScanFace, screen: MonitorX, paste: ClipboardX, people: Users, full: Maximize, alert: CircleAlert, star: Star, up: TrendingUp, help: CircleHelp,
   download: Download, again: RotateCcw, keyboard: Keyboard, send: Send, skip: SkipForward, end: PhoneOff, cc: Captions, cam: Video, camoff: VideoOff,
-  sound: Volume2, mute: VolumeX, lock: Lock, brief: BriefcaseBusiness, list: ListChecks, scale: Scale }
+  sound: Volume2, mute: VolumeX, lock: Lock, brief: BriefcaseBusiness, list: ListChecks, scale: Scale,
+  // track (field) icons + learning modes + XP
+  code: CodeXml, cpu: Cpu, zap: Zap, flask: FlaskConical, sigma: Sigma, brain: Brain, landmark: Landmark, heart: HeartPulse,
+  trophy: Trophy, target: Target, sparkles: Sparkles, file: FileText, video: MonitorPlay, sandbox: Boxes, print: Printer,
+  next: ChevronRight, award: Award, compass: Compass, clock: Clock, gem: Gem, layers: Layers }
 export const Icon = ({ n, size = 22 }) => { const C = ICONS[n] || CircleHelp; return <C size={size} strokeWidth={1.75} aria-hidden="true" /> }
 
 // The mark: a violet attestation stamp. Ring, inner ring, and a rising path that ends in a tick.

@@ -28,6 +28,8 @@ export default function Recruiter() {
     <>
       <div className="kicker">{user.org}</div>
       <h1>Who can actually do the job?</h1>
+      <div className="split">
+      <aside className="split-side stick">
       <div className="card hot">
         <textarea style={{ minHeight: 76 }} value={need} onChange={e => setNeed(e.target.value)} placeholder="e.g. Support associate, calm with customers, Kannada" />
         <div className="row">
@@ -36,6 +38,8 @@ export default function Recruiter() {
         </div>
       </div>
       {saved.length > 0 && <div className="hscroll">{saved.map(s => <button key={s.id} className="chip on" onClick={() => go(s.need_text)}><Icon n="star" size={14} /> {s.need_text.slice(0, 40)}</button>)}</div>}
+      </aside>
+      <div className="split-main">
       {!res && <><div className="sec"><h3>Start from a template</h3></div>
         {qs.map(q => <button key={q.query_id} className="linkrow" onClick={() => go(q.need)}><span>{q.need}</span><Icon n="arrow" size={16} /></button>)}</>}
 
@@ -49,7 +53,7 @@ export default function Recruiter() {
         {res.no_proof_yet_for?.length > 0 && <div className="note">no one has proof yet for: {res.no_proof_yet_for.map(s => skillName(meta, s)).join(', ')}. ask in interview</div>}
         <div className="note">blind by default: ranked only by proven level and language. no names, colleges, marks or gender</div>
         {res.results.length === 0 && <Empty title="No proven match yet" body="Try fewer skills or a lower level." />}
-        {res.results.map(c => (
+        <div className="wlist">{res.results.map(c => (
           <div key={c.learner_id} className="card">
             <div className="spread">
               <Link href={`/r/candidate?id=${c.learner_id}&q=${encodeURIComponent(need)}`} style={{ color: 'inherit', textDecoration: 'none', flex: 1 }}>
@@ -69,8 +73,10 @@ export default function Recruiter() {
                 <input type="checkbox" style={{ width: 18, height: 18, margin: 0 }} checked={!!cmp.find(x => x.learner_id === c.learner_id)} onChange={() => pick(c)} />compare</label>
             </div>
           </div>
-        ))}
+        ))}</div>
       </>}
+      </div>
+      </div>
       {cmp.length >= 2 && <button className="btn" style={{ position: 'fixed', right: 16, bottom: 'calc(84px + env(safe-area-inset-bottom))', zIndex: 25 }} onClick={() => setShowCmp(true)}>Compare {cmp.length}</button>}
       <Sheet open={showCmp} onClose={() => setShowCmp(false)} title="Compare">
         <h2 style={{ marginTop: 0 }}>Compare</h2>

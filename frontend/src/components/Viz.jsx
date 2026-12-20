@@ -1,5 +1,6 @@
 'use client'
-// Small visual pieces: level badge, need meter, growth sparkline, readiness ring, skill graph.
+// Small visual pieces: level badge, need meter, growth sparkline, readiness ring, skill graph, growth chart.
+import { useState } from 'react'
 
 export const Lvl = ({ v }) => <span className={'lvl l' + (v ?? 0)}>{v ?? 0}</span>
 
@@ -37,40 +38,87 @@ export function Spark({ points = [], w = 160, h = 40 }) {
   )
 }
 
-const COL = { met: 'var(--ok)', gap: 'var(--warn)', unassessed: 'var(--info)', other: 'var(--line2)' }
+// ---------- skill map (Marker cards, prerequisite columns, arrowed connectors) ----------
+const STATUS_LABEL = { met: 'met', gap: 'gap', unassessed: 'unchecked', other: 'optional' }
+const STATUS_RANK = { gap: 0, unassessed: 1, met: 2, other: 3 }
+const CW = 188, CH = 76, GX = 70, GY = 16, TOP = 40, PAD = 14
+
+function wrap2(name, max = 21) {
+  const words = name.split(' '), lines = ['']
+  for (const w of words) {
+    const cur = lines[lines.length - 1]
+    if ((cur + ' ' + w).trim().length <= max) lines[lines.length - 1] = (cur + ' ' + w).trim()
+    else if (lines.length < 2) lines.push(w)
+    else { lines[1] = (lines[1] + ' ' + w).slice(0, max - 1) + '…'; break }
+  }
+  return lines
+}
 
 export function SkillGraph({ graph, showAll, onPick, picked }) {
+  const [hover, setHover] = useState(null)
   if (!graph) return null
   const nodes = graph.nodes.filter(n => showAll || n.status !== 'other')
+  if (!nodes.length) return <p className="muted">No skills to show.</p>
   const ids = new Set(nodes.map(n => n.id))
   const order = Object.fromEntries(graph.path.map((id, i) => [id, i + 1]))
-  const cols = {}
-  nodes.forEach(n => (cols[n.depth] ||= []).push(n))
-  Object.values(cols).forEach(c => c.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name)))
-  const ncol = Math.max(...Object.keys(cols).map(Number)) + 1
-  const maxRows = Math.max(...Object.values(cols).map(c => c.length))
-  const colW = 150, W = Math.max(330, ncol * colW), rowH = 64, H = Math.max(160, maxRows * rowH + 30)
+  const R = showAll ? 6 : 5 // rows per column before a depth wraps into another column
+  const byDepth = {}
+  nodes.forEach(n => (byDepth[n.depth] ||= []).push(n))
+  const depths = Object.keys(byDepth).map(Number).sort((a, b) => a - b)
+  const cols = [] // [{depth, first, nodes}]
+  depths.forEach(d => {
+    const list = byDepth[d].sort((a, b) => (order[a.id] || 99) - (order[b.id] || 99) || STATUS_RANK[a.status] - STATUS_RANK[b.status] || a.name.localeCompare(b.name))
+    for (let k = 0; k < list.length; k += R) cols.push({ depth: d, first: k === 0, nodes: list.slice(k, k + R) })
+  })
+  const rows = Math.max(...cols.map(c => c.nodes.length))
+  const W = PAD * 2 + cols.length * CW + (cols.length - 1) * GX, H = TOP + rows * CH + (rows - 1) * GY + PAD + 6
   const pos = {}
-  Object.entries(cols).forEach(([d, c]) => c.forEach((n, i) => {
-    pos[n.id] = [(W / ncol) * d + (W / ncol) / 2, 30 + i * rowH + (maxRows - c.length) * rowH / 2]
-  }))
+  cols.forEach((c, ci) => {
+    const off = (rows - c.nodes.length) * (CH + GY) / 2
+    c.nodes.forEach((n, i) => { pos[n.id] = [PAD + ci * (CW + GX), TOP + off + i * (CH + GY)] })
+  })
+  const edges = graph.edges.filter(e => ids.has(e.from) && ids.has(e.to))
+  const near = hover ? new Set([hover, ...edges.filter(e => e.from === hover || e.to === hover).flatMap(e => [e.from, e.to])]) : null
+  const head = d => d === 0 ? 'Foundations' : d === 1 ? 'Builds on these' : 'Advanced'
+
   return (
-    <svg className="graph" viewBox={`0 0 ${W} ${H}`} style={{ minWidth: W > 520 ? W * .8 : undefined }}>
-      {graph.edges.filter(e => ids.has(e.from) && ids.has(e.to)).map((e, i) => {
+    <svg className="graph skmap" viewBox={`0 0 ${W} ${H}`} style={{ minWidth: Math.min(W, 1100) }} role="img" aria-label="Skill map: prerequisites from left to right">
+      <defs>
+        <marker id="skarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" style={{ fill: 'var(--tx)' }} />
+        </marker>
+      </defs>
+      {cols.map((c, ci) => c.first && <text key={'h' + ci} x={PAD + ci * (CW + GX)} y={22} className="skhead">{head(c.depth)}</text>)}
+      {edges.map((e, i) => {
         const [x1, y1] = pos[e.from], [x2, y2] = pos[e.to]
-        return <path key={i} d={`M${x1 + 14} ${y1} C${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2 - 14} ${y2}`}
-          style={{ stroke: 'var(--line2)' }} strokeWidth="1.5" fill="none" />
+        const sx = x1 + CW, sy = y1 + CH / 2, tx = x2 - 4, ty = y2 + CH / 2, mx = sx + GX / 2
+        const on = near && (e.from === hover || e.to === hover)
+        return <path key={i} d={`M${sx} ${sy} H${mx} V${ty} H${tx}`} markerEnd="url(#skarrow)" fill="none"
+          className={'skedge' + (on ? ' on' : '') + (near && !on ? ' dim' : '')} />
       })}
       {nodes.map(n => {
         const [x, y] = pos[n.id]
+        const lines = wrap2(n.name)
+        const lime = n.status === 'met'
+        const ink = lime ? 'var(--onmk)' : n.status === 'other' ? 'var(--dim)' : 'var(--tx)'
+        const segW = 16, segG = 4
         return (
-          <g key={n.id} transform={`translate(${x},${y})`} style={{ cursor: 'pointer' }} onClick={() => onPick?.(n)}>
-            <circle r={picked === n.id ? 19 : 16} style={{ fill: 'var(--s1)', stroke: COL[n.status] }} strokeWidth={n.required ? 3 : 1.5}
-              strokeDasharray={n.status === 'unassessed' ? '4 3' : undefined} />
-            <text textAnchor="middle" y="4" fontSize="11" fontWeight="700" style={{ fill: COL[n.status] }}>{n.have}</text>
-            {order[n.id] && <g transform="translate(12,-14)"><circle r="8" style={{ fill: 'var(--ac)' }} />
-              <text textAnchor="middle" y="3.5" fontSize="9" fontWeight="700" style={{ fill: 'var(--onac)' }}>{order[n.id]}</text></g>}
-            <text textAnchor="middle" y="32" fontSize="12">{n.name.length > 20 ? n.name.slice(0, 19) + '…' : n.name}</text>
+          <g key={n.id} transform={`translate(${x},${y})`} className={'sknode ' + n.status + (picked === n.id ? ' picked' : '') + (near && !near.has(n.id) ? ' dim' : '')}
+            role="button" tabIndex={0} aria-label={`${n.name}: level ${n.have}${n.need ? ` of ${n.need} needed` : ''}, ${STATUS_LABEL[n.status]}${order[n.id] ? `, learn ${order[n.id]}` : ''}`}
+            onClick={() => onPick?.(n)} onKeyDown={ev => (ev.key === 'Enter' || ev.key === ' ') && onPick?.(n)}
+            onMouseEnter={() => setHover(n.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(n.id)} onBlur={() => setHover(null)}>
+            <title>{`${n.name}\nlevel ${n.have}${n.need ? ` / needs ${n.need}` : ''} (${STATUS_LABEL[n.status]})`}</title>
+            <rect className="skcard" width={CW} height={CH} rx="4" />
+            {n.status === 'gap' && <rect x="1" y={CH - 6} width={CW - 2} height="5" style={{ fill: 'var(--warn)' }} />}
+            {lines.map((l, k) => <text key={k} x="14" y={23 + k * 16} className="skname" style={{ fill: ink }}>{l}</text>)}
+            {[1, 2, 3, 4].map(k => (
+              <rect key={k} x={14 + (k - 1) * (segW + segG)} y={CH - 22} width={segW} height="7" rx="1"
+                style={{ fill: k <= n.have ? ink : 'transparent', stroke: n.need === k ? 'var(--bad)' : ink, strokeWidth: n.need === k ? 2 : 1, opacity: k <= n.have || n.need === k ? 1 : .45 }} />
+            ))}
+            <text x={CW - 12} y={CH - 15} textAnchor="end" className="skstat" style={{ fill: ink }}>{n.need ? `${n.have}/${n.need}` : n.have} {STATUS_LABEL[n.status]}</text>
+            {order[n.id] && <g transform="translate(-9,-9)">
+              <rect width="24" height="24" rx="3" style={{ fill: 'var(--tx)' }} />
+              <text x="12" y="16.5" textAnchor="middle" className="skorder">{order[n.id]}</text></g>}
           </g>
         )
       })}
@@ -80,10 +128,64 @@ export function SkillGraph({ graph, showAll, onPick, picked }) {
 
 export function GraphLegend() {
   return (
-    <div className="legend">
-      <span><i style={{ background: COL.met }} />met</span><span><i style={{ background: COL.gap }} />gap</span>
-      <span><i style={{ background: COL.unassessed }} />not shown yet</span><span><i style={{ background: COL.other }} />not needed</span>
-      <span><i style={{ background: 'var(--ac)' }} />numbers = learning order</span>
+    <div className="legend sklegend">
+      <span><i className="lg-met" />met</span>
+      <span><i className="lg-gap" />gap</span>
+      <span><i className="lg-un" />unchecked</span>
+      <span><i className="lg-other" />optional</span>
+      <span><i className="lg-need" />level needed</span>
+      <span><i className="lg-order">1</i>learning order</span>
+    </div>
+  )
+}
+
+// ---------- growth: stat tile + before/after dumbbell per skill (first credential vs latest) ----------
+// Colors: earlier = --dim (hollow), latest = --tx (solid); both validated against the Marker surfaces.
+// Lime marks only an earned gain. Every figure is printed, so identity never rests on color alone.
+export function GrowthChart({ creds, onPick, their = false }) {
+  const [all, setAll] = useState(false)
+  if (!creds || creds.length < 2) return null
+  const first = creds[0], last = creds[creds.length - 1]
+  const lv = c => Object.fromEntries(c.credentialSubject.skills.map(s => [s.skill_id, s]))
+  const a = lv(first), b = lv(last)
+  const total = c => c.credentialSubject.skills.reduce((t, s) => t + s.level, 0)
+  const rows = [...new Set([...Object.keys(a), ...Object.keys(b)])].map(id => {
+    const from = a[id]?.level ?? 0, to = b[id]?.level ?? 0
+    return { id, name: (b[id] || a[id]).skill, from, to, d: to - from }
+  }).sort((x, y) => y.d - x.d || y.to - x.to || x.name.localeCompare(y.name))
+  const up = rows.filter(r => r.d > 0).length, t0 = total(first), t1 = total(last)
+  const shown = all ? rows : rows.slice(0, 8)
+  const d0 = first.validFrom.slice(0, 10), d1 = last.validFrom.slice(0, 10)
+  const pct = v => `${(v / 4) * 100}%`
+  return (
+    <div className="card growth">
+      <div className="gstat">
+        <div><div className="cap">Total skill level</div>
+          <div className="gbig">{t1}<span className={t1 - t0 >= 0 ? 'gdelta up' : 'gdelta'}>{t1 - t0 >= 0 ? '+' : ''}{t1 - t0}</span></div>
+          <div className="note">from {t0} on {d0}, across {creds.length} signed credentials</div></div>
+        <div><div className="cap">Skills improved</div><div className="gbig">{up}<span className="gof">of {rows.length}</span></div>
+          <div className="note">since {their ? 'their' : 'your'} first credential</div></div>
+      </div>
+      <div className="glegend" aria-hidden="true"><span><i className="g0" />{d0}</span><span><i className="g1" />{d1} (latest)</span><span><i className="gup" />gain</span></div>
+      <div className="gaxis" aria-hidden="true"><span /><span className="ticks">{[0, 1, 2, 3, 4].map(k => <i key={k} style={{ left: pct(k) }}>{k}</i>)}</span><span /></div>
+      <ul className="gbars" aria-label={`Skill levels on ${d0} and ${d1}`}>
+        {shown.map(r => {
+          const lo = Math.min(r.from, r.to), hi = Math.max(r.from, r.to)
+          return (
+            <li key={r.id}>
+              <button className="gname" onClick={() => onPick?.(r.id)} title={`${r.name}: level ${r.from} on ${d0}, ${r.to} on ${d1}`}>{r.name}</button>
+              <span className="gtrack" role="img" aria-label={`${r.name}: ${r.from} to ${r.to}`}>
+                {[1, 2, 3].map(k => <b key={k} className="ggrid" style={{ left: pct(k) }} />)}
+                {hi > lo && <span className={'gseg' + (r.d > 0 ? ' up' : ' down')} style={{ left: pct(lo), width: pct(hi - lo) }} />}
+                <span className="gdot g0" style={{ left: pct(r.from) }} />
+                <span className="gdot g1" style={{ left: pct(r.to) }} />
+              </span>
+              <span className="gfig">{r.from === r.to ? r.to : `${r.from} → ${r.to}`}{r.d !== 0 && <b className={r.d > 0 ? 'up' : 'down'}>{r.d > 0 ? '+' : ''}{r.d}</b>}</span>
+            </li>
+          )
+        })}
+      </ul>
+      {rows.length > 8 && <button className="chip" style={{ marginTop: 8 }} onClick={() => setAll(!all)}>{all ? 'Show top 8' : `Show all ${rows.length} skills`}</button>}
     </div>
   )
 }

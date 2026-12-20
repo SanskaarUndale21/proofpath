@@ -1,6 +1,7 @@
 'use client'
 // Skill challenge (full screen). Full mode: adaptive tasks for the role, then one written answer.
 // Re-prove mode (?skill=S23 or S23,S24): a 3 minute check on those skills. Both end on "What changed".
+// Sandbox (?skill=S69&sim=1): job simulations only. Case question (?task=P22): one open task. &track= returns to the track.
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
@@ -16,9 +17,11 @@ export default function Challenge() {
   const t = useT(), { lang } = useLang(), q = useSearchParams()
   const { user } = useAuth()
   const focus = q.get('skill') ? q.get('skill').split(',').filter(Boolean) : null
+  const sim = q.get('sim') === '1', task = q.get('task'), track = q.get('track')
   const [sess, setSess] = useState(null), [item, setItem] = useState(null), [prog, setProg] = useState(null)
   const [last, setLast] = useState(null), [tasks, setTasks] = useState(null), [ti, setTi] = useState(0)
   const [busy, setBusy] = useState(false), [err, setErr] = useState(''), [delta, setDelta] = useState(null), [meta, setMeta] = useState(null)
+  const [gain, setGain] = useState(0)
   const shown = useRef(0), pasted = useRef(false), tabs = useRef(0)
   const mic = useListener(lang)
 
@@ -28,12 +31,13 @@ export default function Challenge() {
     document.addEventListener('visibilitychange', h)
     return () => document.removeEventListener('visibilitychange', h)
   }, [])
-  useEffect(() => { if (focus) begin() }, [])
+  useEffect(() => { if (focus || task) begin() }, [])
 
   async function begin() {
     setBusy(true); setErr('')
     try {
-      const s = await api.start({ learner_id: user.learner_id, role_id: user.learner.target_role, lang, ...(focus ? { skills: focus } : {}) })
+      const s = await api.start({ learner_id: user.learner_id, role_id: user.learner.target_role, lang,
+        ...(task ? { task } : focus ? { skills: focus, sim } : {}) })
       setSess(s); setItem(s.item); setProg(s.progress); shown.current = Date.now()
       if (!s.item) { const ts = await api.tasks(s.session_id); if (ts.length) setTasks(ts); else await end(s.session_id) }
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
@@ -41,14 +45,15 @@ export default function Challenge() {
   const meta_ = () => ({ ms: Date.now() - shown.current, paste: pasted.current })
   async function end(sid) {
     const out = await api.finish(sid)
-    await api.progress(user.learner_id, { kind: focus ? 'reprove' : 'challenge', ref: sid, skill_id: focus?.[0] || null, minutes: focus ? 3 : 10 }).catch(() => {})
+    if (!sim && !task) // sandbox runs are recorded by the server when they finish
+      await api.progress(user.learner_id, { kind: focus ? 'reprove' : 'challenge', ref: sid, skill_id: focus?.[0] || null, minutes: focus ? 3 : 10 }).catch(() => {})
     setDelta(out.delta)
   }
   async function onAnswer(v) {
     setBusy(true)
     try {
       const r = await api.answer(sess.session_id, { item_id: item.item_id, answer: v, ...meta_(), tab_switches: tabs.current })
-      setLast(r.correct); setProg(r.progress); pasted.current = false
+      setLast(r.correct); setGain(r.xp || 0); setProg(r.progress); pasted.current = false
       setTimeout(() => setLast(null), 1100)
       setItem(r.item); shown.current = Date.now()
       if (!r.item) { const ts = await api.tasks(sess.session_id); if (ts.length) setTasks(ts); else await end(sess.session_id) }
@@ -64,10 +69,12 @@ export default function Challenge() {
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
 
-  const close = <div className="closebar"><Link href="/l" aria-label={t('close')}><Icon n="x" /></Link>
-    <span className="kicker">{focus ? `${t('reprove')}, ${focus.map(s => skillName(meta, s)).join(', ')}` : t('challenge')}</span></div>
+  const close = <div className="closebar"><Link href={track ? `/l/track?id=${track}` : '/l'} aria-label={t('close')}><Icon n="x" /></Link>
+    <span className="kicker">{task ? `${t('m_sandbox')}, case question` : sim ? `${t('m_sandbox')}, ${focus.map(s => skillName(meta, s)).join(', ')}`
+      : focus ? `${t('reprove')}, ${focus.map(s => skillName(meta, s)).join(', ')}` : t('challenge')}</span></div>
 
-  if (delta) return <>{close}<Delta d={delta} /></>
+  if (delta) return <>{close}<Delta d={delta} />
+    {track && <Link className="btn ghost block" style={{ marginTop: 12 }} href={`/l/track?id=${track}`}><Icon n="path" size={18} /> Back to the pathway</Link>}</>
 
   if (!sess) return (
     <>{close}
@@ -92,10 +99,11 @@ export default function Challenge() {
       <div className="meter"><i style={{ width: (item ? pct : 100) + '%' }} /></div>
       <div className="spread" style={{ margin: '8px 0', minHeight: 24 }}>
         <span className="row" style={{ gap: 4 }}>{prog && Object.entries(prog.skills).map(([s, v]) => <span key={s} className="tag">{skillName(meta, s)}, {v.n}</span>)}</span>
-        {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? 'Correct, next one is harder' : 'Not quite, adjusting'}</span>}
+        {last !== null && <span className={last ? 'ok-t' : 'bad-t'}>{last ? 'Correct, next one is harder' : 'Not quite, adjusting'}
+          {last && gain > 0 && <span className="xpchip xppop">+{gain} XP</span>}</span>}
       </div>
       <div className="card">
-        {item ? <ItemView item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} />
+        {item ? <ItemView key={item.item_id} item={item} busy={busy} onAnswer={onAnswer} onPaste={() => (pasted.current = true)} />
           : tasks ? <>
             <div className="kicker">Show your thinking, {ti + 1}/{tasks.length}</div>
             <h2>{tasks[ti].prompt}</h2>

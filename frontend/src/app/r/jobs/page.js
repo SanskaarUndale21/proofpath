@@ -19,11 +19,11 @@ export default function RJobs() {
       <div className="spread"><h1>Jobs</h1><button className="btn" onClick={() => setForm({ role_id: roles[0]?.role_id || '', title: '', location: '' })}><Icon n="brief" size={18} /> Post a job</button></div>
       <p className="lede" style={{ marginTop: -6 }}>Applicants are checked when they apply: skills proven against your levels, GitHub and project work verified, certificates confirmed. You get a shortlist ranked by proof, not keywords.</p>
       {jobs.length === 0 && <Empty title="No jobs posted" body="Post your first job. Required skills are filled in from the role and you can see every applicant's proof." />}
-      {jobs.map(j => (
+      <div className="wlist">{jobs.map(j => (
         <Link key={j.id} href={`/r/job?id=${j.id}`} className="card listrow">
           <div style={{ flex: 1 }}><b style={{ fontFamily: 'var(--serif)', fontSize: 20 }}>{j.title}</b><div className="muted">{j.location || 'Any location'}, {j.skills.length} required skills</div></div>
           <div style={{ textAlign: 'right' }}><div className="big2">{j.applicants}</div><div className="muted">applicants</div></div>
-        </Link>))}
+        </Link>))}</div>
       <Sheet open={!!form} onClose={() => setForm(null)} title="Post a job">
         {form && <>
           <h2 style={{ marginTop: 0 }}>Post a job</h2>

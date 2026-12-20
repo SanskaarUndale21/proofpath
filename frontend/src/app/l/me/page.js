@@ -26,7 +26,8 @@ export default function Me() {
     <>
       <div className="kicker">@{user.handle}</div>
       <h1>{L.display_name}</h1>
-      <div className="card">
+      <div className="split">
+      <div className="card split-main">
         <label>{t('role')}</label>
         <select value={f.target_role} onChange={set('target_role')}>{meta?.roles.map(r => <option key={r.role_id} value={r.role_id}>{r.title}</option>)}</select>
         <label>Language</label>
@@ -39,10 +40,11 @@ export default function Me() {
         <button className="btn block" onClick={save}>{t('save')}</button>
         <div className="note" style={{ marginTop: 8 }}>your plan, lessons and resources re-adjust to these</div>
       </div>
-      <div className="card" style={{ padding: '4px 16px' }}>
+      <div className="card split-side" style={{ padding: '4px 16px' }}>
         <Link href="/fairness" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('fairness')}</span><Icon n="arrow" size={16} /></Link>
         <Link href="/verify" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('verifyCred')}</span><Icon n="arrow" size={16} /></Link>
         <button className="linkrow" onClick={() => { signOut(); router.push('/') }}><span className="bad-t">{t('logout')}</span></button>
+      </div>
       </div>
       <div className="note">we never ask for your college, marks or gender</div>
     </>

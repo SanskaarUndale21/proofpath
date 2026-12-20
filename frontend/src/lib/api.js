@@ -85,6 +85,15 @@ export const api = {
   moveStage: b => req('POST', '/recruiter/pipeline', b),
   searches: () => req('GET', '/recruiter/searches'),
   saveSearch: need_text => req('POST', '/recruiter/searches', { need_text }),
+  // tracks, pathway, notes, videos, sandbox, XP (P3)
+  hub: id => req('GET', `/learners/${id}/hub`),
+  tracks: id => req('GET', id ? `/learners/${id}/tracks` : '/tracks'),
+  track: (id, tid, role) => req('GET', `/learners/${id}/tracks/${tid}${role ? `?role=${role}` : ''}`),
+  joinTrack: (id, tid, b = {}) => req('POST', `/learners/${id}/tracks/${tid}/join`, b),
+  xp: id => req('GET', `/learners/${id}/xp`),
+  notes: sid => req('GET', `/skills/${sid}/notes`),
+  videos: (sid, lang) => req('GET', `/skills/${sid}/videos?lang=${lang || 'en'}`),
+  sandbox: tid => req('GET', `/tracks/${tid}/sandbox`),
 }
 
 // cached meta (skills, roles)

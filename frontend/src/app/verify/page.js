@@ -51,7 +51,9 @@ export default function Verify() {
   function runText() { try { const c = JSON.parse(text); setCred(c); run(c) } catch { setChecks([{ name: 'Format', ok: false, detail: 'Not valid JSON' }]); setValid(false) } }
 
   return (
-    <div className="narrow">
+    <div className="narrow widen">
+      <div className="split">
+      <div className="split-main">
       <div className="kicker">{t('verifyCred')}</div>
       <h1>Is this proof real?</h1>
       <p className="muted">Scan the QR or paste the credential. No login. Most checks run right here on your device.</p>
@@ -69,10 +71,14 @@ export default function Verify() {
         {chain.map((h, i) => <div key={h.id} className="spread" style={{ padding: '4px 0' }}><span className="note">{h.at?.slice(0, 10)}</span>
           <span>total level {Object.values(h.levels).reduce((a, b) => a + b, 0)} {i > 0 && <span className="ok-t">, linked to the previous one</span>}</span></div>)}
       </div>}
+      </div>
+      <aside className="split-side stick">
       <textarea style={{ fontFamily: 'var(--mono)', fontSize: 12, minHeight: 160 }} value={text} onChange={e => setText(e.target.value)} placeholder="Paste credential JSON" />
       <div className="row">
         <button className="btn" disabled={!text || busy} onClick={runText}>{t('check')}</button>
         {cred && <button className="btn ghost" disabled={busy} onClick={tamper}>Try faking it: raise a level by 2</button>}
+      </div>
+      </aside>
       </div>
     </div>
   )

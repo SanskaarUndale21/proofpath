@@ -38,7 +38,7 @@ export default function Feed() {
         <button key={k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{l}</button>)}</div>
 
       {d.posts.length === 0 && <Empty title="Nothing posted yet" body={rec ? 'Post the first opportunity.' : 'Recruiters post jobs and internships here.'} />}
-      {d.posts.map(p => (
+      <div className="wlist">{d.posts.map(p => (
         <article key={p.id} className="post">
           <header>
             <span className="avatar-i">{(p.org || p.author || '?').slice(0, 1)}</span>
@@ -63,7 +63,7 @@ export default function Feed() {
             {p.job && p.mine && <Link className="btn sm ghost" href={`/r/job?id=${p.job_id}`}>Applicants</Link>}
             {p.job && !user && <Link className="btn sm" href="/login">Log in to apply</Link>}
           </footer>
-        </article>))}
+        </article>))}</div>
 
       {rec && <Compose open={compose} onClose={() => setCompose(false)} onDone={() => { setCompose(false); load() }} />}
       <Apply post={applyTo} user={user} onClose={() => setApplyTo(null)} onDone={load} />

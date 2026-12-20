@@ -1,5 +1,6 @@
 import './globals.css'
 import './marker.css' // P4 theme overlay (Marker): see marker.css
+import './tracks.css' // P3 tracks, pathway, modes and XP (Marker tokens only)
 import { Bricolage_Grotesque, Noto_Sans, Noto_Sans_Devanagari, Noto_Sans_Kannada } from 'next/font/google'
 import Shell from '@/components/Shell'
 

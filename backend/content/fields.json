@@ -30,5 +30,7 @@
  {"id": "law", "name": "Law", "icon": "scale",
   "description": "Contract law, legal research, drafting, criminal procedure and compliance.",
   "categories": ["Law"],
-  "role_ids": ["J20", "J21"]}
+  "role_ids": ["J20", "J21"]},
+ {"id": "cyber", "name": "Cybersecurity", "icon": "lock", "description": "Spot phishing, read security logs, manage access and handle incidents. SOC and IT security roles.", "categories": ["Cybersecurity"], "role_ids": ["J22", "J23"]},
+ {"id": "health", "name": "Healthcare", "icon": "heart", "description": "Medical terms, vitals and lab reports, dose maths, infection control and medical coding. Training simulations only, not medical advice.", "categories": ["Healthcare"], "role_ids": ["J24", "J25", "J26"]}
 ]

@@ -53,6 +53,8 @@ export default function Resume() {
       <h1>Back up your resume</h1>
       <p className="lede" style={{ marginTop: -6 }}>Employers stop trusting resumes because anyone can write anything. Here every line gets checked, and you prove the ones that matter.</p>
 
+      <div className="split">
+      <aside className="split-side stick">
       <div className="card hot">
         <h3>{data.resume ? 'Update your resume' : 'Add your resume'}</h3>
         <p className="muted" style={{ margin: '0 0 10px' }}>PDF or text. We read the skills and GitHub links. Nothing is shared without you.</p>
@@ -67,22 +69,6 @@ export default function Resume() {
           <button className="btn block" disabled={busy || text.trim().length < 30} onClick={sendText}>Check my resume</button></>}
         {err && <p className="bad-t" style={{ marginBottom: 0 }}>{err}</p>}
       </div>
-
-      {st.length > 0 && <>
-        <div className="sec"><h3>Your claims</h3><span className="muted">{st.filter(c => c.status === 'proven').length} of {st.length} proven</span></div>
-        <div className="card" style={{ padding: '4px 16px' }}>
-          {st.map(c => (
-            <div key={c.skill_id} className="claim">
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <b>{c.skill}</b> <span className={'tag ' + STATUS[c.status][0]}>{STATUS[c.status][1]}</span>
-                <div className="meta" title={c.line}>"{c.line.slice(0, 90)}"</div>
-                <div className="muted" style={{ fontSize: 13 }}>Claimed level {c.claimed_level}, proven {c.proven_level ?? 'none'}</div>
-              </div>
-              {c.status !== 'proven' && <Link className="btn sm" href={`/l/challenge?skill=${c.skill_id}`}>Prove it</Link>}
-            </div>
-          ))}
-        </div>
-      </>}
 
       <div className="sec"><h3>Projects and proof</h3></div>
       <div className="card">
@@ -101,8 +87,28 @@ export default function Resume() {
           <p><b>Then you defend it:</b> three questions written from the work itself. A passed defense turns it into evidence recruiters can trust.</p>
         </details>
       </div>
+      </aside>
+      <div className="split-main">
+      {st.length > 0 && <>
+        <div className="sec"><h3>Your claims</h3><span className="muted">{st.filter(c => c.status === 'proven').length} of {st.length} proven</span></div>
+        <div className="card" style={{ padding: '4px 16px' }}>
+          {st.map(c => (
+            <div key={c.skill_id} className="claim">
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <b>{c.skill}</b> <span className={'tag ' + STATUS[c.status][0]}>{STATUS[c.status][1]}</span>
+                <div className="meta" title={c.line}>"{c.line.slice(0, 90)}"</div>
+                <div className="muted" style={{ fontSize: 13 }}>Claimed level {c.claimed_level}, proven {c.proven_level ?? 'none'}</div>
+              </div>
+              {c.status !== 'proven' && <Link className="btn sm" href={`/l/challenge?skill=${c.skill_id}`}>Prove it</Link>}
+            </div>
+          ))}
+        </div>
+      </>}
+
       {data.projects.length === 0 && <Empty title="No projects yet" body="Add a GitHub link above, or include it in your resume." />}
       {data.projects.map(p => <Project key={p.id} p={p} onDefend={() => setDefend(p)} />)}
+      </div>
+      </div>
 
       <Defense p={defend} onClose={() => setDefend(null)} onDone={() => { setDefend(null); load() }} />
     </>

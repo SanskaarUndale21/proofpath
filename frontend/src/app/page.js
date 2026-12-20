@@ -4,10 +4,12 @@ import Link from 'next/link'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import HeroSeal from '@/components/landing/HeroSeal'
 import CardDeck from '@/components/CardDeck'
 import HowItWorks from '@/components/HowItWorks'
-import { HireSequence, FieldList, InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
+import { InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
+import HireScroll from '@/components/landing/HireScroll'
+import FieldOrbit from '@/components/landing/FieldOrbit'
+import LandingFX, { Mark, Tape } from '@/components/landing/LandingFX'
 
 export default function Landing() {
   const t = useT()
@@ -20,6 +22,7 @@ export default function Landing() {
 
   return (
     <div className="lp">
+      <LandingFX />
       <section className="lp-hero">
         <h1 className="lp-h">
           <span>Stop reading</span>
@@ -41,24 +44,23 @@ export default function Landing() {
         </p>
       </section>
 
-      <HeroSeal />
-
       <section className="deckwrap"><CardDeck /></section>
 
-      <section className="lp-sec">
-        <h2 className="lp-h2">How a hire happens</h2>
-        <p className="lp-intro">A keyword match tells you someone wrote a word. ProofPath checks whether they can do the work.</p>
-        <HireSequence />
-        {s && <p className="lp-note">The demo holds {s.learners} candidates, {s.credentials} signed credentials and {s.items} adaptive tasks.</p>}
-      </section>
+      <Tape />
+
+      <div className="lp-sec">
+        <HireScroll note={s && `The demo holds ${s.learners} candidates, ${s.credentials} signed credentials and ${s.items} adaptive tasks.`} />
+      </div>
 
       <section className="lp-sec">
-        <h2 className="lp-h2">For the talent a degree does not show</h2>
+        <div className="lp-head">
+        <h2 className="lp-h2">For the talent a degree <Mark>does not show</Mark></h2>
         <p className="lp-intro">
           Prove one skill in 10 minutes, in English, Hindi or Kannada, on a basic phone. You get a gap map, a week by week path,
           and a signed credential any employer can check offline with a QR code. Not only software:
         </p>
-        <FieldList />
+        </div>
+        <FieldOrbit user={user} />
         <div className="lp-cta left"><Link className="lp-pill fill" href={learnHref}>Prove a skill</Link></div>
       </section>
 
@@ -67,13 +69,13 @@ export default function Landing() {
       </section>
 
       <section className="grid2 lp-sec">
-        <div className="card hot">
+        <div className="card hot" data-tilt>
           <div className="kicker">For learners</div>
           <h2>Built for a ₹7,000 phone</h2>
           <p className="muted">Under 100 KB to start. Works on patchy data. Every screen in English, हिन्दी, ಕನ್ನಡ.</p>
           <Link className="btn block" href={learnHref}>{t('imLearner')}</Link>
         </div>
-        <div className="card">
+        <div className="card" data-tilt>
           <div className="kicker">For recruiters</div>
           <h2>Search by what people can do</h2>
           <p className="muted">Blind by default: no names, no colleges, no marks. Every level opens to the evidence behind it.</p>
@@ -83,20 +85,21 @@ export default function Landing() {
 
       <section className="lp-sec lp-two">
         <div>
-          <h2 className="lp-h2 sm">An interviewer that listens</h2>
+          <h2 className="lp-h2 sm">An interviewer that <Mark>listens</Mark></h2>
           <p className="lp-intro">Meera talks with you face to face, reads your resume and asks about the work you claim. Each follow-up comes from what you just said.</p>
           <InterviewDemo />
           <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/feed">See open jobs and internships</Link></p>
         </div>
         <div>
-          <h2 className="lp-h2 sm">Do the experiment, not the quiz</h2>
+          <h2 className="lp-h2 sm">Do the <Mark>experiment</Mark>, not the quiz</h2>
           <p className="lp-intro">Circuits, titrations, loans and code run on a live canvas. You see it happen, and every step you take becomes evidence. Try it.</p>
           <TitrationDemo />
           <p style={{ marginTop: 14 }}><Link className="btn ghost" href="/l/canvas">Open the full canvas</Link></p>
         </div>
       </section>
 
-      <section className="lp-sec lp-fair">
+      <section className="lp-sec lp-fair lp-head">
+        <h2 className="lp-h2 sm">Fair by <Mark>design</Mark></h2>
         <p>
           Fresh numbers on every attempt, so answers cannot be shared. Names, colleges and marks stay hidden from recruiters.
           Proctoring flags, a person decides. <Link href="/fairness">How we keep it fair</Link>
@@ -104,7 +107,7 @@ export default function Landing() {
       </section>
 
       <section className="lp-end">
-        <h2 className="lp-h lp-h-end"><span>Rank by proof.</span></h2>
+        <h2 className="lp-h lp-h-end"><span>Rank by <Mark>proof.</Mark></span></h2>
         <div className="lp-cta">
           <Link className="lp-pill fill" href={hireHref}>{t('imRecruiter')}</Link>
           <Link className="lp-pill" href={learnHref}>{t('imLearner')}</Link>

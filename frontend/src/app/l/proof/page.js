@@ -7,7 +7,7 @@ import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { packCredential } from '@/lib/verify'
-import { Spark } from '@/components/Viz'
+import { GrowthChart } from '@/components/Viz'
 import { Icon, LevelDots, SkelCard, useUI } from '@/components/ui'
 
 export default function Proof() {
@@ -49,12 +49,13 @@ export default function Proof() {
     a.href = URL.createObjectURL(new Blob([JSON.stringify(cred, null, 2)], { type: 'application/json' }))
     a.download = 'proofpath-credential.json'; a.click()
   }
-  const totals = (list || []).map(c => c.credentialSubject.skills.reduce((a, s) => a + s.level, 0))
   if (!list) return <><SkelCard /><SkelCard /></>
 
   return (
     <>
       <h1>{t('yourProof')}</h1>
+      <div className="split">
+      <aside className="split-side stick">
       {diff && <div className="card hot levelup">
         <div className="kicker">{t('whatChanged')}</div>
         {diff.length ? diff.map(s => <div key={s.skill_id} className="spread" style={{ padding: '4px 0' }}><span>{s.skill}</span><span><span className="muted">{s.from}</span> <b className="ok-t">{s.level}</b></span></div>)
@@ -73,7 +74,13 @@ export default function Proof() {
             <button className="btn ghost" disabled={busy} onClick={issue}>{busy ? '…' : t('ns_credential_b')}</button>
           </div>
         </div>}
+      {cred && <details className="card"><summary className="muted" style={{ cursor: 'pointer' }}>More</summary>
+        <div className="row" style={{ marginTop: 10 }}>
+          <button className="btn ghost sm" onClick={download}>Download JSON</button>
+          <button className="btn ghost sm" onClick={async () => { await api.revoke(cred.id); toast('Revoked') }}>Revoke this credential</button></div></details>}
+      </aside>
 
+      <div className="split-main">
       <div className="sec"><h3>{t('evidence')}</h3><span className="note">{t('why')}</span></div>
       {!prof ? <SkelCard /> : <div className="card" style={{ padding: '4px 16px' }}>
         {prof.skills.map(s => <button key={s.skill_id} className="linkrow" onClick={() => openSkill(s.skill_id)}>
@@ -89,7 +96,9 @@ export default function Proof() {
         <div className="note">{prof.integrity.note}</div></div>}
 
       {list.length > 1 && <>
-        <div className="sec"><h3>{t('growth')}</h3><Spark points={totals} /></div>
+        <div className="sec"><h3>{t('growth')}</h3></div>
+        <GrowthChart creds={list} onPick={openSkill} />
+        <div className="sec" style={{ marginTop: 18 }}><h3 style={{ fontSize: 17 }}>Credential history</h3></div>
         <div className="card" style={{ padding: '4px 16px' }}>
           {list.slice().reverse().map((c, i) => <button key={c.id} className="linkrow" onClick={() => show(c)}>
             <span>{c.validFrom.slice(0, 10)}{i === 0 && <span className="tag ok" style={{ marginLeft: 6 }}>latest</span>}</span>
@@ -97,10 +106,8 @@ export default function Proof() {
         </div>
         <div className="note">each credential carries the fingerprint of the one before it, so history can't be rewritten quietly</div>
       </>}
-      {cred && <details className="card"><summary className="muted" style={{ cursor: 'pointer' }}>More</summary>
-        <div className="row" style={{ marginTop: 10 }}>
-          <button className="btn ghost sm" onClick={download}>Download JSON</button>
-          <button className="btn ghost sm" onClick={async () => { await api.revoke(cred.id); toast('Revoked') }}>Revoke this credential</button></div></details>}
+      </div>
+      </div>
     </>
   )
 }

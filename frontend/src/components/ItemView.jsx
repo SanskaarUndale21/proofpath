@@ -1,6 +1,6 @@
 'use client'
 // Renders every challenge kind. Answers go to the server; keys never reach the phone.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useT } from '@/lib/i18n'
 
 export default function ItemView({ item, busy, onAnswer, onPaste }) {
@@ -10,7 +10,7 @@ export default function ItemView({ item, busy, onAnswer, onPaste }) {
   const [pick, setPick] = useState(null)
   useEffect(() => { setVal(''); setPlaced([]); setPick(null) }, [item.item_id, item.head])
 
-  const kindLabel = { predict_output: 'Predict the output', mcq: 'Choose', parsons: 'Build it', spot: 'Spot the error', bugline: 'Find the bug' }[item.kind]
+  const kindLabel = { predict_output: 'Predict the output', mcq: 'Choose', parsons: 'Build it', spot: 'Spot the error', bugline: 'Find the bug', sort: 'Sort it', slider: 'Set the value' }[item.kind]
 
   return (
     <div>
@@ -30,9 +30,10 @@ export default function ItemView({ item, busy, onAnswer, onPaste }) {
       {item.kind === 'parsons' && <>
         <p className="muted">{t('order')}</p>
         <div className="slot">
-          {placed.length === 0 && <div className="note" style={{ padding: 10 }}>your program builds here</div>}
+          {placed.length === 0 && <div className="note" style={{ padding: 10 }}>tap the lines below in order</div>}
           {placed.map(id => {
             const l = item.lines.find(x => x.id === id)
+            if (!l) return null // ids left over from the previous item for one render
             return <button key={id} className="pline placed" onClick={() => setPlaced(placed.filter(x => x !== id))}>{l.text}</button>
           })}
         </div>
@@ -74,6 +75,104 @@ export default function ItemView({ item, busy, onAnswer, onPaste }) {
         </div>
         <button className="btn block" disabled={pick === null || busy} onClick={() => onAnswer(String(pick))}>{t('check')}</button>
       </>}
+
+      {item.kind === 'sort' && <SortItem key={item.item_id + item.cards.map(c => c.id).join('')} item={item} busy={busy} onAnswer={onAnswer} t={t} />}
+      {item.kind === 'slider' && <SliderItem key={item.item_id + item.given} item={item} busy={busy} onAnswer={onAnswer} t={t} />}
     </div>
   )
+}
+
+// Drag cards into buckets. Pointer events, so it works with touch and mouse; tapping a card then a bucket
+// does the same (and works from the keyboard). The answer is "id:bucket" pairs sorted by id.
+function SortItem({ item, busy, onAnswer, t }) {
+  const [at, setAt] = useState({})
+  const [sel, setSel] = useState(null)
+  const [drag, setDrag] = useState(null) // { id, x, y, over }
+  const start = useRef(null)
+  const place = (id, b) => { setAt(a => { const n = { ...a }; if (b === null) delete n[id]; else n[id] = b; return n }); setSel(null) }
+  const target = (x, y) => {
+    const el = document.elementFromPoint(x, y)?.closest('[data-drop]')
+    return el ? el.dataset.drop : undefined
+  }
+  const down = (e, id) => {
+    if (e.button > 0) return
+    start.current = { id, x: e.clientX, y: e.clientY, moved: false }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const move = e => {
+    const s = start.current
+    if (!s) return
+    if (!s.moved && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 6) return
+    s.moved = true
+    setDrag({ id: s.id, x: e.clientX, y: e.clientY, over: target(e.clientX, e.clientY) })
+  }
+  const up = e => {
+    const s = start.current
+    start.current = null
+    if (!s) return
+    if (!s.moved) { setSel(sel === s.id ? null : s.id); return }
+    const d = target(e.clientX, e.clientY)
+    setDrag(null)
+    if (d === 'pool') place(s.id, null)
+    else if (d !== undefined) place(s.id, +d)
+  }
+  const card = c => (
+    <button key={c.id} type="button" className={'sortcard' + (sel === c.id ? ' sel' : '') + (drag?.id === c.id ? ' lifted' : '')}
+      onPointerDown={e => down(e, c.id)} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { start.current = null; setDrag(null) }}
+      aria-pressed={sel === c.id}>{c.text}</button>
+  )
+  const pool = item.cards.filter(c => at[c.id] === undefined)
+  const done = pool.length === 0
+  const dragged = drag && item.cards.find(c => c.id === drag.id)
+  return <>
+    <p className="muted">Drag each card into a box, or tap a card and then a box.</p>
+    <div className={'sortpool' + (drag?.over === 'pool' ? ' over' : '')} data-drop="pool"
+      onClick={e => !e.target.closest('.sortcard') && sel && at[sel] !== undefined && place(sel, null)}>
+      {pool.length ? pool.map(card) : <span className="note">All placed. Drag a card back here to change it.</span>}
+    </div>
+    <div className="sortbuckets" style={{ '--nb': item.buckets.length }}>
+      {item.buckets.map((b, i) => (
+        <div key={b} className={'sortbucket' + (drag?.over === String(i) ? ' over' : '') + (sel ? ' ready' : '')} data-drop={i}>
+          <button type="button" className="sb-head" disabled={!sel} onClick={() => sel && place(sel, i)}
+            aria-label={sel ? `Put the selected card in ${b}` : b}>{b}<span>{item.cards.filter(c => at[c.id] === i).length}</span></button>
+          <div className="sb-body">{item.cards.filter(c => at[c.id] === i).map(card)}</div>
+        </div>))}
+    </div>
+    {dragged && <div className="sortghost" style={{ transform: `translate(${drag.x}px, ${drag.y}px)` }} aria-hidden="true">{dragged.text}</div>}
+    <div className="row" style={{ marginTop: 12 }}>
+      <button className="btn ghost sm" onClick={() => { setAt({}); setSel(null) }}>{t('reset')}</button>
+      <button className="btn" style={{ flex: 1 }} disabled={!done || busy}
+        onClick={() => onAnswer(Object.keys(at).sort().map(id => `${id}:${at[id]}`).join(','))}>{t('check')}</button>
+    </div>
+  </>
+}
+
+// Set a number on an instrument (syringe, cylinder or meter). Starts at zero so the start gives nothing away.
+function SliderItem({ item, busy, onAnswer, t }) {
+  const dp = (String(item.step).split('.')[1] || '').length
+  const [v, setV] = useState(item.min)
+  const [touched, setTouched] = useState(false)
+  const set = x => { const c = Math.min(item.max, Math.max(item.min, Math.round(x / item.step) * item.step)); setV(+c.toFixed(dp)); setTouched(true) }
+  const pct = ((v - item.min) / (item.max - item.min)) * 100
+  const ticks = 10
+  return <>
+    <pre className="sl-given">{item.given}</pre>
+    <div className="sl-read">
+      <span className="sl-label">{item.label}</span>
+      <span className="sl-val"><input type="number" inputMode="decimal" min={item.min} max={item.max} step={item.step} value={v}
+        onChange={e => e.target.value !== '' && set(+e.target.value)} aria-label={`${item.label} in ${item.unit}`} /><b>{item.unit}</b></span>
+    </div>
+    <div className={'sl-inst look-' + (item.look || 'meter')} aria-hidden="true">
+      <div className="sl-tube"><i style={{ width: pct + '%' }} />
+        {Array.from({ length: ticks + 1 }, (_, k) => <s key={k} style={{ left: (k * 100) / ticks + '%' }} />)}</div>
+      <div className="sl-scale">{Array.from({ length: ticks / 2 + 1 }, (_, k) => <span key={k}>{+(item.min + ((item.max - item.min) * k * 2) / ticks).toFixed(dp)}</span>)}</div>
+    </div>
+    <div className="sl-ctl">
+      <button type="button" className="btn ghost sm" onClick={() => set(v - item.step)} aria-label="Less">-</button>
+      <input type="range" className="sl-range" min={item.min} max={item.max} step={item.step} value={v}
+        onChange={e => set(+e.target.value)} aria-label={item.label} style={{ '--p': pct + '%' }} />
+      <button type="button" className="btn ghost sm" onClick={() => set(v + item.step)} aria-label="More">+</button>
+    </div>
+    <button className="btn block" style={{ marginTop: 12 }} disabled={!touched || busy} onClick={() => onAnswer(String(v))}>{t('check')}</button>
+  </>
 }

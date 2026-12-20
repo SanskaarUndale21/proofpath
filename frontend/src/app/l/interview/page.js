@@ -2,7 +2,8 @@
 // Immersive AI interview: lobby -> full-screen room (interviewer on a video-call tile) -> debrief.
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { api } from '@/lib/api'
+import { useSearchParams } from 'next/navigation'
+import { api, getMeta, roleTitle } from '@/lib/api'
 import { useLang, useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import Avatar, { PERSONAS } from '@/components/Avatar'
@@ -18,6 +19,14 @@ const MOVE = { harder: 'Harder follow-up', 'probe:example': 'Asked for an exampl
 const CRIT = { example: 'real example', reasoning: 'reasoning (why)', tradeoff_or_check: 'risks / how to check', specific: 'specific details' }
 const TIP = { example: 'Add one real example: something you built, saw or fixed.', reasoning: 'Say why: "I would do X because Y".',
   tradeoff_or_check: 'Say what could go wrong and how you would check it worked.', specific: 'Use concrete details: names of tools, numbers, steps.' }
+// Sentence frames shown in the improvement plan: a concrete way to say the missing part.
+const FRAME = { example: '"In my final-year project, we had ___. I fixed it by ___, and the result was ___."',
+  reasoning: '"I would do ___ because ___, so that ___."', tradeoff_or_check: '"The risk is ___. I would check it worked by ___."',
+  specific: '"I would use ___ (tool), look at ___ (number or field), then ___ (step)."' }
+const WHY = { example: 'Interviewers trust what you have done more than what you know. One real example turns a claim into proof.',
+  reasoning: 'Without the "why", a right answer sounds memorised. Reasons show you can handle a new situation.',
+  tradeoff_or_check: 'Saying what could go wrong is what separates juniors who can be trusted alone.',
+  specific: 'Vague answers ("I would check everything") score low. Names, numbers and steps show real experience.' }
 const FILLERS = /\b(um+|uh+|erm|like|basically|actually|you know|sort of|kind of|matlab)\b|मतलब|अं+|हम्म|ಅಂದ್ರೆ|ಅಂದರೆ/gi
 const HEDGES = /\b(maybe|probably|i think|i guess|perhaps)\b|शायद|ಬಹುಶಃ/gi
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -87,6 +96,7 @@ function Lobby({ cfg, setCfg, onEnter }) {
 function Room({ cfg, onDone, onLeave }) {
   const { lang } = useLang()
   const { user } = useAuth()
+  const sp = useSearchParams()
   const P = PERSONAS[cfg.persona]
   const voice = useSpeaker(lang, cfg.persona)
   const [real, setReal] = useState(true)   // real human avatar when the server has a key, else the drawn one
@@ -125,7 +135,8 @@ function Room({ cfg, onDone, onLeave }) {
 
   useEffect(() => {
     (async () => {
-      const r = await api.ivStart({ learner_id: user.learner_id, lang, persona: cfg.persona, length: cfg.length, style: cfg.style })
+      const role = sp.get('role') // from a track or the Sandbox: practise for that role
+      const r = await api.ivStart({ learner_id: user.learner_id, lang, persona: cfg.persona, length: cfg.length, style: cfg.style, ...(role ? { role_id: role } : {}) })
       setIv(r); setQ(r.question)
       await speakThen(r.say)
     })().catch(e => setCaption('Could not start: ' + e.message))
@@ -230,6 +241,10 @@ function Room({ cfg, onDone, onLeave }) {
 function Debrief({ log, elapsed, persona, onAgain, delta, integ }) {
   const t = useT()
   const P = PERSONAS[persona]
+  const { user } = useAuth()
+  const sp = useSearchParams()
+  const [meta, setMeta] = useState(null)
+  useEffect(() => { getMeta().then(setMeta).catch(() => {}) }, [])
   if (!log.length) return <div className="narrow"><h1>No answers recorded.</h1><button className="btn" onClick={onAgain}>Try again</button></div>
   const content = log.reduce((a, x) => a + x.score, 0) / (4 * log.length)
   const voiced = log.filter(x => x.voice)
@@ -246,10 +261,50 @@ function Debrief({ log, elapsed, persona, onAgain, delta, integ }) {
   const best = [...log].sort((a, b) => b.score - a.score)[0]
   const rework = [...log].sort((a, b) => a.score - b.score)[0]
   const missing = x => Object.keys(CRIT).filter(k => x.criteria && x.criteria[k] === false)
+  // rubric hit rate per criterion, across the answers where it was judged
+  const rubric = Object.keys(CRIT).map(k => {
+    const judged = log.filter(x => x.criteria && k in x.criteria), hit = judged.filter(x => x.criteria[k]).length
+    return { k, hit, n: judged.length, rate: judged.length ? hit / judged.length : null }
+  }).filter(r => r.n)
+  const avgWords = Math.round(words / log.length)
+  // improvement plan: rubric gaps first (they move your score), then delivery habits
+  const plan = []
+  rubric.filter(r => r.rate < 0.6).sort((a, b) => a.rate - b.rate).forEach(r => plan.push({
+    title: TIP[r.k], why: `Missing in ${r.n - r.hit} of ${r.n} answers. ${WHY[r.k]}`, ex: FRAME[r.k] }))
+  if (avgWords < 35) plan.push({ title: 'Say more in each answer: aim for 60 to 120 words.', why: `Your answers averaged ${avgWords} words. Short answers leave no room for reasons or examples.`,
+    ex: 'Use 3 beats: what the situation was, what you did and why, what happened.' })
+  if (think > 15) plan.push({ title: 'Start faster with a thinking frame.', why: `You took ${think}s on average before answering. A pause is fine; a frame gets you going.`,
+    ex: '"Let me take that in two parts: first ___, then ___."' })
+  if (fill100 > 4) plan.push({ title: 'Cut filler words.', why: `${fill100} fillers per 100 words (um, like, basically). Above 4 starts to distract.`, ex: 'Pause silently instead of filling the gap. Silence sounds confident.' })
+  if (hedge100 > 3) plan.push({ title: 'Sound decisive.', why: `${hedge100} hedges per 100 words (maybe, I think, probably).`, ex: 'Replace "I think maybe I would" with "I would ___, and if that fails, ___."' })
+  if (wpm && (wpm < 90 || wpm > 170)) plan.push({ title: wpm > 170 ? 'Slow down a little.' : 'Pick up the pace a little.', why: `You spoke at ${wpm} words per minute; 110 to 160 is easiest to follow.`, ex: 'Breathe at each full stop. Stress one key word per sentence.' })
+  if (!plan.length) plan.push({ title: 'Go one level deeper.', why: 'You covered the basics in every answer. Strong candidates add numbers and trade-offs.', ex: 'Add one number (time, cost, count) and one risk to every answer.' })
+  const strengths = [
+    ...rubric.filter(r => r.rate >= 0.7).map(r => `${CRIT[r.k][0].toUpperCase() + CRIT[r.k].slice(1)} in ${r.hit} of ${r.n} answers`),
+    ...(fill100 <= 2 ? ['Very few filler words'] : []), ...(think <= 8 ? ['Quick to start answering'] : []),
+    ...(avgWords >= 60 ? [`Full answers (${avgWords} words on average)`] : []), ...(best.score >= 3 ? [`A strong answer scored ${best.score}/4`] : []),
+  ]
+  const who = user?.learner?.display_name || user?.display_name || user?.handle || ''
+  const roleId = sp.get('role') || user?.learner?.target_role
+  const today = new Date().toISOString().slice(0, 10)
+  function downloadPdf() {
+    document.querySelectorAll('details.card').forEach(d => { d.open = true })
+    const old = document.title
+    document.title = `ProofPath interview report ${who} ${today}`.trim() // default file name when saving as PDF
+    const back = () => { document.title = old; window.removeEventListener('afterprint', back) }
+    window.addEventListener('afterprint', back)
+    window.print()
+  }
 
   return (
     <>
-      <div className="closebar"><Link href="/l" aria-label="Close"><Icon n="x" /></Link><span className="kicker">Debrief, with {P.name}</span></div>
+      <div className="closebar"><Link href="/l" aria-label="Close"><Icon n="x" /></Link><span className="kicker">Debrief, with {P.name}</span>
+        <button className="btn sm" style={{ marginLeft: 'auto' }} onClick={downloadPdf}><Icon n="download" size={16} /> Download PDF report</button></div>
+      <div className="report-head">
+        <div className="note">ProofPath, practice interview report</div>
+        <h1>{who || 'Learner'}{roleId ? `, ${roleTitle(meta, roleId)}` : ''}</h1>
+        <div className="note">{today}. Interviewer: {P.name} ({P.role}). {log.length} answers in {fmt(elapsed)}. Practice report: only answer quality counts toward skill levels.</div>
+      </div>
       <div className="grid2">
         <div className="card hot">
           <div className="spread"><div><div className="score100">{score}</div><div className="muted">practice score / 100</div></div>
@@ -279,6 +334,33 @@ function Debrief({ log, elapsed, persona, onAgain, delta, integ }) {
           {!missing(rework).length && <div style={{ marginTop: 6 }}>Go one level deeper: add a check or a trade-off.</div>}</div>
       </div>
 
+      <h2 style={{ marginTop: 22 }}>Your improvement plan</h2>
+      <p className="muted" style={{ marginTop: 0 }}>The {Math.min(plan.length, 3)} changes that would lift your score most, in order.</p>
+      <div className="plan">
+        {plan.slice(0, 3).map((x, i) => <div key={i} className="planitem"><div><b>{x.title}</b><div className="pwhy">{x.why}</div><div className="ex">Try: {x.ex}</div></div></div>)}
+      </div>
+
+      <div className="grid2" style={{ marginTop: 12 }}>
+        <div className="card">
+          <div className="kicker">Rubric, across your answers</div>
+          <ul className="rubric">
+            {rubric.map(r => (
+              <li key={r.k}><span>{CRIT[r.k][0].toUpperCase() + CRIT[r.k].slice(1)}</span>
+                <div className={'pbar' + (r.rate >= 0.7 ? ' good' : '')} role="img" aria-label={`${r.hit} of ${r.n}`}><i style={{ width: Math.round(100 * r.rate) + '%' }} /></div>
+                <span className="fig">{r.hit}/{r.n} answers</span></li>
+            ))}
+          </ul>
+          <div className="note" style={{ marginTop: 6 }}>the same public rubric is used for everyone. lime = a habit you already have</div>
+        </div>
+        <div className="card">
+          <div className="kicker">What went well</div>
+          {strengths.length ? <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>{strengths.map((x, i) => <li key={i} style={{ margin: '4px 0' }}>{x}</li>)}</ul>
+            : <p className="muted">You finished the interview. That is the hardest part. Use the plan above and try again.</p>}
+          {plan.length > 3 && <><div className="kicker" style={{ marginTop: 12 }}>Also work on</div>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>{plan.slice(3).map((x, i) => <li key={i} style={{ margin: '4px 0' }}>{x.title}</li>)}</ul></>}
+        </div>
+      </div>
+
       {delta && <div className="card" style={{ marginTop: 12 }}><Delta d={delta} /></div>}
       {integ && <div className="card"><h3>Integrity note employers see</h3><IntegrityGrid g={integ} /></div>}
       <h2>Answer by answer</h2>
@@ -291,11 +373,15 @@ function Debrief({ log, elapsed, persona, onAgain, delta, integ }) {
             <span key={k} className={'tag ' + (x.criteria[k] ? 'ok' : 'bad')}><Icon n={x.criteria[k] ? 'tick' : 'x'} size={13} /> {l}</span>)}</div>
           <div className="row" style={{ marginTop: 6 }}><span className="tag ac">{MOVE[x.move] || x.move}</span><span className="note">{x.why}</span></div>
           <div className="note">{x.voice ? 'spoken' : 'typed'}, thought {Math.round(x.thinkMs / 1000)}s, {x.words} words</div>
+          {x.score < 4 && <div className="improve"><b>How to reach {x.score + 1}/4 on this one</b>
+            {missing(x).length ? missing(x).slice(0, 2).map(k => <div key={k}>{TIP[k]} {FRAME[k]}</div>)
+              : <div>{x.words < 35 ? 'Say more: give the situation, what you did and why, and the result.' : 'Add a number and say how you would check it worked.'}</div>}</div>}
         </details>
       ))}
       <div className="row" style={{ marginTop: 12 }}>
         <Link className="btn" href="/l">{t('tHome')}</Link>
         <button className="btn ghost" onClick={onAgain}>Practice again</button>
+        <button className="btn ghost" onClick={downloadPdf}><Icon n="download" size={18} /> Download PDF report</button>
       </div>
     </>
   )
