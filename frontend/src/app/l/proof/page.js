@@ -7,7 +7,13 @@ import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { GrowthChart } from '@/components/Viz'
-import { Icon, LevelDots, SkelCard, useUI } from '@/components/ui'
+import { Icon, useUI } from '@/components/ui'
+import Seal from '@/components/viz/Seal'
+import Stamp from '@/components/viz/Stamp'
+import TiltCard from '@/components/viz/TiltCard'
+import EmptyArt from '@/components/viz/Empty'
+import { Segs } from '@/components/viz/SkillBars'
+import { SkelCred, SkelRows } from '@/components/viz/Skeleton'
 
 export default function Proof() {
   const t = useT()
@@ -52,7 +58,7 @@ export default function Proof() {
     a.href = URL.createObjectURL(new Blob([JSON.stringify(cred, null, 2)], { type: 'application/json' }))
     a.download = 'hireup-credential.json'; a.click()
   }
-  if (!list) return <><SkelCard /><SkelCard /></>
+  if (!list) return <><h1>{t('yourProof')}</h1><div className="split"><aside className="split-side"><SkelCred /></aside><div className="split-main"><SkelRows n={5} /></div></div></>
 
   return (
     <>
@@ -64,21 +70,42 @@ export default function Proof() {
         {diff.length ? diff.map(s => <div key={s.skill_id} className="spread" style={{ padding: '4px 0' }}><span>{s.skill}</span><span><span className="muted">{s.from}</span> <b className="ok-t">{s.level}</b></span></div>)
           : <p className="muted" style={{ margin: 0 }}>{t('noChange')}</p>}
       </div>}
-      {!cred ? <div className="empty"><b>{t('credNone')}</b><p className="muted">{t('proof.signBody')}</p>
-        <button className="btn" disabled={busy} onClick={issue}><Icon n="shield" size={18} /> {t('ns_credential_b')}</button></div>
-        : <div className="card hot" style={{ textAlign: 'center' }}>
-          <div className="spread" style={{ textAlign: 'left' }}><div><div className="kicker">{t('credSigned', { date: t.date(cred.validFrom) })}</div>
-            <h2 style={{ margin: '2px 0' }}>{cred.credentialSubject.displayName}</h2></div><span className="tag ok">Ed25519</span></div>
-          {qr && <img src={qr} alt={t('proof.qrAlt')} width="260" height="260" style={{ borderRadius: 12, background: "#fff", padding: 6, margin: '10px auto', display: 'block' }} />}
-          {code && <div className="vcode" aria-label={t('proof.codeAria')}>{code.slice(0, 3)} {code.slice(3, 6)} {code.slice(6)}</div>}
-          <div className="note">{t('proof.codeNote', { host: typeof location !== 'undefined' ? location.host : '' })}</div>
-          <div className="row" style={{ justifyContent: 'center', marginTop: 10 }}>
-            <button className="btn" onClick={share}><Icon n="share" size={18} /> {t('ns_share_b')}</button>
-            {code && <button className="btn ghost" onClick={() => { navigator.clipboard?.writeText(code); toast(t('proof.codeCopied')) }}>{t('proof.copyCode')}</button>}
-            <a className="btn ghost" href={link} target="_blank">{t('tVerify')}</a>
-            <button className="btn ghost" disabled={busy} onClick={issue}>{busy ? '…' : t('ns_credential_b')}</button>
+      {!cred ? <EmptyArt kind="credential" title={t('credNone')} body={t('proof.signBody')}
+        action={<button className="btn" disabled={busy} onClick={issue}><Icon n="shield" size={18} /> {t('ns_credential_b')}</button>} />
+        : <>
+        <TiltCard className="vz-cred">
+          <div className="vz-cred-face">
+            <span className="vz-guil" aria-hidden="true" />
+            <div className="vz-cred-top">
+              <div style={{ minWidth: 0 }}>
+                <div className="vz-cred-k">{t('vz.credKicker')}</div>
+                <h2 className="vz-cred-name">{cred.credentialSubject.displayName}</h2>
+                <div className="vz-cred-k">{t('credSigned', { date: t.date(cred.validFrom) })}</div>
+              </div>
+              <Stamp play={!!diff} label={diff ? t('vz.issued') : null}><Seal ring sheen size={74} /></Stamp>
+            </div>
+            <dl className="vz-cred-meta">
+              <div><dt>{t('vz.skills')}</dt><dd className="n">{t.num(cred.credentialSubject.skills.filter(s => s.level > 0).length)}</dd></div>
+              <div><dt>{t('vz.signed')}</dt><dd>{t.date(cred.validFrom, { year: undefined })}</dd></div>
+              <div><dt>{t('vz.key')}</dt><dd className="mono">Ed25519</dd></div>
+            </dl>
+            {qr && <div className="vz-qrframe"><img src={qr} alt={t('proof.qrAlt')} width="232" height="232" /></div>}
+            {code && <div className="vcode" aria-label={t('proof.codeAria')}>{code.slice(0, 3)} {code.slice(3, 6)} {code.slice(6)}</div>}
+            <div className="vz-sig">
+              <span className="vz-sig-ln" aria-hidden="true">HireUp</span>
+              <small>{t('vz.sigNote')}</small>
+              <span className="mono">{cred.id.split(':').pop().slice(0, 8)}</span>
+            </div>
           </div>
-        </div>}
+        </TiltCard>
+        <div className="note" style={{ textAlign: 'center', marginTop: 10 }}>{t('proof.codeNote', { host: typeof location !== 'undefined' ? location.host : '' })}</div>
+        <div className="vz-cred-acts vz-sticky">
+          <button className="btn" onClick={share}><Icon n="share" size={18} /> {t('ns_share_b')}</button>
+          {code && <button className="btn ghost" onClick={() => { navigator.clipboard?.writeText(code); toast(t('proof.codeCopied')) }}>{t('proof.copyCode')}</button>}
+          <a className="btn ghost" href={link} target="_blank">{t('tVerify')}</a>
+          <button className="btn ghost" disabled={busy} onClick={issue}>{busy ? '…' : t('ns_credential_b')}</button>
+        </div>
+        </>}
       {cred && <details className="card"><summary className="muted" style={{ cursor: 'pointer' }}>{t('proof.more')}</summary>
         <div className="row" style={{ marginTop: 10 }}>
           <button className="btn ghost sm" onClick={async () => { await api.revoke(cred.id); toast(t('proof.revoked')) }}>{t('proof.revoke')}</button></div></details>}
@@ -86,10 +113,10 @@ export default function Proof() {
 
       <div className="split-main">
       <div className="sec"><h3>{t('evidence')}</h3><span className="note">{t('why')}</span></div>
-      {!prof ? <SkelCard /> : <div className="card" style={{ padding: '4px 16px' }}>
+      {!prof ? <SkelRows n={5} /> : <div className="card" style={{ padding: '4px 16px' }}>
         {prof.skills.map(s => <button key={s.skill_id} className="linkrow" onClick={() => openSkill(s.skill_id)}>
           <span style={{ flex: 1 }}>{s.skill}<span className="meta">{t.has('proof.src.' + s.why[0]?.source) ? t('proof.src.' + s.why[0]?.source) : t.has('c.src.' + s.why[0]?.source) ? t('c.src.' + s.why[0]?.source) : s.why[0]?.source}, {t('proof.conf', { c: t.has('proof.confv.' + s.confidence) ? t('proof.confv.' + s.confidence) : s.confidence })}</span></span>
-          <LevelDots level={s.level} /><Icon n="arrow" size={16} /></button>)}
+          {s.level >= 2 && <Seal size={15} />}<Segs level={s.level} /><Icon n="arrow" size={16} /></button>)}
       </div>}
       {prof?.integrity?.answers > 0 && <div className="card">
         <div className="cap">{t('proof.integrity')}</div>

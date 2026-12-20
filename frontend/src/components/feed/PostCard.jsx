@@ -1,6 +1,7 @@
 'use client'
 // One post in the feed: author header with follow, body with mentions, link preview, proof evidence, job block,
 // reactions (like, celebrate, insightful), comments with replies, share (copy link, WhatsApp), save, hide, report.
+import Seal from '@/components/viz/Seal'
 import { useState } from 'react'
 import Link from 'next/link'
 import { BadgeCheck, Bookmark, BookmarkCheck, BriefcaseBusiness, Clock, CodeXml, Ellipsis, EyeOff, Flag, Globe, Lightbulb, Link2,
@@ -76,7 +77,7 @@ function ProofBlock({ p }) {
   return (
     <div className="sf-proof">
       <div className="sf-proof-top"><span className="sf-proof-ic"><I size={20} aria-hidden="true" /></span>
-        <div style={{ minWidth: 0 }}><b>{head}</b>
+        <div style={{ minWidth: 0 }}><b>{head}{ev !== 'league' && <Seal size={16} />}</b>
           <div className="sf-proof-src">{t('sf.src.' + (p.source || 'items'))}{p.level ? <> · {t('sf.level', { n: p.level })}</> : null}{p.score ? <> · {t('sf.score', { n: p.score })}</> : null}</div>
         </div>
       </div>

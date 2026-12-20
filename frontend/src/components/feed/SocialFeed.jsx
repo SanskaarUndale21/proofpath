@@ -7,6 +7,7 @@ import { ArrowLeft } from 'lucide-react'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
 import { Empty, useUI } from '@/components/ui'
+import EmptyArt from '@/components/viz/Empty'
 import { social } from '@/lib/api_social'
 import PostCard, { Face, FollowBtn } from './PostCard'
 import Composer from './Composer'
@@ -118,7 +119,7 @@ export default function SocialFeed() {
         </div>)}
         {loading && <><SkelPost /><SkelPost /></>}
         {!loading && err && <Empty title={t('sf.loadErr')} body={t.p(err)} action={<button className="btn" onClick={() => page(next ?? 0, items.length === 0)}>{t('c.retry')}</button>} />}
-        {!loading && !err && items.length === 0 && <Empty title={t(tab === 'saved' ? 'sf.empty.saved' : author ? 'sf.empty.author' : 'sf.empty.all')} body={t(tab === 'saved' ? 'sf.empty.savedB' : 'sf.empty.allB')} />}
+        {!loading && !err && items.length === 0 && <EmptyArt kind="posts" title={t(tab === 'saved' ? 'sf.empty.saved' : author ? 'sf.empty.author' : 'sf.empty.all')} body={t(tab === 'saved' ? 'sf.empty.savedB' : 'sf.empty.allB')} />}
         <div ref={sentinel} />
         {!loading && next != null && <button className="btn ghost block sf-loadmore" onClick={() => page(next)}>{t('sf.more2')}</button>}
         {!loading && next == null && items.length > 0 && <p className="sf-end">{t('sf.end')}</p>}
