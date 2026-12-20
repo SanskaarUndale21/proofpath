@@ -11,7 +11,7 @@ import NextStep from '@/components/NextStep'
 import { FeedbackSummary } from '@/components/feedback/Feedback'
 import { Ring } from '@/components/Viz'
 import { Empty, Icon, SkelCard, useUI } from '@/components/ui'
-import { Badges, Bar, ExploreTile, FocusSheet, MODE, RecCard, TrackCard, TrackIcon, XpStrip, modeHref, trackName } from '@/components/Tracks'
+import { Bar, ExploreTile, FocusSheet, Ledger, MODE, RecCard, TrackCard, TrackIcon, modeHref, trackName } from '@/components/Tracks'
 import '@/components/path/path.css'
 
 export default function Home() {
@@ -60,10 +60,10 @@ export default function Home() {
     <div className="homewide">
      <div className="homemain">
       <div className="hello">
-        <div style={{ flex: 1 }}><div className="kicker">{t.p(h.learner.role)}</div><h1>{t('home.hi', { name: h.learner.name })}</h1></div>
+        <div style={{ flex: 1 }}><h1>{h.learner.name}</h1><p className="hello-sub">{t('home.target', { role: t.p(h.learner.role) })}</p></div>
       </div>
 
-      <div className="xp-top"><XpStrip xp={h.xp} /></div>
+      <div className="xp-top"><Ledger xp={h.xp} /></div>
 
       {invites.map(a => (
         <div key={a.id} className="hm-invite">
@@ -119,11 +119,7 @@ export default function Home() {
      </div>
 
      <aside className="homeside" aria-label={t('home.progressAria')}>
-      <XpStrip xp={h.xp} />
-      {h.xp?.badges && <>
-        <div className="sec"><h3>{t('xp_badges')}</h3><span className="note">{h.xp.badges.filter(b => b.earned).length}/{h.xp.badges.length}</span></div>
-        <Badges list={h.xp.badges} />
-      </>}
+      <Ledger xp={h.xp} />
 
       {hasReady && <>
       <div className="sec"><h3>{t('home.readyJob')}</h3><span className="row" style={{ gap: 12 }}><Link href="/l/rank">{t('home.leaderboard')}</Link><Link href="/l/path?view=plan">{t('home.seeRoad')}</Link></span></div>

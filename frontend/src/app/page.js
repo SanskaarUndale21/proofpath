@@ -4,12 +4,12 @@ import Link from 'next/link'
 import { api } from '@/lib/api'
 import { useT } from '@/lib/i18n'
 import { useAuth } from '@/lib/auth'
-import CardDeck from '@/components/CardDeck'
+import CredSample from '@/components/landing/CredSample'
 import HowItWorks from '@/components/HowItWorks'
 import { InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
 import HireScroll from '@/components/landing/HireScroll'
 import FieldOrbit from '@/components/landing/FieldOrbit'
-import LandingFX, { MarkText, Tape } from '@/components/landing/LandingFX'
+import LandingFX, { MarkText } from '@/components/landing/LandingFX'
 
 export default function Landing() {
   const t = useT()
@@ -25,26 +25,21 @@ export default function Landing() {
     <div className="lp">
       <LandingFX />
       <section className="lp-hero">
-        <h1 className="lp-h">
-          <span>{t('land.h1a')}</span>
-          <span className="m">{t('land.h1b')}</span>
-          <span className="a">{t('land.h1c')}</span>
-        </h1>
-        <div className="lp-rule" aria-hidden="true" />
-        <p className="lp-sub">{t('land.sub')}</p>
-        <div className="lp-cta">
-          <Link className="lp-pill fill" href={hireHref}>{t('imRecruiter')}</Link>
-          <Link className="lp-pill" href={learnHref}>{t('imLearner')}</Link>
+        <div className="lp-hero-l">
+          <p className="kicker">{t('land.kicker')}</p>
+          <h1 className="lp-h">{t('land.h1')}</h1>
+          <p className="lp-sub">{t('land.sub')}</p>
+          <div className="lp-cta">
+            <Link className="btn" href={hireHref}>{t('imRecruiter')}</Link>
+            <Link className="btn ghost" href={learnHref}>{t('imLearner')}</Link>
+          </div>
+          <p className="lp-links">
+            {home ? <Link href={home}>{t('dashboard')}</Link> : <Link href="/login?as=recruiter">{t('tryDemo')}</Link>}
+            <Link href="/verify">{t('verifyCred')}</Link>
+          </p>
         </div>
-        <p className="lp-links">
-          {home ? <Link href={home}>{t('dashboard')}</Link> : <Link href="/login?as=recruiter">{t('tryDemo')}</Link>}
-          <Link href="/verify">{t('verifyCred')}</Link>
-        </p>
+        <CredSample />
       </section>
-
-      <section className="deckwrap"><CardDeck /></section>
-
-      <Tape />
 
       <div className="lp-sec">
         <HireScroll note={s && t('land.demoNote', { a: s.learners, b: s.credentials, c: s.items })} />
@@ -56,7 +51,7 @@ export default function Landing() {
         <p className="lp-intro">{t('land.talentIntro')}</p>
         </div>
         <FieldOrbit user={user} />
-        <div className="lp-cta left"><Link className="lp-pill fill" href={learnHref}>{t('land.proveSkill')}</Link></div>
+        <div className="lp-cta left"><Link className="btn" href={learnHref}>{t('land.proveSkill')}</Link></div>
       </section>
 
       <section className="lp-sec">
@@ -64,13 +59,13 @@ export default function Landing() {
       </section>
 
       <section className="grid2 lp-sec">
-        <div className="card hot" data-tilt>
+        <div className="card">
           <div className="kicker">{t('land.forLearners')}</div>
           <h2>{t('land.phoneH')}</h2>
           <p className="muted">{t('land.phoneP')}</p>
           <Link className="btn block" href={learnHref}>{t('imLearner')}</Link>
         </div>
-        <div className="card" data-tilt>
+        <div className="card">
           <div className="kicker">{t('land.forRecruiters')}</div>
           <h2>{t('land.searchH')}</h2>
           <p className="muted">{t('land.searchP')}</p>
@@ -103,8 +98,8 @@ export default function Landing() {
       <section className="lp-end">
         <h2 className="lp-h lp-h-end"><span><MarkText text={t('land.endHm')} mark={t('land.endHmk')} /></span></h2>
         <div className="lp-cta">
-          <Link className="lp-pill fill" href={hireHref}>{t('imRecruiter')}</Link>
-          <Link className="lp-pill" href={learnHref}>{t('imLearner')}</Link>
+          <Link className="btn" href={hireHref}>{t('imRecruiter')}</Link>
+          <Link className="btn ghost" href={learnHref}>{t('imLearner')}</Link>
         </div>
       </section>
 

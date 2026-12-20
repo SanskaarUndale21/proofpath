@@ -5,8 +5,10 @@
 const m = {
   en: {
     // landing page
+    'land.kicker': "Skills assay and credential registry", 'land.h1': "Skills tested on real work, with a signed record anyone can check.",
+    'land.cs.title': "Skill credential", 'land.cs.reg': "Register entry", 'land.cs.holder': "Holder", 'land.cs.role': "Tested for", 'land.cs.skill': "Skill", 'land.cs.level': "Level", 'land.cs.evidence': "Evidence", 'land.cs.s1': "Troubleshooting", 'land.cs.e1': "2 tasks, 1 interview", 'land.cs.s2': "Written communication", 'land.cs.e2': "1 task, 1 review", 'land.cs.s3': "Ticketing tools", 'land.cs.e3': "1 task", 'land.cs.s4': "Customer handling", 'land.cs.e4': "Not tested yet", 'land.cs.code': "Verify code", 'land.cs.issued': "Issued", 'land.cs.sig': "Signature", 'land.cs.sigv': "Ed25519, valid", 'land.cs.check': "Check any code at /verify", 'land.cs.sample': "Sample record of a fictional person", 'land.cs.roleV': "Technical support associate", 'land.cs.holderV': "Asha K., Hubballi", 'land.cs.status': "Verified",
     'land.h1a': 'Stop reading', 'land.h1b': 'keywords.', 'land.h1c': 'Read proof.',
-    'land.sub': 'ProofPath replaces keyword screening. Every application is checked for proven skills, verified GitHub and project work, and genuine certificates. The shortlist is ranked by proof.',
+    'land.sub': "ProofPath tests each skill on a short task, keeps the evidence and issues a credential signed with Ed25519. Employers check it with a 9 digit code and shortlist on what was tested, not on keywords in a resume.",
     'land.hireH': 'How a hire happens', 'land.hireIntro': 'A keyword match tells you someone wrote a word. ProofPath checks whether they can do the work.',
     'land.demoNote': 'The demo holds {a} candidates, {b} signed credentials and {c} adaptive tasks.',
     'land.talentH': 'For the talent a degree does not show',
@@ -32,8 +34,8 @@ const m = {
     "land.labHmk": "experiment",
     "land.fairHm": "Fair by {m}",
     "land.fairHmk": "design",
-    "land.endHm": "Rank by {m}",
-    "land.endHmk": "proof.",
+    "land.endHm": "Shortlist on {m}",
+    "land.endHmk": "tested work.",
     "land.hs.s1": "Resume",
     "land.hs.s2": "Keywords",
     "land.hs.s3": "Proof",
@@ -248,8 +250,10 @@ const m = {
   },
 
   hi: {
+    'land.kicker': "कौशल जाँच और क्रेडेंशियल रजिस्टर", 'land.h1': "असली काम पर जाँचे गए कौशल, और एक हस्ताक्षरित रिकॉर्ड जिसे कोई भी जाँच सकता है।",
+    'land.cs.title': "कौशल क्रेडेंशियल", 'land.cs.reg': "रजिस्टर प्रविष्टि", 'land.cs.holder': "धारक", 'land.cs.role': "किस काम के लिए जाँचा", 'land.cs.skill': "कौशल", 'land.cs.level': "स्तर", 'land.cs.evidence': "सबूत", 'land.cs.s1': "समस्या सुलझाना", 'land.cs.e1': "2 काम, 1 इंटरव्यू", 'land.cs.s2': "लिखित संवाद", 'land.cs.e2': "1 काम, 1 समीक्षा", 'land.cs.s3': "टिकटिंग टूल", 'land.cs.e3': "1 काम", 'land.cs.s4': "ग्राहक से व्यवहार", 'land.cs.e4': "अभी जाँचा नहीं", 'land.cs.code': "जाँच कोड", 'land.cs.issued': "जारी", 'land.cs.sig': "हस्ताक्षर", 'land.cs.sigv': "Ed25519, मान्य", 'land.cs.check': "कोई भी कोड /verify पर जाँचें", 'land.cs.sample': "एक काल्पनिक व्यक्ति का नमूना रिकॉर्ड", 'land.cs.roleV': "तकनीकी सहायता सहयोगी", 'land.cs.holderV': "आशा के., हुबली", 'land.cs.status': "जाँचा हुआ",
     'land.h1a': 'कीवर्ड पढ़ना', 'land.h1b': 'बंद करें।', 'land.h1c': 'सबूत पढ़ें।',
-    'land.sub': 'ProofPath कीवर्ड से छँटाई की जगह लेता है। हर आवेदन में साबित कौशल, जाँचा हुआ GitHub और प्रोजेक्ट का काम, और असली सर्टिफ़िकेट देखे जाते हैं। शॉर्टलिस्ट सबूत के हिसाब से बनती है।',
+    'land.sub': "ProofPath हर कौशल को एक छोटे काम पर जाँचता है, सबूत रखता है और Ed25519 से हस्ताक्षरित क्रेडेंशियल देता है। नियोक्ता 9 अंकों के कोड से इसे जाँचते हैं और रेज़्यूमे के कीवर्ड पर नहीं, जाँचे गए काम पर शॉर्टलिस्ट करते हैं।",
     'land.hireH': 'भर्ती कैसे होती है', 'land.hireIntro': 'कीवर्ड मिलने का मतलब बस इतना है कि किसी ने वह शब्द लिखा। ProofPath देखता है कि वे काम कर सकते हैं या नहीं।',
     'land.demoNote': 'डेमो में {a} उम्मीदवार, {b} साइन किए क्रेडेंशियल और {c} बदलने वाले टास्क हैं।',
     'land.talentH': 'वह हुनर जो डिग्री नहीं दिखाती',
@@ -274,8 +278,8 @@ const m = {
     "land.labHmk": "प्रयोग",
     "land.fairHm": "शुरू से {m}",
     "land.fairHmk": "निष्पक्ष",
-    "land.endHm": "{m} से रैंक करें।",
-    "land.endHmk": "सबूत",
+    "land.endHm": "{m} पर शॉर्टलिस्ट करें",
+    "land.endHmk": "जाँचे गए काम",
     "land.hs.s1": "रिज़्यूमे",
     "land.hs.s2": "कीवर्ड",
     "land.hs.s3": "सबूत",
@@ -482,8 +486,10 @@ const m = {
   },
 
   kn: {
+    'land.kicker': "ಕೌಶಲ ಪರೀಕ್ಷೆ ಮತ್ತು ಪ್ರಮಾಣಪತ್ರ ನೋಂದಣಿ", 'land.h1': "ನಿಜವಾದ ಕೆಲಸದ ಮೇಲೆ ಪರೀಕ್ಷಿಸಿದ ಕೌಶಲಗಳು, ಯಾರು ಬೇಕಾದರೂ ಪರಿಶೀಲಿಸಬಹುದಾದ ಸಹಿ ಇರುವ ದಾಖಲೆ.",
+    'land.cs.title': "ಕೌಶಲ ಪ್ರಮಾಣಪತ್ರ", 'land.cs.reg': "ನೋಂದಣಿ ದಾಖಲೆ", 'land.cs.holder': "ಹೊಂದಿರುವವರು", 'land.cs.role': "ಯಾವ ಕೆಲಸಕ್ಕೆ ಪರೀಕ್ಷೆ", 'land.cs.skill': "ಕೌಶಲ", 'land.cs.level': "ಮಟ್ಟ", 'land.cs.evidence': "ಪುರಾವೆ", 'land.cs.s1': "ಸಮಸ್ಯೆ ಪರಿಹಾರ", 'land.cs.e1': "2 ಕೆಲಸ, 1 ಸಂದರ್ಶನ", 'land.cs.s2': "ಬರವಣಿಗೆ ಸಂವಹನ", 'land.cs.e2': "1 ಕೆಲಸ, 1 ಪರಿಶೀಲನೆ", 'land.cs.s3': "ಟಿಕೆಟಿಂಗ್ ಉಪಕರಣಗಳು", 'land.cs.e3': "1 ಕೆಲಸ", 'land.cs.s4': "ಗ್ರಾಹಕ ನಿರ್ವಹಣೆ", 'land.cs.e4': "ಇನ್ನೂ ಪರೀಕ್ಷಿಸಿಲ್ಲ", 'land.cs.code': "ಪರಿಶೀಲನಾ ಕೋಡ್", 'land.cs.issued': "ನೀಡಿದ ದಿನಾಂಕ", 'land.cs.sig': "ಸಹಿ", 'land.cs.sigv': "Ed25519, ಮಾನ್ಯ", 'land.cs.check': "ಯಾವುದೇ ಕೋಡ್ ಅನ್ನು /verify ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ", 'land.cs.sample': "ಕಾಲ್ಪನಿಕ ವ್ಯಕ್ತಿಯ ಮಾದರಿ ದಾಖಲೆ", 'land.cs.roleV': "ತಾಂತ್ರಿಕ ಸಹಾಯ ಸಹವರ್ತಿ", 'land.cs.holderV': "ಆಶಾ ಕೆ., ಹುಬ್ಬಳ್ಳಿ", 'land.cs.status': "ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
     'land.h1a': 'ಕೀವರ್ಡ್ ಓದುವುದು', 'land.h1b': 'ನಿಲ್ಲಿಸಿ.', 'land.h1c': 'ಪುರಾವೆ ಓದಿ.',
-    'land.sub': 'ProofPath ಕೀವರ್ಡ್ ಆಧಾರಿತ ಆಯ್ಕೆಯನ್ನು ಬದಲಿಸುತ್ತದೆ. ಪ್ರತಿ ಅರ್ಜಿಯಲ್ಲಿ ಸಾಬೀತಾದ ಕೌಶಲ್ಯ, ಪರಿಶೀಲಿಸಿದ GitHub ಮತ್ತು ಪ್ರಾಜೆಕ್ಟ್ ಕೆಲಸ, ಮತ್ತು ನಿಜವಾದ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ನೋಡಲಾಗುತ್ತದೆ. ಶಾರ್ಟ್‌ಲಿಸ್ಟ್ ಪುರಾವೆಯ ಆಧಾರದಲ್ಲಿ ಆಗುತ್ತದೆ.',
+    'land.sub': "ProofPath ಪ್ರತಿ ಕೌಶಲವನ್ನು ಒಂದು ಚಿಕ್ಕ ಕೆಲಸದ ಮೇಲೆ ಪರೀಕ್ಷಿಸುತ್ತದೆ, ಪುರಾವೆಯನ್ನು ಇಡುತ್ತದೆ ಮತ್ತು Ed25519 ಸಹಿ ಇರುವ ಪ್ರಮಾಣಪತ್ರ ನೀಡುತ್ತದೆ. ಉದ್ಯೋಗದಾತರು 9 ಅಂಕಿಯ ಕೋಡ್‌ನಿಂದ ಅದನ್ನು ಪರಿಶೀಲಿಸಿ, ರೆಸ್ಯೂಮೆಯ ಕೀವರ್ಡ್ ಅಲ್ಲ, ಪರೀಕ್ಷಿಸಿದ ಕೆಲಸದ ಆಧಾರದಲ್ಲಿ ಶಾರ್ಟ್‌ಲಿಸ್ಟ್ ಮಾಡುತ್ತಾರೆ.",
     'land.hireH': 'ನೇಮಕ ಹೇಗೆ ಆಗುತ್ತದೆ', 'land.hireIntro': 'ಕೀವರ್ಡ್ ಹೊಂದಿಕೆ ಎಂದರೆ ಯಾರೋ ಆ ಪದ ಬರೆದಿದ್ದಾರೆ ಅಷ್ಟೇ. ಅವರು ಆ ಕೆಲಸ ಮಾಡಬಲ್ಲರೇ ಎಂದು ProofPath ನೋಡುತ್ತದೆ.',
     'land.demoNote': 'ಡೆಮೋದಲ್ಲಿ {a} ಅಭ್ಯರ್ಥಿಗಳು, {b} ಸಹಿ ಮಾಡಿದ ಪ್ರಮಾಣಪತ್ರಗಳು ಮತ್ತು {c} ಹೊಂದಿಕೊಳ್ಳುವ ಟಾಸ್ಕ್‌ಗಳಿವೆ.',
     'land.talentH': 'ಪದವಿ ತೋರಿಸದ ಪ್ರತಿಭೆಗಾಗಿ',
@@ -508,8 +514,8 @@ const m = {
     "land.labHmk": "ಪ್ರಯೋಗ",
     "land.fairHm": "ಮೊದಲಿನಿಂದಲೇ {m}",
     "land.fairHmk": "ನ್ಯಾಯಯುತ",
-    "land.endHm": "{m} ರ‍್ಯಾಂಕ್ ಮಾಡಿ.",
-    "land.endHmk": "ಪುರಾವೆಯಿಂದ",
+    "land.endHm": "{m} ಆಧಾರದಲ್ಲಿ ಶಾರ್ಟ್‌ಲಿಸ್ಟ್ ಮಾಡಿ",
+    "land.endHmk": "ಪರೀಕ್ಷಿಸಿದ ಕೆಲಸದ",
     "land.hs.s1": "ರೆಸ್ಯೂಮೆ",
     "land.hs.s2": "ಕೀವರ್ಡ್",
     "land.hs.s3": "ಪುರಾವೆ",

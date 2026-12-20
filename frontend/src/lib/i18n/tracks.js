@@ -2,6 +2,21 @@
 // viz.* (skill map and growth chart), item.* additions and prove.sandbox*. Rows: [key, en, hi, kn]. No em dashes.
 // XP is effort only: every XP text says it never changes levels or what employers see.
 const R = [
+  // Progress ledger (Home side panel)
+  ['led.title', 'Progress', 'प्रगति', 'ಪ್ರಗತಿ'],
+  ['led.rank', 'Rank', 'रैंक', 'ರ್ಯಾಂಕ್'],
+  ['led.rankV', '{name}, level {n}', '{name}, स्तर {n}', '{name}, ಮಟ್ಟ {n}'],
+  ['led.total', 'Effort points (XP)', 'मेहनत अंक (XP)', 'ಶ್ರಮದ ಅಂಕಗಳು (XP)'],
+  ['led.next', 'Next rank', 'अगली रैंक', 'ಮುಂದಿನ ರ್ಯಾಂಕ್'],
+  ['led.nextV', '{n} XP to go', '{n} XP बाकी', 'ಇನ್ನೂ {n} XP'],
+  ['led.today', 'Today', 'आज', 'ಇಂದು'],
+  ['led.todayV', '{a} of {b} XP', '{b} में से {a} XP', '{b} ರಲ್ಲಿ {a} XP'],
+  ['led.days', 'Active days in a row', 'लगातार सक्रिय दिन', 'ಸತತ ಸಕ್ರಿಯ ದಿನಗಳು'],
+  ['led.badges', 'Badges earned', 'मिले बैज', 'ಪಡೆದ ಬ್ಯಾಡ್ಜ್‌ಗಳು'],
+  ['led.badgesV', '{a} of {b}', '{b} में से {a}', '{b} ರಲ್ಲಿ {a}'],
+  ['led.list', 'All badges', 'सभी बैज', 'ಎಲ್ಲಾ ಬ್ಯಾಡ್ಜ್‌ಗಳು'],
+  ['led.note', 'XP counts effort only. It does not change skill levels.', 'XP सिर्फ़ मेहनत गिनता है। इससे कौशल स्तर नहीं बदलता।', 'XP ಶ್ರಮವನ್ನು ಮಾತ್ರ ಎಣಿಸುತ್ತದೆ. ಇದು ಕೌಶಲ ಮಟ್ಟವನ್ನು ಬದಲಿಸುವುದಿಲ್ಲ.'],
+  ['home.target', 'Target job: {role}', 'लक्ष्य नौकरी: {role}', 'ಗುರಿ ಉದ್ಯೋಗ: {role}'],
   // XP
   ['xp.aria', 'Your effort points (XP)', 'आपके मेहनत अंक (XP)', 'ನಿಮ್ಮ ಶ್ರಮದ ಅಂಕಗಳು (XP)'],
   ['xp.note', 'XP counts effort only. It never changes your skill levels, your proof score or what employers see.', 'XP सिर्फ़ मेहनत गिनता है। इससे आपके कौशल स्तर, सबूत स्कोर या नौकरी देने वालों को दिखने वाली चीज़ें नहीं बदलतीं।', 'XP ಶ್ರಮವನ್ನು ಮಾತ್ರ ಎಣಿಸುತ್ತದೆ. ಇದು ನಿಮ್ಮ ಕೌಶಲ ಮಟ್ಟ, ಪುರಾವೆ ಅಂಕ ಅಥವಾ ಉದ್ಯೋಗದಾತರಿಗೆ ಕಾಣುವುದನ್ನು ಬದಲಿಸುವುದಿಲ್ಲ.'],

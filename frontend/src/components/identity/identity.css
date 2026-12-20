@@ -1,42 +1,42 @@
-/* Identity check (Marker theme). CSS vars only, 360px first. */
-.idbadge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 2px 9px; border: 1.5px solid var(--tx); border-radius: 4px;
-  background: var(--mk); color: var(--onmk); font-weight: 800; font-size: 13px; line-height: 1.5; }
+/* Identity check (theme tokens). CSS vars only, 360px first. */
+.idbadge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 2px 9px; border: 1px solid var(--line2); border-radius: 4px;
+  background: var(--mk); color: var(--onmk); font-weight: 600; font-size: 13px; line-height: 1.5; }
 .idbadge.big { font-size: 16px; padding: 4px 12px; }
-.idbadge-sub { font-weight: 600; } .idbadge-sub b { color: var(--bad); font-weight: 800; }
+.idbadge-sub { font-weight: 600; } .idbadge-sub b { color: var(--bad); font-weight: 600; }
 
 .idv { max-width: 560px; }
 .idv-how { padding-left: 20px; margin: 14px 0; display: grid; gap: 8px; }
 .idv-how li { line-height: 1.45; }
 .idv-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; margin-bottom: 12px; cursor: pointer; }
 .idv-check input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--tx); }
-.idv-honest { border-left: 4px solid var(--tx); padding: 4px 10px; margin-top: 10px; }
+.idv-honest { border-left: 3px solid var(--line2); padding: 4px 10px; margin-top: 10px; }
 .idv-status .row, .idv-done .row, .idv-err .row { margin-top: 10px; }
 .idv-skip { display: inline-block; margin-top: 12px; text-decoration: underline; }
 
 .idv-cam { display: grid; gap: 10px; }
-.idv-view { position: relative; aspect-ratio: 4 / 3; border: 2px solid var(--tx); border-radius: var(--r); overflow: hidden; background: var(--s2); }
+.idv-view { position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--line2); border-radius: var(--r); overflow: hidden; background: var(--s2); }
 .idv-view.warn { border-color: var(--bad); box-shadow: inset 0 0 0 3px var(--bad); }
 .idv-view video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
-.idv-oval { position: absolute; left: 50%; top: 50%; width: 52%; height: 78%; transform: translate(-50%, -50%); border: 3px dashed var(--mk);
+.idv-oval { position: absolute; left: 50%; top: 50%; width: 52%; height: 78%; transform: translate(-50%, -50%); border: 2px dashed var(--ac);
   border-radius: 50%; box-shadow: 0 0 0 999px rgba(0, 0, 0, .28); pointer-events: none; }
-.idv-load { position: absolute; inset: auto 8px 8px 8px; background: var(--s1); color: var(--tx); border: 1.5px solid var(--tx); border-radius: 4px;
-  padding: 4px 8px; font-size: 13px; font-weight: 700; }
+.idv-load { position: absolute; inset: auto 8px 8px 8px; background: var(--s1); color: var(--tx); border: 1px solid var(--line2); border-radius: 4px;
+  padding: 4px 8px; font-size: 13px; font-weight: 600; }
 .idv-step { display: grid; gap: 2px; min-height: 48px; }
-.idv-step b { font: 900 20px/1.2 var(--display); letter-spacing: -.02em; }
+.idv-step b { font: 600 20px/1.2 var(--display); letter-spacing: -.01em; }
 .idv-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.idv-steps li { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 2px; border: 1.5px solid var(--line2); border-radius: 4px;
-  font-size: 12px; font-weight: 700; color: var(--dim); text-align: center; }
-.idv-steps li.on { border-color: var(--tx); color: var(--tx); background: var(--mkbg); }
-.idv-steps li.ok { border-color: var(--tx); background: var(--mk); color: var(--onmk); }
+.idv-steps li { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 2px; border: 1px solid var(--line2); border-radius: 4px;
+  font-size: 12px; font-weight: 600; color: var(--dim); text-align: center; }
+.idv-steps li.on { border-color: var(--line2); color: var(--tx); background: var(--mkbg); }
+.idv-steps li.ok { border-color: var(--line2); background: var(--mk); color: var(--onmk); }
 .idv-done p { margin: 10px 0 0; }
 
 /* drop-in guard for challenges */
 .idguard { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-.idguard a { color: var(--tx); font-weight: 700; text-decoration: underline; }
+.idguard a { color: var(--tx); font-weight: 600; text-decoration: underline; }
 .idguard.live { position: fixed; right: 10px; bottom: 76px; z-index: 30; flex-direction: column; align-items: stretch; gap: 0; width: 112px; margin: 0;
-  border: 2px solid var(--tx); border-radius: var(--r); background: var(--s1); overflow: hidden; box-shadow: var(--hard); }
+  border: 1px solid var(--line2); border-radius: var(--r); background: var(--s1); overflow: hidden; box-shadow: var(--hard); }
 .idguard.live video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transform: scaleX(-1); display: block; background: var(--s2); }
-.idguard.live span { font-size: 11px; font-weight: 700; padding: 3px 5px; line-height: 1.3; }
+.idguard.live span { font-size: 11px; font-weight: 600; padding: 3px 5px; line-height: 1.3; }
 .idguard.live.pass span { background: var(--mk); color: var(--onmk); }
 .idguard.live.flag { border-color: var(--bad); } .idguard.live.flag span { background: var(--bad); color: var(--s1); }
 @media (min-width: 900px) { .idguard.live { bottom: 16px; width: 140px; } }

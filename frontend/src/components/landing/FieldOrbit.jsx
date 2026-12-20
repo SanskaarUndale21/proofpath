@@ -196,7 +196,7 @@ export default function FieldOrbit({ user }) {
             <div className="obd-foot">
               <span className="obd-task"><span className="obd-cap">{t('land.ob.task')}</span>{fx(F, 'task')}</span>
               <span className="obd-actions">
-                <Link className="lp-pill fill" href={prove}>{t('land.ob.prove')}</Link>
+                <Link className="btn" href={prove}>{t('land.ob.prove')}</Link>
                 <button type="button" className="ob-close" onClick={() => setOpen(null)}><X size={16} aria-hidden="true" /> {t('land.ob.back')}</button>
               </span>
             </div>

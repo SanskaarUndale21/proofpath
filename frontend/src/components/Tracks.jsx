@@ -67,6 +67,35 @@ export function XpStrip({ xp }) {
   )
 }
 
+// Quiet progress ledger for the Home side panel: numbers in a list, badges folded away.
+export function Ledger({ xp }) {
+  const t = useT()
+  if (!xp) return null
+  const badges = xp.badges || []
+  const earned = badges.filter(b => b.earned).length
+  const nm = b => t.has('xp.b.' + b.id) ? t('xp.b.' + b.id) : b.name
+  return (
+    <section className="ledger" aria-label={t('xp.aria')}>
+      <h3>{t('led.title')}</h3>
+      <dl>
+        <div><dt>{t('led.rank')}</dt><dd>{t('led.rankV', { name: rankName(t, xp.rank), n: xp.rank_n })}</dd></div>
+        <div><dt>{t('led.total')}</dt><dd className="num">{t.num(xp.total)}</dd></div>
+        <div><dt>{t('led.next')}</dt><dd>{t('led.nextV', { n: xp.to_next })}</dd></div>
+        <div><dt>{t('led.today')}</dt><dd>{t('led.todayV', { a: Math.min(xp.today, xp.goal), b: xp.goal })}</dd></div>
+        <div><dt>{t('led.days')}</dt><dd className="num">{t.num(xp.streak)}</dd></div>
+        {badges.length > 0 && <div><dt>{t('led.badges')}</dt><dd>{t('led.badgesV', { a: earned, b: badges.length })}</dd></div>}
+      </dl>
+      {badges.length > 0 && (
+        <details className="ledger-b">
+          <summary>{t('led.list')}</summary>
+          <ul>{badges.map(b => <li key={b.id} className={b.earned ? 'on' : ''}><i aria-hidden="true" />{nm(b)}</li>)}</ul>
+        </details>
+      )}
+      <p className="mini">{t('led.note')}</p>
+    </section>
+  )
+}
+
 // label: a translation key. XP is effort only, so the burst says so in its title.
 export function XpBurst({ n, label = 'xp.earned' }) {
   const t = useT()
