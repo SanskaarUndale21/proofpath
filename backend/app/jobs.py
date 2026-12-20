@@ -325,6 +325,7 @@ def apply(job_id, lid, note="", source="feed", knockouts=None, at=None):
                         title=title.format(**v), body=body.format(**v), action={"type": act, "ref": aid}, vars=v, at=ts)
     if job.get("recruiter_id") and oid:
         core.notify_user(job["recruiter_id"], "applicant", f"New applicant {core.alias(oid, lid)}: {job['title']}", f"/r/applicant?id={aid}", at=ts)
+    core.emit("application.created", app_id=aid, org_id=oid, job_id=job_id, learner_id=lid, source=source or "feed", at=ts)
     return get_application(aid)
 
 

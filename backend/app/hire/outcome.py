@@ -195,6 +195,8 @@ def make_offer(cx, app_id, b, at=None):
     comms.send(cx, row["learner_id"], app_id=app_id, job_id=row["job_id"], key="offer", vars={"reply_by": str(reply)},
                action={"type": "answer_offer", "ref": oid}, at=ts)
     core.audit(cx, "app.offer", job_id=row["job_id"], app_id=app_id, detail={"offer": oid, "reply_by": str(reply)}, at=ts)
+    core.emit("offer.created", app_id=app_id, org_id=row["org_id"], job_id=row["job_id"], learner_id=row["learner_id"], offer_id=oid,
+              pay=b.pay.strip()[:80], start_date=str(start), reply_by=str(reply), at=ts)
     return offer_row(app_id)
 
 

@@ -280,7 +280,7 @@ def send(cx, learner_id, *, app_id=None, job_id=None, key="note", vars=None, tit
     mid = core.notify_learner(learner_id, org_id=org_id, app_id=app_id, job_id=job_id, kind=kind or tpl.get("kind") or "note",
                               title=t_ or (tpl.get("name") or "Message"), body=b_, action=act, template_key=None, lang=lang,
                               sender_kind=sender if cx else "system", sender_id=cx["user_id"] if cx else None, channel=channel,
-                              vars=kv, at=at)
+                              vars=kv, at=at, event_key=key)
     with db.conn() as c:   # template_key kept for analytics; notify_learner skips RENDER when we pass None above
         c.execute("UPDATE messages SET template_key=? WHERE id=?", (key, mid))
     return mid

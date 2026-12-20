@@ -587,6 +587,18 @@ STAGE_MSG = {
     "withdrawn": ("You withdrew", "You withdrew your application for {job_title}.", None),
 }
 RENDER = None   # optional hook set by the comms package: fn(template_key, lang, vars) -> (title, body) or None
+ON_MESSAGE = []  # fns(msg) after a learner message is stored (notify.py mirrors it to email / WhatsApp / SMS)
+LISTENERS = []   # fns(event, data) for hiring events (ats.py webhooks): application.created, application.stage_changed, offer.created
+
+
+def emit(event, **data):
+    """Tell listeners about a hiring event. A failing listener never breaks the request."""
+    for fn in list(LISTENERS):
+        try:
+            fn(event, data)
+        except Exception:
+            import logging
+            logging.getLogger("hire").exception("listener failed for %s", event)
 
 
 def _job_brief(job_id):
@@ -639,6 +651,8 @@ def transition(actor, app_id, to, reason_code=None, note="", override=False, at=
                    1 if (override and not m["ok"]) else 0, ts))
     audit(cx if kind == "recruiter" else None, "app.stage", job_id=row["job_id"], app_id=app_id, org_id=row["org_id"],
           detail={"from": st, "to": to, "reason_code": reason_code, "override": bool(override and not m["ok"]), "by": kind}, at=ts)
+    emit("application.stage_changed", app_id=app_id, org_id=row["org_id"], job_id=row["job_id"], learner_id=row["learner_id"],
+         from_stage=st, to_stage=to, reason_code=reason_code, actor_kind=kind, at=ts)
     job = _job_brief(row["job_id"])
     o = org(row["org_id"]) if row["org_id"] else {"name": job.get("org") or ""}
     if notify:
@@ -687,7 +701,7 @@ def notify_user(user_id, kind, text, link, at=None):
 
 
 def notify_learner(learner_id, *, org_id, app_id=None, kind, title, body, action=None, template_key=None, lang=None,
-                   job_id=None, sender_kind="system", sender_id=None, channel="in_app", vars=None, at=None):
+                   job_id=None, sender_kind="system", sender_id=None, channel="in_app", vars=None, at=None, event_key=None):
     """One in-app message to the learner. Returns the message id. If the comms package set RENDER, the template
     text in the learner's language replaces the default English title and body."""
     if not lang:
@@ -714,6 +728,13 @@ def notify_learner(learner_id, *, org_id, app_id=None, kind, title, body, action
                         (org_id, job_id, app_id, learner_id, sender_kind, sender_id, channel, template_key, kind, title[:200], body[:4000],
                          lang, db.dumps(act) if act else None, "sent", at or now(), None))
         mid = cur.fetchone()["id"] if db.is_pg() else cur.lastrowid
+    for fn in list(ON_MESSAGE):
+        try:
+            fn({"id": mid, "learner_id": learner_id, "org_id": org_id, "app_id": app_id, "job_id": job_id, "kind": kind, "title": title,
+                "body": body, "lang": lang, "key": event_key or template_key, "action": act, "channel": channel, "at": at})
+        except Exception:
+            import logging
+            logging.getLogger("hire").exception("message hook failed")
     return mid
 
 

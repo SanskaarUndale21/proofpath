@@ -39,6 +39,11 @@ from .hire import core as hire_core  # noqa: E402
 hire_core.install(app)
 app.include_router(hire.router)
 
+# trust and integrations: legal pages and retention, notifications outbox, ATS webhooks and CSV, public profile, campus overview
+from . import ats, campus_overview, legal, notify, share  # noqa: E402
+for _r in (legal.router, notify.router, ats.router, share.router, campus_overview.router):
+    app.include_router(_r)
+
 
 def _404(fn, *a, **kw):
     try:
