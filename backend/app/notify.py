@@ -76,15 +76,15 @@ TEXT = {
         "kn": ("ನಿಮ್ಮ ವಾರದ ಲೀಗ್ ಮುಗಿದಿದೆ", "ಕಳೆದ ವಾರದ ಲೀಗ್ ಮುಗಿದಿದೆ, ನಿಮ್ಮ ಹೊಸ ವಿಭಾಗ ಸಿದ್ಧವಾಗಿದೆ. ನೀವು ಎಲ್ಲಿ ತಲುಪಿದ್ದೀರಿ ನೋಡಿ: {link}"),
     },
     "_default": {
-        "en": ("Update from ProofPath", "You have a new update. Open it here: {link}"),
-        "hi": ("ProofPath से नई सूचना", "आपके लिए एक नई सूचना है। यहाँ खोलें: {link}"),
-        "kn": ("ProofPath ಇಂದ ಹೊಸ ಸೂಚನೆ", "ನಿಮಗೆ ಒಂದು ಹೊಸ ಸೂಚನೆ ಇದೆ. ಇಲ್ಲಿ ತೆರೆಯಿರಿ: {link}"),
+        "en": ("Update from HireUp", "You have a new update. Open it here: {link}"),
+        "hi": ("HireUp से नई सूचना", "आपके लिए एक नई सूचना है। यहाँ खोलें: {link}"),
+        "kn": ("HireUp ಇಂದ ಹೊಸ ಸೂಚನೆ", "ನಿಮಗೆ ಒಂದು ಹೊಸ ಸೂಚನೆ ಇದೆ. ಇಲ್ಲಿ ತೆರೆಯಿರಿ: {link}"),
     },
 }
 FOOTER = {
-    "en": "You get this because you turned on {ch} updates in ProofPath. Change it any time: {prefs}",
-    "hi": "आपको यह इसलिए मिला क्योंकि आपने ProofPath में {ch} सूचनाएँ चालू की हैं। कभी भी बदलें: {prefs}",
-    "kn": "ProofPath ನಲ್ಲಿ ನೀವು {ch} ಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿರುವುದರಿಂದ ಇದು ಬಂದಿದೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಿ: {prefs}",
+    "en": "You get this because you turned on {ch} updates in HireUp. Change it any time: {prefs}",
+    "hi": "आपको यह इसलिए मिला क्योंकि आपने HireUp में {ch} सूचनाएँ चालू की हैं। कभी भी बदलें: {prefs}",
+    "kn": "HireUp ನಲ್ಲಿ ನೀವು {ch} ಸೂಚನೆಗಳನ್ನು ಆನ್ ಮಾಡಿರುವುದರಿಂದ ಇದು ಬಂದಿದೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಿ: {prefs}",
 }
 
 
@@ -154,7 +154,7 @@ def providers():
 
 
 def _email_from():
-    return _env("EMAIL_FROM") or "ProofPath <no-reply@proofpath.local>"
+    return _env("EMAIL_FROM") or "HireUp <no-reply@proofpath.local>"
 
 
 def _send_email(to, p, lang):

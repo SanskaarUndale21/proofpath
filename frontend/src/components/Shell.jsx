@@ -57,7 +57,7 @@ function TabBar({ tabs }) {
   const active = href => href === best
   return (
     <nav className="tabbar" aria-label={t('shell.main')}>
-      <Link href="/" className="rail-logo" aria-label="ProofPath"><Mark size={30} /></Link>
+      <Link href="/" className="rail-logo" aria-label="HireUp"><Mark size={30} /></Link>
       {tabs.map(([href, icon, key]) => (
         <Link key={href} href={href} className={'tab' + (active(href) ? ' on' : '')} aria-current={active(href) ? 'page' : undefined}>
           <Icon n={icon} /><span>{t(key)}</span>

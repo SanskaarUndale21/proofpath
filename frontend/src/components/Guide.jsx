@@ -1,5 +1,5 @@
 'use client'
-// How ProofPath works. Opens once on first visit per role; the help button reopens it.
+// How HireUp works. Opens once on first visit per role; the help button reopens it.
 import { useEffect, useState } from 'react'
 import { useT } from '@/lib/i18n'
 import { Icon, LevelDots, Sheet } from './ui'

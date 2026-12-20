@@ -10,8 +10,8 @@ const m = {
     'land.kicker': "Skills assay and credential registry", 'land.h1': "Skills tested on real work, with a signed record anyone can check.",
     'land.cs.title': "Skill credential", 'land.cs.reg': "Register entry", 'land.cs.holder': "Holder", 'land.cs.role': "Tested for", 'land.cs.skill': "Skill", 'land.cs.level': "Level", 'land.cs.evidence': "Evidence", 'land.cs.s1': "Troubleshooting", 'land.cs.e1': "2 tasks, 1 interview", 'land.cs.s2': "Written communication", 'land.cs.e2': "1 task, 1 review", 'land.cs.s3': "Ticketing tools", 'land.cs.e3': "1 task", 'land.cs.s4': "Customer handling", 'land.cs.e4': "Not tested yet", 'land.cs.code': "Verify code", 'land.cs.issued': "Issued", 'land.cs.sig': "Signature", 'land.cs.sigv': "Ed25519, valid", 'land.cs.check': "Check any code at /verify", 'land.cs.sample': "Sample record of a fictional person", 'land.cs.roleV': "Technical support associate", 'land.cs.holderV': "Asha K., Hubballi", 'land.cs.status': "Verified",
     'land.h1a': 'Stop reading', 'land.h1b': 'keywords.', 'land.h1c': 'Read proof.',
-    'land.sub': "ProofPath tests each skill on a short task, keeps the evidence and issues a credential signed with Ed25519. Employers check it with a 9 digit code and shortlist on what was tested, not on keywords in a resume.",
-    'land.hireH': 'How a hire happens', 'land.hireIntro': 'A keyword match tells you someone wrote a word. ProofPath checks whether they can do the work.',
+    'land.sub': "HireUp tests each skill on a short task, keeps the evidence and issues a credential signed with Ed25519. Employers check it with a 9 digit code and shortlist on what was tested, not on keywords in a resume.",
+    'land.hireH': 'How a hire happens', 'land.hireIntro': 'A keyword match tells you someone wrote a word. HireUp checks whether they can do the work.',
     'land.demoNote': 'The demo holds {a} candidates, {b} signed credentials and {c} adaptive tasks.',
     'land.talentH': 'For the talent a degree does not show',
     'land.talentIntro': 'Prove one skill in 10 minutes, in English, Hindi or Kannada, on a basic phone. You get a gap map, a week by week path, and a signed credential any employer can check offline with a QR code. Not only software:',
@@ -23,7 +23,7 @@ const m = {
     'land.labH': 'Do the experiment, not the quiz', 'land.labP': 'Circuits, titrations, loans and code run on a live canvas. You see it happen, and every step you take becomes evidence. Try it.',
     'land.openCanvas': 'Open the full canvas',
     'land.fairP': 'Fresh numbers on every attempt, so answers cannot be shared. Names, colleges and marks stay hidden from recruiters. Proctoring flags, a person decides.',
-    'land.fairLink': 'How we keep it fair', 'land.endH': 'Rank by proof.', 'land.foot': 'ProofPath, fictional data only', 'land.howLink': 'How it works',
+    'land.fairLink': 'How we keep it fair', 'land.endH': 'Rank by proof.', 'land.foot': 'HireUp, fictional data only', 'land.howLink': 'How it works',
     // hire sequence
     // landing motion (HireScroll, FieldOrbit, tape, marked headings)
     "land.hireHm": "How a {m} happens",
@@ -191,7 +191,7 @@ const m = {
 
     // /how page
     'how.title': 'How it works, point by point.',
-    'how.lede': 'Each part of the brief, how ProofPath does it, where you can try it, and why we chose that way. Demo data only; no real personal data.',
+    'how.lede': 'Each part of the brief, how HireUp does it, where you can try it, and why we chose that way. Demo data only; no real personal data.',
     'how.whyWay': 'Why this way:',
     'how.r1.need': 'Assess with an adaptive challenge that reveals skill, not memory',
     'how.r1.how': 'Interactive tasks by default: build a circuit or model on the canvas, put a process flow in order, predict a value then run it, find and fix a fault, explain out loud. Difficulty moves up after a success and down after a miss, and stops once the level is certain. Multiple choice only if the learner picks it.',
@@ -257,8 +257,8 @@ const m = {
     'land.kicker': "कौशल जाँच और क्रेडेंशियल रजिस्टर", 'land.h1': "असली काम पर जाँचे गए कौशल, और एक हस्ताक्षरित रिकॉर्ड जिसे कोई भी जाँच सकता है।",
     'land.cs.title': "कौशल क्रेडेंशियल", 'land.cs.reg': "रजिस्टर प्रविष्टि", 'land.cs.holder': "धारक", 'land.cs.role': "किस काम के लिए जाँचा", 'land.cs.skill': "कौशल", 'land.cs.level': "स्तर", 'land.cs.evidence': "सबूत", 'land.cs.s1': "समस्या सुलझाना", 'land.cs.e1': "2 काम, 1 इंटरव्यू", 'land.cs.s2': "लिखित संवाद", 'land.cs.e2': "1 काम, 1 समीक्षा", 'land.cs.s3': "टिकटिंग टूल", 'land.cs.e3': "1 काम", 'land.cs.s4': "ग्राहक से व्यवहार", 'land.cs.e4': "अभी जाँचा नहीं", 'land.cs.code': "जाँच कोड", 'land.cs.issued': "जारी", 'land.cs.sig': "हस्ताक्षर", 'land.cs.sigv': "Ed25519, मान्य", 'land.cs.check': "कोई भी कोड /verify पर जाँचें", 'land.cs.sample': "एक काल्पनिक व्यक्ति का नमूना रिकॉर्ड", 'land.cs.roleV': "तकनीकी सहायता सहयोगी", 'land.cs.holderV': "आशा के., हुबली", 'land.cs.status': "जाँचा हुआ",
     'land.h1a': 'कीवर्ड पढ़ना', 'land.h1b': 'बंद करें।', 'land.h1c': 'सबूत पढ़ें।',
-    'land.sub': "ProofPath हर कौशल को एक छोटे काम पर जाँचता है, सबूत रखता है और Ed25519 से हस्ताक्षरित क्रेडेंशियल देता है। नियोक्ता 9 अंकों के कोड से इसे जाँचते हैं और रेज़्यूमे के कीवर्ड पर नहीं, जाँचे गए काम पर शॉर्टलिस्ट करते हैं।",
-    'land.hireH': 'भर्ती कैसे होती है', 'land.hireIntro': 'कीवर्ड मिलने का मतलब बस इतना है कि किसी ने वह शब्द लिखा। ProofPath देखता है कि वे काम कर सकते हैं या नहीं।',
+    'land.sub': "HireUp हर कौशल को एक छोटे काम पर जाँचता है, सबूत रखता है और Ed25519 से हस्ताक्षरित क्रेडेंशियल देता है। नियोक्ता 9 अंकों के कोड से इसे जाँचते हैं और रेज़्यूमे के कीवर्ड पर नहीं, जाँचे गए काम पर शॉर्टलिस्ट करते हैं।",
+    'land.hireH': 'भर्ती कैसे होती है', 'land.hireIntro': 'कीवर्ड मिलने का मतलब बस इतना है कि किसी ने वह शब्द लिखा। HireUp देखता है कि वे काम कर सकते हैं या नहीं।',
     'land.demoNote': 'डेमो में {a} उम्मीदवार, {b} साइन किए क्रेडेंशियल और {c} बदलने वाले टास्क हैं।',
     'land.talentH': 'वह हुनर जो डिग्री नहीं दिखाती',
     'land.talentIntro': 'साधारण फ़ोन पर, अंग्रेज़ी, हिंदी या कन्नड़ में, 10 मिनट में एक कौशल साबित करें। आपको कमियों का नक्शा, हफ़्ते दर हफ़्ते रास्ता, और साइन किया क्रेडेंशियल मिलता है जिसे कोई भी नियोक्ता QR कोड से बिना इंटरनेट जाँच सकता है। सिर्फ़ सॉफ़्टवेयर नहीं:',
@@ -270,7 +270,7 @@ const m = {
     'land.labH': 'क्विज़ नहीं, प्रयोग करें', 'land.labP': 'सर्किट, टाइट्रेशन, लोन और कोड एक लाइव कैनवास पर चलते हैं। आप होते हुए देखते हैं, और आपका हर कदम सबूत बनता है। आज़माइए।',
     'land.openCanvas': 'पूरा कैनवास खोलें',
     'land.fairP': 'हर बार नए अंक, ताकि जवाब बाँटे न जा सकें। नाम, कॉलेज और अंक भर्ती करने वालों से छिपे रहते हैं। निगरानी सिर्फ़ संकेत देती है, फ़ैसला इंसान करता है।',
-    'land.fairLink': 'हम इसे निष्पक्ष कैसे रखते हैं', 'land.endH': 'सबूत से रैंक करें।', 'land.foot': 'ProofPath, सिर्फ़ काल्पनिक डेटा', 'land.howLink': 'यह कैसे काम करता है',
+    'land.fairLink': 'हम इसे निष्पक्ष कैसे रखते हैं', 'land.endH': 'सबूत से रैंक करें।', 'land.foot': 'HireUp, सिर्फ़ काल्पनिक डेटा', 'land.howLink': 'यह कैसे काम करता है',
     // landing motion (HireScroll, FieldOrbit, tape, marked headings)
     "land.hireHm": "भर्ती {m}",
     "land.hireHmk": "कैसे होती है",
@@ -430,7 +430,7 @@ const m = {
     'deck.hoverNote': 'कार्ड पर माउस ले जाएँ या टैप करें। हर स्तर के पीछे वह है जो आपने कहा, लिखा और किया।',
 
     'how.title': 'यह कैसे काम करता है, एक एक करके।',
-    'how.lede': 'ब्रीफ़ का हर हिस्सा, ProofPath उसे कैसे करता है, आप कहाँ आज़मा सकते हैं, और हमने यह तरीका क्यों चुना। सिर्फ़ डेमो डेटा; कोई असली निजी जानकारी नहीं।',
+    'how.lede': 'ब्रीफ़ का हर हिस्सा, HireUp उसे कैसे करता है, आप कहाँ आज़मा सकते हैं, और हमने यह तरीका क्यों चुना। सिर्फ़ डेमो डेटा; कोई असली निजी जानकारी नहीं।',
     'how.whyWay': 'यह तरीका क्यों:',
     'how.r1.need': 'बदलने वाले चैलेंज से जाँच जो रटना नहीं, हुनर दिखाए',
     'how.r1.how': 'शुरू से हाथ से करने वाले टास्क: कैनवास पर सर्किट या मॉडल बनाइए, काम के कदम सही क्रम में लगाइए, कोई मान का अनुमान लगाकर चलाइए, गलती ढूँढकर ठीक कीजिए, बोलकर समझाइए। सही होने पर कठिनाई बढ़ती है, चूकने पर घटती है, और स्तर पक्का होते ही रुक जाती है। बहुविकल्पी सवाल तभी जब सीखने वाला खुद चुने।',
@@ -495,8 +495,8 @@ const m = {
     'land.kicker': "ಕೌಶಲ ಪರೀಕ್ಷೆ ಮತ್ತು ಪ್ರಮಾಣಪತ್ರ ನೋಂದಣಿ", 'land.h1': "ನಿಜವಾದ ಕೆಲಸದ ಮೇಲೆ ಪರೀಕ್ಷಿಸಿದ ಕೌಶಲಗಳು, ಯಾರು ಬೇಕಾದರೂ ಪರಿಶೀಲಿಸಬಹುದಾದ ಸಹಿ ಇರುವ ದಾಖಲೆ.",
     'land.cs.title': "ಕೌಶಲ ಪ್ರಮಾಣಪತ್ರ", 'land.cs.reg': "ನೋಂದಣಿ ದಾಖಲೆ", 'land.cs.holder': "ಹೊಂದಿರುವವರು", 'land.cs.role': "ಯಾವ ಕೆಲಸಕ್ಕೆ ಪರೀಕ್ಷೆ", 'land.cs.skill': "ಕೌಶಲ", 'land.cs.level': "ಮಟ್ಟ", 'land.cs.evidence': "ಪುರಾವೆ", 'land.cs.s1': "ಸಮಸ್ಯೆ ಪರಿಹಾರ", 'land.cs.e1': "2 ಕೆಲಸ, 1 ಸಂದರ್ಶನ", 'land.cs.s2': "ಬರವಣಿಗೆ ಸಂವಹನ", 'land.cs.e2': "1 ಕೆಲಸ, 1 ಪರಿಶೀಲನೆ", 'land.cs.s3': "ಟಿಕೆಟಿಂಗ್ ಉಪಕರಣಗಳು", 'land.cs.e3': "1 ಕೆಲಸ", 'land.cs.s4': "ಗ್ರಾಹಕ ನಿರ್ವಹಣೆ", 'land.cs.e4': "ಇನ್ನೂ ಪರೀಕ್ಷಿಸಿಲ್ಲ", 'land.cs.code': "ಪರಿಶೀಲನಾ ಕೋಡ್", 'land.cs.issued': "ನೀಡಿದ ದಿನಾಂಕ", 'land.cs.sig': "ಸಹಿ", 'land.cs.sigv': "Ed25519, ಮಾನ್ಯ", 'land.cs.check': "ಯಾವುದೇ ಕೋಡ್ ಅನ್ನು /verify ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ", 'land.cs.sample': "ಕಾಲ್ಪನಿಕ ವ್ಯಕ್ತಿಯ ಮಾದರಿ ದಾಖಲೆ", 'land.cs.roleV': "ತಾಂತ್ರಿಕ ಸಹಾಯ ಸಹವರ್ತಿ", 'land.cs.holderV': "ಆಶಾ ಕೆ., ಹುಬ್ಬಳ್ಳಿ", 'land.cs.status': "ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
     'land.h1a': 'ಕೀವರ್ಡ್ ಓದುವುದು', 'land.h1b': 'ನಿಲ್ಲಿಸಿ.', 'land.h1c': 'ಪುರಾವೆ ಓದಿ.',
-    'land.sub': "ProofPath ಪ್ರತಿ ಕೌಶಲವನ್ನು ಒಂದು ಚಿಕ್ಕ ಕೆಲಸದ ಮೇಲೆ ಪರೀಕ್ಷಿಸುತ್ತದೆ, ಪುರಾವೆಯನ್ನು ಇಡುತ್ತದೆ ಮತ್ತು Ed25519 ಸಹಿ ಇರುವ ಪ್ರಮಾಣಪತ್ರ ನೀಡುತ್ತದೆ. ಉದ್ಯೋಗದಾತರು 9 ಅಂಕಿಯ ಕೋಡ್‌ನಿಂದ ಅದನ್ನು ಪರಿಶೀಲಿಸಿ, ರೆಸ್ಯೂಮೆಯ ಕೀವರ್ಡ್ ಅಲ್ಲ, ಪರೀಕ್ಷಿಸಿದ ಕೆಲಸದ ಆಧಾರದಲ್ಲಿ ಶಾರ್ಟ್‌ಲಿಸ್ಟ್ ಮಾಡುತ್ತಾರೆ.",
-    'land.hireH': 'ನೇಮಕ ಹೇಗೆ ಆಗುತ್ತದೆ', 'land.hireIntro': 'ಕೀವರ್ಡ್ ಹೊಂದಿಕೆ ಎಂದರೆ ಯಾರೋ ಆ ಪದ ಬರೆದಿದ್ದಾರೆ ಅಷ್ಟೇ. ಅವರು ಆ ಕೆಲಸ ಮಾಡಬಲ್ಲರೇ ಎಂದು ProofPath ನೋಡುತ್ತದೆ.',
+    'land.sub': "HireUp ಪ್ರತಿ ಕೌಶಲವನ್ನು ಒಂದು ಚಿಕ್ಕ ಕೆಲಸದ ಮೇಲೆ ಪರೀಕ್ಷಿಸುತ್ತದೆ, ಪುರಾವೆಯನ್ನು ಇಡುತ್ತದೆ ಮತ್ತು Ed25519 ಸಹಿ ಇರುವ ಪ್ರಮಾಣಪತ್ರ ನೀಡುತ್ತದೆ. ಉದ್ಯೋಗದಾತರು 9 ಅಂಕಿಯ ಕೋಡ್‌ನಿಂದ ಅದನ್ನು ಪರಿಶೀಲಿಸಿ, ರೆಸ್ಯೂಮೆಯ ಕೀವರ್ಡ್ ಅಲ್ಲ, ಪರೀಕ್ಷಿಸಿದ ಕೆಲಸದ ಆಧಾರದಲ್ಲಿ ಶಾರ್ಟ್‌ಲಿಸ್ಟ್ ಮಾಡುತ್ತಾರೆ.",
+    'land.hireH': 'ನೇಮಕ ಹೇಗೆ ಆಗುತ್ತದೆ', 'land.hireIntro': 'ಕೀವರ್ಡ್ ಹೊಂದಿಕೆ ಎಂದರೆ ಯಾರೋ ಆ ಪದ ಬರೆದಿದ್ದಾರೆ ಅಷ್ಟೇ. ಅವರು ಆ ಕೆಲಸ ಮಾಡಬಲ್ಲರೇ ಎಂದು HireUp ನೋಡುತ್ತದೆ.',
     'land.demoNote': 'ಡೆಮೋದಲ್ಲಿ {a} ಅಭ್ಯರ್ಥಿಗಳು, {b} ಸಹಿ ಮಾಡಿದ ಪ್ರಮಾಣಪತ್ರಗಳು ಮತ್ತು {c} ಹೊಂದಿಕೊಳ್ಳುವ ಟಾಸ್ಕ್‌ಗಳಿವೆ.',
     'land.talentH': 'ಪದವಿ ತೋರಿಸದ ಪ್ರತಿಭೆಗಾಗಿ',
     'land.talentIntro': 'ಸಾಮಾನ್ಯ ಫೋನ್‌ನಲ್ಲಿ, ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ, 10 ನಿಮಿಷದಲ್ಲಿ ಒಂದು ಕೌಶಲ್ಯ ಸಾಬೀತುಪಡಿಸಿ. ನಿಮಗೆ ಕೊರತೆಯ ನಕ್ಷೆ, ವಾರದಿಂದ ವಾರದ ದಾರಿ, ಮತ್ತು ಯಾವುದೇ ಉದ್ಯೋಗದಾತರು QR ಕೋಡ್ ಮೂಲಕ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಪರಿಶೀಲಿಸಬಹುದಾದ ಸಹಿ ಮಾಡಿದ ಪ್ರಮಾಣಪತ್ರ ಸಿಗುತ್ತದೆ. ಸಾಫ್ಟ್‌ವೇರ್ ಮಾತ್ರವಲ್ಲ:',
@@ -508,7 +508,7 @@ const m = {
     'land.labH': 'ಕ್ವಿಜ್ ಅಲ್ಲ, ಪ್ರಯೋಗ ಮಾಡಿ', 'land.labP': 'ಸರ್ಕ್ಯೂಟ್, ಟೈಟ್ರೇಶನ್, ಸಾಲ ಮತ್ತು ಕೋಡ್ ಲೈವ್ ಕ್ಯಾನ್ವಾಸ್ ಮೇಲೆ ನಡೆಯುತ್ತವೆ. ಆಗುವುದನ್ನು ನೀವು ನೋಡುತ್ತೀರಿ, ನಿಮ್ಮ ಪ್ರತಿ ಹೆಜ್ಜೆ ಪುರಾವೆ ಆಗುತ್ತದೆ. ಪ್ರಯತ್ನಿಸಿ.',
     'land.openCanvas': 'ಪೂರ್ಣ ಕ್ಯಾನ್ವಾಸ್ ತೆರೆಯಿರಿ',
     'land.fairP': 'ಪ್ರತಿ ಸಲ ಹೊಸ ಸಂಖ್ಯೆಗಳು, ಹಾಗಾಗಿ ಉತ್ತರ ಹಂಚಲು ಆಗುವುದಿಲ್ಲ. ಹೆಸರು, ಕಾಲೇಜು ಮತ್ತು ಅಂಕಗಳು ನೇಮಕಾತಿದಾರರಿಗೆ ಕಾಣುವುದಿಲ್ಲ. ಮೇಲ್ವಿಚಾರಣೆ ಸೂಚನೆ ಮಾತ್ರ ಕೊಡುತ್ತದೆ, ತೀರ್ಮಾನ ಮನುಷ್ಯರದು.',
-    'land.fairLink': 'ನಾವು ನ್ಯಾಯ ಹೇಗೆ ಕಾಪಾಡುತ್ತೇವೆ', 'land.endH': 'ಪುರಾವೆಯಿಂದ ರ‍್ಯಾಂಕ್ ಮಾಡಿ.', 'land.foot': 'ProofPath, ಕಾಲ್ಪನಿಕ ಡೇಟಾ ಮಾತ್ರ', 'land.howLink': 'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
+    'land.fairLink': 'ನಾವು ನ್ಯಾಯ ಹೇಗೆ ಕಾಪಾಡುತ್ತೇವೆ', 'land.endH': 'ಪುರಾವೆಯಿಂದ ರ‍್ಯಾಂಕ್ ಮಾಡಿ.', 'land.foot': 'HireUp, ಕಾಲ್ಪನಿಕ ಡೇಟಾ ಮಾತ್ರ', 'land.howLink': 'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
     // landing motion (HireScroll, FieldOrbit, tape, marked headings)
     "land.hireHm": "ನೇಮಕ {m}",
     "land.hireHmk": "ಹೇಗೆ ಆಗುತ್ತದೆ",
@@ -668,7 +668,7 @@ const m = {
     'deck.hoverNote': 'ಕಾರ್ಡ್ ಮೇಲೆ ಮೌಸ್ ಇಡಿ ಅಥವಾ ಟ್ಯಾಪ್ ಮಾಡಿ. ಪ್ರತಿ ಮಟ್ಟದ ಹಿಂದೆ ನೀವು ಹೇಳಿದ್ದು, ಬರೆದದ್ದು, ಮಾಡಿದ್ದು ಇದೆ.',
 
     'how.title': 'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಒಂದೊಂದಾಗಿ.',
-    'how.lede': 'ಬ್ರೀಫ್‌ನ ಪ್ರತಿ ಭಾಗ, ProofPath ಅದನ್ನು ಹೇಗೆ ಮಾಡುತ್ತದೆ, ನೀವು ಎಲ್ಲಿ ಪ್ರಯತ್ನಿಸಬಹುದು, ಮತ್ತು ಈ ದಾರಿ ಯಾಕೆ ಆರಿಸಿದೆವು. ಡೆಮೋ ಡೇಟಾ ಮಾತ್ರ; ನಿಜವಾದ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಇಲ್ಲ.',
+    'how.lede': 'ಬ್ರೀಫ್‌ನ ಪ್ರತಿ ಭಾಗ, HireUp ಅದನ್ನು ಹೇಗೆ ಮಾಡುತ್ತದೆ, ನೀವು ಎಲ್ಲಿ ಪ್ರಯತ್ನಿಸಬಹುದು, ಮತ್ತು ಈ ದಾರಿ ಯಾಕೆ ಆರಿಸಿದೆವು. ಡೆಮೋ ಡೇಟಾ ಮಾತ್ರ; ನಿಜವಾದ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಇಲ್ಲ.',
     'how.whyWay': 'ಈ ದಾರಿ ಯಾಕೆ:',
     'how.r1.need': 'ನೆನಪಲ್ಲ, ಕೌಶಲ್ಯ ತೋರಿಸುವ ಹೊಂದಿಕೊಳ್ಳುವ ಸವಾಲಿನಿಂದ ಮೌಲ್ಯಮಾಪನ',
     'how.r1.how': 'ಮೊದಲಿನಿಂದಲೇ ಕೈಯಾರೆ ಮಾಡುವ ಟಾಸ್ಕ್‌ಗಳು: ಕ್ಯಾನ್ವಾಸ್ ಮೇಲೆ ಸರ್ಕ್ಯೂಟ್ ಅಥವಾ ಮಾಡೆಲ್ ಕಟ್ಟಿ, ಕೆಲಸದ ಹೆಜ್ಜೆಗಳನ್ನು ಕ್ರಮದಲ್ಲಿ ಇಡಿ, ಒಂದು ಮೌಲ್ಯ ಊಹಿಸಿ ನಂತರ ನಡೆಸಿ, ದೋಷ ಹುಡುಕಿ ಸರಿಪಡಿಸಿ, ಜೋರಾಗಿ ವಿವರಿಸಿ. ಗೆದ್ದರೆ ಕಷ್ಟ ಏರುತ್ತದೆ, ತಪ್ಪಿದರೆ ಇಳಿಯುತ್ತದೆ, ಮಟ್ಟ ಖಚಿತವಾದಾಗ ನಿಲ್ಲುತ್ತದೆ. ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆ ಕಲಿಯುವವರು ಆರಿಸಿದರೆ ಮಾತ್ರ.',

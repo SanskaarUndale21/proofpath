@@ -194,7 +194,7 @@ const R = [
   ['rd.kw.saidNot', 'Said but not proven at the job level: {list}.', 'लिखा पर नौकरी के स्तर पर साबित नहीं: {list}।', 'ಹೇಳಿದೆ ಆದರೆ ಕೆಲಸದ ಮಟ್ಟದಲ್ಲಿ ಸಾಬೀತಾಗಿಲ್ಲ: {list}.'],
   ['rd.kw.provenNot', 'Proven but never said on the resume, so a keyword ATS misses it: {list}.', 'साबित, पर रिज़्यूमे में लिखा नहीं, तो कीवर्ड ATS इसे छोड़ देता: {list}।', 'ಸಾಬೀತು, ಆದರೆ ರೆಸ್ಯೂಮೆಯಲ್ಲಿ ಹೇಳಿಲ್ಲ, ಹಾಗಾಗಿ ಕೀವರ್ಡ್ ATS ಬಿಡುತ್ತದೆ: {list}.'],
   ['rd.kw.agree', 'Keywords and proof agree for this applicant.', 'इस आवेदक के लिए कीवर्ड और सबूत एक जैसे हैं।', 'ಈ ಅರ್ಜಿದಾರರಿಗೆ ಕೀವರ್ಡ್ ಮತ್ತು ಪುರಾವೆ ಒಂದೇ ಹೇಳುತ್ತವೆ.'],
-  ['rd.kw.note', 'A keyword ATS counts words copied from the job post. ProofPath ranks on skills shown in challenges, the interview and defended projects.', 'कीवर्ड ATS नौकरी के विज्ञापन से कॉपी शब्द गिनता है। ProofPath चुनौतियों, इंटरव्यू और प्रोजेक्ट में दिखे कौशल से रैंक करता है।', 'ಕೀವರ್ಡ್ ATS ಉದ್ಯೋಗ ಜಾಹೀರಾತಿನಿಂದ ನಕಲಿಸಿದ ಪದಗಳನ್ನು ಎಣಿಸುತ್ತದೆ. ProofPath ಸವಾಲು, ಸಂದರ್ಶನ, ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿ ತೋರಿದ ಕೌಶಲ್ಯದಿಂದ ರ್‍ಯಾಂಕ್ ಮಾಡುತ್ತದೆ.'],
+  ['rd.kw.note', 'A keyword ATS counts words copied from the job post. HireUp ranks on skills shown in challenges, the interview and defended projects.', 'कीवर्ड ATS नौकरी के विज्ञापन से कॉपी शब्द गिनता है। HireUp चुनौतियों, इंटरव्यू और प्रोजेक्ट में दिखे कौशल से रैंक करता है।', 'ಕೀವರ್ಡ್ ATS ಉದ್ಯೋಗ ಜಾಹೀರಾತಿನಿಂದ ನಕಲಿಸಿದ ಪದಗಳನ್ನು ಎಣಿಸುತ್ತದೆ. HireUp ಸವಾಲು, ಸಂದರ್ಶನ, ಪ್ರಾಜೆಕ್ಟ್‌ನಲ್ಲಿ ತೋರಿದ ಕೌಶಲ್ಯದಿಂದ ರ್‍ಯಾಂಕ್ ಮಾಡುತ್ತದೆ.'],
 
   // proof tab
   ['rd.p.why', 'Why this score', 'यह स्कोर क्यों', 'ಈ ಅಂಕ ಏಕೆ'],

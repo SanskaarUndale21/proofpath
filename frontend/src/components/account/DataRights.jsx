@@ -24,7 +24,7 @@ export default function DataRights() {
     try {
       const data = await account.exportMe()
       const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
-      const a = Object.assign(document.createElement('a'), { href: url, download: `proofpath-data-${user.handle}-${new Date().toISOString().slice(0, 10)}.json` })
+      const a = Object.assign(document.createElement('a'), { href: url, download: `hireup-data-${user.handle}-${new Date().toISOString().slice(0, 10)}.json` })
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000)
     } catch (e) { setErr(t.p(e.message)) } finally { setBusy('') }
   }

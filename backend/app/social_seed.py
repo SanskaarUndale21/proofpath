@@ -94,7 +94,7 @@ def seed_demo():
 
     # ---- company and placement cell updates
     post("rao1", "rao", "company", "We hired two support associates this month without asking a single person for their marks. Both showed us "
-         "proven Troubleshooting and Customer handling on ProofPath, then did a 20 minute call with our team. One of them learnt "
+         "proven Troubleshooting and Customer handling on HireUp, then did a 20 minute call with our team. One of them learnt "
          "everything on a basic phone. If you are preparing, prove the skill, we will see it.", _ago(0, 5))
     post("rao2", "rao", "company", "Small tip from our hiring team: when you link a GitHub project, write a README that says what problem "
          "it solves and how to run it. We read the README before the code.", _ago(2, 3), tags=["S04", "S16"])
@@ -110,7 +110,7 @@ def seed_demo():
     post("cell1", "menon", "institution", "Placement drive on 15 January: four companies, support, testing and accounts roles. Students "
          "who have proven at least two skills for the role get a direct interview slot. Register from the Jobs tab.",
          _ago(0, 9), title="Campus placement drive, 15 January")
-    post("cell2", "menon", "institution", "Mock interview day this Friday in the seminar hall. Try the AI interview on ProofPath first, "
+    post("cell2", "menon", "institution", "Mock interview day this Friday in the seminar hall. Try the AI interview on HireUp first, "
          "then sit with a faculty member for 10 minutes of feedback. Bring your phone and earphones.", _ago(2, 8),
          title="Mock interview day, Friday")
     post("cell3", "menon", "institution", "Congratulations to the 11 students who passed the technical round this week. Your proof posts "
@@ -125,7 +125,7 @@ def seed_demo():
          "Testers who write like this get hired faster. @imran your last report was close, add the expected result.",
          _ago(0, 14), tags=["S09", "S30"], mentions=["imran"])
     post("tip4", "mentor_kavitha", "tip", "SQL practice that actually helps: take your own phone bill or a shop's sales book, put it in a "
-         "table, and answer five real questions with GROUP BY. Then prove SQL on ProofPath.", _ago(3, 2), tags=["S05"])
+         "table, and answer five real questions with GROUP BY. Then prove SQL on HireUp.", _ago(3, 2), tags=["S05"])
     post("tip5", "mentor_deepa", "tip", "Learning Selenium? First learn to write test cases by hand for a login page. Tools change, "
          "good test cases do not.", _ago(5, 1), tags=["S30", "S09"])
 

@@ -11,7 +11,7 @@ const deva = Noto_Sans_Devanagari({ subsets: ['devanagari'], weight: ['400', '50
 const kn = Noto_Sans_Kannada({ subsets: ['kannada'], weight: ['400', '500', '600'], variable: '--f-kn', display: 'swap', preload: false })
 
 export const metadata = {
-  title: 'ProofPath | Ability, proven',
+  title: 'HireUp | Ability, proven',
   description: 'Show what you can do, in your language, on any phone. Get a credential employers verify in seconds.',
   manifest: '/manifest.webmanifest',
 }

@@ -1,5 +1,5 @@
 'use client'
-// Read: short notes for one skill, assembled from ProofPath's own question bank (key ideas, practice with
+// Read: short notes for one skill, assembled from HireUp's own question bank (key ideas, practice with
 // answers, real interview questions, on-the-job tasks) plus free resources. Progress bar on top; save as PDF.
 import { Suspense, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'

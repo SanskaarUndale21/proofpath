@@ -18,7 +18,7 @@ from . import db
 VERSION = "geo1+mnv3s"
 THRESHOLD = 0.62           # same value as THRESHOLD in frontend/src/components/identity/face.js
 CONTEXTS = ("interview", "assess", "challenge", "enroll")
-CONSENT_TEXT = ("I agree that ProofPath measures my face on this device to check that the same person takes my "
+CONSENT_TEXT = ("I agree that HireUp measures my face on this device to check that the same person takes my "
                 "interviews and challenges. Only a numeric face template is saved, never a photo or video. "
                 "I can delete it at any time.")
 _G_BYTES = (171 * 2,)      # 19 rigid points -> 171 pairwise ratios, int16

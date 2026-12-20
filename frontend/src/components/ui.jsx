@@ -26,7 +26,7 @@ export const Mark = ({ size = 28 }) => (
     <path d="M8.5 19.5l4-3.5 3 2.5 7-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 )
-export const Logo = ({ small }) => <span className={'logo' + (small ? ' sm' : '')}><Mark size={small ? 24 : 28} /><span>ProofPath</span></span>
+export const Logo = ({ small }) => <span className={'logo' + (small ? ' sm' : '')}><Mark size={small ? 24 : 28} /><span>HireUp</span></span>
 
 export function useTheme() {
   const [theme, set] = useState('light')

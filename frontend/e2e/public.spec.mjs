@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test'
 
 const PAGES = [
-  ['/', /ProofPath/i],
+  ['/', /HireUp/i],
   ['/how', null],
   ['/fairness', null],
   ['/verify', null],

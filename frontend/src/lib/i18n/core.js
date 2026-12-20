@@ -3,7 +3,7 @@
 const core = {
   en: {
     // common (c.*)
-    'c.retry': 'Retry', 'c.tryAgain': 'Try again', 'c.cantReach': "Can't reach ProofPath", 'c.checkConn': 'Check your connection.', 'c.error': 'Something went wrong',
+    'c.retry': 'Retry', 'c.tryAgain': 'Try again', 'c.cantReach': "Can't reach HireUp", 'c.checkConn': 'Check your connection.', 'c.error': 'Something went wrong',
     'c.cancel': 'Cancel', 'c.continue': 'Continue', 'c.edit': 'Edit', 'c.delete': 'Delete', 'c.remove': 'Remove', 'c.add': 'Add', 'c.send': 'Send', 'c.copy': 'Copy', 'c.copied': 'Copied',
     'c.share': 'Share', 'c.download': 'Download', 'c.print': 'Print', 'c.view': 'View', 'c.seeAll': 'See all', 'c.showMore': 'Show more', 'c.showLess': 'Show less', 'c.yes': 'Yes', 'c.no': 'No',
     'c.of': '{a} of {b}', 'c.level': 'level {n}', 'c.minutes': '{n} min', 'c.hours': '{n} h', 'c.weeks': '{n} weeks', 'c.weeks_one': '{n} week', 'c.days': '{n} days', 'c.days_one': '{n} day',
@@ -48,7 +48,7 @@ const core = {
   },
   hi: {
     // common (c.*)
-    'c.retry': 'फिर से कोशिश करें', 'c.tryAgain': 'फिर से कोशिश करें', 'c.cantReach': 'ProofPath से जुड़ नहीं पा रहे', 'c.checkConn': 'अपना इंटरनेट देखें।', 'c.error': 'कुछ गड़बड़ हो गई',
+    'c.retry': 'फिर से कोशिश करें', 'c.tryAgain': 'फिर से कोशिश करें', 'c.cantReach': 'HireUp से जुड़ नहीं पा रहे', 'c.checkConn': 'अपना इंटरनेट देखें।', 'c.error': 'कुछ गड़बड़ हो गई',
     'c.cancel': 'रद्द करें', 'c.continue': 'आगे बढ़ें', 'c.edit': 'बदलें', 'c.delete': 'हटाएँ', 'c.remove': 'हटाएँ', 'c.add': 'जोड़ें', 'c.send': 'भेजें', 'c.copy': 'कॉपी करें', 'c.copied': 'कॉपी हो गया',
     'c.share': 'साझा करें', 'c.download': 'डाउनलोड करें', 'c.print': 'प्रिंट करें', 'c.view': 'देखें', 'c.seeAll': 'सब देखें', 'c.showMore': 'और देखें', 'c.showLess': 'कम देखें', 'c.yes': 'हाँ', 'c.no': 'नहीं',
     'c.of': '{b} में से {a}', 'c.level': 'स्तर {n}', 'c.minutes': '{n} मिनट', 'c.hours': '{n} घंटे', 'c.weeks': '{n} हफ़्ते', 'c.weeks_one': '{n} हफ़्ता', 'c.days': '{n} दिन', 'c.days_one': '{n} दिन',
@@ -93,7 +93,7 @@ const core = {
   },
   kn: {
     // common (c.*)
-    'c.retry': 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'c.tryAgain': 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'c.cantReach': 'ProofPath ಸಂಪರ್ಕ ಸಿಗುತ್ತಿಲ್ಲ', 'c.checkConn': 'ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ನೋಡಿ.', 'c.error': 'ಏನೋ ತಪ್ಪಾಗಿದೆ',
+    'c.retry': 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'c.tryAgain': 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'c.cantReach': 'HireUp ಸಂಪರ್ಕ ಸಿಗುತ್ತಿಲ್ಲ', 'c.checkConn': 'ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ನೋಡಿ.', 'c.error': 'ಏನೋ ತಪ್ಪಾಗಿದೆ',
     'c.cancel': 'ರದ್ದು', 'c.continue': 'ಮುಂದುವರಿಸಿ', 'c.edit': 'ಬದಲಿಸಿ', 'c.delete': 'ಅಳಿಸಿ', 'c.remove': 'ತೆಗೆಯಿರಿ', 'c.add': 'ಸೇರಿಸಿ', 'c.send': 'ಕಳುಹಿಸಿ', 'c.copy': 'ಕಾಪಿ ಮಾಡಿ', 'c.copied': 'ಕಾಪಿ ಆಯಿತು',
     'c.share': 'ಹಂಚಿಕೊಳ್ಳಿ', 'c.download': 'ಡೌನ್‌ಲೋಡ್', 'c.print': 'ಪ್ರಿಂಟ್', 'c.view': 'ನೋಡಿ', 'c.seeAll': 'ಎಲ್ಲಾ ನೋಡಿ', 'c.showMore': 'ಇನ್ನಷ್ಟು', 'c.showLess': 'ಕಡಿಮೆ', 'c.yes': 'ಹೌದು', 'c.no': 'ಇಲ್ಲ',
     'c.of': '{b} ರಲ್ಲಿ {a}', 'c.level': 'ಮಟ್ಟ {n}', 'c.minutes': '{n} ನಿಮಿಷ', 'c.hours': '{n} ಗಂಟೆ', 'c.weeks': '{n} ವಾರ', 'c.weeks_one': '{n} ವಾರ', 'c.days': '{n} ದಿನ', 'c.days_one': '{n} ದಿನ',

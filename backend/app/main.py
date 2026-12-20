@@ -30,7 +30,7 @@ async def lifespan(_app):
     yield
 
 
-app = FastAPI(title="ProofPath API", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="HireUp API", version="0.2.0", lifespan=lifespan)
 security.install(app)          # CORS to configured origins, rate limits, API security headers (security.py)
 app.include_router(accounts.router)   # Supabase onboarding, org invite codes, consents, export and delete (accounts.py)
 

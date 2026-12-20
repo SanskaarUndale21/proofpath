@@ -32,7 +32,7 @@ const m = {
     'id.how1b': 'Look, blink, turn.', 'id.how1': 'This shows a real person is there, not a photo.',
     'id.how2b': 'A face template is made on your phone.', 'id.how2': 'It is a list of numbers about your face shape. A photo cannot be rebuilt from it.',
     'id.how3b': 'During interviews and challenges', 'id.how3': 'your face is compared with it every minute, on your phone. Only the match score is sent.',
-    'id.consent': 'I agree that ProofPath measures my face on this device. Only a numeric face template is saved, never a photo or video. I can delete it at any time.',
+    'id.consent': 'I agree that HireUp measures my face on this device. Only a numeric face template is saved, never a photo or video. I can delete it at any time.',
     'id.startCam': 'Start camera',
     'id.honest1': 'Honest limits: this is a light check, not a bank grade face ID. Very different light, glasses or a new beard can cause a false flag, and a close look-alike may pass.',
     'id.honest2': 'A flag only asks a person to review. It never fails you on its own. You can skip this; your proof still counts.',
@@ -261,10 +261,10 @@ const m = {
     "iv.reachMore": "Say more: give the situation, what you did and why, and the result.",
     "iv.reachNum": "Add a number and say how you would check it worked.",
     "iv.pdf": "Download PDF report",
-    "iv.rep.kicker": "ProofPath, practice interview report",
+    "iv.rep.kicker": "HireUp, practice interview report",
     "iv.rep.learner": "Learner",
     "iv.rep.meta": "{date}. Interviewer: {name} ({role}). {n} answers in {time}. Practice report: only answer quality counts toward skill levels.",
-    "iv.rep.file": "ProofPath interview report {who} {date}",
+    "iv.rep.file": "HireUp interview report {who} {date}",
   },
   hi: {
 
@@ -294,7 +294,7 @@ const m = {
     'id.how1b': 'देखें, पलक झपकाएँ, घुमाएँ।', 'id.how1': 'इससे पता चलता है कि सामने असली व्यक्ति है, फ़ोटो नहीं।',
     'id.how2b': 'आपके फ़ोन पर चेहरा टेम्पलेट बनता है।', 'id.how2': 'यह आपके चेहरे की बनावट की संख्याओं की सूची है। इससे फ़ोटो नहीं बन सकती।',
     'id.how3b': 'इंटरव्यू और चैलेंज के दौरान', 'id.how3': 'आपका चेहरा हर मिनट इससे मिलाया जाता है, आपके फ़ोन पर। सिर्फ़ मिलान का अंक भेजा जाता है।',
-    'id.consent': 'मैं सहमत हूँ कि ProofPath इस फ़ोन पर मेरा चेहरा मापे। सिर्फ़ संख्याओं वाला चेहरा टेम्पलेट सेव होगा, कभी फ़ोटो या वीडियो नहीं। मैं इसे कभी भी हटा सकता/सकती हूँ।',
+    'id.consent': 'मैं सहमत हूँ कि HireUp इस फ़ोन पर मेरा चेहरा मापे। सिर्फ़ संख्याओं वाला चेहरा टेम्पलेट सेव होगा, कभी फ़ोटो या वीडियो नहीं। मैं इसे कभी भी हटा सकता/सकती हूँ।',
     'id.startCam': 'कैमरा शुरू करें',
     'id.honest1': 'सच्ची सीमाएँ: यह हल्की जाँच है, बैंक जैसी फ़ेस ID नहीं। बहुत अलग रोशनी, चश्मा या नई दाढ़ी से गलत निशान लग सकता है, और बहुत मिलता-जुलता चेहरा पास हो सकता है।',
     'id.honest2': 'निशान का मतलब सिर्फ़ इतना है कि कोई इंसान देखेगा। यह आपको अपने आप फ़ेल नहीं करता। आप इसे छोड़ भी सकते हैं, आपका सबूत फिर भी गिना जाएगा।',
@@ -523,10 +523,10 @@ const m = {
     "iv.reachMore": "ज़्यादा कहें: स्थिति, आपने क्या और क्यों किया, और नतीजा बताएँ।",
     "iv.reachNum": "एक संख्या जोड़ें और बताएँ कि आप कैसे जाँचेंगे कि काम हुआ।",
     "iv.pdf": "PDF रिपोर्ट डाउनलोड करें",
-    "iv.rep.kicker": "ProofPath, अभ्यास इंटरव्यू रिपोर्ट",
+    "iv.rep.kicker": "HireUp, अभ्यास इंटरव्यू रिपोर्ट",
     "iv.rep.learner": "लर्नर",
     "iv.rep.meta": "{date}। इंटरव्यूअर: {name} ({role})। {time} में {n} जवाब। अभ्यास रिपोर्ट: कौशल स्तर में सिर्फ़ जवाबों की गुणवत्ता गिनी जाती है।",
-    "iv.rep.file": "ProofPath इंटरव्यू रिपोर्ट {who} {date}",
+    "iv.rep.file": "HireUp इंटरव्यू रिपोर्ट {who} {date}",
   },
   kn: {
 
@@ -556,7 +556,7 @@ const m = {
     'id.how1b': 'ನೋಡಿ, ಮಿಟುಕಿಸಿ, ತಿರುಗಿಸಿ.', 'id.how1': 'ಎದುರಲ್ಲಿ ನಿಜವಾದ ವ್ಯಕ್ತಿ ಇದ್ದಾರೆ, ಫೋಟೋ ಅಲ್ಲ ಎಂದು ಇದು ತೋರಿಸುತ್ತದೆ.',
     'id.how2b': 'ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಮುಖದ ಟೆಂಪ್ಲೇಟ್ ತಯಾರಾಗುತ್ತದೆ.', 'id.how2': 'ಇದು ನಿಮ್ಮ ಮುಖದ ಆಕಾರದ ಸಂಖ್ಯೆಗಳ ಪಟ್ಟಿ. ಇದರಿಂದ ಫೋಟೋ ಮತ್ತೆ ಮಾಡಲಾಗುವುದಿಲ್ಲ.',
     'id.how3b': 'ಸಂದರ್ಶನ ಮತ್ತು ಸವಾಲುಗಳ ಸಮಯದಲ್ಲಿ', 'id.how3': 'ನಿಮ್ಮ ಮುಖವನ್ನು ಪ್ರತಿ ನಿಮಿಷ ಇದರೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತದೆ, ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ. ಹೊಂದಾಣಿಕೆ ಅಂಕ ಮಾತ್ರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.',
-    'id.consent': 'ProofPath ಈ ಫೋನ್‌ನಲ್ಲಿ ನನ್ನ ಮುಖವನ್ನು ಅಳೆಯಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ. ಸಂಖ್ಯೆಗಳ ಮುಖದ ಟೆಂಪ್ಲೇಟ್ ಮಾತ್ರ ಉಳಿಸಲಾಗುತ್ತದೆ, ಫೋಟೋ ಅಥವಾ ವಿಡಿಯೋ ಎಂದೂ ಇಲ್ಲ. ನಾನು ಯಾವಾಗ ಬೇಕಾದರೂ ಅಳಿಸಬಹುದು.',
+    'id.consent': 'HireUp ಈ ಫೋನ್‌ನಲ್ಲಿ ನನ್ನ ಮುಖವನ್ನು ಅಳೆಯಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ. ಸಂಖ್ಯೆಗಳ ಮುಖದ ಟೆಂಪ್ಲೇಟ್ ಮಾತ್ರ ಉಳಿಸಲಾಗುತ್ತದೆ, ಫೋಟೋ ಅಥವಾ ವಿಡಿಯೋ ಎಂದೂ ಇಲ್ಲ. ನಾನು ಯಾವಾಗ ಬೇಕಾದರೂ ಅಳಿಸಬಹುದು.',
     'id.startCam': 'ಕ್ಯಾಮೆರಾ ಶುರು ಮಾಡಿ',
     'id.honest1': 'ಪ್ರಾಮಾಣಿಕ ಮಿತಿಗಳು: ಇದು ಹಗುರ ಪರಿಶೀಲನೆ, ಬ್ಯಾಂಕ್ ಮಟ್ಟದ ಫೇಸ್ ID ಅಲ್ಲ. ತುಂಬಾ ಬೇರೆ ಬೆಳಕು, ಕನ್ನಡಕ ಅಥವಾ ಹೊಸ ಗಡ್ಡದಿಂದ ತಪ್ಪು ಗುರುತು ಬರಬಹುದು, ತುಂಬಾ ಹೋಲುವ ಮುಖ ಪಾಸ್ ಆಗಬಹುದು.',
     'id.honest2': 'ಗುರುತು ಎಂದರೆ ಒಬ್ಬ ವ್ಯಕ್ತಿ ನೋಡುತ್ತಾರೆ ಎಂದು ಮಾತ್ರ. ಅದು ತಾನಾಗಿ ನಿಮ್ಮನ್ನು ಫೇಲ್ ಮಾಡುವುದಿಲ್ಲ. ನೀವು ಇದನ್ನು ಬಿಡಬಹುದು, ನಿಮ್ಮ ಪುರಾವೆ ಇನ್ನೂ ಎಣಿಕೆಯಾಗುತ್ತದೆ.',
@@ -785,10 +785,10 @@ const m = {
     "iv.reachMore": "ಹೆಚ್ಚು ಹೇಳಿ: ಸಂದರ್ಭ, ನೀವು ಏನು ಮತ್ತು ಏಕೆ ಮಾಡಿದಿರಿ, ಫಲಿತಾಂಶ.",
     "iv.reachNum": "ಒಂದು ಸಂಖ್ಯೆ ಸೇರಿಸಿ, ಅದು ಕೆಲಸ ಮಾಡಿದೆಯೇ ಎಂದು ಹೇಗೆ ಪರಿಶೀಲಿಸುತ್ತೀರಿ ಎಂದು ಹೇಳಿ.",
     "iv.pdf": "PDF ವರದಿ ಡೌನ್‌ಲೋಡ್",
-    "iv.rep.kicker": "ProofPath, ಅಭ್ಯಾಸ ಸಂದರ್ಶನ ವರದಿ",
+    "iv.rep.kicker": "HireUp, ಅಭ್ಯಾಸ ಸಂದರ್ಶನ ವರದಿ",
     "iv.rep.learner": "ಕಲಿಯುವವರು",
     "iv.rep.meta": "{date}. ಸಂದರ್ಶಕರು: {name} ({role}). {time} ಯಲ್ಲಿ {n} ಉತ್ತರಗಳು. ಅಭ್ಯಾಸ ವರದಿ: ಕೌಶಲ ಮಟ್ಟಕ್ಕೆ ಉತ್ತರದ ಗುಣಮಟ್ಟ ಮಾತ್ರ ಎಣಿಕೆ.",
-    "iv.rep.file": "ProofPath ಸಂದರ್ಶನ ವರದಿ {who} {date}",
+    "iv.rep.file": "HireUp ಸಂದರ್ಶನ ವರದಿ {who} {date}",
   },
   phrases: {
     // proctor alerts (components/proctor.js MSG), shown through t.p()
@@ -806,9 +806,9 @@ const m = {
     'Please look at the screen.': { hi: 'कृपया स्क्रीन की ओर देखें।', kn: 'ದಯವಿಟ್ಟು ಪರದೆ ಕಡೆ ನೋಡಿ.' },
     'Your face did not match the one you verified. This is noted for review.': { hi: 'आपका चेहरा सत्यापित चेहरे से नहीं मिला। यह जाँच के लिए दर्ज हुआ।', kn: 'ನಿಮ್ಮ ಮುಖ ಪರಿಶೀಲಿಸಿದ ಮುಖಕ್ಕೆ ಹೊಂದಲಿಲ್ಲ. ಇದು ಪರಿಶೀಲನೆಗೆ ದಾಖಲಾಗಿದೆ.' },
     // backend identity.py text
-    'I agree that ProofPath measures my face on this device to check that the same person takes my interviews and challenges. Only a numeric face template is saved, never a photo or video. I can delete it at any time.': {
-      hi: 'मैं सहमत हूँ कि ProofPath इस फ़ोन पर मेरा चेहरा मापे, ताकि पता रहे कि मेरे इंटरव्यू और चैलेंज वही व्यक्ति दे रहा है। सिर्फ़ संख्याओं वाला चेहरा टेम्पलेट सेव होगा, कभी फ़ोटो या वीडियो नहीं। मैं इसे कभी भी हटा सकता/सकती हूँ।',
-      kn: 'ನನ್ನ ಸಂದರ್ಶನ ಮತ್ತು ಸವಾಲುಗಳನ್ನು ಅದೇ ವ್ಯಕ್ತಿ ಮಾಡುತ್ತಿದ್ದಾರೆ ಎಂದು ಪರಿಶೀಲಿಸಲು ProofPath ಈ ಫೋನ್‌ನಲ್ಲಿ ನನ್ನ ಮುಖವನ್ನು ಅಳೆಯಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ. ಸಂಖ್ಯೆಗಳ ಮುಖದ ಟೆಂಪ್ಲೇಟ್ ಮಾತ್ರ ಉಳಿಸಲಾಗುತ್ತದೆ, ಫೋಟೋ ಅಥವಾ ವಿಡಿಯೋ ಎಂದೂ ಇಲ್ಲ. ನಾನು ಯಾವಾಗ ಬೇಕಾದರೂ ಅಳಿಸಬಹುದು.' },
+    'I agree that HireUp measures my face on this device to check that the same person takes my interviews and challenges. Only a numeric face template is saved, never a photo or video. I can delete it at any time.': {
+      hi: 'मैं सहमत हूँ कि HireUp इस फ़ोन पर मेरा चेहरा मापे, ताकि पता रहे कि मेरे इंटरव्यू और चैलेंज वही व्यक्ति दे रहा है। सिर्फ़ संख्याओं वाला चेहरा टेम्पलेट सेव होगा, कभी फ़ोटो या वीडियो नहीं। मैं इसे कभी भी हटा सकता/सकती हूँ।',
+      kn: 'ನನ್ನ ಸಂದರ್ಶನ ಮತ್ತು ಸವಾಲುಗಳನ್ನು ಅದೇ ವ್ಯಕ್ತಿ ಮಾಡುತ್ತಿದ್ದಾರೆ ಎಂದು ಪರಿಶೀಲಿಸಲು HireUp ಈ ಫೋನ್‌ನಲ್ಲಿ ನನ್ನ ಮುಖವನ್ನು ಅಳೆಯಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ. ಸಂಖ್ಯೆಗಳ ಮುಖದ ಟೆಂಪ್ಲೇಟ್ ಮಾತ್ರ ಉಳಿಸಲಾಗುತ್ತದೆ, ಫೋಟೋ ಅಥವಾ ವಿಡಿಯೋ ಎಂದೂ ಇಲ್ಲ. ನಾನು ಯಾವಾಗ ಬೇಕಾದರೂ ಅಳಿಸಬಹುದು.' },
     "Checked on the learner's device. A flag means review the recording or ask again; it never decides.": {
       hi: 'सीखने वाले के फ़ोन पर जाँचा गया। निशान का मतलब है रिकॉर्डिंग देखें या फिर से पूछें, यह कभी फ़ैसला नहीं करता।',
       kn: 'ಕಲಿಯುವವರ ಫೋನ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಗುರುತು ಎಂದರೆ ರೆಕಾರ್ಡಿಂಗ್ ನೋಡಿ ಅಥವಾ ಮತ್ತೆ ಕೇಳಿ, ಅದು ಎಂದೂ ನಿರ್ಧರಿಸುವುದಿಲ್ಲ.' },

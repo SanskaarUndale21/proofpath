@@ -1,7 +1,7 @@
 """Credential sharing: an opt-in public profile at /p/{handle-or-slug}, LinkedIn add-to-profile link and the data for a
 PDF certificate with a QR code.
 
-Nothing is public until the learner turns sharing on. Then only the parts they chose are shown: name (or "A ProofPath
+Nothing is public until the learner turns sharing on. Then only the parts they chose are shown: name (or "A HireUp
 learner"), target role, skills from the latest signed credential with their evidence levels, and the credential summary
 with its verify code. Never shown: email, phone, college, marks, face data, interview words, resume text.
 """
@@ -94,12 +94,12 @@ def linkedin_url(cred, role_title, verify_url, code):
     """LinkedIn 'Add licence or certification' prefill (https://addtoprofile.linkedin.com)."""
     vf = cred.get("validFrom") or ""
     vu = cred.get("validUntil") or ""
-    q = {"startTask": "CERTIFICATION_NAME", "name": f"{role_title} skills credential (ProofPath)", "certUrl": verify_url, "certId": code}
+    q = {"startTask": "CERTIFICATION_NAME", "name": f"{role_title} skills credential (HireUp)", "certUrl": verify_url, "certId": code}
     org_id = os.getenv("LINKEDIN_ORG_ID", "").strip()
     if org_id:
         q["organizationId"] = org_id
     else:
-        q["organizationName"] = "ProofPath"
+        q["organizationName"] = "HireUp"
     if len(vf) >= 7:
         q["issueYear"], q["issueMonth"] = vf[:4], str(int(vf[5:7]))
     if len(vu) >= 7:
@@ -157,7 +157,7 @@ def profile(lid, force=False):
                              "role_fit": {"met": rf.get("met"), "required": rf.get("required")}, "skills": len(skills)}
         out["linkedin"] = linkedin_url(cred, role.get("title") or "Skills", vurl, code)
     n = len(skills)
-    who = out["name"] or "A ProofPath learner"
+    who = out["name"] or "A HireUp learner"
     out["og"] = {"title": f"{who}: {n} proven skill{'s' if n != 1 else ''}" + (f" for {out['role']}" if out["role"] else ""),
                  "description": ("Skills proven by challenges, interviews and projects, in a signed credential anyone can verify. "
                                  + ", ".join(f"{s['skill']} {LEVELS.get(s['level'], '')}".strip() for s in skills[:4]))[:200]}

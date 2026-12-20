@@ -12,7 +12,7 @@ steps the learner already finished (done) are ticked.
   2. Climb from have to need with resources that teach past the current level.
      Pick order: low data first if connectivity is not stable, then preferred language,
      then English (never a third language), then smallest step up, then shortest.
-  3. No resource left -> ProofPath practice task for that level.
+  3. No resource left -> HireUp practice task for that level.
   4. Pack steps into weeks by the learner's weekly minutes; each week ends with a checkpoint
      that names how to prove every skill finished that week.
 Every pick carries a plain `why`, plus the resource url, provider and kind when the catalogue has them.
@@ -85,7 +85,7 @@ def _row(sid, levels, need, prereq_of):
 
 # ---------------------------------------------------------------- how a skill is proven
 def how_to_prove(sid: str) -> str:
-    """Plain text naming the ProofPath checks that measure sid, or '' if none exist."""
+    """Plain text naming the HireUp checks that measure sid, or '' if none exist."""
     from .items import TASKS, all_items
     parts = []
     if any(it.get("skill_id") == sid for it in all_items().values()):
@@ -137,7 +137,7 @@ def _steps_for(row, pref, low_data):
             out[-1].update(kind="check", level=row["have"])
         else:
             out.append(_item(f"check:{sid}", f"Show {name} with a small project", sid, CHECK_MINUTES, pref, "low",
-                             "Not assessed yet and ProofPath has no check for this skill: add a project "
+                             "Not assessed yet and HireUp has no check for this skill: add a project "
                              "link or ask a mentor to review it"))
     cur, used = row["have"], set()
     while cur < need:
@@ -157,8 +157,8 @@ def _steps_for(row, pref, low_data):
             cur += 1
             out.append(_item(f"practice:{sid}:{cur}", f"Practice task: {name} level {cur}", sid, PRACTICE_MINUTES,
                              pref, "low", f"No free {pref} or English resource reaches level {cur} for {name}; "
-                             f"ProofPath practice task in {pref}, works offline"))
-            out[-1].update(provider="ProofPath", kind="practice", level=cur)
+                             f"HireUp practice task in {pref}, works offline"))
+            out[-1].update(provider="HireUp", kind="practice", level=cur)
     if out:
         out[-1].update(_last=True, _need=need, _proof=proof)
     return out

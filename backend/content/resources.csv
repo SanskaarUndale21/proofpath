@@ -1,95 +1,95 @@
 resource_id,title,skill_id,teaches_up_to_level,type,minutes,language,data_use,cost,note,url
 R101,Khan Academy: Electrical engineering (circuit analysis),S33,3,video course,240,English,high,free,real,https://www.khanacademy.org/science/electrical-engineering
 R102,NPTEL lectures on basic electrical circuits (search the topic on NPTEL),S33,4,video course,600,English,high,free,real,https://nptel.ac.in
-R103,Ohm's law and series/parallel practice set,S33,2,practice set,45,Hindi,low,free,ProofPath practice,
-R104,Ohm's law and KVL/KCL worked examples,S33,2,practice set,45,Kannada,low,free,ProofPath practice,
+R103,Ohm's law and series/parallel practice set,S33,2,practice set,45,Hindi,low,free,HireUp practice,
+R104,Ohm's law and KVL/KCL worked examples,S33,2,practice set,45,Kannada,low,free,HireUp practice,
 R105,NPTEL lectures on digital circuits (search the topic on NPTEL),S34,4,video course,600,English,high,free,real,https://nptel.ac.in
-R106,Logic gates and number systems practice set,S34,2,practice set,40,Hindi,low,free,ProofPath practice,
-R107,Number systems and truth tables notes,S34,2,article,30,Kannada,low,free,ProofPath practice,
+R106,Logic gates and number systems practice set,S34,2,practice set,40,Hindi,low,free,HireUp practice,
+R107,Number systems and truth tables notes,S34,2,article,30,Kannada,low,free,HireUp practice,
 R108,Arduino official documentation and built-in examples,S35,3,documentation,180,English,medium,free,real,https://docs.arduino.cc
 R109,NPTEL lectures on embedded systems (search the topic on NPTEL),S35,4,video course,600,English,high,free,real,https://nptel.ac.in
-R110,Embedded C bitwise operations practice set,S35,2,practice set,45,Hindi,low,free,ProofPath practice,
+R110,Embedded C bitwise operations practice set,S35,2,practice set,45,Hindi,low,free,HireUp practice,
 R111,NPTEL lectures on communication systems (search the topic on NPTEL),S36,4,video course,600,English,high,free,real,https://nptel.ac.in
-R112,Frequency wavelength and decibel practice set,S36,2,practice set,40,English,low,free,ProofPath practice,
-R113,Modulation basics notes,S36,2,article,30,Hindi,low,free,ProofPath practice,
+R112,Frequency wavelength and decibel practice set,S36,2,practice set,40,English,low,free,HireUp practice,
+R113,Modulation basics notes,S36,2,article,30,Hindi,low,free,HireUp practice,
 R114,KiCad official documentation,S37,3,documentation,240,English,medium,free,real,https://docs.kicad.org
-R115,PCB layout checklist: decoupling ground plane and DRC,S37,2,article,30,English,low,free,ProofPath practice,
-R116,PCB design basics notes,S37,2,article,30,Kannada,low,free,ProofPath practice,
-R117,Multimeter and oscilloscope reading practice set,S38,2,practice set,40,English,low,free,ProofPath practice,
-R118,Oscilloscope reading practice set,S38,3,practice set,45,Hindi,low,free,ProofPath practice,
+R115,PCB layout checklist: decoupling ground plane and DRC,S37,2,article,30,English,low,free,HireUp practice,
+R116,PCB design basics notes,S37,2,article,30,Kannada,low,free,HireUp practice,
+R117,Multimeter and oscilloscope reading practice set,S38,2,practice set,40,English,low,free,HireUp practice,
+R118,Oscilloscope reading practice set,S38,3,practice set,45,Hindi,low,free,HireUp practice,
 R119,Khan Academy: Electrical engineering (AC analysis),S39,3,video course,180,English,high,free,real,https://www.khanacademy.org/science/electrical-engineering
-R120,Power factor and kWh billing practice set,S39,2,practice set,40,Hindi,low,free,ProofPath practice,
-R121,Three phase power worked examples,S39,3,practice set,45,Kannada,low,free,ProofPath practice,
+R120,Power factor and kWh billing practice set,S39,2,practice set,40,Hindi,low,free,HireUp practice,
+R121,Three phase power worked examples,S39,3,practice set,45,Kannada,low,free,HireUp practice,
 R122,NPTEL lectures on electrical machines (search the topic on NPTEL),S40,4,video course,600,English,high,free,real,https://nptel.ac.in
-R123,Transformer and induction motor practice set,S40,2,practice set,45,Hindi,low,free,ProofPath practice,
+R123,Transformer and induction motor practice set,S40,2,practice set,45,Hindi,low,free,HireUp practice,
 R124,Central Electricity Authority: safety regulations,S41,3,official document,90,English,low,free,real,https://cea.nic.in
-R125,Lockout tagout and safe isolation checklist,S41,2,article,25,Hindi,low,free,ProofPath practice,
-R126,Electrical safety basics notes,S41,2,article,25,Kannada,low,free,ProofPath practice,
-R127,MCB RCCB and earthing practice set,S42,2,practice set,40,Hindi,low,free,ProofPath practice,
-R128,Cable sizing and voltage drop worked examples,S42,3,practice set,45,English,low,free,ProofPath practice,
+R125,Lockout tagout and safe isolation checklist,S41,2,article,25,Hindi,low,free,HireUp practice,
+R126,Electrical safety basics notes,S41,2,article,25,Kannada,low,free,HireUp practice,
+R127,MCB RCCB and earthing practice set,S42,2,practice set,40,Hindi,low,free,HireUp practice,
+R128,Cable sizing and voltage drop worked examples,S42,3,practice set,45,English,low,free,HireUp practice,
 R129,Khan Academy: Chemistry (stoichiometry and the mole),S43,3,video course,240,English,high,free,real,https://www.khanacademy.org/science/chemistry
-R130,Mole and material balance practice set,S43,2,practice set,45,Hindi,low,free,ProofPath practice,
+R130,Mole and material balance practice set,S43,2,practice set,45,Hindi,low,free,HireUp practice,
 R131,Khan Academy: Chemistry (acids bases and pH),S44,3,video course,180,English,high,free,real,https://www.khanacademy.org/science/chemistry
-R132,pH and titration practice set,S44,2,practice set,40,Kannada,low,free,ProofPath practice,
+R132,pH and titration practice set,S44,2,practice set,40,Kannada,low,free,HireUp practice,
 R133,NPTEL lectures on heat and mass transfer (search the topic on NPTEL),S45,4,video course,600,English,high,free,real,https://nptel.ac.in
-R134,Heat duty and distillation balance practice set,S45,2,practice set,45,Hindi,low,free,ProofPath practice,
+R134,Heat duty and distillation balance practice set,S45,2,practice set,45,Hindi,low,free,HireUp practice,
 R135,OSHA Hazard Communication: reading a Safety Data Sheet,S46,3,official guide,60,English,low,free,real,https://www.osha.gov/hazcom
-R136,HAZOP guide words and hierarchy of controls notes,S46,2,article,30,Hindi,low,free,ProofPath practice,
-R137,Lab accuracy precision and calibration practice set,S47,2,practice set,40,English,low,free,ProofPath practice,
-R138,Titration and dilution lab practice set,S47,3,practice set,45,Hindi,low,free,ProofPath practice,
+R136,HAZOP guide words and hierarchy of controls notes,S46,2,article,30,Hindi,low,free,HireUp practice,
+R137,Lab accuracy precision and calibration practice set,S47,2,practice set,40,English,low,free,HireUp practice,
+R138,Titration and dilution lab practice set,S47,3,practice set,45,Hindi,low,free,HireUp practice,
 R139,Khan Academy: Algebra 1,S48,3,video course,300,English,high,free,real,https://www.khanacademy.org/math/algebra
-R140,Linear and quadratic equations practice set,S48,2,practice set,40,Hindi,low,free,ProofPath practice,
+R140,Linear and quadratic equations practice set,S48,2,practice set,40,Hindi,low,free,HireUp practice,
 R141,Khan Academy: Statistics and probability,S49,3,video course,300,English,high,free,real,https://www.khanacademy.org/math/statistics-probability
-R142,Dice cards and coins probability practice set,S49,2,practice set,40,Kannada,low,free,ProofPath practice,
+R142,Dice cards and coins probability practice set,S49,2,practice set,40,Kannada,low,free,HireUp practice,
 R143,Khan Academy: Linear algebra,S50,3,video course,300,English,high,free,real,https://www.khanacademy.org/math/linear-algebra
-R144,Matrix and vector practice set,S50,2,practice set,40,Hindi,low,free,ProofPath practice,
+R144,Matrix and vector practice set,S50,2,practice set,40,Hindi,low,free,HireUp practice,
 R145,Khan Academy: Calculus 1,S51,3,video course,300,English,high,free,real,https://www.khanacademy.org/math/calculus-1
-R146,Derivatives and areas practice set,S51,2,practice set,40,Hindi,low,free,ProofPath practice,
-R147,Percentages ratios and averages practice set,S52,2,practice set,40,Hindi,low,free,ProofPath practice,
-R148,Quantitative aptitude practice set,S52,3,practice set,45,Kannada,low,free,ProofPath practice,
+R146,Derivatives and areas practice set,S51,2,practice set,40,Hindi,low,free,HireUp practice,
+R147,Percentages ratios and averages practice set,S52,2,practice set,40,Hindi,low,free,HireUp practice,
+R148,Quantitative aptitude practice set,S52,3,practice set,45,Kannada,low,free,HireUp practice,
 R149,Google Machine Learning Crash Course,S15,3,video course,900,English,high,free,real,https://developers.google.com/machine-learning/crash-course
 R150,Kaggle Learn: Intro to Machine Learning,S15,2,short course,180,English,medium,free,real,https://www.kaggle.com/learn
 R151,scikit-learn user guide: model evaluation,S53,3,documentation,90,English,low,free,real,https://scikit-learn.org/stable/modules/model_evaluation.html
-R152,Confusion matrix and precision recall practice set,S53,2,practice set,40,Hindi,low,free,ProofPath practice,
+R152,Confusion matrix and precision recall practice set,S53,2,practice set,40,Hindi,low,free,HireUp practice,
 R153,Practical Deep Learning for Coders (fast.ai),S54,4,video course,1200,English,high,free,real,https://course.fast.ai
-R154,Neuron weights and layer size practice set,S54,2,practice set,40,English,low,free,ProofPath practice,
+R154,Neuron weights and layer size practice set,S54,2,practice set,40,English,low,free,HireUp practice,
 R155,Prompt Engineering Guide,S55,3,article,120,English,low,free,real,https://www.promptingguide.ai
-R156,Grounded answers and prompt injection checklist,S55,2,article,30,Hindi,low,free,ProofPath practice,
+R156,Grounded answers and prompt injection checklist,S55,2,article,30,Hindi,low,free,HireUp practice,
 R157,Kaggle Learn: Feature engineering and data cleaning,S56,3,short course,240,English,medium,free,real,https://www.kaggle.com/learn
-R158,Scaling encoding and leakage practice set,S56,2,practice set,40,English,low,free,ProofPath practice,
+R158,Scaling encoding and leakage practice set,S56,2,practice set,40,English,low,free,HireUp practice,
 R159,ICAI Board of Studies: Principles and Practice of Accounting study material,S57,3,study material,600,English,low,free,real,https://www.icai.org
-R160,Journal entries and golden rules practice set,S57,2,practice set,45,Hindi,low,free,ProofPath practice,
-R161,Debit credit and ledger notes,S57,2,article,30,Kannada,low,free,ProofPath practice,
+R160,Journal entries and golden rules practice set,S57,2,practice set,45,Hindi,low,free,HireUp practice,
+R161,Debit credit and ledger notes,S57,2,article,30,Kannada,low,free,HireUp practice,
 R162,Khan Academy: Core finance (accounting and financial statements),S58,3,video course,240,English,high,free,real,https://www.khanacademy.org/economics-finance-domain/core-finance
-R163,Balance sheet and ratio practice set,S58,2,practice set,45,Hindi,low,free,ProofPath practice,
+R163,Balance sheet and ratio practice set,S58,2,practice set,45,Hindi,low,free,HireUp practice,
 R164,Khan Academy: Core finance (interest and present value),S59,3,video course,180,English,high,free,real,https://www.khanacademy.org/economics-finance-domain/core-finance
-R165,EMI compound interest and NPV practice set,S59,2,practice set,45,Hindi,low,free,ProofPath practice,
-R166,EMI and interest worked examples,S59,2,practice set,40,Kannada,low,free,ProofPath practice,
+R165,EMI compound interest and NPV practice set,S59,2,practice set,45,Hindi,low,free,HireUp practice,
+R166,EMI and interest worked examples,S59,2,practice set,40,Kannada,low,free,HireUp practice,
 R167,GST portal tutorials (official),S60,3,official guide,120,English,low,free,real,https://tutorial.gst.gov.in
-R168,GST invoice and input tax credit practice set,S60,2,practice set,45,Hindi,low,free,ProofPath practice,
+R168,GST invoice and input tax credit practice set,S60,2,practice set,45,Hindi,low,free,HireUp practice,
 R169,Income Tax Department e-filing portal help,S60,2,official guide,60,English,low,free,real,https://www.incometax.gov.in
 R170,Reserve Bank of India: notifications and customer awareness,S61,3,official document,90,English,low,free,real,https://www.rbi.org.in
-R171,KYC and payment systems notes,S61,2,article,30,Hindi,low,free,ProofPath practice,
-R172,Banking basics notes,S61,2,article,30,Kannada,low,free,ProofPath practice,
+R171,KYC and payment systems notes,S61,2,article,30,Hindi,low,free,HireUp practice,
+R172,Banking basics notes,S61,2,article,30,Kannada,low,free,HireUp practice,
 R173,India Code: Indian Contract Act 1872 (bare act),S62,3,bare act,120,English,low,free,real,https://www.indiacode.nic.in
-R174,Contract law essentials with case examples,S62,2,article,40,Hindi,low,free,ProofPath practice,
+R174,Contract law essentials with case examples,S62,2,article,40,Hindi,low,free,HireUp practice,
 R175,India Code: official repository of central Acts,S63,3,official database,60,English,low,free,real,https://www.indiacode.nic.in
 R176,PRS Legislative Research: bills and Acts explained,S63,3,article,60,English,low,free,real,https://prsindia.org
-R177,Reading a case citation practice set,S63,2,practice set,30,Hindi,low,free,ProofPath practice,
-R178,Drafting a legal notice and reply: templates and checklist,S64,2,practice set,45,English,low,free,ProofPath practice,
-R179,Agreement clauses explained,S64,3,article,40,Hindi,low,free,ProofPath practice,
+R177,Reading a case citation practice set,S63,2,practice set,30,Hindi,low,free,HireUp practice,
+R178,Drafting a legal notice and reply: templates and checklist,S64,2,practice set,45,English,low,free,HireUp practice,
+R179,Agreement clauses explained,S64,3,article,40,Hindi,low,free,HireUp practice,
 R180,PRS Legislative Research: BNS BNSS and BSA bills summary,S65,3,article,60,English,low,free,real,https://prsindia.org
-R181,New criminal laws 2023: what changed from IPC CrPC and Evidence Act,S65,2,article,30,Hindi,low,free,ProofPath practice,
+R181,New criminal laws 2023: what changed from IPC CrPC and Evidence Act,S65,2,article,30,Hindi,low,free,HireUp practice,
 R182,MeitY: Digital Personal Data Protection Act 2023,S66,3,official document,90,English,low,free,real,https://www.meity.gov.in
-R183,DPDP Act consent and duties checklist,S66,2,article,30,Hindi,low,free,ProofPath practice,
-R184,Compliance basics notes,S66,2,article,30,Kannada,low,free,ProofPath practice,
+R183,DPDP Act consent and duties checklist,S66,2,article,30,Hindi,low,free,HireUp practice,
+R184,Compliance basics notes,S66,2,article,30,Kannada,low,free,HireUp practice,
 R301,OWASP Top Ten: the most common web security risks,S67,2,article,60,English,low,free,real,https://owasp.org/www-project-top-ten/
 R302,CISA: cybersecurity basics and best practices,S68,2,article,45,English,low,free,real,https://www.cisa.gov
-R303,ProofPath notes: reading security logs,S69,2,practice set,30,English,low,free,proofpath,
-R304,ProofPath notes: access control basics,S70,2,practice set,30,English,low,free,proofpath,
+R303,HireUp notes: reading security logs,S69,2,practice set,30,English,low,free,proofpath,
+R304,HireUp notes: access control basics,S70,2,practice set,30,English,low,free,proofpath,
 R305,CERT-In: India's incident response agency (official site),S71,2,article,30,English,low,free,real,https://www.cert-in.org.in
-R306,ProofPath notes: medical words by their parts,S72,2,practice set,30,English,low,free,proofpath,
-R307,ProofPath notes: reading a lab report,S73,2,practice set,30,English,low,free,proofpath,
-R308,ProofPath notes: dose calculation practice,S74,3,practice set,40,English,low,free,proofpath,
+R306,HireUp notes: medical words by their parts,S72,2,practice set,30,English,low,free,proofpath,
+R307,HireUp notes: reading a lab report,S73,2,practice set,30,English,low,free,proofpath,
+R308,HireUp notes: dose calculation practice,S74,3,practice set,40,English,low,free,proofpath,
 R309,WHO: infection prevention and hand hygiene,S75,2,article,45,English,low,free,real,https://www.who.int
 R310,WHO ICD-10 online browser,S76,3,reference,60,English,low,free,real,https://icd.who.int/browse10/2019/en

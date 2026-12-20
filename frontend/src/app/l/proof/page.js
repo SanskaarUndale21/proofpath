@@ -47,7 +47,7 @@ export default function Proof() {
   const download = () => {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([JSON.stringify(cred, null, 2)], { type: 'application/json' }))
-    a.download = 'proofpath-credential.json'; a.click()
+    a.download = 'hireup-credential.json'; a.click()
   }
   if (!list) return <><SkelCard /><SkelCard /></>
 

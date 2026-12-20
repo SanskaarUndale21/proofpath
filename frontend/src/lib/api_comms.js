@@ -56,7 +56,7 @@ export function icsFor({ title, start, minutes = 30, where = '', note = '' }) {
   const f = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
   const end = new Date(new Date(start).getTime() + minutes * 60000)
   const esc = s => String(s || '').replace(/[,;\\]/g, m => '\\' + m).replace(/\n/g, '\\n')
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ProofPath//Interview//EN', 'BEGIN:VEVENT', `UID:${f(start)}-${Math.random().toString(36).slice(2)}@proofpath`,
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HireUp//Interview//EN', 'BEGIN:VEVENT', `UID:${f(start)}-${Math.random().toString(36).slice(2)}@proofpath`,
     `DTSTAMP:${f(new Date())}`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`, `SUMMARY:${esc(title)}`, `LOCATION:${esc(where)}`, `DESCRIPTION:${esc(note)}`,
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
 }

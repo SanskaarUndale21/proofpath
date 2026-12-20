@@ -315,7 +315,7 @@ def notes(sid):
     return {"skill_id": sid, "skill": sk["name"], "category": sk["category"], "aliases": sk["aliases"],
             "prereqs": prereqs, "ideas": ideas[:8], "practice": practice, "interview": interview[:4],
             "on_job": on_job, "resources": res, "health": sk["category"] == "Healthcare",
-            "source": "Written by ProofPath from its own question bank and the curated free resources. Mock data."}
+            "source": "Written by HireUp from its own question bank and the curated free resources. Mock data."}
 
 
 def _yt_id(url):

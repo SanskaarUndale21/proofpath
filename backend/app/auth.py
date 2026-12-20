@@ -62,13 +62,41 @@ def login(handle, pin):
         u = c.execute("SELECT * FROM users WHERE handle=?", (handle,)).fetchone()
         if not u or not _check(pin, u["pin_hash"]):
             raise PermissionError("wrong handle or PIN")
-        tok = secrets.token_urlsafe(24)
-        c.execute("INSERT INTO tokens(token,user_id,created_at) VALUES(?,?,?)", (tok, u["id"], db.now()))
+        tok = _signed(handle) if demo else secrets.token_urlsafe(24)
+        if not demo:
+            c.execute("INSERT INTO tokens(token,user_id,created_at) VALUES(?,?,?)", (tok, u["id"], db.now()))
     return tok, public(dict(u))
 
 
+def _secret():
+    import hashlib
+    return hashlib.sha256(("pp-demo-token|" + (config.ISSUER_KEY_PEM or "local-dev")).encode()).digest()
+
+
+def _signed(handle):
+    """Stateless demo token: works on every server instance, even when each has its own database."""
+    import hmac, hashlib, time
+    body = f"d1.{handle}.{int(time.time())}"
+    return body + "." + hmac.new(_secret(), body.encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def _from_signed(tok):
+    import hmac, hashlib, time
+    try:
+        body, sig = tok.rsplit(".", 1)
+        _, handle, ts = body.split(".", 2)
+    except ValueError:
+        return None
+    good = hmac.new(_secret(), body.encode(), hashlib.sha256).hexdigest()[:32]
+    if not hmac.compare_digest(sig, good) or time.time() - int(ts) > TOKEN_DAYS * 86400:
+        return None
+    with db.conn() as c:
+        r = c.execute("SELECT * FROM users WHERE handle=?", (handle,)).fetchone()
+    return public(dict(r)) if r else None
+
+
 def logout(tok):
-    if tok and not supa.looks_like_jwt(tok):
+    if tok and not supa.looks_like_jwt(tok) and not tok.startswith("d1."):
         with db.conn() as c:
             c.execute("DELETE FROM tokens WHERE token=?", (tok,))
 
@@ -100,6 +128,8 @@ def user_from_token(tok):
     if supa.looks_like_jwt(tok):
         ident = identity_from_token(tok)
         return user_for_identity(ident) if ident else None
+    if tok.startswith("d1."):
+        return _from_signed(tok)
     with db.conn() as c:
         r = c.execute("SELECT u.*, t.created_at AS tok_at FROM tokens t JOIN users u ON u.id=t.user_id WHERE t.token=?",
                       (tok,)).fetchone()

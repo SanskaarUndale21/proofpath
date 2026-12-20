@@ -53,7 +53,7 @@ export function checkShape(cred) {
   const p = []
   if (!isObj(cred)) return [{ name: 'schema', ok: false, detail: 'Credential is not a JSON object' }]
   if (!(Array.isArray(cred.type) ? cred.type : []).includes('VerifiableCredential')) p.push('type must include VerifiableCredential')
-  if (!String(cred.id || '').startsWith('urn:proofpath:cred:')) p.push('id missing or not a ProofPath credential id')
+  if (!String(cred.id || '').startsWith('urn:proofpath:cred:')) p.push('id missing or not a HireUp credential id')
   if (!isObj(cred.issuer) || !cred.issuer.id) p.push('issuer.id missing')
   if (typeof cred.validFrom !== 'string') p.push('validFrom missing')
   const sub = isObj(cred.credentialSubject) ? cred.credentialSubject : {}
@@ -92,7 +92,7 @@ export async function verifyLocal(cred, trustedKey) {
       issuerOk = false; issuerDetail = 'Issuer id does not match the signing key'
     }
   } catch { issuerOk = false; issuerDetail = 'Public key is not valid base64url' }
-  checks.push({ name: 'issuer', ok: issuerOk, detail: issuerOk ? 'Signed by the known ProofPath key' : issuerDetail })
+  checks.push({ name: 'issuer', ok: issuerOk, detail: issuerOk ? 'Signed by the known HireUp key' : issuerDetail })
   if (!issuerOk) return fail(issuerDetail)
   const sig = await checkSignature(cred)
   checks.push({ name: 'signature', ok: sig.ok, detail: sig.detail })

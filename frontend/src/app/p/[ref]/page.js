@@ -13,12 +13,12 @@ async function load(ref) {
 export async function generateMetadata({ params }) {
   const { ref } = await params
   const p = await load(ref)
-  if (!p) return { title: 'Profile not shared | ProofPath', robots: { index: false } }
-  const title = `${p.og.title} | ProofPath`
+  if (!p) return { title: 'Profile not shared | HireUp', robots: { index: false } }
+  const title = `${p.og.title} | HireUp`
   return {
     title, description: p.og.description,
     alternates: { canonical: p.url },
-    openGraph: { title: p.og.title, description: p.og.description, url: p.url, siteName: 'ProofPath', type: 'profile' },
+    openGraph: { title: p.og.title, description: p.og.description, url: p.url, siteName: 'HireUp', type: 'profile' },
     twitter: { card: 'summary', title: p.og.title, description: p.og.description },
   }
 }

@@ -4,7 +4,7 @@ Webhooks: one endpoint per org (url + secret). Events: application.created, appl
 ping. Blind rule: the candidate is the org's code name (alias) until the org revealed the name; only then the payload
 carries the name. Payload format and signature check: docs/ATS.md.
 
-Signature: header X-ProofPath-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>")>.
+Signature: header X-HireUp-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>")>.
 Retries: up to 6 attempts (1 m, 5 m, 30 m, 2 h, 12 h). process_due() also runs from /api/ops/cron.
 """
 import csv
@@ -69,7 +69,7 @@ def _later(minutes):
 
 # ---------------------------------------------------------------- signing
 def sign(secret, body: bytes, ts=None):
-    """Header value for X-ProofPath-Signature."""
+    """Header value for X-HireUp-Signature."""
     ts = int(ts if ts is not None else time.time())
     mac = hmac.new(secret.encode(), str(ts).encode() + b"." + body, hashlib.sha256).hexdigest()
     return f"t={ts},v1={mac}"
@@ -182,7 +182,7 @@ def build_payload(event, d):
     if event == "offer.created":
         data["offer"] = {"id": d.get("offer_id"), "pay": d.get("pay"), "start_date": d.get("start_date"), "reply_by": d.get("reply_by")}
     if event == "ping":
-        data = {"message": "Test delivery from ProofPath"}
+        data = {"message": "Test delivery from HireUp"}
     return {"id": "evt_" + uuid.uuid4().hex[:16], "type": event, "api_version": API_VERSION, "created_at": d.get("at") or db.now(),
             "org": {"id": o["id"], "name": o["name"]}, "data": data}
 
@@ -219,8 +219,8 @@ def deliver(did):
         return None
     body = r["payload_json"].encode()
     att = (r["attempts"] or 0) + 1
-    headers = {"Content-Type": "application/json", "User-Agent": "ProofPath-Webhooks/1", "X-ProofPath-Event": r["event"],
-               "X-ProofPath-Delivery": str(did), "X-ProofPath-Signature": sign(h["secret"], body)}
+    headers = {"Content-Type": "application/json", "User-Agent": "HireUp-Webhooks/1", "X-HireUp-Event": r["event"],
+               "X-HireUp-Delivery": str(did), "X-HireUp-Signature": sign(h["secret"], body)}
     code, snippet, err = None, None, None
     try:
         code, snippet = _post(h["url"], body, headers)
@@ -302,7 +302,7 @@ def _deliveries(org_id, limit=50):
 @router.get("/integrations/webhook")
 def hook_get(cx=Depends(core.member)):
     return {**_hook_out(get_hook(cx["org_id"])), "deliveries": _deliveries(cx["org_id"]), "can_edit": core.is_admin(cx),
-            "signature_header": "X-ProofPath-Signature", "api_version": API_VERSION}
+            "signature_header": "X-HireUp-Signature", "api_version": API_VERSION}
 
 
 @router.put("/integrations/webhook")
@@ -360,7 +360,7 @@ ATS_COLS = {
     "lever": ["Name", "Posting ID", "Posting", "Stage", "Origin", "Created At", "Tags", "Notes", "External ID"],
     "zoho": ["First Name", "Last Name", "Job Opening ID", "Posting Title", "Candidate Status", "Source", "Created Time", "Skill Set", "Candidate ID"],
 }
-STAGE_MAP = {   # ProofPath stage -> typical ATS stage names
+STAGE_MAP = {   # HireUp stage -> typical ATS stage names
     "greenhouse": {"applied": "Application Review", "review": "Application Review", "interview": "Preliminary Screen", "shortlisted": "Phone Interview",
                    "panel": "Face to Face", "offer": "Offer", "hired": "Hired", "not_now": "Rejected", "withdrawn": "Withdrawn"},
     "lever": {"applied": "New applicant", "review": "Reached out", "interview": "Phone screen", "shortlisted": "Phone screen", "panel": "On-site interview",
@@ -388,7 +388,7 @@ def ats_rows(cx, jid, fmt="generic"):
         st = a["stage"]
         label = STAGE_MAP.get(fmt, {}).get(st) or core.LABELS[st]["recruiter"]
         applied = (a.get("applied_at") or "")[:10]
-        src = "ProofPath (" + (a.get("source") or "feed").split(":")[0] + ")"
+        src = "HireUp (" + (a.get("source") or "feed").split(":")[0] + ")"
         note = f"Proof {a.get('proof')}; trust {((a.get('trust') or {}).get('band') or '')}; {ref}"
         url = f"{_public()}/r/applicant?id={a['id']}"
         if fmt == "generic":

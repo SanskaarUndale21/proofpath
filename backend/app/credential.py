@@ -123,7 +123,7 @@ def _shape_problems(cred) -> list[str]:
     if "VerifiableCredential" not in (cred.get("type") or []):
         p.append("type must include VerifiableCredential")
     if not str(cred.get("id", "")).startswith("urn:proofpath:cred:"):
-        p.append("id missing or not a ProofPath credential id")
+        p.append("id missing or not a HireUp credential id")
     if not isinstance(cred.get("issuer"), dict) or not cred["issuer"].get("id"):
         p.append("issuer.id missing")
     if not isinstance(cred.get("validFrom"), str):
@@ -189,7 +189,7 @@ def verify(cred: dict) -> dict:
     except (KeyError, ValueError, TypeError, AttributeError):
         ids_ok = False
     checks.append({"name": "issuer", "ok": key_ok and ids_ok,
-                   "detail": "Signed by the known ProofPath key" if key_ok and ids_ok
+                   "detail": "Signed by the known HireUp key" if key_ok and ids_ok
                    else ("Unknown signing key" if not key_ok else "Issuer id does not match the signing key")})
     try:
         Ed25519PublicKey.from_public_bytes(unb64u(proof["publicKey"])).verify(

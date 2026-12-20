@@ -209,7 +209,7 @@ const R = [
   ['read.aloud', 'Answer out loud: say what you would do, why, and what could go wrong.', 'बोलकर जवाब दें: आप क्या करेंगे, क्यों, और क्या गलत हो सकता है।', 'ಜೋರಾಗಿ ಉತ್ತರಿಸಿ: ಏನು ಮಾಡುತ್ತೀರಿ, ಏಕೆ, ಮತ್ತು ಏನು ತಪ್ಪಾಗಬಹುದು.'],
   ['read.deeper', 'Go deeper (free)', 'और गहराई से (मुफ़्त)', 'ಇನ್ನಷ್ಟು ಆಳವಾಗಿ (ಉಚಿತ)'],
   ['read.resMeta', '{type}, {n} min, {lang}, {data} data', '{type}, {n} मिनट, {lang}, {data} डेटा', '{type}, {n} ನಿಮಿಷ, {lang}, {data} ಡೇಟಾ'],
-  ['read.source', 'Written by ProofPath from its own question bank and the curated free resources. Mock data.', 'ProofPath ने अपने सवालों और चुने हुए मुफ़्त संसाधनों से लिखा। नमूना डेटा।', 'ProofPath ತನ್ನ ಪ್ರಶ್ನೆ ಸಂಗ್ರಹ ಮತ್ತು ಆಯ್ದ ಉಚಿತ ಸಂಪನ್ಮೂಲಗಳಿಂದ ಬರೆದಿದೆ. ಮಾದರಿ ಡೇಟಾ.'],
+  ['read.source', 'Written by HireUp from its own question bank and the curated free resources. Mock data.', 'HireUp ने अपने सवालों और चुने हुए मुफ़्त संसाधनों से लिखा। नमूना डेटा।', 'HireUp ತನ್ನ ಪ್ರಶ್ನೆ ಸಂಗ್ರಹ ಮತ್ತು ಆಯ್ದ ಉಚಿತ ಸಂಪನ್ಮೂಲಗಳಿಂದ ಬರೆದಿದೆ. ಮಾದರಿ ಡೇಟಾ.'],
   ['read.nextWatch', 'Next: watch', 'अगला: देखें', 'ಮುಂದೆ: ನೋಡಿ'],
   ['read.test', 'Test yourself', 'खुद को जाँचें', 'ನಿಮ್ಮನ್ನು ಪರೀಕ್ಷಿಸಿ'],
   ['read.finished', 'Finished reading?', 'पढ़ लिया?', 'ಓದಿ ಮುಗಿಯಿತೇ?'],

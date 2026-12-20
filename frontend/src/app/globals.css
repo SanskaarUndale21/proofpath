@@ -1,4 +1,4 @@
-/* ProofPath. An attested document: base tokens; app/marker.css carries the current theme.
+/* HireUp. An attested document: base tokens; app/marker.css carries the current theme.
    Green = proven, amber-brown = gap. One display face, one text face with Devanagari and Kannada. */
 :root, [data-theme="light"] {
   --bg: #eef1ee; --s1: #ffffff; --s2: #f4f6f3; --line: #dde2dc; --line2: #c7cec6;

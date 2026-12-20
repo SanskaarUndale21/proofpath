@@ -23,7 +23,7 @@ DB_PATH = Path(os.getenv("DB_PATH", _TMP / "proofpath.db"))
 KEYS_DIR = Path(os.getenv("KEYS_DIR", _TMP / "keys"))
 ISSUER_KEY_PEM = os.getenv("ISSUER_KEY_PEM", "")  # set in hosting so the signing key never changes
 PUBLIC_URL = os.getenv("PUBLIC_URL", "http://localhost:5173")
-ISSUER_NAME = "ProofPath (demo issuer)"
+ISSUER_NAME = "HireUp (demo issuer)"
 
 MAX_ITEMS = int(os.getenv("MAX_ITEMS", "16"))
 TARGET_SE = float(os.getenv("TARGET_SE", "0.5"))

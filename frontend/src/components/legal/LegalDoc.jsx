@@ -21,7 +21,7 @@ export function LegalHead({ p, sub }) {
   const t = useT()
   return (
     <header className="lg-head">
-      <div className="kicker">ProofPath</div>
+      <div className="kicker">HireUp</div>
       <h1>{t(p + '.title')}</h1>
       <p>{sub ?? t(p + '.sub')}</p>
       <div className="lg-draft" role="note"><Icon n="alert" size={18} /><span>{t('lg.draft')}</span></div>

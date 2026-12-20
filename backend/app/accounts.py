@@ -314,7 +314,7 @@ def _user_row(c, uid):
 @router.get("/me/export")
 def export(u=Depends(auth.current_user)):
     """Everything stored about the caller (DPDP right to access). Secrets (PIN hash, tokens) are left out."""
-    out = {"exported_at": db.now(), "format": "proofpath-export-1"}
+    out = {"exported_at": db.now(), "format": "hireup-export-1"}
     with db.conn() as c:
         have = _tables(c)
         out["account"] = _user_row(c, u["id"])

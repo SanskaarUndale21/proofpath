@@ -167,8 +167,8 @@ def test_webhook_config_and_signed_blind_delivery(monkeypatch):
     core.transition(_cx(), a["id"], "review")
     assert got, "stage change should deliver"
     url, body, hd = got[-1]
-    assert url == "https://ats.example.com/hook" and hd["X-ProofPath-Event"] == "application.stage_changed"
-    assert ats.verify_signature(secret, body, hd["X-ProofPath-Signature"])
+    assert url == "https://ats.example.com/hook" and hd["X-HireUp-Event"] == "application.stage_changed"
+    assert ats.verify_signature(secret, body, hd["X-HireUp-Signature"])
     p = json.loads(body)
     assert p["data"]["application"]["stage"] == "review" and p["data"]["application"]["previous_stage"] == "applied"
     assert p["data"]["candidate"] == {"ref": a["alias"], "revealed": False, "name": None}

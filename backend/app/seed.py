@@ -129,7 +129,7 @@ def seed_field_demos():
 POSTS = [
     ("rao", "job", "J01", "Junior software developer, Python and SQL", "Hubballi, hybrid", "Rs 22,000 to 28,000 a month", "2027-01-31",
      "We build billing software for small clinics and shops. You will write Python, query our database, fix bugs and work with "
-     "Git. Freshers welcome. We do not filter on degree, college or marks: we look at what you have proven on ProofPath."),
+     "Git. Freshers welcome. We do not filter on degree, college or marks: we look at what you have proven on HireUp."),
     ("rao", "job", "J06", "Technical support associate, Kannada and English", "Hubballi", "Rs 18,000 a month", "2027-01-31",
      "Take calls and chats from clinic staff, calm upset customers and fix printer, Wi-Fi and login issues step by step."),
     ("rao", "internship", "J02", "Web development intern, 3 months", "Remote", "Rs 10,000 stipend", "2027-01-15",
@@ -141,7 +141,7 @@ POSTS = [
     ("menon", "internship", "J09", "Embedded systems internship, 6 months", "Dharwad", "Rs 8,000 stipend", "2027-02-01",
      "Work on sensor boards with microcontrollers: read sensors, debug circuits, write embedded C. Bring a project or a circuit you built."),
     ("menon", "opportunity", None, "Free GST and Tally workshop this Saturday", "College seminar hall and online", "", "2027-01-10",
-     "Two hours, hands on, in Kannada and English. Bring a laptop or just your phone. After it, prove the GST skill on ProofPath "
+     "Two hours, hands on, in Kannada and English. Bring a laptop or just your phone. After it, prove the GST skill on HireUp "
      "and it shows up for our partner firms."),
 ]
 STUFFED = ("Python, Python 3, SQL, MySQL, databases, Git, GitHub, version control, data structures, algorithms, debugging, "

@@ -26,7 +26,7 @@ export async function drawCertificate(p, t) {
   x.strokeStyle = seal; x.lineWidth = 3; x.strokeRect(50, 50, W - 100, H - 100)
   x.strokeStyle = line; x.lineWidth = 1; x.strokeRect(64, 64, W - 128, H - 128)
   x.fillStyle = seal; x.fillRect(110, 120, 16, 16)
-  x.font = `600 30px ${font}`; x.fillStyle = ink; x.fillText('ProofPath', 140, 136)
+  x.font = `600 30px ${font}`; x.fillStyle = ink; x.fillText('HireUp', 140, 136)
   x.font = `400 26px ${font}`; x.fillStyle = mut; x.fillText(t('tr.pdf.title'), 110, 210)
   x.font = `600 64px ${font}`; x.fillStyle = ink
   let y = wrap(x, p.name || t('tr.pf.anon'), 110, 300, W - 220, 76)
@@ -57,7 +57,7 @@ export async function drawCertificate(p, t) {
     x.fillText(String(cr.code).replace(/(\d{3})(?=\d)/g, '$1 '), 110, top + 136)
     x.font = `400 24px ${font}`; x.fillStyle = mut
     let yy = top + 190
-    yy = wrap(x, t('tr.pdf.issuer', { i: cr.issuer || 'ProofPath' }), 110, yy, 640, 34)
+    yy = wrap(x, t('tr.pdf.issuer', { i: cr.issuer || 'HireUp' }), 110, yy, 640, 34)
     yy = wrap(x, t('tr.pf.issued', { d: t.date(cr.issued) }) + '   ' + t('tr.pf.until', { d: t.date(cr.valid_until) }), 110, yy, 640, 34)
     yy = wrap(x, t('tr.pdf.verifyAt', { u: cr.verify_url }), 110, yy, 640, 34)
     x.font = `400 19px ${font}`
@@ -81,7 +81,7 @@ function jpegPdf(jpeg, w, h) {
   obj(4, () => { push(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`); push(jpeg); push('\nendstream') })
   const draw = `q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`
   obj(5, () => push(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`))
-  obj(6, () => push('<< /Producer (ProofPath) /Title (Skills credential) >>'))
+  obj(6, () => push('<< /Producer (HireUp) /Title (Skills credential) >>'))
   const xref = len
   push(`xref\n0 7\n0000000000 65535 f \n`)
   for (let i = 1; i <= 6; i++) push(String(offs[i]).padStart(10, '0') + ' 00000 n \n')
@@ -89,7 +89,7 @@ function jpegPdf(jpeg, w, h) {
   return new Blob(parts, { type: 'application/pdf' })
 }
 
-export async function downloadCertificate(p, t, name = 'proofpath-credential.pdf') {
+export async function downloadCertificate(p, t, name = 'hireup-credential.pdf') {
   const c = await drawCertificate(p, t)
   const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92))
   const jpeg = new Uint8Array(await blob.arrayBuffer())

@@ -16,7 +16,7 @@ const en = {
   'tr.np.off': 'Not set up on this server yet. You still get every update in the app.', 'tr.np.dry': 'Test mode: messages are logged, not sent.',
   'tr.np.email': 'Email address', 'tr.np.phone': 'Mobile number', 'tr.np.phoneHint': '10 digits. Used only for the updates you turn on.',
   'tr.np.lang': 'Language of messages', 'tr.np.events': 'What to send outside the app',
-  'tr.np.consent': 'When you turn on WhatsApp or SMS, you agree that ProofPath may message this number about your applications. Turn it off any time.',
+  'tr.np.consent': 'When you turn on WhatsApp or SMS, you agree that HireUp may message this number about your applications. Turn it off any time.',
   'tr.np.save': 'Save', 'tr.np.saved': 'Saved', 'tr.np.log': 'Recent messages', 'tr.np.logEmpty': 'Nothing sent yet.', 'tr.np.back': 'Me',
 
   // learner: share
@@ -33,13 +33,13 @@ const en = {
   'tr.sh.noCred': 'No signed credential yet. Prove a skill to get one.', 'tr.sh.prove': 'Prove a skill',
 
   // public profile
-  'tr.pf.anon': 'A ProofPath learner', 'tr.pf.for': 'Target job: {r}', 'tr.pf.skills': 'Proven skills', 'tr.pf.by': 'Proven by',
+  'tr.pf.anon': 'A HireUp learner', 'tr.pf.for': 'Target job: {r}', 'tr.pf.skills': 'Proven skills', 'tr.pf.by': 'Proven by',
   'tr.pf.level.1': 'Basic', 'tr.pf.level.2': 'Working', 'tr.pf.level.3': 'Strong', 'tr.pf.level.4': 'Expert',
   'tr.pf.cred': 'Signed credential', 'tr.pf.valid': 'Signature valid', 'tr.pf.invalid': 'Could not verify',
   'tr.pf.issued': 'Issued {d}', 'tr.pf.until': 'Valid until {d}', 'tr.pf.code': 'Verify code', 'tr.pf.verify': 'Verify this credential',
   'tr.pf.fit': '{m} of {n} skills the job needs', 'tr.pf.scan': 'Scan to verify',
   'tr.pf.notFound': 'This profile is not shared', 'tr.pf.notFoundB': 'The person may have turned sharing off, or the link has a typo.',
-  'tr.pf.what': 'What is ProofPath?',
+  'tr.pf.what': 'What is HireUp?',
   'tr.pf.whatB': 'People prove skills by doing the work: challenges, interviews and projects, in English, Hindi or Kannada. Each level links to its evidence and the credential is signed, so anyone can check it.',
   'tr.pf.more': 'Learn more', 'tr.pf.none': 'No proven skills to show yet.',
 
@@ -67,7 +67,7 @@ const en = {
   'tr.ig.secretOnce': 'Copy this secret now. It will not be shown again.', 'tr.ig.rotate': 'New secret',
   'tr.ig.rotateQ': 'Make a new secret? The old one stops working at once.', 'tr.ig.test': 'Send test', 'tr.ig.testDone': 'Test: {s}',
   'tr.ig.adminOnly': 'Only an admin can change integrations.',
-  'tr.ig.sigHow': 'Each request carries X-ProofPath-Signature: t=time,v1=HMAC-SHA256 of "time.body" with your secret. Reject it if it does not match or is older than 5 minutes.',
+  'tr.ig.sigHow': 'Each request carries X-HireUp-Signature: t=time,v1=HMAC-SHA256 of "time.body" with your secret. Reject it if it does not match or is older than 5 minutes.',
   'tr.ig.docs': 'Payload fields, retries and the Greenhouse, Lever and Zoho Recruit mapping are in docs/ATS.md.',
   'tr.ig.log': 'Deliveries', 'tr.ig.logEmpty': 'No deliveries yet.', 'tr.ig.retry': 'Retry',
   'tr.ig.col.event': 'Event', 'tr.ig.col.status': 'Status', 'tr.ig.col.code': 'HTTP', 'tr.ig.col.tries': 'Tries', 'tr.ig.col.when': 'When',
@@ -112,7 +112,7 @@ const hi = {
   'tr.np.off': 'इस सर्वर पर अभी सेट नहीं है। आपको हर अपडेट ऐप में फिर भी मिलेगा।', 'tr.np.dry': 'टेस्ट मोड: संदेश दर्ज होते हैं, भेजे नहीं जाते।',
   'tr.np.email': 'ईमेल पता', 'tr.np.phone': 'मोबाइल नंबर', 'tr.np.phoneHint': '10 अंक। सिर्फ़ उन अपडेट के लिए जो आप चालू करें।',
   'tr.np.lang': 'संदेशों की भाषा', 'tr.np.events': 'ऐप के बाहर क्या भेजें',
-  'tr.np.consent': 'WhatsApp या SMS चालू करने पर आप मानते हैं कि ProofPath आपके आवेदनों के बारे में इस नंबर पर संदेश भेज सकता है। कभी भी बंद करें।',
+  'tr.np.consent': 'WhatsApp या SMS चालू करने पर आप मानते हैं कि HireUp आपके आवेदनों के बारे में इस नंबर पर संदेश भेज सकता है। कभी भी बंद करें।',
   'tr.np.save': 'सेव करें', 'tr.np.saved': 'सेव हो गया', 'tr.np.log': 'हाल के संदेश', 'tr.np.logEmpty': 'अभी कुछ नहीं भेजा गया।', 'tr.np.back': 'मैं',
 
   // learner: share
@@ -129,13 +129,13 @@ const hi = {
   'tr.sh.noCred': 'अभी कोई साइन किया हुआ क्रेडेंशियल नहीं है। इसे पाने के लिए कोई कौशल साबित करें।', 'tr.sh.prove': 'कौशल साबित करें',
 
   // public profile
-  'tr.pf.anon': 'एक ProofPath शिक्षार्थी', 'tr.pf.for': 'लक्ष्य नौकरी: {r}', 'tr.pf.skills': 'साबित कौशल', 'tr.pf.by': 'किससे साबित हुआ',
+  'tr.pf.anon': 'एक HireUp शिक्षार्थी', 'tr.pf.for': 'लक्ष्य नौकरी: {r}', 'tr.pf.skills': 'साबित कौशल', 'tr.pf.by': 'किससे साबित हुआ',
   'tr.pf.level.1': 'शुरुआती', 'tr.pf.level.2': 'कामकाजी', 'tr.pf.level.3': 'मज़बूत', 'tr.pf.level.4': 'विशेषज्ञ',
   'tr.pf.cred': 'साइन किया हुआ क्रेडेंशियल', 'tr.pf.valid': 'हस्ताक्षर सही है', 'tr.pf.invalid': 'जाँच नहीं हो सकी',
   'tr.pf.issued': 'जारी: {d}', 'tr.pf.until': '{d} तक मान्य', 'tr.pf.code': 'वेरिफ़ाई कोड', 'tr.pf.verify': 'इस क्रेडेंशियल की जाँच करें',
   'tr.pf.fit': 'नौकरी के लिए ज़रूरी {n} में से {m} कौशल', 'tr.pf.scan': 'जाँचने के लिए स्कैन करें',
   'tr.pf.notFound': 'यह प्रोफ़ाइल शेयर नहीं की गई है', 'tr.pf.notFoundB': 'हो सकता है व्यक्ति ने शेयरिंग बंद कर दी हो, या लिंक में गलती हो।',
-  'tr.pf.what': 'ProofPath क्या है?',
+  'tr.pf.what': 'HireUp क्या है?',
   'tr.pf.whatB': 'लोग असली काम करके कौशल साबित करते हैं: चैलेंज, इंटरव्यू और प्रोजेक्ट, अंग्रेज़ी, हिंदी या कन्नड़ में। हर लेवल अपने सबूत से जुड़ा है और क्रेडेंशियल साइन किया हुआ है, ताकि कोई भी उसकी जाँच कर सके।',
   'tr.pf.more': 'और जानें', 'tr.pf.none': 'अभी दिखाने के लिए कोई साबित कौशल नहीं है।',
 
@@ -163,7 +163,7 @@ const hi = {
   'tr.ig.secretOnce': 'यह सीक्रेट अभी कॉपी कर लें। यह दोबारा नहीं दिखेगा।', 'tr.ig.rotate': 'नया सीक्रेट',
   'tr.ig.rotateQ': 'नया सीक्रेट बनाएँ? पुराना तुरंत काम करना बंद कर देगा।', 'tr.ig.test': 'टेस्ट भेजें', 'tr.ig.testDone': 'टेस्ट: {s}',
   'tr.ig.adminOnly': 'सिर्फ़ एडमिन इंटीग्रेशन बदल सकते हैं।',
-  'tr.ig.sigHow': 'हर अनुरोध में X-ProofPath-Signature: t=time,v1=HMAC-SHA256 होता है, जो आपके सीक्रेट से "time.body" पर बना है। अगर यह मेल न खाए या 5 मिनट से पुराना हो, तो उसे ठुकरा दें।',
+  'tr.ig.sigHow': 'हर अनुरोध में X-HireUp-Signature: t=time,v1=HMAC-SHA256 होता है, जो आपके सीक्रेट से "time.body" पर बना है। अगर यह मेल न खाए या 5 मिनट से पुराना हो, तो उसे ठुकरा दें।',
   'tr.ig.docs': 'पेलोड फ़ील्ड, दोबारा कोशिशें और Greenhouse, Lever और Zoho Recruit की मैपिंग docs/ATS.md में हैं।',
   'tr.ig.log': 'डिलीवरी', 'tr.ig.logEmpty': 'अभी कोई डिलीवरी नहीं।', 'tr.ig.retry': 'फिर कोशिश करें',
   'tr.ig.col.event': 'इवेंट', 'tr.ig.col.status': 'स्थिति', 'tr.ig.col.code': 'HTTP', 'tr.ig.col.tries': 'कोशिशें', 'tr.ig.col.when': 'कब',
@@ -208,7 +208,7 @@ const kn = {
   'tr.np.off': 'ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಇನ್ನೂ ಸಿದ್ಧಪಡಿಸಿಲ್ಲ. ಆದರೂ ಪ್ರತಿ ಅಪ್‌ಡೇಟ್ ನಿಮಗೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ಸಿಗುತ್ತದೆ.', 'tr.np.dry': 'ಟೆಸ್ಟ್ ಮೋಡ್: ಸಂದೇಶಗಳನ್ನು ದಾಖಲಿಸಲಾಗುತ್ತದೆ, ಕಳುಹಿಸುವುದಿಲ್ಲ.',
   'tr.np.email': 'ಇಮೇಲ್ ವಿಳಾಸ', 'tr.np.phone': 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', 'tr.np.phoneHint': '10 ಅಂಕಿಗಳು. ನೀವು ಆನ್ ಮಾಡುವ ಅಪ್‌ಡೇಟ್‌ಗಳಿಗೆ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.',
   'tr.np.lang': 'ಸಂದೇಶಗಳ ಭಾಷೆ', 'tr.np.events': 'ಆ್ಯಪ್‌ನ ಹೊರಗೆ ಏನು ಕಳುಹಿಸಬೇಕು',
-  'tr.np.consent': 'WhatsApp ಅಥವಾ SMS ಆನ್ ಮಾಡಿದಾಗ, ನಿಮ್ಮ ಅರ್ಜಿಗಳ ಬಗ್ಗೆ ProofPath ಈ ಸಂಖ್ಯೆಗೆ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು ಎಂದು ನೀವು ಒಪ್ಪುತ್ತೀರಿ. ಯಾವಾಗ ಬೇಕಾದರೂ ಆಫ್ ಮಾಡಿ.',
+  'tr.np.consent': 'WhatsApp ಅಥವಾ SMS ಆನ್ ಮಾಡಿದಾಗ, ನಿಮ್ಮ ಅರ್ಜಿಗಳ ಬಗ್ಗೆ HireUp ಈ ಸಂಖ್ಯೆಗೆ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು ಎಂದು ನೀವು ಒಪ್ಪುತ್ತೀರಿ. ಯಾವಾಗ ಬೇಕಾದರೂ ಆಫ್ ಮಾಡಿ.',
   'tr.np.save': 'ಉಳಿಸಿ', 'tr.np.saved': 'ಉಳಿಸಲಾಗಿದೆ', 'tr.np.log': 'ಇತ್ತೀಚಿನ ಸಂದೇಶಗಳು', 'tr.np.logEmpty': 'ಇನ್ನೂ ಏನೂ ಕಳುಹಿಸಿಲ್ಲ.', 'tr.np.back': 'ನಾನು',
 
   // learner: share
@@ -225,13 +225,13 @@ const kn = {
   'tr.sh.noCred': 'ಇನ್ನೂ ಸಹಿ ಮಾಡಿದ ಕ್ರೆಡೆನ್ಶಿಯಲ್ ಇಲ್ಲ. ಅದನ್ನು ಪಡೆಯಲು ಒಂದು ಕೌಶಲ ಸಾಬೀತುಪಡಿಸಿ.', 'tr.sh.prove': 'ಕೌಶಲ ಸಾಬೀತುಪಡಿಸಿ',
 
   // public profile
-  'tr.pf.anon': 'ಒಬ್ಬ ProofPath ಕಲಿಕಾರ್ಥಿ', 'tr.pf.for': 'ಗುರಿ ಉದ್ಯೋಗ: {r}', 'tr.pf.skills': 'ಸಾಬೀತಾದ ಕೌಶಲಗಳು', 'tr.pf.by': 'ಹೇಗೆ ಸಾಬೀತಾಯಿತು',
+  'tr.pf.anon': 'ಒಬ್ಬ HireUp ಕಲಿಕಾರ್ಥಿ', 'tr.pf.for': 'ಗುರಿ ಉದ್ಯೋಗ: {r}', 'tr.pf.skills': 'ಸಾಬೀತಾದ ಕೌಶಲಗಳು', 'tr.pf.by': 'ಹೇಗೆ ಸಾಬೀತಾಯಿತು',
   'tr.pf.level.1': 'ಮೂಲ', 'tr.pf.level.2': 'ಕೆಲಸಕ್ಕೆ ಸಾಕು', 'tr.pf.level.3': 'ಬಲವಾದ', 'tr.pf.level.4': 'ಪರಿಣತ',
   'tr.pf.cred': 'ಸಹಿ ಮಾಡಿದ ಕ್ರೆಡೆನ್ಶಿಯಲ್', 'tr.pf.valid': 'ಸಹಿ ಸರಿಯಾಗಿದೆ', 'tr.pf.invalid': 'ಪರಿಶೀಲಿಸಲು ಆಗಲಿಲ್ಲ',
   'tr.pf.issued': 'ನೀಡಿದ ದಿನಾಂಕ {d}', 'tr.pf.until': '{d} ವರೆಗೆ ಮಾನ್ಯ', 'tr.pf.code': 'ಪರಿಶೀಲನಾ ಕೋಡ್', 'tr.pf.verify': 'ಈ ಕ್ರೆಡೆನ್ಶಿಯಲ್ ಪರಿಶೀಲಿಸಿ',
   'tr.pf.fit': 'ಉದ್ಯೋಗಕ್ಕೆ ಬೇಕಾದ {n} ಕೌಶಲಗಳಲ್ಲಿ {m}', 'tr.pf.scan': 'ಪರಿಶೀಲಿಸಲು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ',
   'tr.pf.notFound': 'ಈ ಪ್ರೊಫೈಲ್ ಹಂಚಿಕೊಂಡಿಲ್ಲ', 'tr.pf.notFoundB': 'ವ್ಯಕ್ತಿ ಹಂಚಿಕೆಯನ್ನು ಆಫ್ ಮಾಡಿರಬಹುದು, ಅಥವಾ ಲಿಂಕ್‌ನಲ್ಲಿ ತಪ್ಪು ಇರಬಹುದು.',
-  'tr.pf.what': 'ProofPath ಎಂದರೇನು?',
+  'tr.pf.what': 'HireUp ಎಂದರೇನು?',
   'tr.pf.whatB': 'ಜನರು ನಿಜವಾದ ಕೆಲಸ ಮಾಡಿ ಕೌಶಲ ಸಾಬೀತುಪಡಿಸುತ್ತಾರೆ: ಚಾಲೆಂಜ್, ಸಂದರ್ಶನ ಮತ್ತು ಪ್ರಾಜೆಕ್ಟ್, ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ. ಪ್ರತಿ ಹಂತ ಅದರ ಪುರಾವೆಗೆ ಲಿಂಕ್ ಆಗಿರುತ್ತದೆ ಮತ್ತು ಕ್ರೆಡೆನ್ಶಿಯಲ್ ಸಹಿ ಮಾಡಲಾಗಿದೆ, ಹಾಗಾಗಿ ಯಾರು ಬೇಕಾದರೂ ಪರಿಶೀಲಿಸಬಹುದು.',
   'tr.pf.more': 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ', 'tr.pf.none': 'ತೋರಿಸಲು ಇನ್ನೂ ಸಾಬೀತಾದ ಕೌಶಲಗಳಿಲ್ಲ.',
 
@@ -259,7 +259,7 @@ const kn = {
   'tr.ig.secretOnce': 'ಈ ಸೀಕ್ರೆಟ್ ಅನ್ನು ಈಗಲೇ ಕಾಪಿ ಮಾಡಿ. ಇದು ಮತ್ತೆ ಕಾಣಿಸುವುದಿಲ್ಲ.', 'tr.ig.rotate': 'ಹೊಸ ಸೀಕ್ರೆಟ್',
   'tr.ig.rotateQ': 'ಹೊಸ ಸೀಕ್ರೆಟ್ ಮಾಡಬೇಕೇ? ಹಳೆಯದು ತಕ್ಷಣ ಕೆಲಸ ನಿಲ್ಲಿಸುತ್ತದೆ.', 'tr.ig.test': 'ಟೆಸ್ಟ್ ಕಳುಹಿಸಿ', 'tr.ig.testDone': 'ಟೆಸ್ಟ್: {s}',
   'tr.ig.adminOnly': 'ಅಡ್ಮಿನ್ ಮಾತ್ರ ಇಂಟಿಗ್ರೇಷನ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು.',
-  'tr.ig.sigHow': 'ಪ್ರತಿ ವಿನಂತಿಯಲ್ಲಿ X-ProofPath-Signature: t=time,v1=HMAC-SHA256 ಇರುತ್ತದೆ, ಇದು ನಿಮ್ಮ ಸೀಕ್ರೆಟ್ ಬಳಸಿ "time.body" ಮೇಲೆ ಮಾಡಿದ್ದು. ಹೊಂದಿಕೆಯಾಗದಿದ್ದರೆ ಅಥವಾ 5 ನಿಮಿಷಕ್ಕಿಂತ ಹಳೆಯದಾಗಿದ್ದರೆ ಅದನ್ನು ತಿರಸ್ಕರಿಸಿ.',
+  'tr.ig.sigHow': 'ಪ್ರತಿ ವಿನಂತಿಯಲ್ಲಿ X-HireUp-Signature: t=time,v1=HMAC-SHA256 ಇರುತ್ತದೆ, ಇದು ನಿಮ್ಮ ಸೀಕ್ರೆಟ್ ಬಳಸಿ "time.body" ಮೇಲೆ ಮಾಡಿದ್ದು. ಹೊಂದಿಕೆಯಾಗದಿದ್ದರೆ ಅಥವಾ 5 ನಿಮಿಷಕ್ಕಿಂತ ಹಳೆಯದಾಗಿದ್ದರೆ ಅದನ್ನು ತಿರಸ್ಕರಿಸಿ.',
   'tr.ig.docs': 'ಪೇಲೋಡ್ ಫೀಲ್ಡ್‌ಗಳು, ಮರುಪ್ರಯತ್ನಗಳು ಮತ್ತು Greenhouse, Lever ಮತ್ತು Zoho Recruit ಮ್ಯಾಪಿಂಗ್ docs/ATS.md ನಲ್ಲಿವೆ.',
   'tr.ig.log': 'ಡೆಲಿವರಿಗಳು', 'tr.ig.logEmpty': 'ಇನ್ನೂ ಡೆಲಿವರಿ ಇಲ್ಲ.', 'tr.ig.retry': 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
   'tr.ig.col.event': 'ಘಟನೆ', 'tr.ig.col.status': 'ಸ್ಥಿತಿ', 'tr.ig.col.code': 'HTTP', 'tr.ig.col.tries': 'ಪ್ರಯತ್ನಗಳು', 'tr.ig.col.when': 'ಯಾವಾಗ',

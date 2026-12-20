@@ -31,7 +31,7 @@ const account = {
     'au.rs.done': 'Password changed. You are signed in.', 'au.rs.mismatch': 'The two passwords do not match.',
     'au.rs.needLink': 'Open the reset link from your email to set a new password.',
 
-    'au.ob.title': 'Welcome to ProofPath', 'au.ob.sub': 'A few details to set up your account.', 'au.ob.signedAs': 'Signed in as {email}',
+    'au.ob.title': 'Welcome to HireUp', 'au.ob.sub': 'A few details to set up your account.', 'au.ob.signedAs': 'Signed in as {email}',
     'au.ob.who': 'I am here as', 'au.ob.learner': 'A learner', 'au.ob.learnerB': 'Prove my skills and find a job',
     'au.ob.recruiter': 'A recruiter', 'au.ob.recruiterB': 'Hire people by proven ability',
     'au.ob.institution': 'A college or institute', 'au.ob.institutionB': 'Placement cell: help students get placed',
@@ -87,7 +87,7 @@ const account = {
     'au.rs.done': 'पासवर्ड बदल गया। आप साइन इन हैं।', 'au.rs.mismatch': 'दोनों पासवर्ड एक जैसे नहीं हैं।',
     'au.rs.needLink': 'नया पासवर्ड रखने के लिए ईमेल में आया रीसेट लिंक खोलें।',
 
-    'au.ob.title': 'ProofPath में स्वागत है', 'au.ob.sub': 'खाता तैयार करने के लिए कुछ बातें बताएँ।', 'au.ob.signedAs': '{email} से साइन इन',
+    'au.ob.title': 'HireUp में स्वागत है', 'au.ob.sub': 'खाता तैयार करने के लिए कुछ बातें बताएँ।', 'au.ob.signedAs': '{email} से साइन इन',
     'au.ob.who': 'मैं यहाँ हूँ', 'au.ob.learner': 'सीखने वाले के रूप में', 'au.ob.learnerB': 'अपने हुनर का सबूत दूँ और नौकरी पाऊँ',
     'au.ob.recruiter': 'रिक्रूटर के रूप में', 'au.ob.recruiterB': 'साबित हुनर देखकर भर्ती करूँ',
     'au.ob.institution': 'कॉलेज या संस्थान के रूप में', 'au.ob.institutionB': 'प्लेसमेंट सेल: छात्रों को नौकरी दिलाने में मदद',
@@ -143,7 +143,7 @@ const account = {
     'au.rs.done': 'ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿತು. ನೀವು ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ.', 'au.rs.mismatch': 'ಎರಡು ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದುತ್ತಿಲ್ಲ.',
     'au.rs.needLink': 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಇಡಲು ಇಮೇಲ್‌ನಲ್ಲಿರುವ ರೀಸೆಟ್ ಲಿಂಕ್ ತೆರೆಯಿರಿ.',
 
-    'au.ob.title': 'ProofPath ಗೆ ಸ್ವಾಗತ', 'au.ob.sub': 'ಖಾತೆ ಸಿದ್ಧಪಡಿಸಲು ಕೆಲವು ವಿವರಗಳು.', 'au.ob.signedAs': '{email} ಮೂಲಕ ಸೈನ್ ಇನ್',
+    'au.ob.title': 'HireUp ಗೆ ಸ್ವಾಗತ', 'au.ob.sub': 'ಖಾತೆ ಸಿದ್ಧಪಡಿಸಲು ಕೆಲವು ವಿವರಗಳು.', 'au.ob.signedAs': '{email} ಮೂಲಕ ಸೈನ್ ಇನ್',
     'au.ob.who': 'ನಾನು ಇಲ್ಲಿ', 'au.ob.learner': 'ಕಲಿಯುವವನಾಗಿ', 'au.ob.learnerB': 'ನನ್ನ ಕೌಶಲ್ಯ ಸಾಬೀತುಪಡಿಸಿ ಕೆಲಸ ಪಡೆಯಲು',
     'au.ob.recruiter': 'ನೇಮಕಾತಿದಾರನಾಗಿ', 'au.ob.recruiterB': 'ಸಾಬೀತಾದ ಕೌಶಲ್ಯ ನೋಡಿ ನೇಮಿಸಲು',
     'au.ob.institution': 'ಕಾಲೇಜು ಅಥವಾ ಸಂಸ್ಥೆಯಾಗಿ', 'au.ob.institutionB': 'ಪ್ಲೇಸ್‌ಮೆಂಟ್ ಸೆಲ್: ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಕೆಲಸ ಸಿಗಲು ನೆರವು',

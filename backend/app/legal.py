@@ -41,7 +41,7 @@ def _env(k, d=""):
 
 
 def officer():
-    return {"name": _env("GRIEVANCE_OFFICER_NAME", "Grievance Officer, ProofPath"),
+    return {"name": _env("GRIEVANCE_OFFICER_NAME", "Grievance Officer, HireUp"),
             "email": _env("GRIEVANCE_EMAIL", "grievance@proofpath.example"),
             "phone": _env("GRIEVANCE_PHONE", ""), "address": _env("GRIEVANCE_ADDRESS", "Bengaluru, Karnataka, India"),
             "reply_days": RESOLVE_DAYS, "draft": True}

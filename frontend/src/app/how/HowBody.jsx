@@ -23,7 +23,7 @@ export default function HowBody() {
   const t = useT()
   return (
     <main className="narrow" style={{ paddingBottom: 60 }}>
-      <Link href="/" className="muted">ProofPath</Link>
+      <Link href="/" className="muted">HireUp</Link>
       <h1 style={{ marginTop: 8 }}>{t('how.title')}</h1>
       <p className="muted">{t('how.lede')}</p>
       {ROWS.map((r, i) => (

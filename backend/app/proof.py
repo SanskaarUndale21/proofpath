@@ -15,7 +15,7 @@ import httpx
 
 from . import config, db, llm
 
-UA = {"User-Agent": "Mozilla/5.0 ProofPath-verifier"}
+UA = {"User-Agent": "Mozilla/5.0 HireUp-verifier"}
 KNOWN = {  # host: (kind, what it proves)
     "kaggle.com": ("Kaggle notebook", "data work"), "huggingface.co": ("Hugging Face model or space", "ML work"),
     "gitlab.com": ("GitLab repository", "code"), "bitbucket.org": ("Bitbucket repository", "code"),
