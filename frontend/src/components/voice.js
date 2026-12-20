@@ -187,7 +187,7 @@ export function useListener(lang) {
   const [text, setTextS] = useState(''), [on, setOn] = useState(false), [hearing, setHearing] = useState(false)
   const [lastAt, setLastAt] = useState(0), [firstAt, setFirstAt] = useState(0), [error, setError] = useState(null), [level, setLevel] = useState(0)
   const textRef = useRef(''), want = useRef(false), rec = useRef(null), base = useRef(''), sess = useRef(0)
-  const media = useRef(null), mr = useRef(null), vad = useRef(0), browserOk = useRef(false), heardAt = useRef(0), fails = useRef(0)
+  const media = useRef(null), mr = useRef(null), vad = useRef(0), browserOk = useRef(false), heardAt = useRef(0), fails = useRef(0), watchSet = useRef(false)
 
   useEffect(() => {
     const R = window.SpeechRecognition || window.webkitSpeechRecognition
@@ -204,9 +204,9 @@ export function useListener(lang) {
     base.current = textRef.current ? textRef.current + ' ' : ''
     // Watchdog: some browsers expose speech recognition but have no working speech service (no network to it,
     // Brave, some Edge setups). Sound is heard but no words ever arrive. Then switch to server transcription.
-    const fallback = () => {
+    const fallback = (reason = 'no words from browser speech') => {
       if (browserOk.current || !want.current || modeRef.current !== 'browser') return
-      voiceLog('mic-fallback', { reason: 'no words from browser speech' })
+      voiceLog('mic-fallback', { reason })
       setMode('server'); sess.current++
       // let the browser recognizer release the microphone first, or getUserMedia can wait on it
       const r0 = rec.current; let go = false
@@ -231,7 +231,8 @@ export function useListener(lang) {
     r.onerror = e => {
       if (id !== sess.current) return
       if (e.error !== 'no-speech' && e.error !== 'aborted') voiceLog('mic-error', { error: e.error })
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { want.current = false; setError('blocked'); setOn(false) }
+      if (e.error === 'service-not-allowed') { fallback('browser speech service not allowed'); return }   // e.g. Brave, Opera: no speech service
+      if (e.error === 'not-allowed') { want.current = false; setError('blocked'); setOn(false) }
       else if (e.error === 'audio-capture') { want.current = false; setError('nomic'); setOn(false) }
       else if (e.error === 'network' || e.error === 'language-not-supported') { setMode('server'); sess.current++; setTimeout(() => want.current && startServer(), 100) }
       // 'no-speech' and 'aborted' are normal: onend restarts
@@ -242,6 +243,9 @@ export function useListener(lang) {
       if (want.current) setTimeout(() => { if (want.current && id === sess.current) startBrowser() }, 250)
       else setOn(false)
     }
+    // Second watchdog: some browsers never even report sound (speech service missing or silently blocked).
+    // If no words at all arrive within 9 s of listening, switch to server transcription, which works everywhere.
+    if (!watchSet.current) { watchSet.current = true; setTimeout(() => fallback('no words within 9 s'), 9000) }
     rec.current = r
     try { r.start(); setOn(true); setError(null) } catch { setTimeout(() => want.current && id === sess.current && startBrowser(), 400) }
   }
@@ -292,7 +296,7 @@ export function useListener(lang) {
   function start() {
     const m = modeRef.current
     if (!m || want.current) return
-    want.current = true; heardAt.current = 0
+    want.current = true; heardAt.current = 0; watchSet.current = false
     voiceLog('mic-start', { mode: m })
     m === 'browser' ? startBrowser() : startServer()
   }
