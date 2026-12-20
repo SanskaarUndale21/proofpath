@@ -11,6 +11,7 @@ import { Icon, Logo, Mark, ThemeToggle, UIProvider } from './ui'
 import Guide from './Guide'
 import LegalFooter from './legal/LegalFooter'
 import SkillSheet from './SkillSheet'
+import PageEnter from './viz/PageEnter'
 import NotifBell from './recruit/team/NotifBell'
 import { useHireMe } from '@/lib/api_hire'
 
@@ -92,6 +93,7 @@ function AppFrame({ children }) {
           <LangPick /><ThemeToggle />
         </header>
         <main className="app-body">{children}<LegalFooter /></main>
+        <PageEnter />
       </div>
     </div>
   )

@@ -398,3 +398,32 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   .homewide > .homemain > .nexthero ~ *:not(.xp-top) { order: 2; }
 }
 @media (max-width: 640px) { html .homewide .nexthero .cont > .ticon { display: none; } html .homewide .nexthero .cont h2 { font-size: 30px; } }
+
+/* Visual layer tokens (components/viz/viz.css). Elevation, edge light, sheen, paper for the credential card, the proof
+   seal and the film grain. Dark block first, light block after it, so the light values win on [data-theme="light"]. */
+:root, [data-theme="dark"] {
+  --shadow-1: inset 0 1px 0 rgba(255,255,255,.035), 0 1px 2px rgba(0,0,0,.5);
+  --shadow-2: inset 0 1px 0 rgba(255,255,255,.045), 0 2px 4px rgba(0,0,0,.4), 0 10px 24px -10px rgba(0,0,0,.65);
+  --shadow-3: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 16px -8px rgba(0,0,0,.55), 0 30px 60px -20px rgba(0,0,0,.8);
+  --edge: linear-gradient(150deg, rgba(217,119,87,.6), rgba(217,119,87,.10) 34%, rgba(255,255,255,.05) 62%, rgba(217,119,87,.28));
+  --glow-soft: 0 0 0 1px rgba(217,119,87,.28), 0 14px 44px -14px rgba(217,119,87,.42);
+  --sheen: linear-gradient(105deg, transparent 32%, rgba(255,236,224,.0) 38%, rgba(255,236,224,.55) 46%, rgba(160,236,205,.38) 52%, rgba(255,214,190,.30) 57%, transparent 66%);
+  --paper: #131315; --paper2: #1A1A1E; --paper-line: rgba(255,255,255,.09); --paper-ink: #EDEDEF;
+  --emboss: inset 0 1px 0 rgba(255,255,255,.07), inset 0 -1px 0 rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.05), 0 3px 10px rgba(0,0,0,.55);
+  --seal: #3DDC97; --seal-bg: rgba(61,220,151,.13); --seal-ink: #07140E; --seal-glow: rgba(61,220,151,.35);
+  --vz-track: rgba(255,255,255,.07); --vz-need: #A1A1AA; --vz-grid: rgba(255,255,255,.08);
+  --grain-o: .07;
+}
+[data-theme="light"] {
+  --shadow-1: 0 1px 2px rgba(10,10,11,.06), 0 0 0 1px rgba(10,10,11,.02);
+  --shadow-2: 0 1px 2px rgba(10,10,11,.05), 0 8px 20px -8px rgba(10,10,11,.12);
+  --shadow-3: 0 2px 6px rgba(10,10,11,.05), 0 28px 56px -22px rgba(10,10,11,.22);
+  --edge: linear-gradient(150deg, rgba(193,95,60,.55), rgba(193,95,60,.10) 34%, rgba(10,10,11,.05) 62%, rgba(193,95,60,.25));
+  --glow-soft: 0 0 0 1px rgba(193,95,60,.25), 0 14px 40px -16px rgba(193,95,60,.38);
+  --sheen: linear-gradient(105deg, transparent 32%, rgba(255,255,255,0) 38%, rgba(255,255,255,.85) 46%, rgba(170,230,205,.45) 52%, rgba(255,210,185,.40) 57%, transparent 66%);
+  --paper: #FFFFFF; --paper2: #FAF8F5; --paper-line: rgba(10,10,11,.09); --paper-ink: #0A0A0B;
+  --emboss: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(10,10,11,.06), 0 0 0 1px rgba(10,10,11,.07), 0 2px 6px rgba(10,10,11,.08);
+  --seal: #0B7F4F; --seal-bg: rgba(15,157,99,.10); --seal-ink: #FFFFFF; --seal-glow: rgba(15,157,99,.25);
+  --vz-track: rgba(10,10,11,.07); --vz-need: #52525B; --vz-grid: rgba(10,10,11,.09);
+  --grain-o: .04;
+}
