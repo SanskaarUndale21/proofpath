@@ -10,6 +10,7 @@ import Fluid from '@/components/landing/Fluid'
 import { Icon } from '@/components/ui'
 import { TitrationDemo } from '@/components/landing/Sections'
 import JourneyStack from '@/components/landing/JourneyStack'
+import LeakStrip from '@/components/landing/LeakStrip'
 import LandingFX, { MarkText } from '@/components/landing/LandingFX'
 import { Flow, Marquee, Results } from '@/components/landing/Bold'
 
@@ -51,6 +52,8 @@ export default function Landing() {
       </section>
 
       <Marquee />
+
+      <LeakStrip />
 
       <Flow />
 
