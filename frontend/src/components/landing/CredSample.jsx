@@ -5,12 +5,15 @@ import QRCode from 'qrcode'
 import { useT } from '@/lib/i18n'
 import Seal from '@/components/viz/Seal'
 import TiltCard from '@/components/viz/TiltCard'
+import Stamp from '@/components/viz/Stamp'
+import { useInView } from '@/components/viz/motion'
 
 const ROWS = [['cs.s1', 3, 'cs.e1'], ['cs.s2', 3, 'cs.e2'], ['cs.s3', 2, 'cs.e3'], ['cs.s4', 0, 'cs.e4']]
 
 export default function CredSample() {
   const t = useT()
   const [qr, setQr] = useState('')
+  const [ref, seen] = useInView(0.5)
   useEffect(() => {
     // a real QR for the sample code; module colour comes from the theme (currentColor), the plate from --qr-bg
     QRCode.toString(`${location.origin}/verify?code=482913075`, { type: 'svg', margin: 0, errorCorrectionLevel: 'L' })
@@ -25,7 +28,7 @@ export default function CredSample() {
           <span className="cred-k">{t('land.cs.reg')}</span>
           <b>{t('land.cs.title')}</b>
         </div>
-        <span className="cs-sealbox"><span className="cred-st"><i aria-hidden="true" />{t('land.cs.status')}</span><Seal ring sheen size={64} /></span>
+        <span className="cs-sealbox"><span className="cred-st"><i aria-hidden="true" />{t('land.cs.status')}</span><span ref={ref}><Stamp play={seen}><Seal ring sheen size={64} /></Stamp></span></span>
       </header>
       <dl className="cred-meta">
         <div><dt>{t('land.cs.holder')}</dt><dd>{t('land.cs.holderV')}</dd></div>

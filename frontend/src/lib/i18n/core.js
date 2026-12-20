@@ -57,6 +57,14 @@ const core = {
     'vz.credKicker': 'HireUp skill credential', 'vz.skills': 'Skills', 'vz.signed': 'Signed', 'vz.key': 'Key',
     'vz.sigNote': 'Issuer signature, checked on every scan', 'vz.topSkills': 'Top skills against what the job needs',
     'vz.loading': 'Loading', 'vz.scan': 'Scan to verify',
+    'vz.l.marquee': 'Fields you can prove on HireUp',
+    'vz.l.flowEb': 'How proof travels', 'vz.l.flowH': 'From a claim to a job, every step checked',
+    'vz.l.claim': 'Claim', 'vz.l.claimS': 'You say you can do it', 'vz.l.evidence': 'Evidence', 'vz.l.evidenceS': 'A short task, an interview, your own code',
+    'vz.l.credential': 'Credential', 'vz.l.credentialS': 'Signed, with a 9 digit code', 'vz.l.job': 'Job', 'vz.l.jobS': 'Ranked on proof, not keywords',
+    'vz.l.resEb': 'Measured, not promised', 'vz.l.resH': 'Numbers from our own code, run offline',
+    'vz.l.r1': 'bad resumes caught', 'vz.l.r2': 'fewer questions to reach a level', 'vz.l.r3': 'of honest sessions flagged', 'vz.l.r4': 'genuine projects verified',
+    'vz.l.of': '{a} of {b}', 'vz.l.raceH': 'One keyword stuffed resume, two rankings', 'vz.l.raceKw': 'By keywords', 'vz.l.raceProof': 'By proof',
+    'vz.l.rank': 'Rank {n}', 'vz.l.raceNote': 'Left is the top of the list. Same resume, same job, 47 applicants.', 'vz.l.method': 'Full results and method',
   },
   hi: {
     // common (c.*)
@@ -113,6 +121,14 @@ const core = {
     'vz.credKicker': 'HireUp कौशल प्रमाणपत्र', 'vz.skills': 'कौशल', 'vz.signed': 'हस्ताक्षर', 'vz.key': 'कुंजी',
     'vz.sigNote': 'जारीकर्ता के हस्ताक्षर, हर स्कैन पर जाँचे जाते हैं', 'vz.topSkills': 'नौकरी की ज़रूरत के सामने मुख्य कौशल',
     'vz.loading': 'लोड हो रहा है', 'vz.scan': 'जाँचने के लिए स्कैन करें',
+    'vz.l.marquee': 'वे क्षेत्र जिनमें आप HireUp पर साबित कर सकते हैं',
+    'vz.l.flowEb': 'सबूत कैसे आगे बढ़ता है', 'vz.l.flowH': 'दावे से नौकरी तक, हर कदम जाँचा हुआ',
+    'vz.l.claim': 'दावा', 'vz.l.claimS': 'आप कहते हैं कि आप कर सकते हैं', 'vz.l.evidence': 'सबूत', 'vz.l.evidenceS': 'छोटा काम, इंटरव्यू, आपका अपना कोड',
+    'vz.l.credential': 'प्रमाणपत्र', 'vz.l.credentialS': 'हस्ताक्षर के साथ, 9 अंकों का कोड', 'vz.l.job': 'नौकरी', 'vz.l.jobS': 'सबूत पर रैंक, कीवर्ड पर नहीं',
+    'vz.l.resEb': 'मापा हुआ, वादा नहीं', 'vz.l.resH': 'हमारे अपने कोड से अंक, ऑफ़लाइन चलाए',
+    'vz.l.r1': 'ख़राब रिज़्यूमे पकड़े गए', 'vz.l.r2': 'स्तर तक पहुँचने में कम सवाल', 'vz.l.r3': 'ईमानदार सत्र चिह्नित', 'vz.l.r4': 'असली प्रोजेक्ट सत्यापित',
+    'vz.l.of': '{b} में से {a}', 'vz.l.raceH': 'कीवर्ड से भरा एक रिज़्यूमे, दो रैंकिंग', 'vz.l.raceKw': 'कीवर्ड से', 'vz.l.raceProof': 'सबूत से',
+    'vz.l.rank': 'रैंक {n}', 'vz.l.raceNote': 'बाईं ओर सूची में सबसे ऊपर है। वही रिज़्यूमे, वही नौकरी, 47 आवेदक।', 'vz.l.method': 'पूरे नतीजे और तरीका',
   },
   kn: {
     // common (c.*)
@@ -169,6 +185,14 @@ const core = {
     'vz.credKicker': 'HireUp ಕೌಶಲ ಪ್ರಮಾಣಪತ್ರ', 'vz.skills': 'ಕೌಶಲಗಳು', 'vz.signed': 'ಸಹಿ', 'vz.key': 'ಕೀ',
     'vz.sigNote': 'ನೀಡಿದವರ ಸಹಿ, ಪ್ರತಿ ಸ್ಕ್ಯಾನ್‌ನಲ್ಲಿ ಪರಿಶೀಲನೆ', 'vz.topSkills': 'ಕೆಲಸಕ್ಕೆ ಬೇಕಾದದ್ದರ ಎದುರು ಮುಖ್ಯ ಕೌಶಲಗಳು',
     'vz.loading': 'ಲೋಡ್ ಆಗುತ್ತಿದೆ', 'vz.scan': 'ಪರಿಶೀಲಿಸಲು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ',
+    'vz.l.marquee': 'HireUp ನಲ್ಲಿ ನೀವು ಸಾಬೀತುಪಡಿಸಬಹುದಾದ ಕ್ಷೇತ್ರಗಳು',
+    'vz.l.flowEb': 'ಪುರಾವೆ ಹೇಗೆ ಸಾಗುತ್ತದೆ', 'vz.l.flowH': 'ಹೇಳಿಕೆಯಿಂದ ಕೆಲಸದವರೆಗೆ, ಪ್ರತಿ ಹೆಜ್ಜೆ ಪರಿಶೀಲಿತ',
+    'vz.l.claim': 'ಹೇಳಿಕೆ', 'vz.l.claimS': 'ನೀವು ಮಾಡಬಲ್ಲಿರಿ ಎಂದು ಹೇಳುತ್ತೀರಿ', 'vz.l.evidence': 'ಪುರಾವೆ', 'vz.l.evidenceS': 'ಸಣ್ಣ ಕೆಲಸ, ಸಂದರ್ಶನ, ನಿಮ್ಮದೇ ಕೋಡ್',
+    'vz.l.credential': 'ಪ್ರಮಾಣಪತ್ರ', 'vz.l.credentialS': 'ಸಹಿಯೊಂದಿಗೆ, 9 ಅಂಕಿಯ ಕೋಡ್', 'vz.l.job': 'ಕೆಲಸ', 'vz.l.jobS': 'ಪುರಾವೆಯ ಮೇಲೆ ರ‍್ಯಾಂಕ್, ಕೀವರ್ಡ್ ಮೇಲಲ್ಲ',
+    'vz.l.resEb': 'ಅಳೆದದ್ದು, ಭರವಸೆಯಲ್ಲ', 'vz.l.resH': 'ನಮ್ಮದೇ ಕೋಡ್‌ನಿಂದ ಸಂಖ್ಯೆಗಳು, ಆಫ್‌ಲೈನ್',
+    'vz.l.r1': 'ಕೆಟ್ಟ ರೆಸ್ಯೂಮೆಗಳು ಸಿಕ್ಕಿಬಿದ್ದವು', 'vz.l.r2': 'ಮಟ್ಟ ತಲುಪಲು ಕಡಿಮೆ ಪ್ರಶ್ನೆಗಳು', 'vz.l.r3': 'ಪ್ರಾಮಾಣಿಕ ಸೆಷನ್‌ಗಳು ಗುರುತಾದವು', 'vz.l.r4': 'ನಿಜವಾದ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು ದೃಢಪಟ್ಟವು',
+    'vz.l.of': '{b} ರಲ್ಲಿ {a}', 'vz.l.raceH': 'ಕೀವರ್ಡ್ ತುಂಬಿದ ಒಂದು ರೆಸ್ಯೂಮೆ, ಎರಡು ರ‍್ಯಾಂಕಿಂಗ್', 'vz.l.raceKw': 'ಕೀವರ್ಡ್‌ನಿಂದ', 'vz.l.raceProof': 'ಪುರಾವೆಯಿಂದ',
+    'vz.l.rank': 'ರ‍್ಯಾಂಕ್ {n}', 'vz.l.raceNote': 'ಎಡಭಾಗ ಪಟ್ಟಿಯ ಮೇಲ್ಭಾಗ. ಅದೇ ರೆಸ್ಯೂಮೆ, ಅದೇ ಕೆಲಸ, 47 ಅರ್ಜಿದಾರರು.', 'vz.l.method': 'ಪೂರ್ಣ ಫಲಿತಾಂಶ ಮತ್ತು ವಿಧಾನ',
   },
 }
 

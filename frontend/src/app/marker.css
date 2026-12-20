@@ -430,3 +430,16 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 /* QR plate: always light with dark modules so every phone camera can scan it */
 :root, [data-theme="dark"] { --qr-bg: #F4F1EA; --qr-fg: #121211; }
 [data-theme="light"] { --qr-bg: #FFFFFF; --qr-fg: #121211; }
+/* Bold blocks: terracotta band, deep ember section (dark in both themes), warm sand panels (cream in light theme) */
+:root, [data-theme="dark"] {
+  --band: #D97757; --onband: #160A05; --band-line: rgba(22,10,5,.22);
+  --ember-a: #160904; --ember-b: #3A170B; --ember-c: #9A4324; --ember-tx: #FBEDE6; --ember-mut: #E5BEAC; --ember-num: #F6A988; --ember-line: rgba(251,237,230,.14);
+  --sand: #15110E; --sand2: #1D1713; --sand-line: rgba(246,169,136,.16);
+  --hero-a: rgba(217,119,87,.30); --hero-b: rgba(217,119,87,.06);
+}
+[data-theme="light"] {
+  --band: #A94F30; --onband: #FFFFFF; --band-line: rgba(255,255,255,.25);
+  --ember-a: #1E0C06; --ember-b: #4A1D0F; --ember-c: #B4532F; --ember-tx: #FFF4EE; --ember-mut: #EBC6B4; --ember-num: #FFB394; --ember-line: rgba(255,244,238,.16);
+  --sand: #F7F0E6; --sand2: #EFE3D3; --sand-line: rgba(169,79,48,.16);
+  --hero-a: rgba(193,95,60,.20); --hero-b: rgba(193,95,60,.04);
+}

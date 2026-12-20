@@ -1,0 +1,122 @@
+/* Bold landing blocks (Bold.jsx) and the choreographed section reveals (LandingFX). marker.css tokens only.
+   Reveals run once per section, transform and opacity only, and stay static under prefers-reduced-motion. */
+
+/* ---------- terracotta marquee band ---------- */
+.bx-mq { margin: clamp(56px, 8vw, 96px) calc(50% - 50vw) 0; width: 100vw; overflow: hidden; background: var(--band); color: var(--onband);
+  border-block: 1px solid var(--band-line); padding: 18px 0; }
+.bx-mq-track { display: flex; width: max-content; animation: bx-mq 46s linear infinite; }
+.bx-mq:hover .bx-mq-track { animation-play-state: paused; }
+.bx-mq-row { display: flex; flex: none; }
+.bx-mq-i { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; padding: 0 0 0 28px; font: 400 clamp(22px, 2.6vw, 32px)/1 var(--ed); letter-spacing: -.005em; }
+html[lang="hi"] .bx-mq-i, html[lang="kn"] .bx-mq-i { font: 600 clamp(18px, 2vw, 24px)/1.2 var(--sans); }
+.bx-mq-i i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .5; margin-left: 16px; }
+@keyframes bx-mq { to { transform: translateX(-50%); } }
+
+/* ---------- flow diagram on a sand panel ---------- */
+.bx-flow { background: var(--sand); border: 1px solid var(--sand-line); border-radius: 20px; padding: clamp(32px, 5vw, 64px) clamp(18px, 4vw, 48px); }
+.bx-flow-row { list-style: none; margin: clamp(24px, 4vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
+.bx-node { position: relative; display: grid; justify-items: center; text-align: center; gap: 8px; padding: 22px 14px 20px; border-radius: 14px; background: var(--sand2);
+  border: 1px solid var(--sand-line); box-shadow: var(--shadow-1); transition: transform .25s ease, box-shadow .25s ease; }
+.bx-node:hover { transform: translateY(-4px); box-shadow: var(--shadow-2), 0 0 0 1px var(--sand-line); }
+.bx-node-ic { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--band); color: var(--onband); box-shadow: 0 8px 22px -8px var(--glow); }
+.bx-node:nth-child(3) .bx-node-ic { background: var(--seal); color: var(--seal-ink); box-shadow: 0 8px 22px -8px var(--seal-glow); }
+.bx-node b { font: 400 26px/1.1 var(--ed); color: var(--tx); }
+html[lang="hi"] .bx-node b, html[lang="kn"] .bx-node b { font: 600 19px/1.3 var(--sans); }
+.bx-node small { font-size: 13.5px; color: var(--mut); line-height: 1.45; max-width: 22ch; }
+.bx-link { position: absolute; right: 100%; top: 44px; width: clamp(28px, 4vw, 56px); height: 24px; overflow: visible; }
+.bx-link path { fill: none; stroke: var(--ac); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.bx-link path.hd { stroke-width: 2; }
+@media (max-width: 760px) {
+  .bx-flow-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .bx-link { right: auto; left: 50%; top: -36px; width: 32px; height: 32px; transform: translateX(-50%) rotate(90deg); }
+}
+
+/* ---------- deep ember results band ---------- */
+.bx-ember { margin: clamp(96px, 14vw, 180px) calc(50% - 50vw) 0; width: 100vw; color: var(--ember-tx); position: relative; isolation: isolate; overflow: hidden;
+  background: radial-gradient(90% 120% at 85% 0%, var(--ember-c), transparent 55%), radial-gradient(70% 100% at 0% 100%, var(--ember-b), transparent 60%), var(--ember-a); }
+.bx-ember::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.bx-ember-in { max-width: 1180px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) clamp(20px, 4vw, 48px); }
+.bx-ember .lp-eb { color: var(--ember-mut); }
+.bx-ember .lp-h2 { color: var(--ember-tx); max-width: 22ch; }
+.bx-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: clamp(28px, 4vw, 48px) 0 0; border-top: 1px solid var(--ember-line); }
+.bx-stat { padding: 22px 20px 6px 0; border-right: 1px solid var(--ember-line); margin: 0; }
+.bx-stat + .bx-stat { padding-left: 20px; }
+.bx-stat:last-child { border-right: 0; }
+.bx-stat dt { font: 400 clamp(48px, 6.4vw, 88px)/1 var(--ed); letter-spacing: -.02em; color: var(--ember-num); white-space: nowrap; }
+.bx-stat dt .bx-of { font-size: .45em; color: var(--ember-mut); margin-left: 2px; }
+.bx-stat dd { margin: 10px 0 0; font-size: 15px; color: var(--ember-mut); max-width: 20ch; }
+@media (max-width: 760px) { .bx-stats { grid-template-columns: 1fr 1fr; } .bx-stat { border-right: 0; padding-left: 0 !important; border-bottom: 1px solid var(--ember-line); } }
+
+.bx-race { margin-top: clamp(36px, 5vw, 56px); padding: 24px; border-radius: 16px; background: color-mix(in srgb, var(--ember-tx) 5%, transparent); border: 1px solid var(--ember-line); }
+.bx-race h3 { margin: 0 0 16px; font-size: 15px; font-weight: 500; color: var(--ember-tx); }
+.bx-lane { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 5.5em; gap: 14px; align-items: center; padding: 8px 0; }
+.bx-lane-l { font-size: 14px; color: var(--ember-mut); }
+.bx-lane-v { font: 400 24px/1 var(--ed); color: var(--ember-num); text-align: right; white-space: nowrap; }
+.bx-lane-t { position: relative; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--ember-tx) 10%, transparent); }
+.bx-lane-t i { position: absolute; inset: 0; border-radius: inherit; transform-origin: left center; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--ember-num), var(--ember-c)); }
+.bx-lane-t b { position: absolute; top: 50%; left: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--ember-tx);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ember-num) 35%, transparent); }
+.bx-lane.raceKw .bx-lane-t b { background: var(--ember-mut); }
+.bx-note { margin: 14px 0 0; font-size: 13.5px; color: var(--ember-mut); }
+.bx-note a { color: var(--ember-tx); }
+
+/* ---------- reveal choreography (classes added by LandingFX, so no JS = all visible) ---------- */
+.lp-rv .lp-eb, .lp-rv .lp-intro, .lp-rv .lp-boxp, .lp-rv .lp-chips li, .lp-rv .btn, .lp-rv .lp-win, .lp-rv .bx-node, .lp-rv .bx-stat, .lp-rv .bx-race,
+.lp-rv.lp-box, .lp-rv .lp-box, .lp-rv .lp-h2 .w, .lp-rv .lp-h3, .lp-rv p { opacity: 0; transform: translateY(18px); }
+.lp-rv .lp-h2 .w { display: inline-block; transform: translateY(.45em); }
+.lp-rv.in .lp-eb, .lp-rv.in .lp-intro, .lp-rv.in .lp-boxp, .lp-rv.in .lp-chips li, .lp-rv.in .btn, .lp-rv.in .lp-win, .lp-rv.in .bx-node, .lp-rv.in .bx-stat, .lp-rv.in .bx-race,
+.lp-rv.in.lp-box, .lp-rv.in .lp-box, .lp-rv.in .lp-h2 .w, .lp-rv.in .lp-h3, .lp-rv.in p {
+  opacity: 1; transform: none; transition: opacity .4s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
+.lp-rv.in .lp-h2 .w { transition-delay: calc(var(--w, 0) * 40ms + 60ms); }
+.lp-rv.in .lp-intro, .lp-rv.in p { transition-delay: 260ms; }
+.lp-rv.in .lp-chips li:nth-child(1) { transition-delay: 320ms; } .lp-rv.in .lp-chips li:nth-child(2) { transition-delay: 380ms; } .lp-rv.in .lp-chips li:nth-child(3) { transition-delay: 440ms; }
+.lp-rv.in .btn { transition-delay: 420ms; }
+.lp-rv.in .lp-win { transition-delay: 200ms; }
+.lp-rv.in .bx-node, .lp-rv.in .bx-stat { transition-delay: calc(var(--i, 0) * 110ms + 240ms); }
+.lp-rv.in .bx-race { transition-delay: 640ms; }
+.lp-rv.in .lp-box:nth-child(2) { transition-delay: 120ms; }
+/* the flow links draw after their node lands; the race bars run after the stats */
+.bx-flow.in .bx-link path { stroke-dashoffset: 0; transition: stroke-dashoffset .4s ease-out calc(var(--i, 0) * 110ms + 380ms); }
+.bx-flow.in .bx-link path.hd { transition-delay: calc(var(--i, 0) * 110ms + 700ms); transition-duration: .2s; }
+.bx-ember.in .bx-lane-t i { transform: scaleX(max(var(--p), .03)); transition: transform .4s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 160ms + 900ms); }
+.bx-lane-t s { position: absolute; inset: 0; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.bx-ember.in .bx-lane-t s { transform: translateX(calc(var(--p) * 100%)); transition-delay: calc(var(--i) * 160ms + 900ms); }
+
+/* hover micro interactions on landing cards */
+.lp .lp-win { transition: transform .25s ease, box-shadow .25s ease; }
+.lp .lp-win:hover { transform: translateY(-4px); box-shadow: var(--shadow-3); }
+.lp .lp-box { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.lp .lp-box:hover { transform: translateY(-3px); }
+.lp .lp-chips li { transition: transform .2s ease, background .2s ease, color .2s ease; }
+.lp .lp-chips li:hover { transform: translateY(-2px); background: var(--band); color: var(--onband); }
+
+/* light theme: warm cream panels behind the bento and the fairness block */
+[data-theme="light"] .lp .lp-box { background: var(--sand); border-color: var(--sand-line); }
+[data-theme="light"] .lp .lp-bento .lp-box:first-child { background: var(--band); color: var(--onband); border-color: var(--band); }
+[data-theme="light"] .lp .lp-bento .lp-box:first-child .lp-eb, [data-theme="light"] .lp .lp-bento .lp-box:first-child .lp-boxp { color: var(--onband); opacity: .92; }
+[data-theme="light"] .lp .lp-bento .lp-box:first-child .lp-eb::before { background: var(--onband); }
+[data-theme="light"] .lp .lp-bento .lp-box:first-child .btn { background: var(--onband); color: var(--band); border-color: var(--onband); }
+/* dark theme: the learner box becomes a terracotta gradient block */
+[data-theme="dark"] .lp .lp-bento .lp-box:first-child, :root:not([data-theme]) .lp .lp-bento .lp-box:first-child {
+  background: linear-gradient(150deg, var(--band), var(--ember-c) 70%, var(--ember-b)); color: var(--onband); border-color: transparent; }
+[data-theme="dark"] .lp .lp-bento .lp-box:first-child .lp-eb, [data-theme="dark"] .lp .lp-bento .lp-box:first-child .lp-boxp { color: var(--onband); }
+[data-theme="dark"] .lp .lp-bento .lp-box:first-child .lp-eb::before { background: var(--onband); }
+[data-theme="dark"] .lp .lp-bento .lp-box:first-child .btn { background: var(--onband); color: var(--band); border-color: var(--onband); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-mq-track { animation: none; flex-wrap: wrap; width: auto; }
+  .bx-mq-row + .bx-mq-row { display: none; }
+  .lp-rv *, .lp-rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .bx-link path { stroke-dashoffset: 0 !important; transition: none !important; }
+  .bx-lane-t i { transform: scaleX(max(var(--p), .03)) !important; transition: none !important; }
+  .bx-lane-t s { transform: translateX(calc(var(--p) * 100%)) !important; transition: none !important; }
+  .bx-node:hover, .lp .lp-win:hover, .lp .lp-box:hover, .lp .lp-chips li:hover { transform: none; }
+}
+
+.lp .lp-bento .lp-box:first-child .lp-h3 { color: var(--onband); }
+@media (max-width: 560px) {
+  .bx-lane { grid-template-columns: minmax(0, 1fr) auto; row-gap: 10px; padding: 10px 0; }
+  .bx-lane-t { grid-column: 1 / -1; grid-row: 2; margin: 0 11px; }
+}

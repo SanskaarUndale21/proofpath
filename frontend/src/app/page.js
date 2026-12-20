@@ -9,6 +9,7 @@ import Fluid from '@/components/landing/Fluid'
 import { Icon } from '@/components/ui'
 import { InterviewDemo, TitrationDemo } from '@/components/landing/Sections'
 import LandingFX, { MarkText } from '@/components/landing/LandingFX'
+import { Flow, Marquee, Results } from '@/components/landing/Bold'
 
 export default function Landing() {
   const t = useT()
@@ -43,6 +44,8 @@ export default function Landing() {
         <div className="lp-credwrap"><CredSample /></div>
       </section>
 
+      <Marquee />
+
       <section className="lp-sec lp-deck">
         <div className="lp-head center">
           <p className="lp-eb">{t('land.eb.deck')}</p>
@@ -51,6 +54,8 @@ export default function Landing() {
         </div>
         <div className="deckwrap"><CardDeck /></div>
       </section>
+
+      <Flow />
 
       <section className="lp-sec lp-bento">
         <article className="lp-box">
@@ -66,6 +71,8 @@ export default function Landing() {
           <Link className="btn lp-white" href={hireHref}>{t('imRecruiter')} <Icon n="arrow" size={16} /></Link>
         </article>
       </section>
+
+      <Results />
 
       <section className="lp-sec lp-feat">
         <div className="lp-feat-t">

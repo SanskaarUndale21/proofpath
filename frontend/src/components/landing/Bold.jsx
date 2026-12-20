@@ -1,0 +1,92 @@
+'use client'
+// Bold landing sections: a full bleed terracotta marquee of fields, the "claim > evidence > credential > job" flow drawn
+// with SVG strokes, and the deep ember results band with counters and a rank race (numbers from docs/RESULTS.md,
+// backend/scripts/eval_report.py, offline, fixed seeds; update them when the report is regenerated).
+// Every animation starts when its section scrolls into view, runs once, and is off under prefers-reduced-motion.
+import Link from 'next/link'
+import { FileText, FlaskConical, ShieldCheck, BriefcaseBusiness } from 'lucide-react'
+import { useT } from '@/lib/i18n'
+import CountUp from '@/components/viz/CountUp'
+import { useInView } from '@/components/viz/motion'
+import { FIELDS } from './fields'
+import { Words } from './LandingFX'
+import './bold.css'
+
+export function Marquee() {
+  const t = useT()
+  const row = FIELDS.map(f => (
+    <span key={f.id} className="bx-mq-i"><f.Icon size={18} aria-hidden="true" />{t('land.f.' + f.id + '.name')}<i aria-hidden="true" /></span>
+  ))
+  return (
+    <section className="bx-mq" aria-label={t('vz.l.marquee')}>
+      <div className="bx-mq-track">
+        <div className="bx-mq-row">{row}</div>
+        <div className="bx-mq-row" aria-hidden="true">{row}</div>
+      </div>
+    </section>
+  )
+}
+
+const STEPS = [['claim', FileText], ['evidence', FlaskConical], ['credential', ShieldCheck], ['job', BriefcaseBusiness]]
+
+export function Flow() {
+  const t = useT()
+  const [ref, seen] = useInView(0.3)
+  return (
+    <section ref={ref} className={'lp-sec bx-flow' + (seen ? ' in' : '')} aria-labelledby="bx-flow-h">
+      <div className="lp-head center">
+        <p className="lp-eb">{t('vz.l.flowEb')}</p>
+        <h2 className="lp-h2" id="bx-flow-h"><Words text={t('vz.l.flowH')} /></h2>
+      </div>
+      <ol className="bx-flow-row">
+        {STEPS.map(([k, I], i) => (
+          <li key={k} className="bx-node" style={{ '--i': i }}>
+            {i > 0 && <svg className="bx-link" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 12 C 30 2, 70 22, 92 12" pathLength="1" /><path d="M86 6 L 94 12 L 86 18" pathLength="1" className="hd" /></svg>}
+            <span className="bx-node-ic"><I size={22} aria-hidden="true" /></span>
+            <b>{t('vz.l.' + k)}</b>
+            <small>{t('vz.l.' + k + 'S')}</small>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+const SRC = 'https://github.com/SanskaarUndale21/proofpath/blob/main/docs/RESULTS.md'
+
+export function Results() {
+  const t = useT()
+  const [ref, seen] = useInView(0.25)
+  const pct1 = n => t.num(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'
+  const STATS = [
+    { k: 'r1', v: <><CountUp value={2} /><span className="bx-of">/2</span></> },
+    { k: 'r2', v: <><CountUp value={54} />%</> },
+    { k: 'r3', v: <CountUp value={0.4} format={pct1} /> },
+    { k: 'r4', v: <><CountUp value={3} /><span className="bx-of">/3</span></> },
+  ]
+  const N = 47
+  const race = [['raceKw', 1], ['raceProof', 18]]
+  return (
+    <section ref={ref} className={'bx-ember' + (seen ? ' in' : '')} aria-labelledby="bx-res-h">
+      <div className="bx-ember-in">
+        <p className="lp-eb">{t('vz.l.resEb')}</p>
+        <h2 className="lp-h2" id="bx-res-h"><Words text={t('vz.l.resH')} /></h2>
+        <dl className="bx-stats">
+          {STATS.map((s, i) => <div key={s.k} className="bx-stat" style={{ '--i': i }}><dt>{s.v}</dt><dd>{t('vz.l.' + s.k)}</dd></div>)}
+        </dl>
+        <div className="bx-race">
+          <h3>{t('vz.l.raceH')}</h3>
+          {race.map(([k, r], i) => (
+            <div key={k} className={'bx-lane ' + k} style={{ '--p': (r - 1) / (N - 1), '--i': i }}>
+              <span className="bx-lane-l">{t('vz.l.' + k)}</span>
+              <span className="bx-lane-t" aria-hidden="true"><i /><s><b /></s></span>
+              <span className="bx-lane-v">{seen ? t('vz.l.rank', { n: r }) : t('vz.l.rank', { n: 1 })}</span>
+            </div>
+          ))}
+          <p className="bx-note">{t('vz.l.raceNote')} <Link href={SRC} target="_blank" rel="noopener noreferrer">{t('vz.l.method')}</Link></p>
+        </div>
+      </div>
+    </section>
+  )
+}
