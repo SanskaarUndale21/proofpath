@@ -8,6 +8,7 @@ import { LangCtx, useT } from '@/lib/i18n'
 import { AuthProvider, useAuth } from '@/lib/auth'
 import { Icon, Logo, Mark, ThemeToggle, UIProvider } from './ui'
 import Guide from './Guide'
+import LegalFooter from './legal/LegalFooter'
 import SkillSheet from './SkillSheet'
 import NotifBell from './recruit/team/NotifBell'
 import { useHireMe } from '@/lib/api_hire'
@@ -73,7 +74,7 @@ function AppFrame({ children }) {
   const app = path.startsWith('/l/') || path === '/l' || path.startsWith('/r/') || path === '/r' ||
     (user && (path === '/verify' || path === '/fairness'))
   const immersive = IMMERSIVE.some(p => path.startsWith(p))
-  if (!app) return <><PublicNav /><main>{children}</main></>
+  if (!app) return <><PublicNav /><main>{children}<LegalFooter /></main></>
   if (immersive) return <main className="immersive">{children}</main>
   const rec = user?.role === 'recruiter'
   const tabs = rec ? (hireTabs(me) || RECRUITER_TABS) : LEARNER_TABS
@@ -89,7 +90,7 @@ function AppFrame({ children }) {
           {user && <Guide role={user.role} />}
           <LangPick /><ThemeToggle />
         </header>
-        <main className="app-body">{children}</main>
+        <main className="app-body">{children}<LegalFooter /></main>
       </div>
     </div>
   )

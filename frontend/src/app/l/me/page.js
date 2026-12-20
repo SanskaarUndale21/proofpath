@@ -41,6 +41,8 @@ export default function Me() {
         <div className="note" style={{ marginTop: 8 }}>{t('me.note')}</div>
       </div>
       <div className="card split-side" style={{ padding: '4px 16px' }}>
+        <Link href="/l/me/notifications" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('tr.me.notif')}</span><Icon n="arrow" size={16} /></Link>
+        <Link href="/l/me/share" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('tr.me.share')}</span><Icon n="arrow" size={16} /></Link>
         <Link href="/l/verify-me" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('me.verifyYou')}</span><Icon n="arrow" size={16} /></Link>
         <Link href="/fairness" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('fairness')}</span><Icon n="arrow" size={16} /></Link>
         <Link href="/verify" className="linkrow" style={{ textDecoration: 'none' }}><span>{t('verifyCred')}</span><Icon n="arrow" size={16} /></Link>

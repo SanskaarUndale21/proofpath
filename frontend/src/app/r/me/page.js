@@ -49,6 +49,8 @@ export default function RecruiterMe() {
             body={sum ? t('rt.acc.teamB', { n: sum.items.length, o: sum.items.reduce((a, m) => a + m.owe, 0) }) : t('r.kit.loading')} />
           {!inst && <Card href="/r/me/templates" icon="send" title={t('rt.acc.tplT')} body={t('rt.acc.tplB')} go={t('rt.acc.open')} />}
           <Card href="/r/me/privacy" icon="lock" title={t('rt.acc.privT')} body={t('rt.acc.privB')} go={t('rt.acc.open')} />
+          <Card href="/r/settings/notifications" icon="send" title={t('tr.acc.notifT')} body={t('tr.acc.notifB')} go={t('rt.acc.open')} />
+          {!inst && <Card href="/r/settings/integrations" icon="layers" title={t('tr.acc.intT')} body={t('tr.acc.intB')} go={t('rt.acc.open')} />}
           <Card href="/verify" icon="shield" title={t('rt.acc.verT')} body={t('rt.acc.verB')} go={t('rt.acc.open')} />
           <Card href="/fairness" icon="scale" title={t('rt.acc.fairT')} body={t('rt.acc.fairB')} go={t('rt.acc.open')} />
         </div>

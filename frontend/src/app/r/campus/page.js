@@ -67,6 +67,7 @@ function Students() {
         actions={<>
           <button className="btn sm ghost" onClick={exportCsv}><Icon n="download" size={16} /> {t('rtl.cam.export')}</button>
           <button className="btn sm ghost no-print" onClick={() => window.print()}>{t('rtl.cam.print')}</button>
+          <Link className="btn sm ghost" href="/r/campus/overview">{t('tr.co.link')}</Link>
           <Link className="btn sm" href="/r/campus/drives">{t('rtl.tab.drives')}</Link></>} />
       <div className="rk-filters">
         <select value={f.batch} onChange={e => setF({ ...f, batch: e.target.value })} aria-label={t('rtl.st.batchF')}>
