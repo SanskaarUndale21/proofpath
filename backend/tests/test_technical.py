@@ -144,3 +144,74 @@ def test_invite_next_action_and_recruiter_view():
     assert snaps["items"][0]["screen"] and (snaps["items"][0]["cam"] is None) == snaps["blind"]
     # other people cannot read it
     assert client.get(f"/api/hire/tech/{rid}", headers=_tok("asha")).status_code == 403
+
+
+def test_followup_relevance_gate():
+    q = {"focus": "complexity", "text": "What is the time and space complexity of your solution, and which part of the code decides it?", "keys": ["o(", "time"]}
+    code = JS_OK["C1"]
+    off = technical.score_followup(q, "I like working in teams and I am a quick learner who loves technology and new challenges every day.", "en", code)
+    assert off["score"] <= 1 and off["reason"].startswith("Off-topic") and not off["relevance"]["on_question"]
+    generic = technical.score_followup(q, "It is good code and it works well, I tested it many times before.", "en", code)
+    assert generic["score"] <= 1
+    good = technical.score_followup(q, "My loop makes one pass and the seen Map gives constant lookups, so it is O(n) time and O(n) space "
+                                       "because every number is stored once.", "en", code)
+    assert good["score"] >= 3 and good["relevance"] == {"on_question": True, "on_own_work": True, "checked": True}
+    # an answer in Hindi is not judged by English keywords
+    hi = technical.score_followup(q, "मैंने seen मैप इस्तेमाल किया क्योंकि हर संख्या एक बार ही देखी जाती है", "hi", code)
+    assert hi["relevance"]["checked"] is False
+
+
+def test_intro_is_task_kind_specific():
+    h = _tok("asha")
+    for kind, word in (("code", "sample tests"), ("logic", "reasoning"), ("circuit", "bench")):
+        s = client.post("/api/hire/tech/start", json={"kind": kind, "lang": "en"}, headers=h).json()
+        assert word in s["say"], (kind, s["say"])
+        client.post(f"/api/hire/tech/{s['round_id']}/finish", json={}, headers=h)
+
+
+def test_server_verifies_js_and_flags_mismatch():
+    from app import sandbox
+    h = _tok("asha")
+    s = client.post("/api/hire/tech/start", json={"task_id": "C1", "lang": "en", "code_lang": "js"}, headers=h).json()
+    rid = s["round_id"]
+    hid = client.post(f"/api/hire/tech/{rid}/hidden", headers=h).json()["tests"]
+    wrong = "function twoSum(nums, target) { return [0, 1] }"
+    # the browser claims every test passed for code that is wrong
+    sub = client.post(f"/api/hire/tech/{rid}/submit", json={"code": wrong, "code_lang": "js", "outputs": _ref_outputs("C1", [x["args"] for x in hid]),
+                                                           "sample_outputs": [{"value": x["expected"]} for x in s["task"]["samples"]]}, headers=h).json()
+    g = sub["grade"]
+    if sandbox.available("js"):
+        assert g["verified"] == "server" and g["client_mismatch"] and g["passed"] < g["client_passed"]
+    else:
+        assert g["verified"] == "client"
+    client.post(f"/api/hire/tech/{rid}/finish", json={}, headers=h)
+
+
+def test_sandbox_blocks_host_access():
+    from app import sandbox
+    if not sandbox.available("js"):
+        return
+    r = sandbox.verify("js", "function f(){ return typeof require + typeof process }", "f", [[]])
+    assert r[0]["value"] == "undefinedundefined"
+    assert "error" in sandbox.verify("js", "function f(){ return this.constructor.constructor('return process')() }", "f", [[]])[0]
+    assert sandbox.verify("js", "function f(){ while(true){} }", "f", [[]])[0]["error"] == "Time limit exceeded"
+
+
+def test_cancel_invite_and_reinvite():
+    rao = _tok("rao")
+    with db.conn() as c:
+        row = c.execute("SELECT a.id FROM applications a JOIN jobs j ON j.id=a.job_id WHERE j.org='Rao Softworks (demo)' "
+                        "AND a.stage IN ('review','interview','applied') AND a.learner_id NOT IN ('L031','F001','F002') ORDER BY a.id DESC").fetchone()
+    aid = row["id"]
+    first = client.post(f"/api/hire/apps/{aid}/tech/invite", json={"kind": "code"}, headers=rao).json()
+    if first.get("already"):
+        client.post(f"/api/hire/apps/{aid}/tech/{first['round_id']}/cancel", headers=rao)
+        first = client.post(f"/api/hire/apps/{aid}/tech/invite", json={"kind": "code"}, headers=rao).json()
+    assert not client.get(f"/api/hire/apps/{aid}/tech", headers=rao).json()["can_invite"]
+    c1 = client.post(f"/api/hire/apps/{aid}/tech/{first['round_id']}/cancel", headers=rao)
+    assert c1.status_code == 200 and c1.json()["status"] == "cancelled"
+    assert client.post(f"/api/hire/apps/{aid}/tech/{first['round_id']}/cancel", headers=rao).status_code == 409
+    v = client.get(f"/api/hire/apps/{aid}/tech", headers=rao).json()
+    assert v["can_invite"] and v["rounds"][0]["status"] == "cancelled"
+    again = client.post(f"/api/hire/apps/{aid}/tech/invite", json={"kind": "logic"}, headers=rao).json()
+    assert not again.get("already") and again["round_id"] != first["round_id"]

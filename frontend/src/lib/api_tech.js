@@ -18,5 +18,6 @@ export const tech = {
   // recruiter
   invite: (aid, b) => req('POST', `/hire/apps/${aid}/tech/invite`, b),         // b: {kind?, task_id?, note?}
   forApp: aid => req('GET', `/hire/apps/${aid}/tech`),
+  cancel: (aid, rid) => req('POST', `/hire/apps/${aid}/tech/${rid}/cancel`),
   snaps: (aid, rid) => req('GET', `/hire/apps/${aid}/tech/${rid}/snaps`),
 }

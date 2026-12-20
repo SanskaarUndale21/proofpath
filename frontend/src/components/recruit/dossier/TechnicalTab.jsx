@@ -77,25 +77,37 @@ function Snaps({ appId, r }) {
   )
 }
 
-function Round({ r, appId }) {
-  const t = useT()
-  const [showRuns, setShowRuns] = useState(false)
+function Round({ r, appId, onChange }) {
+  const t = useT(), { toast } = useUI()
+  const [showRuns, setShowRuns] = useState(false), [busy, setBusy] = useState(false)
+  async function cancel() {
+    if (!window.confirm(t('tx.rt.cancelConfirm'))) return
+    setBusy(true)
+    try { await tech.cancel(appId, r.round_id); toast(t('tx.rt.cancelled')); onChange() } catch (e) { toast(e.message) } finally { setBusy(false) }
+  }
   const head = (
     <div className="tx-head2">
       <div><div className="tx-lbl">{t('tx.kind.' + r.kind)}{r.level ? ` · ${r.level}` : ''}</div><h3 style={{ margin: 0 }}>{r.title || t('tx.rt.pending')}</h3></div>
-      <span className={'tx-chip ' + (r.status === 'done' ? 'ok' : 'warn')}>{t('tx.st.' + r.status)}</span>
+      <span className={'tx-chip ' + (r.status === 'done' ? 'ok' : r.status === 'cancelled' ? '' : 'warn')}>{t('tx.st.' + r.status)}</span>
     </div>
   )
   if (r.status !== 'done') return (
     <section className="tx-card">{head}
-      <p className="tx-small">{r.status === 'invited' ? t('tx.rt.waiting', { d: t.date(r.invited_at) }) : t('tx.rt.inProgress', { d: t.date(r.started_at) })}</p>
+      <p className="tx-small">{r.status === 'invited' ? t('tx.rt.waiting', { d: t.date(r.invited_at) }) : r.status === 'cancelled' ? t('tx.rt.wasCancelled', { d: t.date(r.finished_at) })
+        : t('tx.rt.inProgress', { d: t.date(r.started_at) })}</p>
       {r.note && <p className="tx-small">{t('tx.rt.yourNote')}: {r.note}</p>}
+      {r.status === 'invited' && <button className="btn ghost sm" disabled={busy} onClick={cancel}><Icon n="x" size={15} /> {t('tx.rt.cancel')}</button>}
     </section>
   )
   return (
     <div className="tx-rtab">
       <section className="tx-card">{head}
         <p className="tx-small">{t('tx.rt.meta', { d: t.date(r.finished_at), m: r.elapsed ?? '-', runs: r.runs, n: r.nudges })}</p>
+        {r.kind === 'code' && r.grade?.verified && <div className="row">
+          <span className={'tx-chip ' + (r.grade.verified === 'server' ? (r.grade.client_mismatch ? 'warn' : 'ok') : '')}>
+            <Icon n={r.grade.verified === 'server' ? 'shield' : 'alert'} size={12} /> {t('tx.rt.ver.' + r.grade.verified)}</span>
+          {r.grade.client_mismatch && <span className="tx-small">{t('tx.rt.mismatch', { a: r.grade.client_passed ?? '-', b: r.grade.passed ?? '-' })}</span>}
+        </div>}
         {r.skills?.length > 0 && <div className="row">{r.skills.map(s => <span key={s.skill_id} className="tx-chip">{s.name}</span>)}</div>}
         {r.statement && <p className="tx-stmt">{r.statement}</p>}
       </section>
@@ -131,7 +143,7 @@ export default function TechnicalTab({ d }) {
     <div>
       {data.can_invite && <Invite d={data} appId={appId} onSent={reload} />}
       {data.rounds.length === 0 && !data.can_invite && <div className="pd-empty"><b>{t('tx.rt.none')}</b>{t('tx.rt.noneSub')}</div>}
-      {data.rounds.map(r => <Round key={r.round_id} r={r} appId={appId} />)}
+      {data.rounds.map(r => <Round key={r.round_id} r={r} appId={appId} onChange={reload} />)}
     </div>
   )
 }

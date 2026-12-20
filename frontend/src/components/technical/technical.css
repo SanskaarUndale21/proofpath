@@ -127,6 +127,7 @@
 .tx-part.bad { fill: var(--badbg); stroke: var(--bad); }
 .tx-pl { font: 600 11px var(--sans); fill: var(--mut); }
 .tx-pv { font: 600 13px var(--code); fill: var(--tx); }
+.tx-led.c-red { --c: var(--bad); } .tx-led.c-green { --c: var(--ok); } .tx-led.c-blue { --c: var(--info); }
 .tx-led { fill: var(--c); fill-opacity: calc(.18 + var(--g) * .82); stroke: var(--c); }
 .tx-benchrow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
 .tx-sel { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--mut); }

@@ -40,7 +40,7 @@ export function Tests({ g }) {
         <div key={i} className={'tx-test ' + (x.pass ? 'ok' : 'bad')}>
           <span className="tx-tk">{x.pass ? <Icon n="tick" size={13} /> : <Icon n="x" size={13} />} {t(x.kind === 'hidden' ? 'tx.hidden' : 'tx.sample')} {i + 1}</span>
           <code>{x.args ? short(x.args) : t('tx.bigInput', { n: x.size })}</code>
-          {!x.pass && <span className="tx-got">{x.error ? x.error : x.args ? t('tx.gotWant', { got: short(x.got, 40), want: short(x.expected, 40) }) : ''}</span>}
+          {!x.pass && <span className="tx-got">{x.error ? t.p(x.error) : x.args ? t('tx.gotWant', { got: short(x.got, 40), want: short(x.expected, 40) }) : ''}</span>}
           {x.ms != null && <span className="tx-ms">{x.ms} ms</span>}
         </div>
       ))}

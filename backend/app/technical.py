@@ -826,9 +826,19 @@ NUDGE = {
 }
 
 SAY = {
-    "hello": {"en": "Hi {name}, I am {iv}. In this technical round you will solve one task: {title}. Read it on the screen. Run the sample tests or measure as often as you like, and press Submit when you are ready. Then I will ask you two or three questions about your own work. Take your time.",
-              "hi": "नमस्ते {name}, मैं {iv} हूँ। इस टेक्निकल राउंड में आप एक काम हल करेंगे: {title}। उसे स्क्रीन पर पढ़िए। सैंपल टेस्ट या माप जितनी बार चाहें चलाइए, और तैयार होने पर Submit दबाइए। फिर मैं आपके काम के बारे में दो-तीन सवाल {puchu}। आराम से कीजिए।",
-              "kn": "ನಮಸ್ಕಾರ {name}, ನಾನು {iv}. ಈ ತಾಂತ್ರಿಕ ಸುತ್ತಿನಲ್ಲಿ ನೀವು ಒಂದು ಕೆಲಸ ಬಿಡಿಸುತ್ತೀರಿ: {title}. ಅದನ್ನು ಪರದೆಯ ಮೇಲೆ ಓದಿ. ಮಾದರಿ ಪರೀಕ್ಷೆ ಅಥವಾ ಅಳತೆ ಎಷ್ಟು ಬಾರಿ ಬೇಕಾದರೂ ಮಾಡಿ, ಸಿದ್ಧವಾದಾಗ Submit ಒತ್ತಿ. ನಂತರ ನಿಮ್ಮ ಕೆಲಸದ ಬಗ್ಗೆ ಎರಡು ಮೂರು ಪ್ರಶ್ನೆ ಕೇಳುತ್ತೇನೆ. ನಿಧಾನವಾಗಿ ಮಾಡಿ."},
+    "hello": {"en": "Hi {name}, I am {iv}. In this technical round you will solve one task: {title}. Read it on the screen. {how} Then I will ask you two or three questions about your own work. Take your time.",
+              "hi": "नमस्ते {name}, मैं {iv} हूँ। इस टेक्निकल राउंड में आप एक काम हल करेंगे: {title}। उसे स्क्रीन पर पढ़िए। {how} फिर मैं आपके काम के बारे में दो-तीन सवाल {puchu}। आराम से कीजिए।",
+              "kn": "ನಮಸ್ಕಾರ {name}, ನಾನು {iv}. ಈ ತಾಂತ್ರಿಕ ಸುತ್ತಿನಲ್ಲಿ ನೀವು ಒಂದು ಕೆಲಸ ಬಿಡಿಸುತ್ತೀರಿ: {title}. ಅದನ್ನು ಪರದೆಯ ಮೇಲೆ ಓದಿ. {how} ನಂತರ ನಿಮ್ಮ ಕೆಲಸದ ಬಗ್ಗೆ ಎರಡು ಮೂರು ಪ್ರಶ್ನೆ ಕೇಳುತ್ತೇನೆ. ನಿಧಾನವಾಗಿ ಮಾಡಿ."},
+    # the middle of the intro, per task kind
+    "how_code": {"en": "Write your function, run the sample tests as often as you like, and press Submit when you are ready. More tests stay hidden until then.",
+                 "hi": "अपना फ़ंक्शन लिखिए, सैंपल टेस्ट जितनी बार चाहें चलाइए, और तैयार होने पर Submit दबाइए। तब तक कुछ और टेस्ट छिपे रहते हैं।",
+                 "kn": "ನಿಮ್ಮ ಫಂಕ್ಷನ್ ಬರೆಯಿರಿ, ಮಾದರಿ ಪರೀಕ್ಷೆಗಳನ್ನು ಎಷ್ಟು ಬಾರಿ ಬೇಕಾದರೂ ಓಡಿಸಿ, ಸಿದ್ಧವಾದಾಗ Submit ಒತ್ತಿ. ಅಲ್ಲಿಯವರೆಗೆ ಇನ್ನಷ್ಟು ಪರೀಕ್ಷೆಗಳು ಗುಪ್ತವಾಗಿರುತ್ತವೆ."},
+    "how_logic": {"en": "Work it out step by step, write your reasoning in the working box, give the final answer, and press Submit.",
+                  "hi": "इसे कदम दर कदम हल कीजिए, अपना तर्क हल वाले बॉक्स में लिखिए, आख़िरी जवाब दीजिए, और Submit दबाइए।",
+                  "kn": "ಹಂತ ಹಂತವಾಗಿ ಲೆಕ್ಕ ಮಾಡಿ, ನಿಮ್ಮ ತರ್ಕವನ್ನು ಲೆಕ್ಕದ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಬರೆಯಿರಿ, ಅಂತಿಮ ಉತ್ತರ ಕೊಡಿ, Submit ಒತ್ತಿ."},
+    "how_circuit": {"en": "Choose the values on the bench, measure as often as you like, write your calculation, and press Submit when you are sure.",
+                    "hi": "बेंच पर मान चुनिए, जितनी बार चाहें नापिए, अपना हिसाब लिखिए, और पक्का होने पर Submit दबाइए।",
+                    "kn": "ಬೆಂಚ್‌ನಲ್ಲಿ ಮೌಲ್ಯಗಳನ್ನು ಆರಿಸಿ, ಎಷ್ಟು ಬಾರಿ ಬೇಕಾದರೂ ಅಳೆಯಿರಿ, ನಿಮ್ಮ ಲೆಕ್ಕ ಬರೆಯಿರಿ, ಖಚಿತವಾದಾಗ Submit ಒತ್ತಿ."},
     "submitted": {"en": "Thanks, I have your submission.", "hi": "धन्यवाद, आपका जवाब मिल गया।", "kn": "ಧನ್ಯವಾದ, ನಿಮ್ಮ ಸಲ್ಲಿಕೆ ಸಿಕ್ಕಿತು."},
     "next": {"en": "Okay.", "hi": "ठीक है।", "kn": "ಸರಿ."},
     "bye": {"en": "That's all for this round. Thank you {name}. Your result is ready.", "hi": "इस राउंड के लिए बस इतना। धन्यवाद {name}। आपका नतीजा तैयार है।",
@@ -883,18 +893,61 @@ def llm_approach(tid, st, sub):
 REASON_RX = r"because|so that|since|therefore|that is why|which means|क्योंकि|इसलिए|ताकि|ಏಕೆಂದರೆ|ಆದ್ದರಿಂದ"
 
 
+FOCUS_TERMS = {
+    "complexity": ["o(", "linear", "quadratic", "log", "time", "space", "memory", "loop", "pass", "constant", "grows", "slow", "fast"],
+    "edge": ["empty", "zero", "negative", "duplicate", "large", "single", "repeat", "null", "none", "missing", "edge", "fail", "case", "huge", "nested"],
+    "approach": ["hash", "map", "set", "dict", "sort", "pointer", "stack", "recurs", "loop", "faster", "because", "instead", "chose", "count", "group"],
+    "steps": ["first", "then", "step", "rate", "total", "speed", "percent", "divide", "multiply", "add", "per"],
+    "check": ["check", "estimate", "reverse", "substitute", "round", "sense", "measure", "meter", "verify"],
+    "whatif": ["double", "half", "more", "less", "same", "increase", "decrease", "faster", "slower"],
+    "why": ["ohm", "volt", "current", "formula", "calculate", "divide", "resist", "power", "watt", "amp"],
+    "risk": ["burn", "hot", "heat", "current", "blow", "drop", "damage", "fire", "melt", "short"],
+}
+STOP = {"about", "which", "would", "could", "should", "there", "their", "these", "those", "where", "while", "your", "what", "when", "with", "this", "that",
+        "have", "from", "into", "does", "make", "work", "code", "solution", "answer", "please", "explain", "walk", "through", "using", "used", "tell"}
+CODE_WORDS = {"function", "return", "const", "let", "var", "def", "for", "while", "pass", "None", "True", "False", "else", "elif", "and", "not", "the", "new", "length", "push", "append", "range", "len"}
+
+
+def relevance(q, answer, work=""):
+    """Does the answer address what was asked and refer to the candidate's own work? Explainable, offline.
+    Returns (on_question, on_own_work, checked). Non-Latin answers (hi/kn) are not checked here: the model judges them."""
+    t = (answer or "").strip()
+    latin = sum(c.isascii() and c.isalpha() for c in t)
+    if not t or latin < 0.6 * sum(c.isalpha() for c in t):
+        return True, True, False
+    low = t.lower()
+    terms = set(q.get("keys") or []) | set(FOCUS_TERMS.get(q.get("focus") or "", []))
+    qwords = {w.lower() for w in re.findall(r"[A-Za-z]{5,}", q.get("text") or "")} - STOP
+    hit = lambda k: (k in low) if not k[0].isalpha() else bool(re.search(r"\b" + re.escape(k), low))
+    on_q = any(k and hit(k) for k in terms) or any(re.search(r"\b" + w + r"\b", low) for w in qwords) or bool(re.search(r"o\s*\(\s*(n|1|log)", low))
+    idents = {w.lower() for w in re.findall(r"[A-Za-z_][A-Za-z0-9_]{2,}", work or "") if w not in CODE_WORDS}
+    nums = set(re.findall(r"\d+(?:\.\d+)?", work or ""))
+    on_own = any(re.search(r"\b" + re.escape(i) + r"\b", low) for i in idents) or any(n in t for n in nums if len(n) > 1) \
+        or bool(re.search(r"\b(my|i)\b.{0,40}\b(code|loop|function|map|stack|list|answer|step|calculation|resistor|fuse|formula)", low))
+    return on_q, on_own, True
+
+
 def score_followup(q, answer, lang, code=""):
     """0-4 on four checks: uses the right terms, gives a reason, refers to their own work, enough depth.
-    The model scores instead when configured (same output shape)."""
+    Relevance gate: an answer that neither addresses the question nor refers to the submitted work scores 0 or 1,
+    one that does only one of the two is capped at 2. The model scores instead when configured, under the same cap."""
     t = (answer or "").strip()
     words = len(t.split())
     low = t.lower()
     keys = q.get("keys") or []
-    idents = {w for w in re.findall(r"[A-Za-z_][A-Za-z0-9_]{2,}", code or "") if w not in ("function", "return", "const", "let", "var", "def", "for", "while", "pass", "None", "True", "False")}
+    idents = {w for w in re.findall(r"[A-Za-z_][A-Za-z0-9_]{2,}", code or "") if w not in CODE_WORDS}
     crit = {"terms": any(k and k in low for k in keys) or bool(re.search(r"o\s*\(\s*(n|1|log)", low)),
             "reasoning": bool(re.search(REASON_RX, t, re.I)),
             "specific": bool(re.search(r"\d", t)) or any(i.lower() in low for i in idents),
             "depth": words >= 25}
+    on_q, on_own, checked = relevance(q, t, code)
+    cap, cap_reason = 4, None
+    if checked and not on_q and not on_own:
+        cap, cap_reason = (1 if crit["reasoning"] else 0), "Off-topic: the answer does not address the question or refer to the submitted work."
+    elif checked and not on_q:
+        cap, cap_reason = 2, "Partly off-topic: the answer talks about the work but not what was asked."
+    elif checked and not on_own:
+        cap, cap_reason = 2, "Generic: the answer does not refer to the candidate's own work."
     if words < 4:
         res = {"score": 0, "criteria": {k: False for k in crit}, "reason": "Too short to judge (offline rubric).", "scorer": "offline"}
     else:
@@ -902,13 +955,20 @@ def score_followup(q, answer, lang, code=""):
                "reason": "Shows: " + (", ".join(k for k, v in crit.items() if v) or "a basic attempt") + " (offline rubric).", "scorer": "offline"}
     if config.llm_ready() and words >= 4:
         out = llm.complete_json_timed(
-            "Score a candidate's answer to a follow-up question about their own technical work, 0-4: 0 nothing, 1 vague, 2 partly right, "
-            "3 right with a reason, 4 right, reasoned and specific to their work. Do not judge accent, grammar or language. "
-            'Return JSON {"score": 0-4, "reason": "one short sentence"}',
+            "Score a candidate's answer to a follow-up question about their own technical work, 0-4: 0 nothing or off-topic, 1 vague or generic, "
+            "2 partly right, 3 right with a reason, 4 right, reasoned and specific to their work. The answer must address exactly what the question asks "
+            "(the approach, complexity, edge cases or check it names) and refer to the submitted work; an answer about something else, or one that "
+            "would fit any task, scores 0 or 1 however well written. Do not judge accent, grammar or language. "
+            'Return JSON {"score": 0-4, "relevant": true|false, "reason": "one short sentence"}',
             json.dumps({"question": q["text"], "answer": t[:1500], "their_work": (code or "")[:1500]}, ensure_ascii=False), timeout=6, temperature=0.2)
         if out and isinstance(out.get("score"), int):
-            res = {**res, "score": max(0, min(4, out["score"])), "reason": str(out.get("reason") or "")[:300], "scorer": f"llm:{config.LLM_PROVIDER}",
-                   "offline_score": res["score"]}
+            sc = max(0, min(4, out["score"]))
+            if out.get("relevant") is False:
+                sc = min(sc, 1)
+            res = {**res, "score": sc, "reason": str(out.get("reason") or "")[:300], "scorer": f"llm:{config.LLM_PROVIDER}", "offline_score": res["score"]}
+    if res["score"] > cap:
+        res = {**res, "score": cap, "reason": cap_reason, "capped_from": res["score"]}
+    res["relevance"] = {"on_question": on_q, "on_own_work": on_own, "checked": checked}
     return res
 
 

@@ -67,7 +67,7 @@ export function CircuitBench({ task, values, setValues, notes, setNotes, readOnl
           <Part x={170} y={40} label="R" value={values.R ? ohm(values.R) : '?'} tone={values.R ? 'set' : ''} />
           <g transform="translate(330,40)">
             <rect width="92" height="40" rx="6" className={'tx-part' + (over ? ' bad' : '')} />
-            <circle cx="20" cy="20" r="9" className="tx-led" style={{ '--g': glow, '--c': { red: '#e0483a', green: '#2fa35b', blue: '#3a6fe0' }[p.colour] }} />
+            <circle cx="20" cy="20" r="9" className={'tx-led c-' + (p.colour || 'red')} style={{ '--g': glow }} />
             <text x="58" y="16" textAnchor="middle" className="tx-pl">LED</text>
             <text x="58" y="31" textAnchor="middle" className="tx-pv">{p.vf} V</text>
           </g>

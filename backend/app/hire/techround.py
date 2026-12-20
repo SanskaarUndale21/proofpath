@@ -9,6 +9,7 @@ follow-up answers, the rubric and integrity counters, plus a low-res screen and 
 (no continuous video). Integrity is for human review only: never part of the score, never an automatic reject.
 Blind review: camera snapshots stay hidden from the employer until identity is revealed (screen snapshots show).
 """
+import json
 import random
 import re
 import time
@@ -17,7 +18,7 @@ import uuid
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
-from .. import auth, data, db, interview, technical
+from .. import auth, data, db, interview, sandbox, technical
 from . import core
 
 router = APIRouter(prefix="/api/hire")
@@ -160,6 +161,8 @@ def start(b: StartIn, u=Depends(learner)):
         r = _row(p["id"])
     if r and r["status"] == "done":
         raise core.Conflict("This technical round is finished")
+    if r and r["status"] == "cancelled":
+        raise core.Conflict("This technical round invite was withdrawn")
     if r and r["status"] in ("active", "followup"):
         return {**_public_state(r), "resumed": True, "say": None}
     seed = random.randrange(1 << 30)
@@ -188,7 +191,8 @@ def start(b: StartIn, u=Depends(learner)):
     r = _row(rid)
     P = interview.PERSONAS[persona]
     hello = technical._tr(technical.SAY["hello"], lang, name=st["name"].split()[0] if st["name"] else "", iv=P.get(lang) or P["en"],
-                          title=technical._tr(task["title"], lang), puchu="पूछूँगी" if P["g"] == "f" else "पूछूँगा")
+                          title=technical._tr(task["title"], lang), puchu="पूछूँगी" if P["g"] == "f" else "पूछूँगा",
+                          how=technical._tr(technical.SAY["how_" + task["kind"]], lang))
     return {**_public_state(r), "say": hello, "resumed": False}
 
 
@@ -306,8 +310,23 @@ def _clean_outputs(xs):
 
 
 def _grade_public(g, kind):
-    keep = ("correctness", "approach", "passed", "total", "hidden_passed", "hidden_total", "tests", "answer", "steps_expected", "reading", "values")
+    keep = ("verified", "client_passed", "client_mismatch", "correctness", "approach", "passed", "total", "hidden_passed", "hidden_total", "tests", "answer", "steps_expected", "reading", "values")
     return {k: g[k] for k in keep if k in g}
+
+
+def _verify_on_server(tid, st, sub, g_client):
+    """Re-run the submitted code on the server (sandbox.py). When that works the server's outputs are graded and the
+    browser's are kept only to spot a mismatch; otherwise the browser's outputs stand, marked client-reported."""
+    task = technical.TASKS[tid]
+    samples = [json.loads(json.dumps(a)) for a in task["samples"]]
+    res = sandbox.verify(sub["code_lang"], sub["code"], task["fn"][sub["code_lang"]], samples + [h["args"] for h in st.get("hidden") or []])
+    if not res:
+        return {**g_client, "verified": "client"}
+    client_passed = g_client.get("passed")
+    sub["client_outputs"], sub["client_sample_outputs"] = sub["outputs"], sub["sample_outputs"]
+    sub["sample_outputs"], sub["outputs"] = _clean_outputs(res[:len(samples)]), _clean_outputs(res[len(samples):])
+    g = technical.grade(tid, st, sub)
+    return {**g, "verified": "server", "client_passed": client_passed, "client_mismatch": client_passed != g.get("passed")}
 
 
 @router.post("/tech/{rid}/submit")
@@ -325,6 +344,8 @@ def submit(rid: str, b: SubmitIn, u=Depends(learner)):
     if r["kind"] == "code" and not st.get("hidden"):
         st["hidden"] = technical.code_hidden(technical.TASKS[r["task_id"]], random.Random(st["seed"] + 7))
     g = technical.grade(r["task_id"], st, sub)
+    if r["kind"] == "code":
+        g = _verify_on_server(r["task_id"], st, sub, g)
     m = technical.llm_approach(r["task_id"], st, sub)
     if m:
         g["approach"] = {"score": round((g["approach"]["score"] + m["score"]) / 2), "why": g["approach"]["why"] + [f"Model review ({m['score']}/4): {m['reason']}"],
@@ -533,6 +554,26 @@ def invite(aid: str, b: InviteIn, cx=Depends(core.member)):
                              + ((b.note or "").strip() + " " if b.note else "") + "Start it when you are ready.",
                         action={"type": "start_technical", "href": f"/l/technical?round={rid}"})
     return {"round_id": rid, "status": "invited", "kind": kind, "task_id": tid}
+
+
+@router.post("/apps/{aid}/tech/{rid}/cancel")
+def cancel_invite(aid: str, rid: str, cx=Depends(core.member)):
+    """Withdraw an invite the candidate has not started. The tab then offers a fresh invite."""
+    row = core.can_app(cx, aid)
+    if cx.get("team_role") == "interviewer":
+        raise core.Forbidden("Interviewers cannot cancel invites")
+    r = _row(rid)
+    if r["app_id"] != aid:
+        raise core.NotFound("technical round not found")
+    if r["status"] != "invited":
+        raise core.Conflict("Only an invite that has not been started can be cancelled")
+    _save(rid, r["state"], status="cancelled", finished_at=db.now())
+    core.audit(cx, "app.tech_cancel", job_id=row["job_id"], app_id=aid, detail={"round_id": rid})
+    job = core._job_brief(row["job_id"])
+    core.notify_learner(row["learner_id"], org_id=cx["org_id"], app_id=aid, job_id=row["job_id"], kind="stage",
+                        title=f"Technical round withdrawn for {job['title']}",
+                        body=f"{cx['org_name']} withdrew the technical round invite for {job['title']}. You do not need to do anything.")
+    return {"round_id": rid, "status": "cancelled"}
 
 
 def _snaps_meta(rid, blind):
