@@ -14,6 +14,7 @@ import LeakStrip from '@/components/landing/LeakStrip'
 import LandingFX, { MarkText } from '@/components/landing/LandingFX'
 import { Flow, Marquee, Results } from '@/components/landing/Bold'
 
+const VerifyLive = dynamic(() => import('@/components/landing/VerifyLive'), { ssr: false, loading: () => <div className="lp-sec vf-ph" id="verify" /> })
 const FieldOrbit = dynamic(() => import('@/components/landing/FieldOrbit'), { ssr: false, loading: () => <div className="orbit-ph" /> })
 
 export default function Landing() {
@@ -66,7 +67,10 @@ export default function Landing() {
           <p className="lp-intro">{t('land.deckP')}</p>
         </div>
         <div className="deckwrap"><CardDeck /></div>
+        <p className="lp-decklink"><a href="#verify">{t('lp2.deck.link')} <span aria-hidden="true">{'\u2193'}</span></a></p>
       </section>
+
+      <VerifyLive />
 
       <section className="lp-sec" id="fields" aria-labelledby="ob-h">
         <div className="lp-head">

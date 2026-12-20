@@ -1,6 +1,7 @@
 // Landing page v2 strings (lp2.*), merged into public.js. Every key exists in en, hi and kn.
 // Demo content that must stay in its own script (the language proof answers) is fixed per tab, not per UI language.
 const en = {
+  'lp2.deck.link': 'Now check a real one', 'lp2.hero.codeAria': 'Check this code in the live verifier below',
   'lp2.hero.sub': 'HireUp tests each skill on a short task, keeps the evidence and signs the result. An employer checks it in seconds with a 9 digit code.',
   'lp2.hero.t1': 'English, हिन्दी, ಕನ್ನಡ', 'lp2.hero.t2': 'Works on a basic phone', 'lp2.hero.t3': 'Free for learners', 'lp2.hero.cue': 'See the problem',
   // S5 journey stack
@@ -53,6 +54,7 @@ const en = {
 }
 
 const hi = {
+  'lp2.deck.link': 'अब एक असली जाँचें', 'lp2.hero.codeAria': 'नीचे लाइव जाँच में यह कोड जाँचें',
   'lp2.hero.sub': 'HireUp हर कौशल को एक छोटे काम पर जाँचता है, सबूत रखता है और नतीजे पर हस्ताक्षर करता है। नियोक्ता 9 अंकों के कोड से सेकंडों में इसे जाँच लेता है।',
   'lp2.hero.t1': 'English, हिन्दी, ಕನ್ನಡ', 'lp2.hero.t2': 'साधारण फ़ोन पर चलता है', 'lp2.hero.t3': 'सीखने वालों के लिए मुफ़्त', 'lp2.hero.cue': 'समस्या देखें',
   'lp2.st.eb': 'यह कैसे काम करता है', 'lp2.st.h': 'एक सफ़र, {m}', 'lp2.st.hm': 'पाँच कदम।', 'lp2.st.intro': 'दावे से नौकरी तक। हर कदम सबूत छोड़ता है।',
@@ -103,6 +105,7 @@ const hi = {
 }
 
 const kn = {
+  'lp2.deck.link': 'ಈಗ ಒಂದು ನಿಜವಾದದ್ದನ್ನು ಪರಿಶೀಲಿಸಿ', 'lp2.hero.codeAria': 'ಕೆಳಗಿನ ಲೈವ್ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಈ ಕೋಡ್ ನೋಡಿ',
   'lp2.hero.sub': 'HireUp ಪ್ರತಿ ಕೌಶಲವನ್ನು ಒಂದು ಚಿಕ್ಕ ಕೆಲಸದ ಮೇಲೆ ಪರೀಕ್ಷಿಸುತ್ತದೆ, ಪುರಾವೆ ಇಡುತ್ತದೆ ಮತ್ತು ಫಲಿತಾಂಶಕ್ಕೆ ಸಹಿ ಹಾಕುತ್ತದೆ. ಉದ್ಯೋಗದಾತರು 9 ಅಂಕಿಯ ಕೋಡ್‌ನಿಂದ ಕ್ಷಣಗಳಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತಾರೆ.',
   'lp2.hero.t1': 'English, हिन्दी, ಕನ್ನಡ', 'lp2.hero.t2': 'ಸಾಮಾನ್ಯ ಫೋನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ', 'lp2.hero.t3': 'ಕಲಿಯುವವರಿಗೆ ಉಚಿತ', 'lp2.hero.cue': 'ಸಮಸ್ಯೆ ನೋಡಿ',
   'lp2.st.eb': 'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ', 'lp2.st.h': 'ಒಂದು ಪಯಣ, {m}', 'lp2.st.hm': 'ಐದು ಹಂತಗಳು.', 'lp2.st.intro': 'ಹೇಳಿಕೆಯಿಂದ ಉದ್ಯೋಗದವರೆಗೆ. ಪ್ರತಿ ಹಂತ ಪುರಾವೆ ಬಿಡುತ್ತದೆ.',

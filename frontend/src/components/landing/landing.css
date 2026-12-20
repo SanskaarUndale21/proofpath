@@ -332,3 +332,8 @@ html[lang="hi"] .lp-h2 em, html[lang="kn"] .lp-h2 em { font-style: normal; }
 }
 .orbit-ph { height: calc(100svh + 10 * 22svh); }
 @media (max-width: 699px) { .orbit-ph { height: min(640px, calc(100svh - 64px)); } }
+.vf-ph { min-height: 560px; }
+.lp-decklink { text-align: center; margin: 18px 0 0; }
+.lp-decklink a { font: 600 15px var(--sans); color: var(--ac); text-decoration: none; }
+.lp-deck .lp-head.center .lp-intro { margin-bottom: 40px; }
+@media (min-width: 900px) { .lp-deck .deck { max-height: 520px; } }
