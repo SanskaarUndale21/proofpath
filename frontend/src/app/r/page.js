@@ -4,11 +4,12 @@
 // card first. An empty org gets the three step starter. Data: GET /api/hire/home.
 import Link from 'next/link'
 import { useT } from '@/lib/i18n'
-import { Empty, Icon, SkelCard } from '@/components/ui'
+import { Icon, SkelCard } from '@/components/ui'
 import { ErrorState, PageHead, useLoad } from '@/components/recruit/kit'
 import { CampusPanel, Starter } from '@/components/recruit/home/HomeParts'
 import { Attention, JobCards } from '@/components/recruit/simple/HomeSimple'
 import { team } from '@/lib/api_team'
+import EmptyArt from '@/components/viz/Empty'
 
 export default function RecruiterHome() {
   const t = useT()
@@ -41,7 +42,7 @@ export default function RecruiterHome() {
         <header className="rs-sech"><h2 id="rs-jobs-h">{t('rs.home.open', { n: d.jobs.length })}</h2>
           <Link href="/r/jobs">{t('rs.home.allJobs')} <Icon n="arrow" size={15} /></Link></header>
         {d.jobs.length ? <JobCards jobs={d.jobs} />
-          : <Empty title={t('rs.home.noJobsT')} body={t('rs.home.noJobsB')}
+          : <EmptyArt kind="jobs" title={t('rs.home.noJobsT')} body={t('rs.home.noJobsB')}
             action={!panelOnly && <Link className="btn" href="/r/jobs/new"><Icon n="brief" size={16} /> {t('rt.postJob')}</Link>} />}
       </section>
       {d.steps && d.steps.some(s => !s.done) && <section className="rs-sec" style={{ maxWidth: 720 }}><Starter steps={d.steps.filter(s => !s.done)} /></section>}

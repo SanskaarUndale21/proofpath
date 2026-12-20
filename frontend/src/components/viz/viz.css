@@ -240,3 +240,16 @@ html .rs-score b { font: 400 30px/1 var(--ed); letter-spacing: -.01em; }
 /* proof page evidence rows */
 .linkrow .vz-segs { margin: 0 6px 0 4px; }
 .linkrow .vz-seal { margin-left: 6px; }
+
+/* applicant summary with proof and trust dials */
+html .rs-sumgrid { grid-template-columns: auto minmax(0, 1fr); gap: 26px; align-items: center; }
+html .rs-pscore { display: grid; justify-items: center; gap: 4px; }
+html .rs-pscore .rs-plabel { display: inline-flex; gap: 8px; color: var(--mut); }
+html .rs-sum.rec-shortlist .vz-dial.tone-ac .vz-dial-v { color: var(--tx); }
+@media (max-width: 640px) {
+  html .rs-sumgrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  html .rs-pscore { grid-template-columns: minmax(0, 1fr); }
+}
+/* applicant rows: room for the mini skill row */
+html .rs-row { align-items: center; padding-top: 12px; padding-bottom: 12px; }
+.vz-dial figcaption b { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }

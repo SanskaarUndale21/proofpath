@@ -5,10 +5,14 @@
 import { useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useT } from '@/lib/i18n'
-import { Empty, Icon, SkelCard } from '@/components/ui'
+import { Icon } from '@/components/ui'
 import { ErrorState, useLoad } from '@/components/recruit/kit'
 import { jobsApi } from '@/lib/api_jobs'
 import { BUCKETS, PlainStage, RecBadge, Tip, bucketOf } from './plain'
+import CountUp from '@/components/viz/CountUp'
+import { MiniSkills } from '@/components/viz/SkillBars'
+import EmptyArt from '@/components/viz/Empty'
+import { SkelRows } from '@/components/viz/Skeleton'
 import './simple.css'
 
 export function oneLine(t, a) {
@@ -46,9 +50,9 @@ export default function ApplicantList({ jobId, bucket, setBucket, selected, onSe
         <span className="rs-sorted">{t('rs.l.sorted')} <Tip k="proof" /></span>
         {all.length > 8 && <input type="search" className="rs-q" value={q} onChange={e => setQ(e.target.value)} placeholder={t('rs.l.search')} aria-label={t('rs.l.search')} />}
       </div>
-      {loading && !data && <><SkelCard /><SkelCard /></>}
+      {loading && !data && <SkelRows n={5} />}
       {err && <ErrorState err={err} onRetry={reload} />}
-      {data && !items.length && <Empty title={q ? t('rs.l.noMatch') : t('rs.l.emptyT.' + b)} body={q ? '' : t('rs.l.emptyB.' + b)} />}
+      {data && !items.length && <EmptyArt kind="applicants" title={q ? t('rs.l.noMatch') : t('rs.l.emptyT.' + b)} body={q ? '' : t('rs.l.emptyB.' + b)} />}
       {items.length > 0 && <ul className="rs-rows">
         {items.map(a => (
           <li key={a.id} className={'rs-row' + (selected.has(a.id) ? ' sel' : '')}>
@@ -57,8 +61,9 @@ export default function ApplicantList({ jobId, bucket, setBucket, selected, onSe
               <span className="rs-who"><b>{whoOf(t, a)}</b>{!a.revealed && <Icon n="lock" size={12} />}</span>
               <span className="rs-sub"><PlainStage stage={a.stage} /> <RecBadge rec={a.recommendation} /></span>
               <span className="rs-line">{oneLine(t, a)}</span>
+              <MiniSkills label={t('vz.topSkills')} items={(a.top_skills || []).map(s => ({ id: s.skill_id, name: s.name, level: s.level, need: s.need }))} />
             </button>
-            <span className="rs-score" title={t('rs.def.proof')}><b>{a.proof ?? '-'}</b><small>{t('rs.l.proof')}</small></span>
+            <span className="rs-score" title={t('rs.def.proof')}><b><CountUp value={a.proof ?? '-'} /></b><small>{t('rs.l.proof')}</small></span>
             {!readOnly && !a.read_only && <button type="button" className="btn ghost sm rs-move" onClick={() => mover.menu(a)}>{t('rs.l.move')} <Icon n="arrow" size={14} /></button>}
           </li>))}
       </ul>}

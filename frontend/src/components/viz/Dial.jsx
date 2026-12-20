@@ -1,7 +1,7 @@
 'use client'
 // Score dial: an SVG ring with fine ticks, the arc fills when it scrolls into view and the number counts up in the
 // display serif. tone: 'ac' (accent, proof), 'ink' (neutral, trust), 'ok' (green, only for verified).
-// Props: { value, max = 100, size = 132, label, sub, tone, unit }
+// Props: { value, max = 100, size = 132, label, sub, tone, unit, tip (node after the label) }
 import { useId } from 'react'
 import { useT } from '@/lib/i18n'
 import CountUp from './CountUp'
@@ -10,7 +10,7 @@ import './viz.css'
 
 const R = 50, C = 2 * Math.PI * R
 
-export default function Dial({ value, max = 100, size = 132, label, sub, tone = 'ac', unit }) {
+export default function Dial({ value, max = 100, size = 132, label, sub, tone = 'ac', unit, tip }) {
   const t = useT()
   const gid = useId().replace(/:/g, '')
   const [ref, seen] = useInView(0.3)
@@ -39,7 +39,7 @@ export default function Dial({ value, max = 100, size = 132, label, sub, tone = 
           {unit && has && <small>{unit}</small>}
         </span>
       </div>
-      {(label || sub) && <figcaption>{label && <b>{label}</b>}{sub && <small>{sub}</small>}</figcaption>}
+      {(label || sub) && <figcaption>{label && <b>{label}{tip}</b>}{sub && <small>{sub}</small>}</figcaption>}
     </figure>
   )
 }

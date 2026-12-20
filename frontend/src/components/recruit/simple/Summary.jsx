@@ -6,6 +6,7 @@ import { useT } from '@/lib/i18n'
 import { Icon } from '@/components/ui'
 import DecisionBar from '@/components/recruit/comms/DecisionBar'
 import { RecBadge, Tip } from './plain'
+import Dial from '@/components/viz/Dial'
 import './simple.css'
 
 export function openFlags(d) {
@@ -53,9 +54,12 @@ export default function Summary({ d }) {
     <section className={'rs-sum rec-' + rec} aria-label={t('rs.s.aria')}>
       <div className="rs-sumgrid">
         <div className="rs-pscore">
-          <span className="rs-pnum"><b>{p.score ?? '-'}</b><small>/100</small></span>
-          <span className="rs-plabel">{t('rs.s.proof')} <Tip k="proof" /></span>
-          {d.rank?.of > 1 && <span className="rs-prank">{t('rs.s.rank', { n: d.rank.proof, of: d.rank.of })} <Tip k="keywords" text={kwText} label={t('rs.s.whyNotKw')} /></span>}
+          <div className="vz-sumdials">
+            <Dial value={p.score} size={112} label={t('rs.s.proof')} tip={<Tip k="proof" />}
+              sub={d.rank?.of > 1 ? <>{t('vz.proofSub', { n: d.rank.proof, m: d.rank.of })} <Tip k="keywords" text={kwText} label={t('rs.s.whyNotKw')} /></> : null} />
+            {typeof a.trust?.score === 'number' && <Dial value={a.trust.score} size={112} tone="ink" label={t('vz.trustScore')}
+              sub={a.trust.of ? t('vz.trustSub', { n: a.trust.coverage, m: a.trust.of }) : null} />}
+          </div>
         </div>
         <div className="rs-sumtx">
           <p className="rs-oneline">{sentence(t, d)}</p>
