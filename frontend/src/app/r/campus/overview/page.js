@@ -50,7 +50,7 @@ export default function CampusOverview() {
           <h2>{t('tr.co.distH')}</h2>
           <p className="tx-lead">{t('tr.co.distB')}</p>
           <div className="co-dist" role="img" aria-label={x.distribution.map(b => `${t('tr.co.bucket', { a: b.from, b: b.to })}: ${b.n}`).join(', ')}>
-            {x.distribution.map(b => <div className="bar" key={b.from}><b>{b.n}</b><i style={{ height: (100 * b.n / max) * .78 + '%' }} />
+            {x.distribution.map(b => <div className="co-col" key={b.from}><b>{b.n}</b><i style={{ height: (100 * b.n / max) * .78 + '%' }} />
               <small>{t('tr.co.bucket', { a: b.from, b: b.to })}</small></div>)}
           </div>
           <div className="co-split" aria-hidden="true"><i className="r" style={{ width: pct(x.ready.ready) }} /><i className="n" style={{ width: pct(x.ready.near) }} /><i className="f" style={{ width: pct(x.ready.far) }} /></div>

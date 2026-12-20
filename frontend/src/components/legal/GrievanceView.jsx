@@ -50,12 +50,11 @@ export default function GrievanceView() {
         <div>
           <div className="lg-card">
             <h2>{t('lg.gr.officer')}</h2>
-            {o ? <dl>
-              <dt>{t('lg.gr.name')}</dt><dd>{o.name}</dd>
+            {o ? <><p style={{ margin: '0 0 10px' }}><b>{o.name}</b></p><dl>
               <dt>{t('lg.gr.email')}</dt><dd><a href={'mailto:' + o.email}>{o.email}</a></dd>
               {o.phone && <><dt>{t('lg.gr.phone')}</dt><dd>{o.phone}</dd></>}
               <dt>{t('lg.gr.address')}</dt><dd>{o.address}</dd>
-            </dl> : <p className="muted">...</p>}
+            </dl></> : <p className="muted">...</p>}
           </div>
           <form className="lg-card lg-form" style={{ marginTop: 14 }} onSubmit={check}>
             <h2>{t('lg.gr.statusH')}</h2>
